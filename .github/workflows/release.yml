@@ -26,7 +26,7 @@ jobs:
       # No setup-node cache here: this workflow runs on tags, and a cached
       # dependency tree restored into a tag build is a cache-poisoning path.
       # `package-manager-cache` defaults to true, so it must be off explicitly.
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
           package-manager-cache: false
@@ -70,7 +70,7 @@ jobs:
           version: ${{ env.PNPM_VERSION }}
       # No cache here either: the verify job must not restore state from
       # untrusted tag-build caches (see the build job above).
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
           package-manager-cache: false
