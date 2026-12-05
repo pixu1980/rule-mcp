@@ -47,6 +47,7 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 | Distribute through Homebrew and the Windows channels | `_package-manager-distribution.md` | `planned` | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2 |
 | GitHub backlog: a green main, three external PRs and the TokenSave hardening issue | `_github-backlog.md` | `in-progress` | WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1 done / T2..T3 dependabot, WS4-T1..T6 TokenSave, WS5-T1..T3 closeout |
 | Uninstall completeness: no file rule-mcp wrote outlives it | `_uninstall-completeness.md` | `planned` | WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests |
+| Harden TokenSave integration | `_tokensave-integration.md` | `done` | none |
 
 ## 2 - What this file is not
 
@@ -156,6 +157,7 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [ ] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2.
 - [ ] [`_github-backlog.md`](_github-backlog.md) - WS0-T1..T4 green main, WS1-T1..T4 three PRs (WS1-T1 BLOCKED on the #17 author), WS2-T1..T3 fork CI, WS3-T1 done / T2..T3 dependabot, WS4-T1..T6 TokenSave, WS5-T1..T3 closeout.
 - [ ] [`_uninstall-completeness.md`](_uninstall-completeness.md) - WS1-T1..T3 owned-path list, WS2-T1..T4 sweep, WS3-T1..T3 doctor row, WS4-T1..T3 labels and scope, WS5-T1..T3 tests.
+- [x] [`_tokensave-integration.md`](_tokensave-integration.md) - own graph.
 
 ### WS-G — ASD-STE100 writing and AI plan shape
 
