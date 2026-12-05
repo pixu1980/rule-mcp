@@ -8,15 +8,18 @@ export const HOOK_MARKER = "rule-mcp-guard";
  *
  * Hosts hand the line to a shell - Git Bash, for Claude Code on Windows - where
  * an unquoted backslash is an escape: `C:\Users\me\rule-mcp.js` reaches node as
- * `C:Usersmerule-mcp.js`. A Windows path is written with forward slashes, which
- * node and Windows both accept, and always quoted. Any other word is quoted only
- * when it holds whitespace.
+ * `C:Usersmerule-mcp.js`. On Windows a word with a backslash is written with
+ * forward slashes, which node and Windows both accept, and always quoted. The
+ * rewrite is gated on the platform, not on the word: a POSIX filename may hold
+ * a backslash, and there every word keeps the old rule. Any other word is
+ * quoted only when it holds whitespace.
  *
  * @param {string} part
+ * @param {string} [platform] - defaults to `process.platform`
  * @returns {string}
  */
-export function shellWord(part) {
-  if (part.includes("\\")) {
+export function shellWord(part, platform = process.platform) {
+  if (platform === "win32" && part.includes("\\")) {
     return JSON.stringify(part.replaceAll("\\", "/"));
   }
 
@@ -28,10 +31,11 @@ export function shellWord(part) {
  * writer and miss the other.
  *
  * @param {string[]} parts - launcher command, its args, then the guard words
+ * @param {string} [platform] - defaults to `process.platform`
  * @returns {string}
  */
-export function shellLine(parts) {
-  return parts.map(shellWord).join(" ");
+export function shellLine(parts, platform = process.platform) {
+  return parts.map((part) => shellWord(part, platform)).join(" ");
 }
 
 /**

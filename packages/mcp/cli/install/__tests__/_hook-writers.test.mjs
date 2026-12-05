@@ -12,7 +12,16 @@ test("the guard line quotes a launcher path with spaces and carries the marker",
 });
 
 test("the guard line writes a Windows path with forward slashes and quotes it", () => {
-  const line = guardCommand({ command: String.raw`C:\Program Files\nodejs\node.exe`, args: [String.raw`C:\Users\me\rule-mcp\bin\rule-mcp.js`] }, "bash");
+  const real = Object.getOwnPropertyDescriptor(process, "platform");
+  Object.defineProperty(process, "platform", { value: "win32", configurable: true });
+
+  let line;
+
+  try {
+    line = guardCommand({ command: String.raw`C:\Program Files\nodejs\node.exe`, args: [String.raw`C:\Users\me\rule-mcp\bin\rule-mcp.js`] }, "bash");
+  } finally {
+    Object.defineProperty(process, "platform", real);
+  }
 
   assert.match(line, /^"C:\/Program Files\/nodejs\/node\.exe" "C:\/Users\/me\/rule-mcp\/bin\/rule-mcp\.js" guard --send bash {2}# rule-mcp-guard$/);
 });
