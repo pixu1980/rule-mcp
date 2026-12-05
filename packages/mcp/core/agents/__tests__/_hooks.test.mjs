@@ -19,6 +19,7 @@ test.after(() => {
 
 const { cacheGet, cachePrime, cacheClear, cacheKey, cacheLookup, cacheStore, promotableEntries, MIN_HITS } = await import("../../../core/cache/tool-cache/index.js");
 const { HOOK_EVENTS, hookEntries, isCommitCommand, isMigrationCommand, withHooks, withoutHooks } = await import("../_hooks.js");
+const { shellLine, shellWord } = await import("../_hook-commands.js");
 
 test("cachePrime stores only under an empty key and reports it", () => {
   cacheClear();
@@ -80,4 +81,44 @@ test("the command matchers catch migrations, commits and miss the rest", () => {
   assert.equal(isCommitCommand("git -C /x commit -m fix"), true, "git -C commit matches");
   assert.equal(isCommitCommand("git status"), false, "git status does not");
   assert.equal(HOOK_EVENTS.length, 4, "the four hook events install: pre-tool, post-tool, session start and prompt submit");
+});
+
+/** Runs `body` with `process.platform` forced to `platform`, then puts it back. */
+function onPlatform(platform, body) {
+  const real = Object.getOwnPropertyDescriptor(process, "platform");
+  Object.defineProperty(process, "platform", { value: platform, configurable: true });
+
+  try {
+    return body();
+  } finally {
+    Object.defineProperty(process, "platform", real);
+  }
+}
+
+test("a Windows launcher survives the shell: forward slashes, every path quoted", () => {
+  // Claude Code runs hook commands through Git Bash on Windows. An unquoted
+  // backslash is an escape there, so `C:\Users\me\x.js` arrives as `C:Usersmex.js`.
+  const launcher = { command: String.raw`C:\Program Files\nodejs\node.exe`, args: [String.raw`C:\Users\me\rule-mcp\bin\rule-mcp.js`] };
+  const command = onPlatform("win32", () => hookEntries(launcher).PreToolUse[0].hooks[0].command);
+
+  assert.match(command, /^"C:\/Program Files\/nodejs\/node\.exe" "C:\/Users\/me\/rule-mcp\/bin\/rule-mcp\.js" guard bash {2}# rule-mcp-guard$/);
+  assert.equal(command.includes("\\"), false, "no backslash reaches the shell");
+});
+
+test("the backslash rewrite is Windows-only: a POSIX word keeps the old rule", () => {
+  // A POSIX filename may hold a backslash. Inside double quotes the shell keeps
+  // it literal, so a path with a space and a backslash must reach it unchanged.
+  const spaced = String.raw`/Users/me/we\ird dir/rule-mcp.js`;
+  const bare = String.raw`/Users/me/we\ird/rule-mcp.js`;
+  const oldRule = (part) => (/\s/.test(part) ? JSON.stringify(part) : part);
+
+  for (const platform of ["darwin", "linux"]) {
+    for (const part of [spaced, bare, "/opt/rule mcp/bin/rule-mcp", "/bin/rule-mcp", "guard"]) {
+      assert.equal(shellWord(part, platform), oldRule(part), `${platform}: ${part}`);
+    }
+  }
+
+  assert.equal(shellWord(spaced, "win32"), JSON.stringify("/Users/me/we/ird dir/rule-mcp.js"), "win32 rewrites");
+  assert.equal(shellLine([String.raw`C:\x\node.exe`, "guard"], "win32"), '"C:/x/node.exe" guard');
+  assert.equal(shellLine([String.raw`C:\x\node.exe`, "guard"], "linux"), String.raw`C:\x\node.exe guard`);
 });
