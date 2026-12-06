@@ -5,24 +5,14 @@
  * Stage exactly one group of paths and commit it, or refuse.
  *
  * A session that ends with five scoped commits needs five rounds of `git add`,
- * and the round that goes wrong is the one where the index already holds
- * another group: `git commit` then takes everything staged, the message names a
- * scope the commit does not have, and fixing it costs a reset. That is what
- * happened during the ASCII pass, three times.
+ * and the round that goes wrong is the one where the index already holds another
+ * group: `git commit` takes everything staged and the message names a scope the
+ * commit does not have.
  *
- * The rule this enforces: **a commit holds the paths it names, and nothing
- * else.** It refuses before writing when the index already carries work outside
- * the group, and it verifies after writing that the commit touched exactly the
- * paths it was given. Both failures are cheap here and expensive after a push.
+ * The rule: a commit holds the paths it names and nothing else.
  *
- * Usage:
- *   node scripts/ci/commit-scopes/index.mjs \
- *     --message "docs(project): say what changed" \
- *     [--body "why it changed"] \
- *     --path docs/01.md --path docs/02.md
- *
- * `--staged` commits what is already staged, when the caller has done the work
- * and only wants the check.
+ * Usage: `--message "<type(scope): subject>" [--body "why"] --path a --path b`,
+ * or `--staged` to commit what is already staged.
  */
 
 import { execFileSync } from "node:child_process";
@@ -30,17 +20,8 @@ import { execFileSync } from "node:child_process";
 const arguments_ = process.argv.slice(2);
 
 /** Every value after `flag`, in order. */
-function values(flag) {
-  const found = [];
-
-  for (const [index, argument] of arguments_.entries()) {
-    if (argument === flag && arguments_[index + 1] && !arguments_[index + 1].startsWith("--")) {
-      found.push(arguments_[index + 1]);
-    }
-  }
-
-  return found;
-}
+const values = (flag) =>
+  arguments_.flatMap((argument, index) => (argument === flag && arguments_[index + 1] && !arguments_[index + 1].startsWith("--") ? [arguments_[index + 1]] : []));
 
 const message = values("--message")[0];
 const body = values("--body")[0];
@@ -63,9 +44,7 @@ if (paths.length === 0 && !useStaged) {
 }
 
 /** One git read, trimmed. */
-function git(...args) {
-  return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
-}
+const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
 /** The staged paths, one per line. */
 function staged() {
@@ -73,23 +52,17 @@ function staged() {
 }
 
 /** The paths the working tree already had changes in before this run. */
-function dirty() {
-  return git("status", "--porcelain")
+const dirty = () =>
+  git("status", "--porcelain")
     .split("\n")
     .filter(Boolean)
     .map((line) => line.slice(3).trim());
-}
 
 if (!useStaged) {
   const alreadyStaged = staged().filter((file) => !paths.includes(file));
 
   if (alreadyStaged.length > 0) {
-    process.stderr.write("commit-scopes: the index holds work outside this group, so the commit would take it too:\n");
-
-    for (const file of alreadyStaged) {
-      process.stderr.write(`  ${file}\n`);
-    }
-
+    process.stderr.write(`commit-scopes: the index holds work outside this group:\n${alreadyStaged.map((file) => `  ${file}\n`).join("")}`);
     process.stderr.write("commit-scopes: unstage it (git restore --staged <path>) or add it to this group\n");
     process.exit(1);
   }
@@ -100,7 +73,7 @@ if (!useStaged) {
 // A hook may add a generated file to the commit (this repository's census does).
 // That is not another group: the failure this check prevents is the commit
 // carrying work the caller had already dirty and did not name.
-const otherWork = dirty().filter((file) => !paths.includes(file));
+const otherWork = new Set(dirty().filter((file) => !paths.includes(file)));
 
 const stagedNow = staged();
 
@@ -152,7 +125,7 @@ if (!ours) {
 
 const committed = git("show", "--name-only", "--pretty=format:", ours).split("\n").filter(Boolean);
 const extras = committed.filter((file) => !stagedNow.includes(file));
-const carried = extras.filter((file) => otherWork.includes(file));
+const carried = extras.filter((file) => otherWork.has(file));
 
 if (carried.length > 0) {
   process.stderr.write(`commit-scopes: the commit carried work from another group:\n${carried.map((file) => `  ${file}\n`).join("")}`);
