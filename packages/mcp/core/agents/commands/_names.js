@@ -17,6 +17,12 @@ export const NEXT_COMMAND = "rule-next";
 /** One screen of project state: version, decisions, plans, tree, CI, last handoff. */
 export const STATE_COMMAND = "rule-state";
 
+/** One persona operation, spelled out: audit, review or plan. */
+export const PLANNING_COMMAND = "rule-planning";
+
+/** A persona that orchestrates a peer session, one at a time. */
+export const SIDECAR_COMMAND = "rule-sidecar";
+
 /**
  * Canonical command order: the router first, then all prompt names and
  * `/rule-check`, sorted locale-alphabetically. This is the single ordering used
@@ -33,7 +39,7 @@ export function commandNames() {
     .filter((name) => name !== ROUTER_COMMAND)
     .sort((a, b) => a.localeCompare(b));
 
-  const rest = [...prompts, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, STATE_COMMAND].sort((a, b) => a.localeCompare(b));
+  const rest = [...prompts, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, STATE_COMMAND, PLANNING_COMMAND, SIDECAR_COMMAND].sort((a, b) => a.localeCompare(b));
 
   return [ROUTER_COMMAND, ...rest];
 }

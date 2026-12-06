@@ -28,30 +28,30 @@ export function personaTarget(name) {
 }
 
 /**
- * Body for the one `/rule-persona` command (ADR 249).
+ * Body for `/rule-planning`: one persona operation, spelled out.
  *
- * Same contract as the 19 per-role commands, with the role read from the first
- * word of the request instead of from the command name.
+ * Positional: the operation, the persona, then the prompt. No inference, so a
+ * run says which of the three operations it is before it starts.
  *
  * @param {Array<{ id: string, role: string }>} roles
  * @returns {string}
  */
-export function personaDispatchBody(roles = []) {
+export function personaPlanningBody(roles = []) {
   return [
-    "Audit, review and plan as a specialist persona: $ARGUMENTS",
+    "Run one persona operation: audit, review or plan: $ARGUMENTS",
     "",
-    "Read the persona from the first word of the request; the rest of that text is the request. When the first",
-    "word names no persona, infer it from the request and say which one you used.",
-    `Personas: ${roles.map((entry) => `${entry.id} (${entry.role})`).join(", ")}.`,
+    "Read three positional arguments from `$ARGUMENTS`. When one is missing, ask for it instead of guessing.",
+    "1. `operation`: exactly `audit`, `review` or `plan`. Anything else is a refused run, never an inference.",
+    `2. \`persona\`: a role id. Known personas: ${roles.map((entry) => entry.id).join(", ")}.`,
+    "3. `prompt`: everything after the second space, passed through unchanged as `topic`. That text is this run's",
+    "   binding scope; with none, the scope is the whole project and you say so.",
     "",
-    "Pass that same request text through unchanged as `topic`; it is this run's binding scope. With no",
-    "request after the persona, omit topic and the scope is the whole project.",
+    "Depth intent: the operation is given, never inferred. A missing or unknown operation is a refused run.",
+    "- `audit` runs `operation=audit`: the audit only.",
+    "- `review` runs `operation=review`: audit, then review.",
+    "- `plan` runs `operation=plan`: audit, then review, then plan.",
     "",
-    "Depth intent: decide the operation from the request before doing anything else, matching whole tokens",
-    "case-insensitively.",
-    `- A request that names a plan (${PLAN_INTENT_KEYWORDS_LIST}) runs \`operation=plan\`: audit, then review, then plan.`,
-    `- Otherwise, a request that names a review (${REVIEW_INTENT_KEYWORDS_LIST}) runs \`operation=review\`: audit, then review.`,
-    "- Otherwise, run `operation=audit`: the audit only.",
+    "The persona of this run does not change the session persona: that is `/rule-persona`.",
     "",
     "1. Call `rule_tool_plan` with `role=<the persona id>`, the `operation` you just decided and `topic`.",
     "2. Load the evidence skills the contract names and treat them as source of truth; never invent",
@@ -107,5 +107,31 @@ export function personaBody(target) {
     "8. Responses are compressed automatically by the server: keep it factual and free of filler.",
     "9. Finish by proposing a conventional commit with a mandatory scope for the documents this run",
     `   wrote, e.g. \`docs(${target.role}): audit\`.`,
+  ].join("\n");
+}
+
+/**
+ * Body for `/rule-persona`: the persona switch, and nothing else.
+ *
+ * It writes the session record the directives read, so the role survives every
+ * prompt, and stops there. `/rule-planning` is the command that runs an
+ * operation.
+ *
+ * @returns {string}
+ */
+export function personaImpersonationBody() {
+  return [
+    "Impersonate a persona for the rest of the session: $ARGUMENTS",
+    "",
+    "The argument is one role id, or `none` to stop. Nothing else: no audit, no review, no plan, no document",
+    "edit. `/rule-planning` is the command that does the work.",
+    "",
+    "1. Call `rule_tool_impersonation` with `role=<the argument>` and `session=true`. `none` clears it.",
+    "2. Report the answer in one line: from now on every prompt of this session carries the persona.",
+    "3. Then stop. Do not start an audit because a persona was chosen.",
+    "",
+    "If the argument names no known role, list the personas the tool knows and ask which one, once.",
+    "",
+    "Nothing is written to the repository by this command, so there is no commit to propose.",
   ].join("\n");
 }

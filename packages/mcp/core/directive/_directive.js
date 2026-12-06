@@ -25,6 +25,7 @@
  */
 
 import { promptFlight, sessionFlight } from "./_flight.js";
+import { personaAnchorLine, personaDirectiveLine, readSessionPersona } from "./_session-persona.js";
 import { STE100_ANCHOR, STE100_DIRECTIVE } from "./_ste100.js";
 
 /** The one sentence that frames every other rule here. */
@@ -95,6 +96,8 @@ export function sessionDirective() {
 
   const flight = sessionFlight();
 
+  const persona = readSessionPersona();
+
   return [
     "## PIX SESSION DIRECTIVE",
     "",
@@ -106,6 +109,7 @@ export function sessionDirective() {
     `- ${STE100_DIRECTIVE}`,
     "- Minimal change: build exactly what was asked. Propose anything extra in prose, never write it.",
     `- ${MANTRA}`,
+    ...(persona ? [personaDirectiveLine(persona)] : []),
     ...(flight ? ["", flight] : []),
   ].join("\n");
 }
@@ -122,7 +126,9 @@ export function promptDirective() {
   }
 
   const flight = promptFlight();
+  const persona = readSessionPersona();
   const base = `rule-mcp first. compression on. no subagents. every token saved is a token earned. ${STE100_ANCHOR}`;
+  const withPersona = persona ? `${base} ${personaAnchorLine(persona)}` : base;
 
-  return flight ? `${base} ${flight}` : base;
+  return flight ? `${withPersona} ${flight}` : withPersona;
 }

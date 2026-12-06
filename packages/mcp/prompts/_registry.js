@@ -55,16 +55,8 @@ function rolePrompts() {
   return [
     {
       name: PERSONA_DISPATCH_NAME,
-      description: `Audit, review and plan as one specialist persona: ${roles.join(", ")}`,
-      arguments: [
-        { name: "persona", description: `One of: ${roles.join(", ")}. First word of the request.`, required: true },
-        {
-          name: "topic",
-          description:
-            "Free-text request for this run (what to look at, e.g. a component, a directory, a concern). Naming a review or a plan in it raises the run to audit+review or audit+review+plan; default: audit only, over the whole project.",
-          required: false,
-        },
-      ],
+      description: `Impersonate a persona for the rest of the session: ${roles.join(", ")}`,
+      arguments: [{ name: "persona", description: `One of: ${roles.join(", ")}. Or none, to end the persona.`, required: true }],
     },
   ];
 }

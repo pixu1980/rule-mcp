@@ -60,7 +60,9 @@ test("refactor: one dispatcher per area and persona family, removed commands gon
 
 test("every prompt exposes one free-form primary, plus the dispatcher id", () => {
   for (const p of prompts) {
-    const dispatcher = p.name === "rule-area" || p.name === "rule-persona";
+    // `rule-area` dispatches on an area plus a request. `rule-persona` is the
+    // session switch, so it takes the id alone (the operation is `/rule-planning`).
+    const dispatcher = p.name === "rule-area";
     const expected = dispatcher ? 2 : 1;
 
     assert.equal(p.arguments.length, expected, `${p.name} must expose ${expected} argument(s)`);

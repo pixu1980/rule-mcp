@@ -34,7 +34,7 @@ test("coverage: one clean command per prompt, plus the router, plus /rule-check 
   }
   // router + every prompt + the two general commands (rule-check, rule-fix); ADR 116 dropped area *-check siblings
   assert.ok(!promptNames.includes(ROUTER_COMMAND), "router must not also be a prompt");
-  assert.equal(names.length, promptNames.length + 1 + 4, "router + all prompts + rule-check + rule-fix + rule-next + rule-state");
+  assert.equal(names.length, promptNames.length + 1 + 6, "router + all prompts + rule-check + rule-fix + rule-next + rule-state + rule-planning + rule-sidecar");
   assert.ok(names.includes("rule-check"), "rule-check remains");
   assert.ok(names.includes("rule-fix"), "rule-fix remains");
   assert.ok(
@@ -70,7 +70,12 @@ test("the area dispatcher and the router fold check intent via keywords; rule-ch
 test("every command routes through rule-mcp and proposes a scoped commit", () => {
   for (const cmd of listAgentCommands()) {
     assert.ok(/rule[-_](?:mcp|tool)/i.test(cmd.body), `${cmd.name}: body must route through the rule-mcp workflow`);
-    assert.ok(/commit/i.test(cmd.body) && /scope/i.test(cmd.body), `${cmd.name}: body must propose a commit with scope`);
+    // The switch writes nothing, so it has no commit to propose.
+    if (cmd.name === "rule-persona") {
+      assert.match(cmd.body, /no commit to propose/u, `${cmd.name}: says why`);
+    } else {
+      assert.ok(/commit/i.test(cmd.body) && /scope/i.test(cmd.body), `${cmd.name}: body must propose a commit with scope`);
+    }
     assert.ok(cmd.description && cmd.description.length > 0, `${cmd.name}: description required`);
   }
 });

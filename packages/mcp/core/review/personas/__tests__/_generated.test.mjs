@@ -2,6 +2,9 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 
+import { PLANNING_COMMAND, SIDECAR_COMMAND } from "../../../agents/commands/_names.js";
+import { PERSONA_DISPATCH_NAME as PERSONA_COMMAND } from "@mcp/prompts/_registry.js";
+
 import { activeRoles, getPrompt, listAgentCommands, listPrompts } from "./_surfaces.fixture.mjs";
 
 test("one persona prompt addresses every active role", () => {
@@ -68,14 +71,24 @@ test("one agent command addresses every active role", () => {
 
 test("persona command bodies route through the tools and carry the depth intent", () => {
   for (const command of listAgentCommands()) {
-    if (command.name !== "rule-persona") {
+    if (command.name === PERSONA_COMMAND) {
+      // The switch runs no operation: it writes the session persona and stops.
+      assert.match(command.body, /rule_tool_impersonation/u, `${command.name}: body must call rule_tool_impersonation`);
+      assert.match(command.body, /session=true/u, `${command.name}: body must ask for the session persona`);
+      assert.doesNotMatch(command.body, /rule_tool_plan/u, `${command.name}: must not start an operation`);
+      assert.match(command.body, /no commit/u, `${command.name}: says why there is nothing to commit`);
+
       continue;
     }
 
-    assert.match(command.body, /rule_tool_plan/, `${command.name}: body must get the contract from rule_tool_plan`);
-    assert.match(command.body, /rule_tool_impersonation/, `${command.name}: body must hand the trio to rule_tool_impersonation`);
-    assert.match(command.body, /commit/, `${command.name}: body must close with a scoped commit`);
-    assert.match(command.body, /Depth intent/, `${command.name}: body must state the depth rule`);
+    if (command.name !== PLANNING_COMMAND) {
+      continue;
+    }
+
+    assert.match(command.body, /rule_tool_plan/u, `${command.name}: body must get the contract from rule_tool_plan`);
+    assert.match(command.body, /rule_tool_impersonation/u, `${command.name}: body must hand the trio to rule_tool_impersonation`);
+    assert.match(command.body, /commit/u, `${command.name}: body must close with a scoped commit`);
+    assert.match(command.body, /Depth intent/u, `${command.name}: body must state the depth rule`);
     assert.match(command.body, /operation=plan/, `${command.name}: a plan ask runs the deepest operation`);
     assert.match(command.body, /operation=review/, `${command.name}: a review ask runs audit plus review`);
     assert.match(command.body, /operation=audit/, `${command.name}: the fallback is the audit`);
@@ -91,10 +104,9 @@ test("the persona dispatcher accepts the id and a free-form request", () => {
   const personaDefs = listPrompts().filter((p) => p.name === "rule-persona");
 
   for (const prompt of personaDefs) {
-    assert.equal(prompt.arguments.length, 2, `${prompt.name}: the id plus the request`);
+    // The switch takes one argument. The request moved to `/rule-planning`.
+    assert.equal(prompt.arguments.length, 1, `${prompt.name}: the persona id alone`);
     assert.equal(prompt.arguments[0].name, "persona", `${prompt.name}: the id comes first`);
-    assert.equal(prompt.arguments[1].name, "topic", `${prompt.name}: the argument is the request`);
-    assert.match(prompt.arguments[1].description, /request/, `${prompt.name}: the argument description must call it a request`);
   }
 
   // Help surfaces an invocation example, so the user sees how the request slots in.
@@ -102,7 +114,7 @@ test("the persona dispatcher accepts the id and a free-form request", () => {
   const helpText = help.messages[0].content.text;
 
   assert.match(helpText, /^RuleMCP Help: command `\/rule-persona`\n\nUsage: \/rule-persona/, "the dispatcher answers /rule-persona help with its own block");
-  assert.match(helpText, /persona|topic/, "the usage block names the argument the command takes");
+  assert.match(helpText, /persona/, "the usage block names the argument the command takes");
 
   // The request reaches the model: a persona prompt with a topic must say so.
   const withRequest = getPrompt("rule-persona-security", { topic: "the SSE daemon token handling" });

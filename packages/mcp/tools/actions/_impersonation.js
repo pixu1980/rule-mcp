@@ -18,6 +18,7 @@ import { STE100_WRITING_LINE } from "../../core/directive/_ste100.js";
 import { allRoles, roleById } from "../../core/review/roles/index.js";
 import { loadRoleOverlays } from "../../core/review/_overlays.js";
 import { syncRoleDocs } from "../../core/review/docs/index.js";
+import { PERSONA_NONE, setSessionPersona } from "../../core/directive/_session-persona.js";
 import { registerTool } from "../router/index.js";
 
 const FindingSchema = z.object({
@@ -32,6 +33,7 @@ const ImpersonationSchema = z.object({
   role: z.string().describe("Role id"),
   findings: z.array(FindingSchema).optional().describe("What this run found. Anything omitted counts as closed - unless a scope is set."),
   scope: z.string().optional().describe("The binding scope of a scoped run: findings outside it stay untouched instead of resolving."),
+  session: z.boolean().optional().describe("Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it."),
   projectDir: z.string().optional(),
 });
 
@@ -44,6 +46,18 @@ export function registerImpersonationTool() {
     zodSchema: ImpersonationSchema,
     advertise: ["role", "findings"],
     handler: async (arguments_) => {
+      // `session` is the whole persona switch: the directives read this record
+      // on every prompt, the documents stay untouched, and `none` clears it.
+      if (arguments_.session === true) {
+        const cleared = arguments_.role === PERSONA_NONE;
+        const { persona } = setSessionPersona(cleared ? PERSONA_NONE : arguments_.role, arguments_.projectDir ?? process.cwd());
+        const answer = persona
+          ? `This session runs as ${persona}. Every prompt carries it until \`/rule-persona none\`.`
+          : "Session persona cleared. Every prompt runs without one.";
+
+        return { content: [{ type: "text", text: answer }] };
+      }
+
       const { roles: overlays } = loadRoleOverlays({ projectDir: arguments_.projectDir });
       const role = roleById(arguments_.role, overlays);
 

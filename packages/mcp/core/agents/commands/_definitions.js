@@ -9,9 +9,8 @@ import { areaBody, areaDispatchBody } from "./_bodies-area.js";
 import { ADR_BODY, COMPRESS_BODY, EXPORT_BODY, GIT_BODY, HANDOFF_BODY, HANDON_BODY, INIT_BODY, KEEP_BODY, STATS_BODY, USAGE_BODY } from "./_bodies-session.js";
 import { commandNames, CHECK_COMMAND, FIX_COMMAND, NEXT_COMMAND, STATE_COMMAND } from "./_names.js";
 import { generalCommand } from "./_general-commands.js";
-import { personaBody, personaDispatchBody, personaTarget } from "./_personas.js";
-import { PERSONA_DISPATCH_NAME } from "@mcp/prompts/_registry.js";
-import { activeRoles } from "../../review/roles/index.js";
+import { personaBody, personaTarget } from "./_personas.js";
+import { personaCommands } from "./_definitions-personas.js";
 
 /**
  * Full definition for a single command: name, description, argument hint, body.
@@ -41,13 +40,10 @@ export function commandDefinition(name) {
     };
   }
 
-  if (name === PERSONA_DISPATCH_NAME) {
-    return {
-      name,
-      description: "Audit, review and plan as one specialist persona",
-      argumentHint: "<persona> <request>",
-      body: personaDispatchBody(activeRoles().map(({ id, role }) => ({ id, role }))),
-    };
+  const personaCommand = personaCommands(name);
+
+  if (personaCommand) {
+    return personaCommand;
   }
 
   const prompt = listPrompts().find((p) => p.name === name);

@@ -7,15 +7,15 @@
     },
     {
       "file": "14-tools.md",
-      "sha256": "6db5c34055387e7fd517f7e5a8516a19cd5a8ee4301bb9ab847dbd6f9c340633"
+      "sha256": "1e702501496b7bb4ec0df425e766921dce3b29dfad370e0847625a815632e1c3"
     },
     {
       "file": "15-prompts.md",
-      "sha256": "592d0b6ea5cc9b2f85b13cc553933757371a95d18053712ee53e79a80b19f0d7"
+      "sha256": "d483451c90b9f534a08fedbfe64e1b8d23e8093f2a3266dca60a5e8df25373a1"
     },
     {
       "file": "16-instructions.md",
-      "sha256": "212c38ae554aa9ff1e4d4fb436a9dced254ed70009297626189fb0a170f7c442"
+      "sha256": "3c605612f62028092191ee65b8bc46c50f02948eb2f8cc21325d7cf69747301c"
     },
     {
       "file": "17-cli.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "02f8ad8308bb8ac3025601d44e92246b89d35ce54da07e0a64d69f698cab6af2"
+      "sha256": "970a7c2d7ed97cf11a4add46f4205cbd5b748d126e94aea3a7b2a1a398e381fb"
     },
     {
       "file": "22-install-targets.md",

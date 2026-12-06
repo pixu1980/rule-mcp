@@ -190,12 +190,13 @@ Write durable development plan to docs/plans/_`<slug>`.md and register it in pla
 
 Create or refresh audit/review/plan documents for review persona run (impersonation bookkeeping).
 
-| Parameter    | Type            | Required | Default | Description                                                                                 |
-| ------------ | --------------- | -------- | ------- | ------------------------------------------------------------------------------------------- |
-| `role`       | string          | yes      | -       | Role id                                                                                     |
-| `findings`   | array of object | no       | -       | What this run found. Anything omitted counts as closed - unless a scope is set.             |
-| `scope`      | string          | no       | -       | The binding scope of a scoped run: findings outside it stay untouched instead of resolving. |
-| `projectDir` | string          | no       | -       |                                                                                             |
+| Parameter    | Type            | Required | Default | Description                                                                                                      |
+| ------------ | --------------- | -------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `role`       | string          | yes      | -       | Role id                                                                                                          |
+| `findings`   | array of object | no       | -       | What this run found. Anything omitted counts as closed - unless a scope is set.                                  |
+| `scope`      | string          | no       | -       | The binding scope of a scoped run: findings outside it stay untouched instead of resolving.                      |
+| `session`    | boolean         | no       | -       | Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it. |
+| `projectDir` | string          | no       | -       |                                                                                                                  |
 
 ### rule_tool_stats
 

@@ -12,9 +12,10 @@
  * @see module:cli/guard/_structure - what counts as structural
  */
 
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
+
+import { projectKey } from "rule-mcp-shared";
 
 import { getRuntimePaths } from "../paths/index.js";
 
@@ -23,12 +24,7 @@ const FRESH = { startedAt: 0, declared: "", asked: false, confirmed: false };
 
 /** Where a project's current task is recorded. */
 function taskFile(cwd) {
-  const key = createHash("sha256")
-    .update(resolve(cwd ?? process.cwd()))
-    .digest("hex")
-    .slice(0, 16);
-
-  return join(getRuntimePaths().stateDir, "task", `${key}.json`);
+  return join(getRuntimePaths().stateDir, "task", `${projectKey(cwd)}.json`);
 }
 
 /**
