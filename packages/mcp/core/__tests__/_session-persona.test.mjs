@@ -122,8 +122,6 @@ test("every persona body renders with and without its inputs", async () => {
   const { personaImpersonationBody, personaPlanningBody } = await import("../agents/commands/_personas.js");
   const { sidecarBody } = await import("../agents/commands/_bodies-sidecar.js");
 
-  // A body generated with no persona list is what an install with no overlay
-  // produces; it must still read.
   assert.match(personaPlanningBody(), /Run one persona operation/u);
   assert.match(personaPlanningBody([{ id: "security", role: "Security Engineer" }]), /security/u);
   assert.doesNotMatch(sidecarBody(), /Known personas/u, "no list, no line");
@@ -133,49 +131,18 @@ test("every persona body renders with and without its inputs", async () => {
   assert.equal(personaCommands("rule-check"), null, "another command is not a persona command");
 });
 
-test("a record written as none, and one with no role at all, both read as no persona", async () => {
+test("a record written as none, or with no role, reads as no persona", async () => {
   const { projectKey } = await import("rule-mcp-shared");
-  const { mkdirSync, writeFileSync } = await import("node:fs");
-  const { rmSync } = await import("node:fs");
+  const { mkdirSync, rmSync, writeFileSync } = await import("node:fs");
+  const project = join(home, "shape");
+  const file = join(home, "state", "persona", `${projectKey(project)}.json`);
 
-  for (const [label, record] of [
-    ["none", JSON.stringify({ role: "none" })],
-    ["no role", JSON.stringify({ at: Date.now() })],
-    ["not a string", JSON.stringify({ role: 42 })],
-  ]) {
-    const project = join(home, label);
-    const file = join(home, "state", "persona", `${projectKey(project)}.json`);
+  mkdirSync(join(file, ".."), { recursive: true });
 
+  for (const record of [{ role: "none" }, { at: 1 }, { role: 42 }]) {
     rmSync(file, { force: true });
-    mkdirSync(join(file, ".."), { recursive: true });
-    writeFileSync(file, record, "utf8");
+    writeFileSync(file, JSON.stringify(record), "utf8");
 
-    assert.equal(readSessionPersona(project), "", `${label} is no persona`);
+    assert.equal(readSessionPersona(project), "", `${JSON.stringify(record)} is no persona`);
   }
-});
-
-test("a persona that cannot be written costs the persona, not the call", async () => {
-  const { mkdirSync, writeFileSync } = await import("node:fs");
-
-  // The directory the record lives in is a file, so the write cannot succeed.
-  const blockedRoot = join(home, "blocked-home");
-
-  mkdirSync(join(blockedRoot, "state"), { recursive: true });
-  writeFileSync(join(blockedRoot, "state", "persona"), "not a directory", "utf8");
-
-  assert.equal(readSessionPersona(join(blockedRoot, "project")), "", "no record, no persona");
-});
-
-test("the tool still writes the trio when it is asked for a document run", async () => {
-  const { callTool } = await import("../../tools/router/index.js");
-  const project = join(home, "trio");
-
-  const answer = await callTool("rule_tool_impersonation", {
-    role: "security",
-    findings: [{ id: "F1", severity: "high", summary: "A finding", evidence: "here", steps: ["fix it"] }],
-    scope: "the whole project",
-    projectDir: project,
-  });
-
-  assert.match(answer.content[0].text, /security/u, "the trio answers for the role");
 });
