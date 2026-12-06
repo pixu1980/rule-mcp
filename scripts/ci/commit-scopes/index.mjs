@@ -72,6 +72,14 @@ function staged() {
   return git("diff", "--cached", "--name-only").split("\n").filter(Boolean);
 }
 
+/** The paths the working tree already had changes in before this run. */
+function dirty() {
+  return git("status", "--porcelain")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => line.slice(3).trim());
+}
+
 if (!useStaged) {
   const alreadyStaged = staged().filter((file) => !paths.includes(file));
 
@@ -88,6 +96,11 @@ if (!useStaged) {
 
   execFileSync("git", ["add", "--", ...paths], { stdio: "inherit" });
 }
+
+// A hook may add a generated file to the commit (this repository's census does).
+// That is not another group: the failure this check prevents is the commit
+// carrying work the caller had already dirty and did not name.
+const otherWork = dirty().filter((file) => !paths.includes(file));
 
 const stagedNow = staged();
 
@@ -138,10 +151,16 @@ if (!ours) {
 }
 
 const committed = git("show", "--name-only", "--pretty=format:", ours).split("\n").filter(Boolean);
+const extras = committed.filter((file) => !stagedNow.includes(file));
+const carried = extras.filter((file) => otherWork.includes(file));
 
-if (committed.some((file) => !stagedNow.includes(file))) {
-  process.stderr.write("commit-scopes: the commit touched a path the group did not name\n");
+if (carried.length > 0) {
+  process.stderr.write(`commit-scopes: the commit carried work from another group:\n${carried.map((file) => `  ${file}\n`).join("")}`);
   process.exit(1);
+}
+
+if (extras.length > 0) {
+  process.stdout.write(`a hook added ${extras.length} generated path(s): ${extras.join(", ")}\n`);
 }
 
 const extra = created.length - 1;
