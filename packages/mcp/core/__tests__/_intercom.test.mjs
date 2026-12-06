@@ -22,6 +22,7 @@ test("every catalog host either has an intercom channel or a stated fallback", (
   assert.equal(intercomFor("pi").send, "intercom_send", "pi uses the plugin's tool");
   assert.equal(intercomFor("claude").send, "SendMessage", "Claude uses its own cross-session tool");
   assert.equal(intercomFor("emacs"), null, "a harness with no channel has none");
+  assert.equal(intercomFor(), null, "and neither does no harness at all");
 
   for (const id of withChannel) {
     assert.ok(section.includes(`**${id}**`), `${id} is named in the section the body carries`);

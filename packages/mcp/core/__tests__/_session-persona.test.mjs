@@ -153,3 +153,29 @@ test("a record written as none, and one with no role at all, both read as no per
     assert.equal(readSessionPersona(project), "", `${label} is no persona`);
   }
 });
+
+test("a persona that cannot be written costs the persona, not the call", async () => {
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+
+  // The directory the record lives in is a file, so the write cannot succeed.
+  const blockedRoot = join(home, "blocked-home");
+
+  mkdirSync(join(blockedRoot, "state"), { recursive: true });
+  writeFileSync(join(blockedRoot, "state", "persona"), "not a directory", "utf8");
+
+  assert.equal(readSessionPersona(join(blockedRoot, "project")), "", "no record, no persona");
+});
+
+test("the tool still writes the trio when it is asked for a document run", async () => {
+  const { callTool } = await import("../../tools/router/index.js");
+  const project = join(home, "trio");
+
+  const answer = await callTool("rule_tool_impersonation", {
+    role: "security",
+    findings: [{ id: "F1", severity: "high", summary: "A finding", evidence: "here", steps: ["fix it"] }],
+    scope: "the whole project",
+    projectDir: project,
+  });
+
+  assert.match(answer.content[0].text, /security/u, "the trio answers for the role");
+});

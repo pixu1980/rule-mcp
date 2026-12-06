@@ -61,20 +61,20 @@ export function setSessionPersona(role, cwd) {
   const file = personaFile(cwd);
   const value = (role ?? "").trim();
 
+  const clearing = !value || value === PERSONA_NONE;
+
   try {
-    if (!value || value === PERSONA_NONE) {
+    if (clearing) {
       rmSync(file, { force: true });
-
-      return { persona: "" };
+    } else {
+      mkdirSync(join(file, ".."), { recursive: true });
+      writeFileSync(file, JSON.stringify({ role: value, at: Date.now() }), "utf8");
     }
-
-    mkdirSync(join(file, ".."), { recursive: true });
-    writeFileSync(file, JSON.stringify({ role: value, at: Date.now() }), "utf8");
   } catch {
     /* a persona that did not stick is reported, not thrown */
   }
 
-  return { persona: value === PERSONA_NONE ? "" : value };
+  return { persona: clearing ? "" : value };
 }
 
 /**
