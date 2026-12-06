@@ -132,3 +132,24 @@ test("every persona body renders with and without its inputs", async () => {
 
   assert.equal(personaCommands("rule-check"), null, "another command is not a persona command");
 });
+
+test("a record written as none, and one with no role at all, both read as no persona", async () => {
+  const { projectKey } = await import("rule-mcp-shared");
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+  const { rmSync } = await import("node:fs");
+
+  for (const [label, record] of [
+    ["none", JSON.stringify({ role: "none" })],
+    ["no role", JSON.stringify({ at: Date.now() })],
+    ["not a string", JSON.stringify({ role: 42 })],
+  ]) {
+    const project = join(home, label);
+    const file = join(home, "state", "persona", `${projectKey(project)}.json`);
+
+    rmSync(file, { force: true });
+    mkdirSync(join(file, ".."), { recursive: true });
+    writeFileSync(file, record, "utf8");
+
+    assert.equal(readSessionPersona(project), "", `${label} is no persona`);
+  }
+});
