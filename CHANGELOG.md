@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **sidecar**: reach the peer on the channel the harness actually has (`ca2ae11`)
 - **persona**: split the persona switch from planning and add the sidecar (`100dd8e`)
 - **ci**: add commit-scopes, which refuses an index from another group (`8f7be32`)
 - **ci**: add pnpm verify, the local mirror of the CI gates (`24f771e`)
