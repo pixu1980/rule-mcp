@@ -35,6 +35,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **next**: resolve the plan step a request names (`3cbf010`)
 - **audits**: read the prompt corpus across the three agent stores (`f93891e`)
 
+### Changed
+
+- **ci**: keep the commit-scopes helper under the line cap (`0286e4a`)
+
 ### Fixed
 
 - **ci**: a hook that stages a generated file is not another group (`260a364`)
