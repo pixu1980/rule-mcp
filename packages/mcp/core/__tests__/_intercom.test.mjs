@@ -10,7 +10,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import { catalogHosts } from "../../cli/installers/hosts/index.js";
-import { CHANNELS, OUTBOX, intercomFor, intercomSection } from "../agents/_intercom.js";
+import { CHANNELS, LOOKED_AT, OUTBOX, intercomFor, intercomSection } from "../agents/_intercom.js";
 
 test("every catalog host either has an intercom channel or a stated fallback", () => {
   const hosts = catalogHosts();
@@ -46,4 +46,22 @@ test("the section reads without a catalog too, which is what the body passes", (
   assert.ok(section.includes("**pi**"), "the channels are always there");
   assert.ok(section.includes(OUTBOX), "and the fallback is always there");
   assert.doesNotMatch(section, /\(\)/u, "an empty list is not printed as one");
+});
+
+test("every channel row cites a page, and every host looked at says what it found", () => {
+  for (const [id, channel] of Object.entries(CHANNELS)) {
+    assert.match(channel.source, /^https:\/\//u, `${id} cites the page it was read from`);
+    assert.ok(channel.note.length > 20, `${id} says how the mechanism is used`);
+  }
+
+  for (const [id, entry] of Object.entries(LOOKED_AT)) {
+    assert.match(entry.source, /^https:\/\//u, `${id} records the page that was opened`);
+    assert.ok(entry.found.length > 10, `${id} records what that page said`);
+    assert.equal(intercomFor(id), null, `${id} is a fallback host, not a channel`);
+  }
+
+  const hosts = catalogHosts();
+  const unaccounted = hosts.filter((id) => !intercomFor(id) && !LOOKED_AT[id]);
+
+  assert.deepEqual(unaccounted, [], "a catalog host is either a channel or a row in LOOKED_AT");
 });
