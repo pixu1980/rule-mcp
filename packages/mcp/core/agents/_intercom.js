@@ -16,6 +16,10 @@
  * - Claude Code: `ListAgents` finds the live sessions and `SendMessage` reaches
  *   one; a session can also be asked for one notice when it next goes idle,
  *   which is the turn token this command wants (Claude Code v2.1.236 or later).
+ * - opencode: its server API lists sessions and agents, so a sidecar drives the
+ *   peer through that instead of a chat tool. No Devin row: its API is not
+ *   documented in this repository yet, and a row that guesses is worse than a
+ *   host in the fallback list.
  *
  * A harness with no chat-level channel is not a dead end: the first sidecar run
  * in this repository coordinated through a file before any tool existed, and
@@ -51,12 +55,6 @@ export const CHANNELS = {
     peers: "the local server API",
     send: "the local server API",
     note: "The server exposes sessions and agents over HTTP, so the sidecar prompts the peer's session through the API instead of a chat tool.",
-  },
-  devin: {
-    kind: "api",
-    peers: "the Devin API",
-    send: "the Devin API",
-    note: "Sessions are API objects, so a message to the peer is an API call.",
   },
 };
 
