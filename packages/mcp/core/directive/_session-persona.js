@@ -17,7 +17,7 @@
  * @see module:core/directive - where the line lands
  */
 
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { projectKey } from "rule-mcp-shared";
@@ -39,14 +39,8 @@ function personaFile(cwd) {
  * @returns {string}
  */
 export function readSessionPersona(cwd) {
-  const file = personaFile(cwd);
-
-  if (!existsSync(file)) {
-    return "";
-  }
-
   try {
-    const record = JSON.parse(readFileSync(file, "utf8"));
+    const record = JSON.parse(readFileSync(personaFile(cwd), "utf8"));
     const role = typeof record?.role === "string" ? record.role.trim() : "";
 
     return role === PERSONA_NONE ? "" : role;

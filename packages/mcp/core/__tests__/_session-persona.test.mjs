@@ -106,3 +106,13 @@ test("the tool writes and clears the session persona", async () => {
   const cleared = (await callTool("rule_tool_impersonation", { role: "none", session: true, projectDir: join(home, "tool") })).content[0].text;
   assert.match(cleared, /cleared/u, "and reports the clear");
 });
+
+test("an unknown role is refused and writes nothing", async () => {
+  const { callTool } = await import("../../tools/router/index.js");
+  const project = join(home, "unknown");
+
+  const answer = await callTool("rule_tool_impersonation", { role: "no-such-role", session: false, projectDir: project });
+
+  assert.match(answer.content[0].text, /Unknown role/u, "the tool names the mistake");
+  assert.equal(readSessionPersona(project), "", "and the session has no persona");
+});
