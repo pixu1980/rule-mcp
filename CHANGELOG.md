@@ -36,6 +36,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ci**: a hook that stages a generated file is not another group (`260a364`)
 - **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
 - **ci**: pin the zizmor binary the workflow audit downloads (`6247cec`)
 - **personas**: align the observability evidence skill with its siblings (`226bea1`)
