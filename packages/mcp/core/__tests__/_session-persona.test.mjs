@@ -78,3 +78,31 @@ test("the switch does not run an operation, and the planning command does", () =
   assert.match(sidecar.body, /intercom_send/u, "the sidecar hands the peer its next step");
   assert.match(sidecar.body, /session_info/u, "and finds the peer by the name the person gave it");
 });
+
+test("an empty argument and a corrupt record both mean no persona", async () => {
+  const project = join(home, "corrupt");
+  const { projectKey } = await import("rule-mcp-shared");
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+  const file = join(home, "state", "persona", `${projectKey(project)}.json`);
+
+  assert.deepEqual(setSessionPersona("  ", project), { persona: "" }, "whitespace clears it");
+
+  mkdirSync(join(file, ".."), { recursive: true });
+  writeFileSync(file, "{not json", "utf8");
+
+  assert.equal(readSessionPersona(project), "", "a record that cannot be read is no persona");
+});
+
+test("the tool writes and clears the session persona", async () => {
+  const { clearTools, callTool } = await import("../../tools/router/index.js");
+  const { registerImpersonationTool } = await import("../../tools/actions/_impersonation.js");
+
+  clearTools();
+  registerImpersonationTool();
+
+  const set = (await callTool("rule_tool_impersonation", { role: "security", session: true, projectDir: join(home, "tool") })).content[0].text;
+  assert.match(set, /security/u, "the tool reports the persona it wrote");
+
+  const cleared = (await callTool("rule_tool_impersonation", { role: "none", session: true, projectDir: join(home, "tool") })).content[0].text;
+  assert.match(cleared, /cleared/u, "and reports the clear");
+});
