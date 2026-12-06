@@ -116,3 +116,19 @@ test("an unknown role is refused and writes nothing", async () => {
   assert.match(answer.content[0].text, /Unknown role/u, "the tool names the mistake");
   assert.equal(readSessionPersona(project), "", "and the session has no persona");
 });
+
+test("every persona body renders with and without its inputs", async () => {
+  const { personaCommands } = await import("../agents/commands/_definitions-personas.js");
+  const { personaImpersonationBody, personaPlanningBody } = await import("../agents/commands/_personas.js");
+  const { sidecarBody } = await import("../agents/commands/_bodies-sidecar.js");
+
+  // A body generated with no persona list is what an install with no overlay
+  // produces; it must still read.
+  assert.match(personaPlanningBody(), /Run one persona operation/u);
+  assert.match(personaPlanningBody([{ id: "security", role: "Security Engineer" }]), /security/u);
+  assert.doesNotMatch(sidecarBody(), /Known personas/u, "no list, no line");
+  assert.match(sidecarBody({ personas: ["security"] }), /Known personas: security/u);
+  assert.match(personaImpersonationBody(), /session=true/u, "the switch always asks for the session record");
+
+  assert.equal(personaCommands("rule-check"), null, "another command is not a persona command");
+});
