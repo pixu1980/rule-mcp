@@ -13,6 +13,7 @@ import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildSite } from "./build.mjs";
+import { routeFile } from "./_route.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const outDir = join(root, "site-dist");
@@ -32,11 +33,11 @@ function freePort(from) {
 
 function serve(request, response) {
   const path = new URL(request.url, "http://localhost").pathname;
-  const file = join(outDir, path.endsWith("/") ? `${path}index.html` : path);
+  const file = routeFile(outDir, path);
 
-  if (!file.startsWith(outDir)) {
-    response.writeHead(403);
-    response.end("forbidden");
+  if (file === null) {
+    response.writeHead(404);
+    response.end("not found");
     return;
   }
 
