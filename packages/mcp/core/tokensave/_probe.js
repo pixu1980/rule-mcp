@@ -3,7 +3,7 @@
  *
  * The cheap, deterministic probe the TokenSave adapter branches on.
  *
- * A project has a code graph when `.tokensave/tokensave.db` exists. The
+ * A project has a local code graph when its stable or beta state contains `tokensave.db`. The
  * filesystem half (`probeFilesystem`) reads the config and branch metadata
  * without spawning anything; the enriched half (`probeTokensave`) accepts an
  * injected status reader, so the adapter never imports the client and the
@@ -18,14 +18,17 @@ import { join } from "node:path";
 /** The directory TokenSave writes its database and metadata into. */
 export const TOKENSAVE_DIR = ".tokensave";
 
-/** The TokenSave major this adapter is built against. */
-export const SUPPORTED_MAJOR = 7;
+/** The TokenSave index majors this adapter understands (v7 CLI and v8 `tokensave-mcp`). */
+export const SUPPORTED_MAJORS = [7, 8];
+
+/** Primary TokenSave major `tokensave-mcp` targets. */
+export const SUPPORTED_MAJOR = 8;
 
 /**
- * Whether a reported TokenSave version is one this adapter understands.
+ * Whether a reported TokenSave index version is one this adapter understands.
  *
- * A missing version is accepted (the adapter is optimistic), a different
- * major is refused, because the tool surface can change shape between majors.
+ * A missing version is accepted (the adapter is optimistic); a major outside
+ * `SUPPORTED_MAJORS` is refused because the graph schema can change across majors.
  *
  * @param {unknown} version
  * @returns {boolean}
@@ -35,7 +38,7 @@ export function versionSupported(version) {
     return true;
   }
 
-  return Number.parseInt(String(version).split(".", 1)[0], 10) === SUPPORTED_MAJOR;
+  return SUPPORTED_MAJORS.includes(Number.parseInt(String(version).split(".", 1)[0], 10));
 }
 
 /** Read and parse a JSON file, returning `null` on any failure. */
@@ -77,22 +80,26 @@ function secondsSince(timestamp) {
  * Read what the filesystem says about the graph, without spawning TokenSave.
  *
  * @param {string} [projectDir] - Project root (defaults to cwd)
- * @returns {{ available: boolean, dir: string, dbPath: string, version: string|null, branch: string|null, parentBranch: string|null }}
+ * @returns {{ available: boolean, dir: string, dbPath: string, version: string|null, supported: boolean, branch: string|null, parentBranch: string|null }}
  */
 export function probeFilesystem(projectDir = process.cwd()) {
-  const dir = join(projectDir, TOKENSAVE_DIR);
+  const stable = join(projectDir, TOKENSAVE_DIR);
+  const beta = join(stable, "beta");
+  const dir = !existsSync(join(stable, "tokensave.db")) && existsSync(join(beta, "tokensave.db")) ? beta : stable;
   const dbPath = join(dir, "tokensave.db");
-  const config = existsSync(dbPath) ? readJson(join(dir, "config.json")) : null;
-  const branchMeta = existsSync(dbPath) ? readJson(join(dir, "branch-meta.json")) : null;
+  const hasIndex = existsSync(dbPath);
+  const config = hasIndex ? readJson(join(dir, "config.json")) : null;
+  const branchMeta = hasIndex ? readJson(join(dir, "branch-meta.json")) : null;
   const active = activeFromBranchMeta(branchMeta);
   const version = config?.last_indexed_version ?? null;
+  const supported = versionSupported(version);
 
   return {
-    available: existsSync(dbPath) && versionSupported(version),
+    available: hasIndex && supported,
     dir,
     dbPath,
     version,
-    supported: versionSupported(version),
+    supported,
     branch: active?.name ?? null,
     parentBranch: active?.parent ?? null,
   };
@@ -100,11 +107,6 @@ export function probeFilesystem(projectDir = process.cwd()) {
 
 /**
  * Enrich the filesystem probe with a live status read.
- *
- * The status reader is injected so this module has no dependency on the
- * client. A failing reader leaves `available` intact and reports
- * `staleSeconds: null`, because a graph that exists but cannot be inspected
- * is still a graph the caller may want to use.
  *
  * @param {string} [projectDir] - Project root (defaults to cwd)
  * @param {{ status?: () => Promise<object> }} [options] - Injected status reader

@@ -73,5 +73,5 @@ The site adds its structure in `packages/docs/_decorate.mjs`. It reads the shape
 ## Deep topics
 
 - **Compression.** `packages/mcp/core/text/` shortens what the server sends to a model.
-- **TokenSave adapter.** `packages/mcp/core/tokensave/` reads the code graph when it is installed.
+- **TokenSave adapter.** `packages/mcp/core/tokensave/` queries the TokenSave server over MCP stdio. It uses `tokensave serve` with current TokenSave distributions and can use a standalone `tokensave-mcp serve` host when one is available. Explicit index initialization and post-write synchronization use the optional TokenSave CLI.
 - **ADRs.** `docs/adr/` records each structural decision. To reverse a decision, write a new ADR that supersedes the old one.

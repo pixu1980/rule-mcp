@@ -1,22 +1,18 @@
 /**
  * @module core/tokensave/surface
  *
- * The TokenSave tools this server actually calls, and where.
+ * The TokenSave MCP tools this server calls, and where.
  *
- * TokenSave exposes its tools on two surfaces, and this adapter uses the CLI
- * one (`tokensave tool <name>`). The map is the audit trail: a reader can see
- * which slice of the surface rule-mcp depends on without reading every module, and
- * the test beside it fails when a call is added, renamed or orphaned without
- * the map following.
+ * `rule-mcp` talks to `tokensave-mcp` (or `tokensave serve`) over MCP stdio.
+ * The map is the audit trail: a reader can see which slice of the MCP surface
+ * `rule-mcp` depends on without reading every module, and the test beside it
+ * fails when a call is added, renamed, or orphaned without the map following.
  *
- * It is a map, not a gate: TokenSave adds tools faster than this server needs
- * them, and an entry here is a dependency, not a permission.
- *
- * @see module:core/tokensave/client - the call
+ * @see module:core/tokensave/client - the MCP stdio call
  * @see module:core/tokensave/graph - the checklist of tools a persona may run
  */
 
-/** The executable tools, by the module that calls them. */
+/** The executable MCP tools, by the module that calls them. */
 export const TOKENSAVE_SURFACE = {
   "core/tokensave/_files.js": ["files"],
   "core/tokensave/_routing.js": ["search"],
@@ -25,16 +21,14 @@ export const TOKENSAVE_SURFACE = {
   "core/tokensave/_edit.js": ["str_replace"],
   "core/tokensave/_memory.js": ["record_decision", "session_recall"],
   "core/tokensave/_insights.js": ["status", "affected", "runtime"],
+  "core/tokensave/_ledger.js": ["status"],
   "core/guardrails/project/_checks.js": ["circular", "health", "dead_code", "unsafe_patterns", "unused_imports", "redundancy", "diagnostics"],
 };
 
-/** The TokenSave CLI subcommands, by the module that runs them. */
+/** Optional TokenSave CLI subcommands, invoked only when the full CLI is installed. */
 export const TOKENSAVE_COMMANDS = {
-  "cli/_init.js": ["init"],
+  "cli/_init-tokensave.js": ["init"],
   "core/tokensave/_sync.js": ["sync"],
-  "core/tokensave/_ledger.js": ["gain"],
-  "core/tokensave/_client.js": ["tool"],
-  "core/tokensave/_client-sync.js": ["tool"],
 };
 
 /** Every executable tool name, deduplicated. */

@@ -1,51 +1,57 @@
-/** The tokensave half of `init`: create the graph, or say why not. */
+/** The tokensave half of `init`: verify an existing graph, or create one when the CLI is installed. */
 
 import { execFileSync } from "node:child_process";
 
-import { probeFilesystem } from "../core/tokensave/index.js";
+import { findExecutable, probeFilesystem, TOKENSAVE_CLI_BINARY, TOKENSAVE_MCP_BINARY } from "../core/tokensave/index.js";
 
 /** Why a command failed, as one line. */
 const reasonOf = (error) => String(error?.stderr ?? error?.message ?? error);
 
 /**
- * The tokensave binary on the PATH, or nothing.
+ * The optional `tokensave` CLI binary on `PATH` (cross-platform), or `undefined`.
  *
  * @returns {string|undefined}
  */
 export function findTokensave() {
-  try {
-    return (
-      execFileSync("command", ["-v", "tokensave"], {
-        encoding: "utf8",
-        shell: "/bin/sh",
-        stdio: ["ignore", "pipe", "ignore"],
-      }).trim() || undefined
-    );
-  } catch {
-    return;
-  }
+  return findExecutable(TOKENSAVE_CLI_BINARY) ?? undefined;
 }
 
 /**
- * Initialize the graph, reporting `existing` for a project that already has one.
+ * The standalone `tokensave-mcp` server binary on `PATH`, or `undefined`.
+ *
+ * @returns {string|undefined}
+ */
+export function findTokensaveMcp() {
+  return findExecutable(TOKENSAVE_MCP_BINARY) ?? undefined;
+}
+
+/**
+ * Prepare or verify the graph for `projectDir`.
+ *
+ * An existing `.tokensave/tokensave.db` reports `existing` immediately even
+ * when only `tokensave-mcp` (and not the full `tokensave` CLI) is installed.
+ * Creating a brand-new index uses `tokensave init` when the CLI is available.
  *
  * @param {string} projectDir
  * @param {object} [options]
  * @returns {string|undefined}
  */
 export function initTokensave(projectDir, options = {}) {
-  const binary = (options.tokensaveBinary ?? findTokensave)();
-
-  if (!binary) {
-    return "not installed";
-  }
-
-  const run = options.run ?? ((command, args, runOptions) => execFileSync(command, args, { ...runOptions, stdio: "ignore" }));
   const probe = options.probe ?? probeFilesystem;
 
   if (probe(projectDir).available) {
     return "existing";
   }
+
+  const binary = (options.tokensaveBinary ?? findTokensave)();
+
+  if (!binary) {
+    const mcp = (options.mcpBinary ?? (options.tokensaveBinary ? () => {} : findTokensaveMcp))();
+
+    return mcp ? "tokensave-mcp installed (no index)" : "not installed";
+  }
+
+  const run = options.run ?? ((command, args, runOptions) => execFileSync(command, args, { ...runOptions, stdio: "ignore" }));
 
   try {
     run(binary, ["init"], { cwd: projectDir });

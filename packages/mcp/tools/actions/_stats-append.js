@@ -43,7 +43,15 @@ export function appendStatsExtras(text, scope) {
 
   const gain = tokensaveGain(process.cwd());
 
-  if (gain) {
+  if (gain && "sessionCalls" in gain) {
+    const lines = ["", "## TokenSave ledger", "", `${gain.sessionCalls} TokenSave calls in this server session saved ~${gain.sessionSavedTokens} tokens.`];
+
+    if (gain.totalSavedTokens !== undefined) {
+      lines.push(`TokenSave has recorded ~${gain.totalSavedTokens} tokens saved across sessions.`);
+    }
+
+    out += [...lines, ""].join("\n");
+  } else if (gain) {
     out += [
       "",
       "## TokenSave ledger",

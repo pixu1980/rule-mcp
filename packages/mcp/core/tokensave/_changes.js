@@ -8,7 +8,7 @@
  * It complements the raw `git diff` the handoff already prints; it never
  * replaces it, because the raw diff is the audit trail and this is the summary.
  *
- * @see module:core/tokensave/client-sync - the synchronous CLI call
+ * @see module:core/tokensave/client-sync - the synchronous MCP stdio call
  */
 
 import { callToolSync } from "./_client-sync.js";

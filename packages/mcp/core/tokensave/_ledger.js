@@ -1,34 +1,46 @@
 /**
  * @module core/tokensave/ledger
  *
- * The TokenSave savings ledger, read from its CLI for the stats tool.
+ * The TokenSave savings ledger, read over MCP (`tokensave_status`) for the
+ * stats tool without requiring the `tokensave gain` CLI subcommand.
  *
- * The ledger is global to the machine, so a failure to read it is a missing
- * number, not an error: the local telemetry the stats tool already reports
- * stands on its own.
+ * `tokensave_status` answers even when the working directory has no local
+ * `.tokensave/` graph, reporting session and global ledger totals under
+ * `server` (`approx_tokens_saved`, `global_tokens_saved`, `tool_calls`).
  */
 
-import { execFileSync } from "node:child_process";
+import { callToolSync } from "./_client-sync.js";
 
-/** The default window the ledger reports. */
+/** The default window label reported when the server does not carry one. */
 export const DEFAULT_RANGE = "30d";
 
-/** Run the CLI and return its stdout. */
-function defaultExec(file, args, options) {
-  return execFileSync(file, args, { encoding: "utf8", ...options });
-}
-
 /**
- * The TokenSave savings ledger, or null when it cannot be read.
+ * The TokenSave savings ledger, or `null` when the MCP server cannot answer.
  *
  * @param {string} [projectDir]
- * @param {{ range?: string, exec?: Function }} [options]
- * @returns {{ saved_tokens?: number, calls?: number, usd?: number, range?: string }|null}
+ * @param {{ range?: string, client?: Function }} [options]
+ * @returns {{ sessionCalls: number, sessionSavedTokens: number, totalSavedTokens?: number } | { saved_tokens: number, calls: number, range: string, usd?: number } | null}
  */
-export function tokensaveGain(projectDir = process.cwd(), { range = DEFAULT_RANGE, exec = defaultExec } = {}) {
-  try {
-    return JSON.parse(exec("tokensave", ["gain", "--json", "--range", range], { cwd: projectDir, timeout: 10_000 }));
-  } catch {
+export function tokensaveGain(projectDir = process.cwd(), { range = DEFAULT_RANGE, client = callToolSync } = {}) {
+  const result = client("status", {}, { projectDir });
+
+  if (!result.ok || !result.value || typeof result.value !== "object") {
     return null;
   }
+
+  const payload = result.value;
+  const server = payload.server;
+
+  if (server && typeof server === "object") {
+    const sessionSavedTokens = Number(server.approx_tokens_saved) || 0;
+    const session = { sessionCalls: Number(server.tool_calls) || 0, sessionSavedTokens };
+
+    return Number.isFinite(server.global_tokens_saved) ? { ...session, totalSavedTokens: sessionSavedTokens + server.global_tokens_saved } : session;
+  }
+
+  const calls = Number(payload.calls) || 0;
+  const savedTokens = Number(payload.saved_tokens) || 0;
+  const gainRange = typeof payload.range === "string" ? payload.range : range;
+
+  return Number.isFinite(payload.usd) ? { calls, saved_tokens: savedTokens, range: gainRange, usd: payload.usd } : { calls, saved_tokens: savedTokens, range: gainRange };
 }

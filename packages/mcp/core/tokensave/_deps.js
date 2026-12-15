@@ -8,7 +8,7 @@
  * provider only earns its cost where detection is asked for on purpose (the
  * `rule_tool_detect` tool), not on the routing hot path.
  *
- * @see module:core/tokensave/client-sync - the synchronous CLI call
+ * @see module:core/tokensave/client-sync - the synchronous MCP stdio call
  */
 
 import { readFileSync } from "node:fs";

@@ -1,34 +1,25 @@
 /**
  * @module core/tokensave/client
  *
- * The one place that knows how to call the TokenSave CLI.
+ * The one place that talks to `tokensave-mcp` (or `tokensave serve`) over MCP stdio.
  *
- * TokenSave exposes its 89 tools on two surfaces: the MCP server and
- * `tokensave tool <name>`. This module uses the CLI because the adapter runs
- * inside a Node process that is itself an MCP server and has no MCP client.
- * Every call maps to:
+ * Every call dispatches `tools/call` for `tokensave_<name>` through the MCP SDK
+ * stdio client, pooling sessions briefly per `(command, mtime, projectDir)` so
+ * bursts share one server handshake and idle servers close stdin cleanly.
  *
- *     tokensave tool <name> --json --args <json> --project <path>
- *
- * The result is always an object with `ok`; a missing binary, a non-zero exit
- * and a malformed envelope all become `{ ok: false, unavailable: true }`, so
- * callers branch on one shape instead of catching.
- *
+ * @see module:core/tokensave/binary - server binary discovery
  * @see module:core/tokensave/fallback - the branching helper
  */
 
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { resolveMcpServer } from "./_binary.js";
+import { acquireSession, evictSession, releaseSession } from "./_client-sessions.js";
 
-const execFileAsync = promisify(execFile);
+export { closeMcpSessions } from "./_client-sessions.js";
 
-/** Default wall clock for one TokenSave call. */
+/** Default wall clock for one TokenSave MCP call. */
 export const DEFAULT_TIMEOUT_MS = 30_000;
 
-/** Largest stdout the client will buffer. */
-const MAX_BUFFER = 10 * 1024 * 1024;
-
-/** Raised when the graph or the binary cannot answer. */
+/** Raised when the graph or the MCP server cannot answer. */
 export class TokensaveUnavailableError extends Error {
   /** @param {string} message - Why the call could not be served. */
   constructor(message) {
@@ -37,28 +28,34 @@ export class TokensaveUnavailableError extends Error {
   }
 }
 
-/**
- * Is this a result the fallback should treat as "graph unavailable"?
- *
- * @param {unknown} result
- * @returns {boolean}
- */
+/** Whether a result should be treated by fallback callers as graph unavailable. */
 export function isUnavailable(result) {
   return Boolean(result && typeof result === "object" && result.unavailable === true);
 }
 
+/** Normalize a bare tool name (`status`) to its MCP name (`tokensave_status`). */
+export function mcpToolName(name) {
+  return name.startsWith("tokensave_") ? name : `tokensave_${name}`;
+}
+
+/** First text block inside an MCP `tools/call` envelope, or `undefined`. */
+function firstTextItem(envelope) {
+  const items = Array.isArray(envelope?.content) ? envelope.content : [];
+
+  return items.find((entry) => entry?.type === "text" && typeof entry.text === "string");
+}
+
 /**
- * Unwrap the MCP text envelope the CLI prints.
+ * Unwrap the MCP text envelope into a parsed JSON value or plain string.
  *
- * `tokensave tool --json` prints `{ content: [{ type: "text", text }] }`. The
- * text is JSON for structured tools and plain text for the resource tools; a
- * parse failure is returned as the raw string, not thrown.
- *
- * @param {{ content?: Array<{ type?: string, text?: string }> }} envelope
- * @returns {unknown} the parsed payload, the raw text, or `null`
+ * Returns `null` when the envelope marks `isError: true` or carries no text item.
  */
 export function parseToolEnvelope(envelope) {
-  const item = envelope?.content?.find((entry) => entry?.type === "text" && typeof entry.text === "string");
+  if (envelope?.isError === true) {
+    return null;
+  }
+
+  const item = firstTextItem(envelope);
 
   if (!item) {
     return null;
@@ -71,27 +68,66 @@ export function parseToolEnvelope(envelope) {
   }
 }
 
-/** A one-line reason from a child-process failure. */
+/** Validate an MCP `tools/call` response and turn `isError` or empty content into unavailable. */
+export function unwrapToolResult(envelope) {
+  if (!envelope || typeof envelope !== "object") {
+    return { ok: false, unavailable: true, error: "empty tool response" };
+  }
+
+  const item = firstTextItem(envelope);
+
+  if (envelope.isError === true) {
+    return { ok: false, unavailable: true, error: (item?.text ?? "").trim() || "tool error" };
+  }
+
+  if (!item) {
+    return { ok: false, unavailable: true, error: "missing text content in tool response" };
+  }
+
+  return { ok: true, value: parseToolEnvelope(envelope) };
+}
+
+/** A one-line reason from a transport or child-process failure. */
 export function reasonOf(error) {
   return String(error?.stderr || error?.message || error).trim();
 }
 
-/**
- * Call one TokenSave tool through the CLI.
- *
- * @param {string} name - Tool name, without the `tokensave_` prefix
- * @param {object} [args] - Tool parameters, serialized as `--args <json>`
- * @param {{ projectDir?: string, timeoutMs?: number, exec?: Function }} [options]
- * @returns {Promise<{ ok: true, value: unknown } | { ok: false, unavailable: true, error: string }>}
- */
-export async function callTool(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_TIMEOUT_MS, exec = execFileAsync } = {}) {
-  const argv = ["tool", name, "--json", "--args", JSON.stringify(args), "--project", projectDir];
+/** Call one TokenSave MCP tool over stdio (`tokensave_<name>`). */
+export async function callTool(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_TIMEOUT_MS, env = process.env, resolveServer = resolveMcpServer, connect } = {}) {
+  const toolName = mcpToolName(name);
+
+  if (typeof connect === "function") {
+    try {
+      const session = await connect({ projectDir, env });
+      const envelope = await session.callTool({ name: toolName, arguments: args }, undefined, { timeout: timeoutMs });
+      await session.close?.();
+
+      return unwrapToolResult(envelope);
+    } catch (error) {
+      return { ok: false, unavailable: true, error: reasonOf(error) };
+    }
+  }
+
+  const server = resolveServer({ env });
+
+  if (!server) {
+    return { ok: false, unavailable: true, error: "tokensave-mcp not installed" };
+  }
+
+  let handle;
 
   try {
-    const { stdout } = await exec("tokensave", argv, { timeout: timeoutMs, maxBuffer: MAX_BUFFER });
+    handle = await acquireSession(server, projectDir, env);
+    const envelope = await handle.entry.client.callTool({ name: toolName, arguments: args }, undefined, { timeout: timeoutMs });
 
-    return { ok: true, value: parseToolEnvelope(JSON.parse(stdout)) };
+    releaseSession(handle.key, handle.entry);
+
+    return unwrapToolResult(envelope);
   } catch (error) {
+    if (handle) {
+      await evictSession(handle.key, handle.entry);
+    }
+
     return { ok: false, unavailable: true, error: reasonOf(error) };
   }
 }

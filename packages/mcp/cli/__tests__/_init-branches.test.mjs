@@ -1,8 +1,8 @@
 /** Branch coverage for the init report: tokensave outcomes, governance and recorder failures. */
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 
 import { initProject, renderInit } from "../_init.js";
@@ -11,6 +11,9 @@ import { makeRepo, remove } from "../../core/git/__tests__/_fixture.mjs";
 
 const temp = () => mkdtempSync(join(tmpdir(), "rule-init-branches-"));
 const clean = (dir) => rmSync(dir, { recursive: true, force: true });
+const testHome = temp();
+process.env.RULE_MCP_HOME = testHome;
+test.after(() => clean(testHome));
 
 test("initProject reports the plain project", () => {
   const dir = temp();
@@ -50,7 +53,9 @@ test("initProject covers every tokensave outcome", () => {
       },
       "failed: boom",
     ],
-    [{ tokensaveBinary: () => {} }, "not installed"],
+    [{ tokensaveBinary: () => {}, mcpBinary: () => "tokensave-mcp", probe: () => ({ available: false }) }, "tokensave-mcp installed (no index)"],
+    [{ tokensaveBinary: () => {}, probe: () => ({ available: true }) }, "existing"],
+    [{ tokensaveBinary: () => {}, probe: () => ({ available: false }) }, "not installed"],
   ];
   for (const [options, expected] of cases) {
     const dir = temp();
@@ -77,15 +82,16 @@ test("initProject reports a governance failure", () => {
 });
 
 test("initProject reports a recorder directory that cannot be created", () => {
-  const dir = temp();
+  const dir = makeRepo();
   const { dir: recorder } = getProjectPaths(dir);
+  mkdirSync(dirname(recorder), { recursive: true });
   writeFileSync(recorder, "not a directory");
   try {
     const result = initProject({ projectDir: dir, tokensave: false, gitGovernance: false });
     assert.equal(result.created, false);
     assert.match(renderInit(result), /could not be created/u);
   } finally {
-    clean(dir);
+    remove(dir);
   }
 });
 
