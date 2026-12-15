@@ -10,7 +10,7 @@
  * graph or a binary.
  *
  * @see module:core/tokensave/probe - the availability check
- * @see module:core/tokensave/client-sync - the synchronous CLI call
+ * @see module:core/tokensave/client-sync - the synchronous MCP stdio call
  */
 
 import { readdirSync } from "node:fs";

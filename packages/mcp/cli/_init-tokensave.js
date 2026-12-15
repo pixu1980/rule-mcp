@@ -1,12 +1,18 @@
-/** The tokensave half of `init`: create the graph, or say why not. */
-
-import { execFileSync } from "node:child_process";
+/**
+ * The tokensave half of `init`: create the graph over MCP (`tokensave_init`),
+ * or say why not.
+ *
+ * A server that predates the lifecycle tools falls back to the legacy
+ * `tokensave init` while such servers are still in use.
+ *
+ * @see module:core/tokensave/lifecycle - the MCP call and its result kinds
+ * @see module:core/tokensave/legacy-cli - the temporary CLI fallback
+ */
 
 import { findExecutable } from "../core/tokensave/_bin.js";
+import { callLifecycleSync } from "../core/tokensave/_lifecycle.js";
+import { legacyInit } from "../core/tokensave/_legacy-cli.js";
 import { probeFilesystem } from "../core/tokensave/index.js";
-
-/** Why a command failed, as one line. */
-const reasonOf = (error) => String(error?.stderr ?? error?.message ?? error);
 
 /**
  * The tokensave binary on the PATH, or nothing.
@@ -17,41 +23,39 @@ export function findTokensave({ platform = process.platform, path = process.env.
   return findExecutable("tokensave", { platform, path, pathExt });
 }
 
+/** The `init` report line for one `tokensave_init` answer. */
+function reportOf(value) {
+  return value?.status === "already_initialized" ? "existing" : "initialized";
+}
+
 /**
  * Initialize the graph, reporting `existing` for a project that already has one.
  *
  * @param {string} projectDir
- * @param {object} [options]
+ * @param {{ probe?: Function, lifecycle?: Function, tokensaveBinary?: () => (string|undefined), run?: Function }} [options]
  * @returns {string|undefined}
  */
 export function initTokensave(projectDir, options = {}) {
-  const binary = (options.tokensaveBinary ?? findTokensave)();
-
-  if (!binary) {
-    return "not installed";
-  }
-
-  const run =
-    options.run ??
-    ((command, args, runOptions) =>
-      execFileSync(command, args, {
-        ...runOptions,
-        stdio: ["ignore", "pipe", "pipe"],
-        ...(process.platform === "win32" && /\.(?:cmd|bat)$/i.test(command) && { shell: true }),
-      }));
   const probe = options.probe ?? probeFilesystem;
 
   if (probe(projectDir).available) {
     return "existing";
   }
 
-  try {
-    run(binary, ["init"], { cwd: projectDir });
+  const lifecycle = options.lifecycle ?? callLifecycleSync;
+  const result = lifecycle("init", {}, { projectDir });
 
-    return "initialized";
-  } catch (error) {
-    const reason = reasonOf(error);
-
-    return /already initiali[sz]ed/i.test(reason) ? "existing" : `failed: ${reason.split("\n", 1)[0]}`;
+  if (result.ok) {
+    return reportOf(result.value);
   }
+
+  if (result.unavailable) {
+    return "not installed";
+  }
+
+  if (result.unsupported) {
+    return legacyInit(projectDir, { binary: options.tokensaveBinary ?? findTokensave, run: options.run });
+  }
+
+  return `failed: ${result.reason.split("\n", 1)[0]}`;
 }

@@ -8,7 +8,7 @@ import { callTool } from "./_client.js";
 /** Project-local TokenSave marker directory. */
 export const TOKENSAVE_DIR = ".tokensave";
 
-/** A project hint for callers that cannot afford an extra CLI request. */
+/** A project hint for callers that cannot afford an extra MCP request. */
 export function probeFilesystem(projectDir = process.cwd()) {
   const dir = join(projectDir, TOKENSAVE_DIR);
   const available = process.env.RULE_MCP_NO_TOKENSAVE !== "1" && (existsSync(dir) || Boolean(process.env.TOKENSAVE_STATE_DIR));

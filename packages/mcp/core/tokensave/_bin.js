@@ -15,11 +15,13 @@ import { resolve } from "node:path";
  */
 export function findExecutable(name, { platform = process.platform, path = process.env.PATH ?? process.env.Path, pathExt = process.env.PATHEXT ?? process.env.PathExt } = {}) {
   const windows = platform === "win32";
-  const extensions = windows
+  const known = windows
     ? String(pathExt || ".COM;.EXE;.BAT;.CMD")
         .split(";")
         .filter(Boolean)
     : [""];
+  // A name that already carries an executable extension is tried as given first.
+  const extensions = windows && known.some((extension) => name.toLowerCase().endsWith(extension.toLowerCase())) ? ["", ...known] : known;
 
   for (const rawDirectory of String(path ?? "").split(windows ? ";" : ":")) {
     const directory = rawDirectory.replace(/^"(.*)"$/, "$1");

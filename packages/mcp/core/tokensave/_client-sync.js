@@ -1,48 +1,89 @@
 /**
  * @module core/tokensave/client-sync
  *
- * The synchronous half of the TokenSave client, for callers whose existing
- * API is synchronous (the file-tree scan, the handoff sources). It exists so
- * the read-only consumers keep their shape while the async client stays the
- * default for new code.
+ * Synchronous bridge to the TokenSave MCP stdio client for callers whose public
+ * API is synchronous (file-tree scan, handoff sources, project guardrails).
  *
- * @see module:core/tokensave/client - the async client and the error shape
+ * Server discovery runs synchronously on the calling thread so a machine
+ * without `tokensave-mcp` returns immediately without starting a worker.
+ *
+ * @see module:core/tokensave/client - the async MCP stdio client
  */
 
-import { execFileSync } from "node:child_process";
+import { MessageChannel, receiveMessageOnPort, Worker } from "node:worker_threads";
 
-import { tokensaveCommand } from "./_bin.js";
-import { decodeToolResponse, transportFailure } from "./_client.js";
+import { resolveMcpServer } from "./_binary.js";
 
-/** Default wall clock for one synchronous TokenSave call. */
+/** Default wall clock for one synchronous TokenSave MCP call. */
 export const DEFAULT_SYNC_TIMEOUT_MS = 30_000;
 
-/** Largest stdout the client will buffer. */
-const MAX_BUFFER = 10 * 1024 * 1024;
+/** Lazily started background worker hosting the async MCP SDK client. */
+let syncWorker = null;
+
+/** Get or spawn the unref'd MCP client worker thread. */
+function getWorker() {
+  if (!syncWorker) {
+    syncWorker = new Worker(new URL("_client-worker.js", import.meta.url), {
+      execArgv: [],
+    });
+    syncWorker.unref();
+  }
+
+  return syncWorker;
+}
+
+/** Shut down the background MCP worker and its pooled stdio sessions. */
+export function closeSyncWorker() {
+  if (!syncWorker) {
+    return;
+  }
+
+  const active = syncWorker;
+  syncWorker = null;
+  active.postMessage({ type: "close" });
+}
 
 /**
- * Call one TokenSave tool through the CLI, synchronously.
+ * Call one TokenSave MCP tool synchronously through the stdio worker bridge.
  *
- * @param {string} name - Tool name, without the `tokensave_` prefix
- * @param {object} [args] - Tool parameters, serialized as `--args <json>`
- * @param {{ projectDir?: string, timeoutMs?: number }} [options]
+ * @param {string} name - Tool name, with or without the `tokensave_` prefix
+ * @param {object} [args] - Tool parameters
+ * @param {{ projectDir?: string, timeoutMs?: number, env?: NodeJS.ProcessEnv, resolveServer?: Function }} [options]
  * @returns {{ ok: true, value: unknown } | { ok: false, unavailable: true, error: string }}
  */
-export function callToolSync(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_SYNC_TIMEOUT_MS, find, platform } = {}) {
-  const argv = ["tool", name, "--json", "--args", JSON.stringify(args), "--project", projectDir];
-  const command = tokensaveCommand(argv, { find, platform });
+export function callToolSync(name, args = {}, { projectDir = process.cwd(), timeoutMs = DEFAULT_SYNC_TIMEOUT_MS, env = process.env, resolveServer = resolveMcpServer } = {}) {
+  const server = resolveServer({ env });
 
-  try {
-    const stdout = execFileSync(command.file, command.args, {
-      timeout: timeoutMs,
-      maxBuffer: MAX_BUFFER,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-      ...(command.shell && { shell: true }),
-    });
-
-    return decodeToolResponse(stdout);
-  } catch (error) {
-    return transportFailure(error);
+  if (!server) {
+    return { ok: false, unavailable: true, kind: "transport", code: "ENOENT", error: "tokensave-mcp not installed" };
   }
+
+  const sab = new SharedArrayBuffer(4);
+  const signal = new Int32Array(sab);
+  const { port1, port2 } = new MessageChannel();
+
+  getWorker().postMessage(
+    {
+      sab,
+      port: port2,
+      name,
+      args,
+      projectDir,
+      timeoutMs,
+      env: { ...env },
+      server,
+    },
+    [port2],
+  );
+
+  const waitState = Atomics.wait(signal, 0, 0, timeoutMs);
+  const packet = receiveMessageOnPort(port1);
+
+  port1.close();
+
+  if (waitState === "timed-out" || !packet) {
+    return { ok: false, unavailable: true, kind: "transport", code: "ETIMEDOUT", error: "MCP tool call timed out" };
+  }
+
+  return packet.message;
 }

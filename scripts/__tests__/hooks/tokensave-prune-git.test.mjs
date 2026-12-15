@@ -8,6 +8,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
+import { tokensaveSyncCommand } from "../../../packages/mcp/cli/commands/_tokensave-sync.js";
 import { git } from "../../../packages/mcp/core/git/index.js";
 import { gitOut } from "../../../packages/mcp/core/docs-numbering/_git.js";
 import { syncIndex } from "../../../packages/mcp/core/tokensave/_sync.js";
@@ -74,8 +75,23 @@ test("the in-process sync prunes branch DBs after a successful sync", async (t) 
 
   useStubPath(t, repo);
 
-  const result = await syncIndex(repo.dir);
+  const result = await syncIndex(repo.dir, { client: async () => ({ ok: true, value: { status: "synced" } }) });
 
   assert.equal(result.synced, true);
-  assert.deepEqual(repo.calls(), ["sync", "branch gc"], "the sync is followed by one prune");
+  assert.deepEqual(repo.calls(), ["branch gc"], "the MCP sync is followed by one prune");
+});
+
+test("the hook launcher prunes even when the sync is refused", async (t) => {
+  const repo = repository(t);
+
+  useStubPath(t, repo);
+
+  const code = await tokensaveSyncCommand({
+    projectDir: repo.dir,
+    sync: async () => ({ synced: false, reason: "sync refused" }),
+    write: () => {},
+  });
+
+  assert.equal(code, 1);
+  assert.deepEqual(repo.calls(), ["branch gc"]);
 });

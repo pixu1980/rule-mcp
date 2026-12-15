@@ -36,6 +36,7 @@ complete -c rule-mcp -n "__fish_use_subcommand" -a update    -d "Self-update fro
 complete -c rule-mcp -n "__fish_use_subcommand" -a agent-commands -d "Manage agent slash commands"
 complete -c rule-mcp -n "__fish_use_subcommand" -a reinstall -d "Purge deps, install again, refresh global bin"
 complete -c rule-mcp -n "__fish_use_subcommand" -a commit-lint -d "Validate commit messages"
+complete -c rule-mcp -n "__fish_use_subcommand" -a tokensave-sync -d "Sync the TokenSave graph over MCP"
 complete -c rule-mcp -n "__fish_use_subcommand" -a secrets -d "Scan a patch for credentials"
 complete -c rule-mcp -n "__fish_use_subcommand" -a completions -d "Generate shell completion"
 complete -c rule-mcp -n "__fish_use_subcommand" -a help      -d "Show help"

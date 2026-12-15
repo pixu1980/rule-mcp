@@ -9,7 +9,7 @@
  * TokenSave keeps its previous behavior with no extra prose in the output.
  *
  * @see module:core/tokensave/probe - the availability check
- * @see module:core/tokensave/client - the async CLI call
+ * @see module:core/tokensave/client - the async MCP stdio call
  */
 
 import { callTool } from "./_client.js";
