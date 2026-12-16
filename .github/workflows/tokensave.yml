@@ -10,6 +10,10 @@ on:
 permissions:
   contents: read
 
+# Same pin as ci.yml: pnpm/action-setup needs an explicit version.
+env:
+  PNPM_VERSION: "11.25.0"
+
 jobs:
   integration:
     strategy:
@@ -27,9 +31,17 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      # The adapter speaks MCP through @modelcontextprotocol/sdk, so the tests
+      # need the workspace dependencies, not only Node.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       # The release is pinned so CI cost and behavior only change with a
       # reviewed bump. Verify the archive against the SHA-256 GitHub records
       # for the asset, falling back to the release's SHA256SUMS file.
