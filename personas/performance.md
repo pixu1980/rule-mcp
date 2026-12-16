@@ -2,8 +2,9 @@
 id: "performance"
 role: "Performance Engineer"
 yearsOfExperience: 20
-status: "active"
-version: 2
+status: "deprecated"
+version: 3
+deprecatedBy: "qa"
 skills:
   - "Node event loop and worker threads"
   - "caching"

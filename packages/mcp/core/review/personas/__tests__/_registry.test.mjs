@@ -24,27 +24,52 @@ test("the catalog ships the agreed active set", () => {
     .map((role) => role.id)
     .sort();
   assert.deepEqual(active, [
-    "a11y",
     "ai",
     "architect",
-    "auth",
     "backend",
     "data",
+    "design",
     "devops",
-    "devx",
+    "devrel",
     "docs",
+    "engineer",
     "frontend",
+    "game-artist",
+    "game-audio",
+    "game-designer",
+    "game-engineer",
+    "game-levels",
+    "game-producer",
+    "game-storytelling",
+    "game-tester",
     "i18n",
+    "lead",
+    "legal",
     "oss",
-    "performance",
     "privacy",
+    "product",
     "qa",
+    "reviewer",
+    "sales",
     "security",
-    "simplicity",
-    "supply-chain",
-    "ui",
   ]);
   assert.equal(allRoles().length, EMBEDDED_ROLES.length, "the catalog is exactly the adopted original set - nothing else rides along");
+});
+
+test("the retired v0.2.1 ids stay as deprecated entries with a replacement", () => {
+  const retired = ["auth", "devx", "performance", "simplicity", "supply-chain"];
+
+  for (const id of retired) {
+    const role = roleById(id);
+
+    assert.equal(role?.status, "deprecated", `${id}: retired id is kept, not deleted`);
+    assert.ok(role.deprecatedBy && roleById(role.deprecatedBy)?.status === "active", `${id}: names an active replacement`);
+    assert.equal(
+      activeRoles().some((entry) => entry.id === id),
+      false,
+      `${id}: stays off the active surfaces`,
+    );
+  }
 });
 
 test("validateRole rejects what a surface cannot generate from", () => {
@@ -78,13 +103,13 @@ test("an overlay replaces an entry wholesale, by id", async () => {
     // checkout, which is why it needed a trust gate, and both are gone.
     // Overlays use the same persona-file format as the embedded catalog.
     const { formatPersonaFile } = await import("../../persona-file/index.js");
-    const replacement = { ...roleById("performance"), version: 2, yearsOfExperience: 11 };
-    writeFileSync(join(home, "config", "roles", "performance.md"), formatPersonaFile(replacement));
+    const replacement = { ...roleById("qa"), version: 2, yearsOfExperience: 11 };
+    writeFileSync(join(home, "config", "roles", "qa.md"), formatPersonaFile(replacement));
 
     const { roles, problems } = loadRoleOverlays({ home });
     assert.deepEqual(problems, [], "a valid overlay loads without complaint");
 
-    const merged = roleById("performance", roles);
+    const merged = roleById("qa", roles);
     assert.equal(merged.yearsOfExperience, 11, "the user's own entry wins over the embedded one");
     assert.equal(merged.version, 2);
     assert.equal(merged.layer, "user", "and it says where it came from");

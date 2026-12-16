@@ -39,18 +39,12 @@ rl.on("line", (line) => {
   if (!line.trim()) return;
   const msg = JSON.parse(line);
   if (msg.method === "initialize") {
-    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "tokensave-mcp", version: "0.2.6" } } }) + "\n");
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "tokensave-mcp", version: "0.2.7" } } }) + "\n");
   } else if (msg.method === "tools/call") {
-    if (msg.params.name === "tokensave_status") {
-      const gain = JSON.parse(readFileSync(process.env.RULE_MCP_FAKE_GAIN, "utf8"));
-      const status = JSON.parse(readFileSync(process.env.RULE_MCP_FAKE_STATUS, "utf8"));
-      process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { content: [{ type: "text", text: JSON.stringify({ ...status, ...gain }) }] } }) + "\n");
-    } else if (msg.params.name === "tokensave_runtime") {
-      const runtime = readFileSync(process.env.RULE_MCP_FAKE_RUNTIME, "utf8");
-      process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { content: [{ type: "text", text: runtime }] } }) + "\n");
-    } else {
-      process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { isError: true, content: [{ type: "text", text: "unknown tool" }] } }) + "\n");
-    }
+    const answers = { tokensave_gain: process.env.RULE_MCP_FAKE_GAIN, tokensave_status: process.env.RULE_MCP_FAKE_STATUS, tokensave_runtime: process.env.RULE_MCP_FAKE_RUNTIME };
+    const file = answers[msg.params.name];
+    const result = file ? { content: [{ type: "text", text: readFileSync(file, "utf8") }] } : { isError: true, content: [{ type: "text", text: "unknown tool: " + msg.params.name }] };
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result }) + "\n");
   }
 });
 `,

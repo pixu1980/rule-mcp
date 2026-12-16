@@ -2,6 +2,9 @@
 
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { ListRootsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
+import { basename, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 /** Idle window before a pooled stdio session closes its stdin. */
 const DEFAULT_IDLE_MS = 100;
@@ -40,7 +43,14 @@ export async function acquireSession(server, projectDir, env) {
     env,
     stderr: "ignore",
   });
-  const client = new Client({ name: "rule-mcp", version: "0.2.1" }, { capabilities: {} });
+  // The lifecycle tools (`tokensave_init`, `tokensave_sync`) write only inside
+  // the served project or a client root. A session belongs to one project, so
+  // that project is its one root: `init` can index a directory the server was
+  // started in without serving it yet.
+  const client = new Client({ name: "rule-mcp", version: "0.2.1" }, { capabilities: { roots: {} } });
+  const root = resolve(projectDir);
+
+  client.setRequestHandler(ListRootsRequestSchema, async () => ({ roots: [{ uri: pathToFileURL(root).href, name: basename(root) }] }));
 
   const entry = { client, timer: null, inFlight: 1, connected: null };
 

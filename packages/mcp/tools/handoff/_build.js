@@ -1,5 +1,6 @@
 /** Assemble the handoff document from its sections, degrading format to fit the token budget. */
-import { readAdrs, readContextValues, readProjectIdentity } from "./_sources.js";
+import { ADR_DIR, CONTEXT_DIR, readAdrs, readContextValues, readProjectIdentity } from "./_sources.js";
+import { listFilesAsync } from "../../core/tokensave/_files.js";
 import { getGitDiff, getGitLog } from "./_git.js";
 import { featureSummary } from "./_feature.js";
 import { graphChanges } from "../../core/tokensave/_changes.js";
@@ -17,7 +18,7 @@ import { semanticLines } from "./_sections-semantic.js";
 import { affectedTestLines, recallLines } from "./_sections-tokensave.js";
 
 /** Build one handoff, re-running itself one format tighter when it exceeds maxTokens. */
-export function buildHandoff({
+export async function buildHandoff({
   projectDir,
   includeContext,
   includeAdrs,
@@ -32,6 +33,7 @@ export function buildHandoff({
   closeout,
   _closeout,
   _renumber,
+  _graph,
 }) {
   // Archiving completed papers and repairing the ADR numbering are one act: a
   // run that writes ADRs renumbers so it cannot leave a collision behind, and a
@@ -43,7 +45,6 @@ export function buildHandoff({
   // Preview reports the sweep without touching the tree, so it also skips the
   // two writes that precede it: landing pending ADRs and the renumber.
   const writePapers = shouldArchive && applyCloseout;
-
   // Number pending ADRs on trunk (or settle duplicates off trunk) before any
   // closeout write, so handoff quotes the numbers that exist after landing.
   if (writePapers) {
@@ -56,16 +57,21 @@ export function buildHandoff({
 
   const renumber = _renumber === undefined && writePapers ? autoRenumber(projectDir, { apply: true }) : _renumber;
   const identity = includeIdentity ? readProjectIdentity(projectDir) : {};
-  const adrs = includeAdrs ? readAdrs(projectDir) : [];
-  const contextValues = includeContext ? readContextValues(projectDir) : {};
+  const [adrFiles, contextFiles] = await Promise.all([
+    includeAdrs ? listFilesAsync(projectDir, { path: ADR_DIR, union: true }) : null,
+    includeContext ? listFilesAsync(projectDir, { path: CONTEXT_DIR, union: true }) : null,
+  ]);
+  const adrs = includeAdrs ? readAdrs(projectDir, { files: adrFiles.files }) : [];
+  const contextValues = includeContext ? readContextValues(projectDir, { files: contextFiles.files }) : {};
   const gitDiff = includeGitDiff === false ? null : getGitDiff(projectDir);
-  const changes = includeGitDiff === false ? null : graphChanges(projectDir, { files: gitDiff?.files ?? [] });
-  const decisions = includeGitDiff === false ? null : sessionRecall(projectDir, { limit: 8 });
-  const affected = includeGitDiff === false ? null : affectedTests(projectDir, gitDiff?.files ?? []);
+  const [changes, decisions, affected] =
+    _graph ??
+    (includeGitDiff === false
+      ? [null, null, null]
+      : await Promise.all([graphChanges(projectDir, { files: gitDiff?.files ?? [] }), sessionRecall(projectDir, { limit: 8 }), affectedTests(projectDir, gitDiff?.files ?? [])]));
   const gitLog = includeGitLog === false ? null : getGitLog(projectDir);
   const docsScan = includeRoadmap === false ? null : scanProjectDocs(projectDir);
   const feature = featureSummary(projectDir);
-
   const projectName = identity.name || (projectDir === "." ? process.cwd().split("/").pop() : projectDir.split("/").pop());
   const shape = {
     projectName,
@@ -78,7 +84,6 @@ export function buildHandoff({
   // The renumber runs before the archive reads the ADR log, so the handoff
   // quotes the numbers that exist after the repair.
   const closeoutResult = _closeout === undefined && shouldArchive ? archiveCompletedDocs(projectDir, { apply: applyCloseout }) : _closeout;
-
   const lines = [
     ...headerLines(shape),
     ...identityLines(identity, shape),
@@ -112,6 +117,7 @@ export function buildHandoff({
       format: "brief",
       _closeout: closeoutResult,
       _renumber: renumber,
+      _graph: [changes, decisions, affected],
     });
   }
 
@@ -126,6 +132,7 @@ export function buildHandoff({
       format: "minimal",
       _closeout: closeoutResult,
       _renumber: renumber,
+      _graph: [changes, decisions, affected],
     });
   }
 

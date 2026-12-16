@@ -30,13 +30,23 @@ test("initProject reports the plain project", () => {
 });
 
 test("initProject covers every tokensave outcome", () => {
+  const unsupported = () => ({ ok: false, unsupported: true, reason: "unknown tool: tokensave_init" });
+  const refusal = (reason) => () => ({ ok: false, code: "NON_GIT_TARGET", reason });
+  const mustNotRun = () => {
+    throw new Error("the CLI must not run");
+  };
   const cases = [
-    [{ tokensaveBinary: () => "ts", probe: () => ({ available: true }) }, "existing"],
-    [{ tokensaveBinary: () => "ts", probe: () => ({ available: false }), run: () => {} }, "initialized"],
+    [{ probe: () => ({ available: true }), lifecycle: mustNotRun }, "existing"],
+    [{ probe: () => ({ available: false }), lifecycle: () => ({ ok: true, value: { status: "initialized" } }), run: mustNotRun }, "initialized"],
+    [{ probe: () => ({ available: false }), lifecycle: () => ({ ok: true, value: { status: "already_initialized" } }), run: mustNotRun }, "existing"],
+    [{ probe: () => ({ available: false }), lifecycle: refusal("not a git working tree\npass allow_non_git"), run: mustNotRun }, "failed: not a git working tree"],
+    [{ probe: () => ({ available: false }), lifecycle: () => ({ ok: false, unavailable: true, reason: "tokensave-mcp not installed" }) }, "not installed"],
+    [{ probe: () => ({ available: false }), lifecycle: unsupported, tokensaveBinary: () => "ts", run: () => {} }, "initialized"],
     [
       {
-        tokensaveBinary: () => "ts",
         probe: () => ({ available: false }),
+        lifecycle: unsupported,
+        tokensaveBinary: () => "ts",
         run: () => {
           throw new Error("already initialized");
         },
@@ -45,17 +55,16 @@ test("initProject covers every tokensave outcome", () => {
     ],
     [
       {
-        tokensaveBinary: () => "ts",
         probe: () => ({ available: false }),
+        lifecycle: unsupported,
+        tokensaveBinary: () => "ts",
         run: () => {
           throw new Error("boom");
         },
       },
       "failed: boom",
     ],
-    [{ tokensaveBinary: () => {}, mcpBinary: () => "tokensave-mcp", probe: () => ({ available: false }) }, "tokensave-mcp installed (no index)"],
-    [{ tokensaveBinary: () => {}, probe: () => ({ available: true }) }, "existing"],
-    [{ tokensaveBinary: () => {}, probe: () => ({ available: false }) }, "not installed"],
+    [{ probe: () => ({ available: false }), lifecycle: unsupported, tokensaveBinary: () => {} }, "not installed"],
   ];
   for (const [options, expected] of cases) {
     const dir = temp();
@@ -64,6 +73,25 @@ test("initProject covers every tokensave outcome", () => {
     } finally {
       clean(dir);
     }
+  }
+});
+
+test("init asks tokensave_init for the project, not the CLI", () => {
+  const dir = temp();
+  const calls = [];
+  try {
+    initProject({
+      projectDir: dir,
+      gitGovernance: false,
+      probe: () => ({ available: false }),
+      lifecycle: (name, args, options) => {
+        calls.push({ name, args, options });
+        return { ok: true, value: { status: "initialized" } };
+      },
+    });
+    assert.deepEqual(calls, [{ name: "init", args: {}, options: { projectDir: dir } }]);
+  } finally {
+    clean(dir);
   }
 });
 

@@ -15,9 +15,102 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
+
+### Documentation
+
+- **plans**: record the group D release (`9c5838c`)
+
+## [0.6.0]
+
 ### Added
 
-- **tokensave**: use MCP stdio for graph tools (`b5577d3`)
+- **intercom**: finish the channel evidence sweep and sidecar contract (`dbf9848`)
+
+### Documentation
+
+- **plans**: record group C release and pin manifests (`852b6e3`)
+
+## [0.5.1]
+
+### Fixed
+
+- **distribution**: render when the template URL already matches the release (`71d9c7a`)
+
+## [0.5.0]
+
+### Added
+
+- **distribution**: ship Homebrew, Linux and Windows channel manifests (`5643107`)
+
+### Documentation
+
+- **plans**: record the group B release (`aa9dda0`)
+
+## [0.4.0]
+
+### Added
+
+- **uninstall**: sweep every host's marked files and report leftovers (`e2b0de9`)
+
+### Documentation
+
+- **plans**: retire the group A and dependency sweep plans (`395d5e6`)
+- **plans**: record the group A release (`0243c16`)
+
+## [0.3.2]
+
+### Fixed
+
+- **prose**: remove the dead inline scanner copy (`553fb33`)
+
+## [0.3.1]
+
+### Fixed
+
+- **handoff**: keep the block-spacing blank line (`a7f7dcc`)
+- **prose**: isolate the inline scanner module (`1bebd47`)
+- **prose**: switch the inline scanner for the lint rule (`70494a2`)
+- **tokensave**: resolve shims and await remaining MCP graph calls (`a3aac3e`)
+- **a11y**: correct role button and button name guardrails (`dcbb0ce`)
+
+### Documentation
+
+- **plans**: mark group A closeout refresh covered by release (`32ac9c8`)
+- **adr**: record the registry and TokenSave contracts (`04832e0`)
+- **contributing**: state fork approval and Windows test limits (`e393b04`)
+- **plans**: re-plan the rollout order and release groups (`9f7b669`)
+- **plans**: normalize the catalog and retire the bundler family plan (`ba69c40`)
+
+## [0.3.0]
+
+### Added
+
+- **skills**: update rule-frontend-angular forms and modern API guidance (`ce0f536`)
+- **skills**: make rule-frontend-angular change detection version-aware (`03b7ee4`)
+- **skills**: move rule-frontend-angular examples to signal-based APIs (`c2f4909`)
+- **skills**: add a version and official-guidance step to rule-frontend-angular (`52d3a09`)
+- **skills**: add role=button and button-name a11y guardrails and a web components guide (`7b81bb3`)
+- **persona**: rename game roles and merge artists into game-artist (`c5593df`)
+- **persona**: rename devrel and lead, merge project manager into lead (`6850c7a`)
+- **persona**: merge partnerships into sales and add privacy (`b21532c`)
+- **persona**: distill the catalog and merge overlapping roles (`7162b33`)
+- **help**: render the persona table as a boxed ascii block (`d61a6f9`)
+- **help**: list personas in every persona command help (`fe3e9d9`)
+- **persona**: add nine game industry personas (`d1bef8b`)
+- **persona**: add twelve operational personas (`c70ec0d`)
+- **codex**: write native command skills and sweep old shared copies (`714c104`)
+- **team**: share guided setup across the CLI and the lead commands (`5757b8a`)
+- **cli**: let the opencode plugin own the rule-* commands (`4de142c`)
+- **persona**: the reduced catalog, the lead and team commands, and the router skill (`28845ee`)
+- **install**: one hook writer per host and the pi extension (`2d5e572`)
+- **team**: the record, the ledger, the perimeter and the team tool (`f9bfa28`)
+- **guard**: every host payload, the session key and the turn ledger (`1154d4b`)
+- **intercom**: the adapter contract and one module per host (`7085549`)
+- **sidecar**: the peer's state, and a refusal to send while it works (`5a65615`)
+- **sidecar**: read the peer chat by the name the person gave it (`53058bb`)
 - **sidecar**: cite a page per channel and record what each host said (`330bd80`)
 - **sidecar**: reach the peer on the channel the harness actually has (`ca2ae11`)
 - **persona**: split the persona switch from planning and add the sidecar (`100dd8e`)
@@ -39,16 +132,36 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **cli**: split the help emitter and tests under the file-size cap (`53d4a00`)
+- **installer**: drop commit attribution and move Codex back to prompts (`2d8f400`)
 - **ci**: keep the commit-scopes helper under the line cap (`0286e4a`)
+- **tokensave**: simplify text entry lookup in parseToolEnvelope (`fe6bd6a`)
 
 ### Fixed
 
+- **persona**: restore retired v0.2.1 ids as deprecated entries (`3a83699`)
+- **skills**: name ChangeDetectionStrategy.Eager on v22+ in rule-frontend-angular (`7a8e46a`)
+- **skills**: correct broken Angular examples in rule-frontend-angular (`3908edf`)
+- **skills**: address Copilot review on a11y button guardrails and web components guide (`11fa6d9`)
+- **opencode**: discover the live service and await the peer screen (`359b5f6`)
+- **help**: drop the repeated persona id list from /rule-persona description (`c506ec2`)
+- **help**: render the whole pi help block without a 24-line cap (`6bc3d42`)
+- **roles**: prefer multi-word persona names over single-word ids (`8669482`)
+- **persona**: key impersonation strictly by session id (`2618911`)
+- **team**: keep repository optional for assign and require it for setup and create (`37f13ec`)
+- **cli**: keep catalog and persona skills in the shared legacy sweep (`f9e2b9e`)
+- **skills**: add router skill metadata and See also links (`8bb1c8d`)
+- **directive**: keep the persona anchor within budget and read legacy state keys (`98acd55`)
+- **tools**: validate the persona role in session mode too (`6c92af1`)
 - **docs**: the preview answers the way the published site does (`79c78af`)
 - **sidecar**: drop the Devin row until its API is documented here (`407087c`)
 - **ci**: a hook that stages a generated file is not another group (`260a364`)
+- **hooks**: gate the backslash rewrite on Windows (`c628f3b`)
+- **hooks**: write Windows-safe guard hook commands (`6a4ed86`)
 - **commands**: keep the Pi hint separator out of the source as an escape (`4c99fb0`)
 - **ci**: pin the zizmor binary the workflow audit downloads (`6247cec`)
 - **personas**: align the observability evidence skill with its siblings (`226bea1`)
+- **tokensave**: harden CLI integration and index refreshes (`22c86e7`)
 - **release**: let the version script read a server.json without packages (`44db226`)
 - **release**: name the git clone and the tarball as the only install route (`3b95e07`)
 - **license**: keep LICENSE as the bare MIT text a detector reads (`a6d0218`)
@@ -61,6 +174,27 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **sidecar**: split the round-two sentence past the prose gate (`9de4841`)
+- **sidecar**: record the passing R1-R3 release round (`270a087`)
+- **sidecar**: split the release-plan sentence past the prose gate (`f7607c0`)
+- **sidecar**: plan the 0.3.0 release with R1-R3 blockers (`25cbd42`)
+- **analysis**: record the third intercom weak-point review (`95c52e3`)
+- **skills**: make rule-frontend-angular examples pass the repo guardrails (`887346d`)
+- **adr**: give ADR 265 a real end condition (`051d6c4`)
+- **handoff**: archive the team setup plan into ADR 268 (`e6074db`)
+- **adr**: update the pending ADR references after landing (`8684d24`)
+- **adr**: number pending ADRs on landing (`ceae2c9`)
+- **sidecar**: verify the team setup and codex skills worktree as PASS (`7da7ee4`)
+- **docs**: fix stale references, handoff placeholders and sidecar verdict (`7271789`)
+- **adr**: record the five decisions this feature took (`ab21724`)
+- **census**: regenerate the pages this feature changed (`72947d0`)
+- **intercom**: the plans, the analysis and the four test runbooks (`14d3a69`)
+- **plans**: register the intercom team plan on its branch (`c7f2ba6`)
+- **plans**: register the intercom adapters plan on its branch (`a102a95`)
+- **analysis**: the intercom orchestration, its roles and the server's capacity (`7aa0efb`)
+- **plans**: the idle token is done, the outbox and the ADR are next (`6fcd297`)
+- **plans**: the intercom sidecar plan is in progress, not planned (`fec9b84`)
+- **plans**: register the intercom sidecar plan on its branch (`c69e369`)
 - **project**: the command surface after the persona split (`82d0ae7`)
 - **adr**: record the ASCII, binary-safety and local-gate decisions (`f3fd275`)
 - **project**: document verify, commit-scopes and the placeholder rule (`2682168`)

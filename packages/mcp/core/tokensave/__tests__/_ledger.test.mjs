@@ -1,49 +1,65 @@
 /**
  * @module test/tokensave/ledger
  *
- * Contract for the savings ledger over MCP (`tokensave_status`): derive local
- * and global savings from `server`, accept explicit ledger shapes, and return
- * `null` when the MCP server is unavailable.
+ * Contract for the savings ledger over MCP: `tokensave_gain` first, the
+ * `tokensave_status` counters from a server without it, and `null` (a missing
+ * number, not an error) when no server answers. The CLI is never run.
  */
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { tokensaveGain } from "../_ledger.js";
+import { tokensaveGain, tokensaveGainAsync } from "../_ledger.js";
 
-test("tokensaveGain sums session and global savings from tokensave_status server stats", () => {
+const unknownTool = { ok: false, unavailable: true, kind: "unsupported", error: "unknown tool: tokensave_gain" };
+const status = { ok: true, value: { server: { tool_calls: 12, approx_tokens_saved: 400, global_tokens_saved: 1600 } } };
+
+test("tokensaveGain reads tokensave_gain with the requested range", () => {
   const calls = [];
-  const client = (tool, args, options) => {
-    calls.push({ tool, args, options });
-    return {
-      ok: true,
-      value: {
-        server: {
-          tool_calls: 12,
-          approx_tokens_saved: 400,
-          global_tokens_saved: 1600,
-        },
-      },
-    };
-  };
+  const gain = tokensaveGain("/tmp/p", {
+    range: "7d",
+    client: (tool, args, options) => {
+      calls.push({ tool, args, options });
 
-  const gain = tokensaveGain("/tmp/p", { client });
+      return { ok: true, value: { range: "7d", since: 1, project: "/tmp/p", group_by: "total", saved_tokens: 10, calls: 2, usd: 0.01 } };
+    },
+  });
 
-  assert.equal(calls[0].tool, "status");
+  assert.deepEqual(gain, { calls: 2, saved_tokens: 10, range: "7d", usd: 0.01 });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].tool, "gain");
+  assert.deepEqual(calls[0].args, { path: "/tmp/p", range: "7d" });
+});
+
+test("tokensaveGain leaves the dollar figure out when the host does not price it", () => {
+  assert.deepEqual(tokensaveGain("/tmp/p", { client: () => ({ ok: true, value: { saved_tokens: 5, calls: 1 } }) }), { calls: 1, saved_tokens: 5, range: "30d" });
+});
+
+test("a server without tokensave_gain falls back to the tokensave_status counters", () => {
+  const tools = [];
+  const gain = tokensaveGain("/tmp/p", {
+    client: (tool) => {
+      tools.push(tool);
+
+      return tool === "gain" ? unknownTool : status;
+    },
+  });
+
+  assert.deepEqual(tools, ["gain", "status"]);
   assert.deepEqual(gain, { sessionCalls: 12, sessionSavedTokens: 400, totalSavedTokens: 2000 });
 });
 
-test("tokensaveGain preserves explicit ledger fields and defaults bare status objects", () => {
-  const explicit = tokensaveGain("/tmp/p", {
-    client: () => ({ ok: true, value: { saved_tokens: 10, calls: 2, usd: 0.01, range: "7d" } }),
-  });
-
-  assert.deepEqual(explicit, { calls: 2, saved_tokens: 10, usd: 0.01, range: "7d" });
-
-  const bare = tokensaveGain("/tmp/p", { client: () => ({ ok: true, value: {} }) });
-  assert.deepEqual(bare, { calls: 0, saved_tokens: 0, range: "30d" });
+test("tokensaveGain returns null when no server answers or the payload is unusable", () => {
+  assert.equal(tokensaveGain("/tmp/p", { client: () => ({ ok: false, unavailable: true, code: "ENOENT", error: "tokensave-mcp not installed" }) }), null);
+  assert.equal(tokensaveGain("/tmp/p", { client: () => ({ ok: true, value: "plain" }) }), null);
+  assert.equal(tokensaveGain("/tmp/p", { client: (tool) => (tool === "gain" ? unknownTool : { ok: true, value: {} }) }), null);
 });
 
-test("tokensaveGain returns null when the MCP call fails or returns non-object output", () => {
-  assert.equal(tokensaveGain("/tmp/p", { client: () => ({ ok: false, unavailable: true }) }), null);
-  assert.equal(tokensaveGain("/tmp/p", { client: () => ({ ok: true, value: "plain" }) }), null);
+test("tokensaveGainAsync reads tokensave_gain, falls back to status, and returns null on failure", async () => {
+  assert.equal((await tokensaveGainAsync("/tmp/p", { client: async () => ({ ok: true, value: { calls: 3 } }) })).calls, 3);
+  assert.deepEqual(await tokensaveGainAsync("/tmp/p", { client: async (tool) => (tool === "gain" ? unknownTool : status) }), {
+    sessionCalls: 12,
+    sessionSavedTokens: 400,
+    totalSavedTokens: 2000,
+  });
+  assert.equal(await tokensaveGainAsync("/tmp/p", { client: async () => ({ ok: false, unavailable: true, code: "ETIMEDOUT", error: "timed out" }) }), null);
 });

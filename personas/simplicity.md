@@ -2,8 +2,9 @@
 id: "simplicity"
 role: "Staff Engineer for Simplicity"
 yearsOfExperience: 30
-status: "active"
-version: 2
+status: "deprecated"
+version: 3
+deprecatedBy: "architect"
 skills:
   - "scope discipline"
   - "YAGNI"

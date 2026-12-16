@@ -1,75 +1,22 @@
-/**
- * @module core/tokensave/probe
- *
- * The cheap, deterministic probe the TokenSave adapter branches on.
- *
- * A project has a local code graph when its stable or beta state contains `tokensave.db`. The
- * filesystem half (`probeFilesystem`) reads the config and branch metadata
- * without spawning anything; the enriched half (`probeTokensave`) accepts an
- * injected status reader, so the adapter never imports the client and the
- * probe stays testable without a live server.
- *
- * @see module:core/tokensave/client - the status reader the default path uses
- */
+/** Use a local marker as a cheap hint and public status for graph details. */
 
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-/** The directory TokenSave writes its database and metadata into. */
+import { callTool } from "./_client.js";
+
+/** Project-local TokenSave marker directory. */
 export const TOKENSAVE_DIR = ".tokensave";
 
-/** The TokenSave index majors this adapter understands (v7 CLI and v8 `tokensave-mcp`). */
-export const SUPPORTED_MAJORS = [7, 8];
+/** A project hint for callers that cannot afford an extra MCP request. */
+export function probeFilesystem(projectDir = process.cwd()) {
+  const dir = join(projectDir, TOKENSAVE_DIR);
+  const available = process.env.RULE_MCP_NO_TOKENSAVE !== "1" && (existsSync(dir) || Boolean(process.env.TOKENSAVE_STATE_DIR));
 
-/** Primary TokenSave major `tokensave-mcp` targets. */
-export const SUPPORTED_MAJOR = 8;
-
-/**
- * Whether a reported TokenSave index version is one this adapter understands.
- *
- * A missing version is accepted (the adapter is optimistic); a major outside
- * `SUPPORTED_MAJORS` is refused because the graph schema can change across majors.
- *
- * @param {unknown} version
- * @returns {boolean}
- */
-export function versionSupported(version) {
-  if (version === null || version === undefined || version === "") {
-    return true;
-  }
-
-  return SUPPORTED_MAJORS.includes(Number.parseInt(String(version).split(".", 1)[0], 10));
+  return { available, dir };
 }
 
-/** Read and parse a JSON file, returning `null` on any failure. */
-function readJson(path) {
-  try {
-    return JSON.parse(readFileSync(path, "utf8"));
-  } catch {
-    return null;
-  }
-}
-
-/** The branch metadata with the most recent `last_synced_at`, if any. */
-function activeFromBranchMeta(meta) {
-  if (!meta || typeof meta.branches !== "object" || meta.branches === null) {
-    return null;
-  }
-
-  let best = null;
-
-  for (const [name, branch] of Object.entries(meta.branches)) {
-    const synced = Number(branch?.last_synced_at) || 0;
-
-    if (!best || synced > best.synced) {
-      best = { name, parent: branch?.parent ?? null, synced };
-    }
-  }
-
-  return best;
-}
-
-/** Seconds since a unix timestamp, or `null` when the timestamp is unusable. */
+/** Seconds since a unix timestamp, or null when the timestamp is unusable. */
 function secondsSince(timestamp) {
   const value = Number(timestamp);
 
@@ -77,61 +24,50 @@ function secondsSince(timestamp) {
 }
 
 /**
- * Read what the filesystem says about the graph, without spawning TokenSave.
+ * Query authoritative version, branch, and freshness through public status.
  *
  * @param {string} [projectDir] - Project root (defaults to cwd)
- * @returns {{ available: boolean, dir: string, dbPath: string, version: string|null, supported: boolean, branch: string|null, parentBranch: string|null }}
+ * @param {{ status?: () => Promise<object>, client?: Function }} [options] - An injected status reader, or the client that calls the `status` tool
+ * @returns {Promise<object>} the filesystem probe plus version, branch, freshness and, on failure, `diagnostic`
  */
-export function probeFilesystem(projectDir = process.cwd()) {
-  const stable = join(projectDir, TOKENSAVE_DIR);
-  const beta = join(stable, "beta");
-  const dir = !existsSync(join(stable, "tokensave.db")) && existsSync(join(beta, "tokensave.db")) ? beta : stable;
-  const dbPath = join(dir, "tokensave.db");
-  const hasIndex = existsSync(dbPath);
-  const config = hasIndex ? readJson(join(dir, "config.json")) : null;
-  const branchMeta = hasIndex ? readJson(join(dir, "branch-meta.json")) : null;
-  const active = activeFromBranchMeta(branchMeta);
-  const version = config?.last_indexed_version ?? null;
-  const supported = versionSupported(version);
-
-  return {
-    available: hasIndex && supported,
-    dir,
-    dbPath,
-    version,
-    supported,
-    branch: active?.name ?? null,
-    parentBranch: active?.parent ?? null,
-  };
-}
-
-/**
- * Enrich the filesystem probe with a live status read.
- *
- * @param {string} [projectDir] - Project root (defaults to cwd)
- * @param {{ status?: () => Promise<object> }} [options] - Injected status reader
- * @returns {Promise<object>} the filesystem probe plus `staleSeconds`
- */
-export async function probeTokensave(projectDir = process.cwd(), { status } = {}) {
+export async function probeTokensave(projectDir = process.cwd(), { status, client = callTool } = {}) {
   const base = probeFilesystem(projectDir);
+  const unknown = { ...base, version: null, branch: null, parentBranch: null, staleSeconds: null };
 
-  if (!base.available || typeof status !== "function") {
-    return { ...base, staleSeconds: null };
+  if (process.env.RULE_MCP_NO_TOKENSAVE === "1") {
+    return unknown;
   }
 
   try {
-    const live = await status();
+    let live;
+
+    if (status) {
+      live = await status();
+    } else {
+      const result = await client("status", {}, { projectDir });
+
+      if (!result.ok) {
+        return { ...unknown, available: false, diagnostic: result.error };
+      }
+
+      live = result.value;
+    }
+
+    if (!live || typeof live !== "object" || Array.isArray(live)) {
+      return { ...unknown, available: false, diagnostic: "Unexpected TokenSave status payload" };
+    }
 
     return {
       ...base,
-      version: live?.version ?? base.version,
-      branch: live?.active_branch ?? base.branch,
-      parentBranch: live?.parent_branch ?? base.parentBranch,
-      staleSeconds: secondsSince(live?.last_sync_at),
-      staleFiles: live?.stale_files ?? null,
-      staleCommits: live?.stale_commits ?? null,
+      available: true,
+      version: live.version ?? null,
+      branch: live.active_branch ?? null,
+      parentBranch: live.parent_branch ?? null,
+      staleSeconds: secondsSince(live.last_sync_at ?? live.last_updated),
+      staleFiles: live.stale_files ?? null,
+      staleCommits: live.stale_commits ?? null,
     };
-  } catch {
-    return { ...base, staleSeconds: null };
+  } catch (error) {
+    return { ...unknown, diagnostic: error.message };
   }
 }

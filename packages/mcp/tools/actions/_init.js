@@ -21,7 +21,7 @@ export function registerInitTool() {
       "Install or integrate the git governance: a commit-msg gate and a pre-push gate that enforce type(scope): subject. " +
       "Add the three tokensave sync hooks (post-commit, post-merge, post-rewrite) that keep the code graph on HEAD. " +
       "Install Husky only when a Node project has no hook mechanism. " +
-      "Migrate a leftover local .rule-mcp if present. Run tokensave init when it is installed. " +
+      "Migrate a leftover local .rule-mcp if present. Create the code graph with tokensave_init over MCP when TokenSave is installed. " +
       "Recorder state is never written into the repository. Pass noTokensave: true to skip tokensave.",
     zodSchema: z.object({
       projectDir: z.string().optional().describe("Project root (default: cwd)"),

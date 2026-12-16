@@ -73,5 +73,19 @@ The site adds its structure in `packages/docs/_decorate.mjs`. It reads the shape
 ## Deep topics
 
 - **Compression.** `packages/mcp/core/text/` shortens what the server sends to a model.
-- **TokenSave adapter.** `packages/mcp/core/tokensave/` queries the TokenSave server over MCP stdio. It uses `tokensave serve` with current TokenSave distributions and can use a standalone `tokensave-mcp serve` host when one is available. Explicit index initialization and post-write synchronization use the optional TokenSave CLI.
+- **TokenSave adapter.** `packages/mcp/core/tokensave/` queries the TokenSave server over MCP stdio. It uses a standalone `tokensave-mcp serve` host when one is on `PATH`, and `tokensave serve` otherwise. Index initialization, post-write synchronization and the savings ledger use the lifecycle tools (`tokensave_init`, `tokensave_sync`, `tokensave_gain`). Only a server older than tokensave-mcp 0.2.7 sends `init` and `sync` back to the CLI, through `_legacy-cli.js`.
 - **ADRs.** `docs/adr/` records each structural decision. To reverse a decision, write a new ADR that supersedes the old one.
+
+## TokenSave adapter timings
+
+A Linux run with TokenSave 7.18.1 measured 20 sequential calls per path against a scratch project. The timer column measures how long a zero-delay timer scheduled just before the call took to fire.
+
+| Path                        | Median call (ms) | Median timer (ms) |
+| --------------------------- | ---------------: | ----------------: |
+| Four CLI config calls       |            98.92 |             98.99 |
+| Direct manifest read        |             0.06 |              1.16 |
+| Synchronous status          |            24.52 |             24.57 |
+| Asynchronous status         |            24.22 |              2.04 |
+| Persistent stdio MCP status |            21.68 |              1.19 |
+
+The persistent transport took 70 ms to initialize in this run and saved about 2.5 ms per status call. Rule MCP now uses it: sessions are keyed by executable, its modification time and the project, and close after a short idle window.

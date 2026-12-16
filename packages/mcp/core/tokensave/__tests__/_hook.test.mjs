@@ -43,6 +43,25 @@ test("the body guards the binary, the graph and the side-effect switch", () => {
   assert.doesNotMatch(body, /exit 1/u, "a stale index is a degraded read, not a failed commit");
 });
 
+test("the hook syncs through rule-mcp over MCP, never through the TokenSave CLI", () => {
+  const body = syncHookBody("post-commit");
+
+  assert.ok(body.includes('rule-mcp tokensave-sync --dir "$root"'), "the sync goes through tokensave_sync");
+  assert.doesNotMatch(body, /^\s*tokensave sync/mu, "the CLI is not run from the hook");
+  assert.doesNotMatch(body, /command -v tokensave /u, "the hook does not need the CLI on PATH");
+});
+
+test("a body an earlier rule-mcp generated is upgraded in place", (t) => {
+  const dir = hooksDir(t);
+  const old = syncHookBody("post-merge").replace('rule-mcp tokensave-sync --dir "$root" >/dev/null 2>&1 || true', "tokensave sync >/dev/null 2>&1 || true");
+
+  writeFileSync(join(dir, "post-merge"), old);
+
+  assert.equal(writeSyncHook(dir, "post-merge"), "updated", "the guards move with the release");
+  assert.equal(readFileSync(join(dir, "post-merge"), "utf8"), syncHookBody("post-merge"));
+  assert.equal(existsSync(join(dir, `post-merge${BACKUP_SUFFIX}`)), false, "our own old body is not kept as someone else's hook");
+});
+
 test("the body names the hook it belongs to", () => {
   assert.ok(syncHookBody("post-merge").includes("post-merge"), "a reader of the file must know which event runs it");
 });

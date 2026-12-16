@@ -28,11 +28,11 @@ function project(files = {}) {
 /** The single text body of a tool result. */
 const text = (result) => result.content[0].text;
 
-test("lint reports a pass with what it scanned", () => {
+test("lint reports a pass with what it scanned", async () => {
   const root = project({ "src/use-theme.js": "export function useTheme() {}\n" });
 
   try {
-    const body = text(lintMode({ path: root }));
+    const body = text(await lintMode({ path: root }));
 
     assert.match(body, /File Tree Validation: PASS/);
     assert.match(body, /Scanned 1 files in 0 directories/, "the counts come from the scan, not a guess");
@@ -41,14 +41,14 @@ test("lint reports a pass with what it scanned", () => {
   }
 });
 
-test("lint lists every issue with its type, path and fix", () => {
+test("lint lists every issue with its type, path and fix", async () => {
   const root = project({
     "src/Button/Button.jsx": "export function Button() {}\n",
     "src/Card/_Orphan.css": "article { color: red; }\n",
   });
 
   try {
-    const body = text(lintMode({ path: root }));
+    const body = text(await lintMode({ path: root }));
 
     assert.match(body, /File Tree Validation: \d+ issues/);
     // Two: src/Button holds a component, and src/Card holds a stylesheet,
@@ -64,28 +64,28 @@ test("lint lists every issue with its type, path and fix", () => {
   }
 });
 
-test("lint honors srcDir and defaults the path to the working directory", () => {
+test("lint honors srcDir and defaults the path to the working directory", async () => {
   const root = project({ "lib/Card.jsx": "export function Card() {}\n" });
 
   try {
-    assert.match(text(lintMode({ path: root, srcDir: "lib" })), /bare-file/, "lib/ is scanned when asked for");
-    assert.match(text(lintMode({})), /File Tree Validation/, "with no path it still answers about the cwd");
+    assert.match(text(await lintMode({ path: root, srcDir: "lib" })), /bare-file/, "lib/ is scanned when asked for");
+    assert.match(text(await lintMode({})), /File Tree Validation/, "with no path it still answers about the cwd");
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
 });
 
-test("fix previews by default and applies when told to", () => {
+test("fix previews by default and applies when told to", async () => {
   const root = project({ "src/Button/Button.jsx": "export function Button() {}\n" });
 
   try {
-    const preview = text(fixMode({ path: root }));
+    const preview = text(await fixMode({ path: root }));
     assert.match(preview, /File Tree Auto-Fix: DRY RUN/);
     assert.match(preview, /Run with `dryRun=false` to apply fixes/);
     assert.match(preview, /## Fixed \(\d+\)/, "it lists what it would do");
     assert.deepEqual(readdirSync(join(root, "src", "Button")), ["Button.jsx"], "and changes nothing");
 
-    const applied = text(fixMode({ path: root, dryRun: false }));
+    const applied = text(await fixMode({ path: root, dryRun: false }));
     assert.match(applied, /File Tree Auto-Fix: COMPLETE/);
     assert.deepEqual(readdirSync(join(root, "src", "Button")).sort(), ["_Button.jsx", "index.js"], "the fix lands");
   } finally {
@@ -93,13 +93,13 @@ test("fix previews by default and applies when told to", () => {
   }
 });
 
-test("fix reports the issues it cannot handle, and says so when there is nothing to do", () => {
+test("fix reports the issues it cannot handle, and says so when there is nothing to do", async () => {
   const withOrphan = project({ "src/Card/_Orphan.css": "article { color: red; }\n" });
   const clean = project({ "src/use-theme.js": "export function useTheme() {}\n" });
 
   try {
-    assert.match(text(fixMode({ path: withOrphan, dryRun: false })), /## Remaining Issues \(1\)/, "an orphan stylesheet is handed back");
-    assert.match(text(fixMode({ path: clean })), /No issues found\. File tree is clean\./);
+    assert.match(text(await fixMode({ path: withOrphan, dryRun: false })), /## Remaining Issues \(1\)/, "an orphan stylesheet is handed back");
+    assert.match(text(await fixMode({ path: clean })), /No issues found\. File tree is clean\./);
   } finally {
     rmSync(withOrphan, { recursive: true, force: true });
     rmSync(clean, { recursive: true, force: true });

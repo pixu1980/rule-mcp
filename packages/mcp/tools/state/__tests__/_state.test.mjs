@@ -39,9 +39,9 @@ test("the manifest version and the ADR count come from disk", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("the screen names the next step, the tree and the handoff", () => {
+test("the screen names the next step, the tree and the handoff", async () => {
   const root = project();
-  const screen = projectState(root, { run: (file) => (file === "git" ? "M a\nM b\n" : "") });
+  const screen = await projectState(root, { run: (file) => (file === "git" ? "M a\nM b\n" : "") });
 
   assert.match(screen, /version: `1\.2\.3`/u);
   assert.match(screen, /2 ADRs/u);
@@ -53,7 +53,7 @@ test("the screen names the next step, the tree and the handoff", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("the newest handoff wins when several exist", () => {
+test("the newest handoff wins when several exist", async () => {
   const root = project();
   const older = join(root, "docs/handoff/04-older.md");
 
@@ -67,17 +67,17 @@ test("the newest handoff wins when several exist", () => {
   utimesSync(join(root, "docs/handoff/07-recent.md"), new Date(1_700_001_000_000), new Date(1_700_001_000_000));
   utimesSync(newest, new Date(1_700_002_000_000), new Date(1_700_002_000_000));
 
-  const screen = projectState(root, { run: () => "" });
+  const screen = await projectState(root, { run: () => "" });
 
   assert.match(screen, /last handoff: `08-newest\.md`/u);
 
   rmSync(root, { recursive: true, force: true });
 });
 
-test("a clean tree and a CI answer are reported as they come", () => {
+test("a clean tree and a CI answer are reported as they come", async () => {
   const root = project();
   const run = (file) => (file === "git" ? "" : JSON.stringify([{ conclusion: "success", status: "completed", displayTitle: "ci" }]));
-  const screen = projectState(root, { run });
+  const screen = await projectState(root, { run });
 
   assert.match(screen, /tree: clean/u);
   assert.match(screen, /last CI: success \(ci\)/u);
@@ -85,7 +85,7 @@ test("a clean tree and a CI answer are reported as they come", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("a project with nothing on disk reports zeros instead of throwing", () => {
+test("a project with nothing on disk reports zeros instead of throwing", async () => {
   const empty = mkdtempSync(join(tmpdir(), "rule-mcp-state-empty-"));
 
   // No package.json, no docs/adr, no docs/plans, no docs/handoff: every reader
@@ -93,11 +93,42 @@ test("a project with nothing on disk reports zeros instead of throwing", () => {
   assert.equal(manifestVersion(empty), "");
   assert.equal(adrCount(empty), 0);
 
-  const screen = projectState(empty, { run: () => "" });
+  const screen = await projectState(empty, { run: () => "" });
 
   assert.match(screen, /version: unknown/u);
   assert.match(screen, /0 ADRs/u);
   assert.match(screen, /last handoff: none/u);
 
   rmSync(empty, { recursive: true, force: true });
+});
+
+test("a peer is reported with the state the transcript proves, or that it has none", async () => {
+  const { mkdirSync, mkdtempSync, rmSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { peerScreen } = await import("../../../core/agents/_peer-message.js");
+
+  const home = mkdtempSync(join(tmpdir(), "rule-mcp-state-peer-"));
+  const dir = join(home, ".pi", "agent", "sessions", "--proj--");
+
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, "2026-12-06T10-00-00Z_a.jsonl"),
+    [
+      JSON.stringify({ type: "session_info", name: "worker" }),
+      JSON.stringify({ type: "message", message: { role: "user", content: [{ type: "text", text: "run the gate" }] } }),
+      JSON.stringify({ type: "message", message: { role: "assistant", content: [{ type: "toolCall", id: "c1" }] } }),
+    ].join("\n") + "\n",
+    "utf8",
+  );
+
+  const working = await peerScreen("worker", home);
+  const missing = await peerScreen("nobody", home);
+
+  rmSync(home, { recursive: true, force: true });
+
+  assert.match(working, /# Peer: worker/u, "the session is named");
+  assert.match(working, /state: `working`/u, "an unanswered call is the one provable state");
+  assert.match(working, /run the gate/u, "the last prompt is quoted");
+  assert.match(missing, /no session carries that name/u, "a name that matches nothing says so");
 });

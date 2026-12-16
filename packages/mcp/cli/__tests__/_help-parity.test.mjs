@@ -111,15 +111,16 @@ test("the Pi extension short-circuits the model instead of prompting it", () => 
   }
 });
 
-test("the opencode plugin answers in one small turn, never with the template", () => {
-  const source = opencodeHelpPlugin();
+test("the opencode plugin answers help itself and forwards everything else", () => {
+  const source = opencodeHelpPlugin("/zz/commands");
 
   // synthetic admits the text and wakes the session, so this is one turn: the
   // point is that it carries the usage block, not the file template.
   assert.match(source, /session\.synthetic\(/, "the answer goes in as synthetic input");
   assert.match(source, /Print the block below verbatim/, "the turn is asked to copy the block, not to paraphrase it");
-  assert.ok(!/session\.prompt\(/.test(source), "the template prompt is what this command exists to skip");
+  assert.match(source, /session\.prompt\(/, "a non-help invocation is forwarded, because the file is no longer a command");
   assert.match(source, /command\.transform/, "commands are registered through the documented transform");
+  assert.ok(!source.includes("argument is one role id"), "the bodies are read at runtime, never baked in");
 
   for (const entry of buildHelpSurface()) {
     assert.ok(source.includes(entry.name), `${entry.name}: the plugin knows the command`);
@@ -138,7 +139,7 @@ test("installers write the help surface and hand back its path", () => {
   // HOME is read when `_paths.js` loads, so the installer runs in its own process.
   const child = spawnSync(process.execPath, ["--import", "./scripts/alias-hook.mjs", "--input-type=module", "-e", script], {
     cwd: new URL("../../../../", import.meta.url).pathname,
-    env: { ...process.env, HOME: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), RULE_MCP_NO_AUTOUPDATE: "1" },
+    env: { ...process.env, HOME: home, USERPROFILE: home, PI_CODING_AGENT_DIR: join(home, ".pi", "agent"), RULE_MCP_NO_AUTOUPDATE: "1" },
     encoding: "utf8",
   });
   assert.equal(child.status, 0, `${child.stdout}\n${child.stderr}`);

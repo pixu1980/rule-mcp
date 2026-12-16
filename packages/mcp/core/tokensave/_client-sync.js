@@ -55,7 +55,7 @@ export function callToolSync(name, args = {}, { projectDir = process.cwd(), time
   const server = resolveServer({ env });
 
   if (!server) {
-    return { ok: false, unavailable: true, error: "tokensave-mcp not installed" };
+    return { ok: false, unavailable: true, kind: "transport", code: "ENOENT", error: "tokensave-mcp not installed" };
   }
 
   const sab = new SharedArrayBuffer(4);
@@ -82,7 +82,7 @@ export function callToolSync(name, args = {}, { projectDir = process.cwd(), time
   port1.close();
 
   if (waitState === "timed-out" || !packet) {
-    return { ok: false, unavailable: true, error: "MCP tool call timed out" };
+    return { ok: false, unavailable: true, kind: "transport", code: "ETIMEDOUT", error: "MCP tool call timed out" };
   }
 
   return packet.message;

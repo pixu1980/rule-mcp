@@ -13,7 +13,7 @@
  *      directory), install Husky when a Node project has none, and install the
  *      `commit-msg` and `pre-push` gates that enforce `type(scope): subject`.
  *      What already exists is integrated, never replaced.
- *   3. Run `tokensave init` when tokensave is installed. The two tools are used
+ *   3. Create the code graph with `tokensave_init` over MCP. The two tools are used
  *      together, tokensave's code graph is what lets this server stop dumping
  *      file trees into the context, and a project prepared for one is almost
  *      always meant to be prepared for the other. Its failure is reported,

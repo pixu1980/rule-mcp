@@ -9,11 +9,11 @@
  * made by another tool are invisible to it, and a stale index is silent - the
  * answers still look like answers.
  *
- * The hook is shell on purpose: it reads `HEAD` from the repository, needs no
- * node and no rule-mcp install, and the whole sync is one incremental command
- * (about 300 ms on this repository). A missing binary, an absent graph and a
- * refusing sync all end at exit 0, because a degraded read must never become a
- * failed commit.
+ * The hook is shell on purpose: it finds the repository root and hands the sync
+ * to `rule-mcp tokensave-sync`, which calls `tokensave_sync` over MCP (and the
+ * legacy CLI only on a server that predates it). A missing launcher, an absent
+ * graph and a refusing sync all end at exit 0, because a degraded read must
+ * never become a failed commit.
  *
  * @see module:core/tokensave/sync - the in-process half, and its five-minute cap
  */
@@ -36,7 +36,14 @@ export const SYNC_EVENTS = ["post-commit", "post-merge", "post-rewrite"];
  * so a divergence between what this repository runs and what it installs is a
  * test failure rather than a discovery.
  */
-export const SYNC_HOOK_GUARDS = ['[ -d "$root/.tokensave" ] || return 0', "command -v tokensave >/dev/null 2>&1 || return 0", "tokensave sync >/dev/null 2>&1 || true"];
+export const SYNC_HOOK_GUARDS = [
+  '[ -d "$root/.tokensave" ] || return 0',
+  "command -v rule-mcp >/dev/null 2>&1 || return 0",
+  'rule-mcp tokensave-sync --dir "$root" >/dev/null 2>&1 || true',
+];
+
+/** The line only a generated hook carries, so an older generated body can be upgraded. */
+const GENERATED_LINE = "# Installed for: ";
 
 /**
  * The shell body of one sync hook.
@@ -51,12 +58,12 @@ export function syncHookBody(name) {
     "#",
     "# The index answers every graph-shaped question, so a tree that moved under",
     "# it makes the next answer describe code that no longer exists. One",
-    "# incremental sync is about 300 ms here, and nothing in this file may cost a",
-    "# commit: no binary, no graph and a refusing sync all end at exit 0.",
+    "# incremental sync over MCP is cheap, and nothing in this file may cost a",
+    "# commit: no launcher, no graph and a refusing sync all end at exit 0.",
     "#",
     "# RULE_MCP_HOOK_NO_SIDE_EFFECTS=1 skips it, so a test that commits spawns",
     "# nothing of its own.",
-    `# Installed for: ${name}.`,
+    `${GENERATED_LINE}${name}.`,
     'dir="$(dirname "$0")"',
     `backup="$dir/${name}${BACKUP_SUFFIX}"`,
     'root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0',
@@ -78,14 +85,16 @@ export function syncHookBody(name) {
 /**
  * Write one sync hook, or leave it alone when it is already current.
  *
- * A file that carries the marker is preserved even when its body differs: that
- * is a repository shipping its own hook - this one does, because its tracked
- * `post-commit` also refreshes the changelog - and rewriting it would silently
- * drop what the file does on top of the sync.
+ * A body an earlier rule-mcp generated (it carries the marker and the
+ * `# Installed for:` line) is rewritten, so the guards move with the release. A
+ * file that carries only the marker is preserved even when its body differs:
+ * that is a repository shipping its own hook - this one does, because its
+ * tracked `post-commit` also refreshes the changelog - and rewriting it would
+ * silently drop what the file does on top of the sync.
  *
  * @param {string} hooksDir
  * @param {string} name
- * @returns {"installed"|"integrated"|"preserved"}
+ * @returns {"installed"|"integrated"|"updated"|"preserved"}
  */
 export function writeSyncHook(hooksDir, name) {
   mkdirSync(hooksDir, { recursive: true });
@@ -99,7 +108,14 @@ export function writeSyncHook(hooksDir, name) {
   }
 
   if (current !== null && current.includes(SYNC_HOOK_MARKER)) {
-    return "preserved";
+    if (!current.includes(GENERATED_LINE)) {
+      return "preserved";
+    }
+
+    writeFileSync(path, body);
+    chmodSync(path, 0o755);
+
+    return "updated";
   }
 
   if (current !== null) {

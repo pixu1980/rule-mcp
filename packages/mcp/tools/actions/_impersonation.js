@@ -35,6 +35,7 @@ const ImpersonationSchema = z.object({
   scope: z.string().optional().describe("The binding scope of a scoped run: findings outside it stay untouched instead of resolving."),
   session: z.boolean().optional().describe("Set the persona for the rest of the session and stop there, without touching the documents. role=none clears it."),
   projectDir: z.string().optional(),
+  sessionId: z.string().optional().describe("The host's session id. Required with session=true: the persona record is always per session."),
 });
 
 /** Register the rule_tool_impersonation tool. */
@@ -46,22 +47,14 @@ export function registerImpersonationTool() {
     zodSchema: ImpersonationSchema,
     advertise: ["role", "findings"],
     handler: async (arguments_) => {
-      // `session` is the whole persona switch: the directives read this record
-      // on every prompt, the documents stay untouched, and `none` clears it.
-      if (arguments_.session === true) {
-        const cleared = arguments_.role === PERSONA_NONE;
-        const { persona } = setSessionPersona(cleared ? PERSONA_NONE : arguments_.role, arguments_.projectDir ?? process.cwd());
-        const answer = persona
-          ? `This session runs as ${persona}. Every prompt carries it until \`/rule-persona none\`.`
-          : "Session persona cleared. Every prompt runs without one.";
-
-        return { content: [{ type: "text", text: answer }] };
-      }
-
+      // One lookup for both branches: an unknown id is refused before anything
+      // is written. The session branch validates the id like every other branch,
+      // so a host that sends `help` as an ordinary argument records no persona.
       const { roles: overlays } = loadRoleOverlays({ projectDir: arguments_.projectDir });
-      const role = roleById(arguments_.role, overlays);
+      const clearing = arguments_.role === PERSONA_NONE;
+      const role = clearing ? undefined : roleById(arguments_.role, overlays);
 
-      if (!role) {
+      if (!clearing && !role) {
         const known = allRoles(overlays)
           .map((entry) => `${entry.id} (${entry.status})`)
           .join(", ");
@@ -70,6 +63,21 @@ export function registerImpersonationTool() {
           isError: true,
           content: [{ type: "text", text: `Unknown role "${arguments_.role}". Available: ${known}.` }],
         };
+      }
+
+      // `session` is the whole persona switch: the directives read this record
+      // on every prompt, the documents stay untouched, and `none` clears it.
+      if (arguments_.session === true) {
+        if (typeof arguments_.sessionId !== "string" || arguments_.sessionId.trim() === "") {
+          return { isError: true, content: [{ type: "text", text: "session=true requires sessionId; the persona record is always per session." }] };
+        }
+
+        const { persona, key } = setSessionPersona(clearing ? PERSONA_NONE : role.id, arguments_.projectDir ?? process.cwd(), arguments_.sessionId);
+        const answer = persona
+          ? `This session runs as ${persona} (record key: ${key}). Every prompt carries it until \`/rule-persona none\`.`
+          : `Session persona cleared (record key: ${key}). Every prompt runs without one.`;
+
+        return { content: [{ type: "text", text: answer }] };
       }
 
       const result = syncRoleDocs({

@@ -36,7 +36,7 @@ test("a dialect writes a shape its host reads, and removes only its own entry", 
   const cases = [
     ["mcpServers", (text) => JSON.parse(text).mcpServers[serverName].command, (text) => JSON.parse(text).mcpServers?.[serverName]],
     ["context_servers", (text) => JSON.parse(text).context_servers[serverName].command, (text) => JSON.parse(text).context_servers?.[serverName]],
-    ["opencode", (text) => JSON.parse(text).mcp[serverName].command[0], (text) => JSON.parse(text).mcp?.[serverName]],
+    ["opencode", (text) => JSON.parse(text).mcp.servers[serverName].command[0], (text) => JSON.parse(text).mcp?.servers?.[serverName]],
   ];
 
   for (const [format, value, entry] of cases) {
@@ -101,6 +101,8 @@ test("a generic install writes the documented path and not the legacy one", () =
 
   process.env.HOME = home;
 
+  process.env.USERPROFILE = home;
+
   const format = (id) => HOST_FILES[id].format;
 
   try {
@@ -127,6 +129,7 @@ test("a generic install writes the documented path and not the legacy one", () =
     }
   } finally {
     process.env.HOME = previous;
+    process.env.USERPROFILE = previous;
     rmSync(home, { recursive: true, force: true });
   }
 });

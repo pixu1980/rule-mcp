@@ -2,8 +2,9 @@
 id: "supply-chain"
 role: "Supply Chain and Licensing Engineer"
 yearsOfExperience: 20
-status: "active"
-version: 1
+status: "deprecated"
+version: 2
+deprecatedBy: "oss"
 skills:
   - "dependency policy"
   - "licensing and attribution"

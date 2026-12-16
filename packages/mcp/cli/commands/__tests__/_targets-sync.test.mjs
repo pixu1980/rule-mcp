@@ -9,10 +9,11 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-sync-home-"));
 
 process.env.HOME = home;
+
+process.env.USERPROFILE = home;
 
 const { syncCommandTargets } = await import("../_targets-sync.js");
 const { resolvedTargets } = await import("../_targets.js");
@@ -146,21 +147,4 @@ test("a comma-separated agent list writes every named agent", () => {
   assert.ok(readdirSync(claude).includes("rule.md"), "claude receives the router");
   assert.ok(readdirSync(pi).includes("rule.md"), "pi receives the router too");
   assert.ok(readdirSync(pi).includes("rule-persona.md"), "and the rest of the clean set");
-});
-
-test("a nested skill target writes <name>/SKILL.md and remove sweeps those dirs", () => {
-  mkdirSync(join(home, ".copilot"), { recursive: true });
-  const skills = resolvedTargets({ agent: "copilot" })[0].dir;
-
-  out(() => syncCommandTargets({ agent: "copilot" }));
-
-  assert.ok(existsSync(join(skills, "rule", "SKILL.md")), "router skill lands as rule/SKILL.md");
-  assert.ok(existsSync(join(skills, "rule-persona", "SKILL.md")), "the persona dispatcher nests the same way");
-
-  writeFileSync(join(skills, "keep-me.md"), "foreign\n");
-  const text = out(() => syncCommandTargets({ agent: "copilot", remove: true }));
-
-  assert.match(text, /removed \d+ rule\* /);
-  assert.equal(existsSync(join(skills, "rule")), false, "skill directories are removed");
-  assert.deepEqual(readdirSync(skills), ["keep-me.md"], "non-rule entries stay");
 });

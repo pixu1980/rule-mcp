@@ -4,8 +4,8 @@
  * Extra sections appended to the rule_tool_stats text body.
  */
 
-import { formatBytes, graphAgeSeconds, graphStatus, runtimeSnapshot } from "../../core/tokensave/_insights.js";
-import { tokensaveGain } from "../../core/tokensave/_ledger.js";
+import { formatBytes, graphAgeSeconds, runtimeSnapshot } from "../../core/tokensave/_insights.js";
+import { tokensaveGainAsync } from "../../core/tokensave/_ledger.js";
 import { readRollups } from "../../core/telemetry/store/index.js";
 
 /**
@@ -13,9 +13,10 @@ import { readRollups } from "../../core/telemetry/store/index.js";
  *
  * @param {string} text
  * @param {string} scope
- * @returns {string}
+ * @param {object|null} status
+ * @returns {Promise<string>}
  */
-export function appendStatsExtras(text, scope) {
+export async function appendStatsExtras(text, scope, status) {
   let out = text;
 
   if (scope === "all") {
@@ -41,7 +42,7 @@ export function appendStatsExtras(text, scope) {
     }
   }
 
-  const gain = tokensaveGain(process.cwd());
+  const gain = await tokensaveGainAsync(process.cwd());
 
   if (gain && "sessionCalls" in gain) {
     const lines = ["", "## TokenSave ledger", "", `${gain.sessionCalls} TokenSave calls in this server session saved ~${gain.sessionSavedTokens} tokens.`];
@@ -61,11 +62,9 @@ export function appendStatsExtras(text, scope) {
     ].join("\n");
   }
 
-  const status = graphStatus(process.cwd());
-
   if (status) {
     const age = graphAgeSeconds(status);
-    const runtime = runtimeSnapshot(process.cwd());
+    const runtime = await runtimeSnapshot(process.cwd());
     const lines = [
       "",
       "## TokenSave graph",

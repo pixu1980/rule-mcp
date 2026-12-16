@@ -10,12 +10,12 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import { catalogHosts } from "../../cli/installers/hosts/index.js";
-import { CHANNELS, LOOKED_AT, OUTBOX, intercomFor, intercomSection } from "../agents/_intercom.js";
+import { sidecarBody } from "../agents/commands/_bodies-sidecar.js";
+import { ACP_FINDING, CHANNELS, LOOKED_AT, OUTBOX, intercomFor } from "../agents/_intercom.js";
 
 test("every catalog host either has an intercom channel or a stated fallback", () => {
   const hosts = catalogHosts();
-  const section = intercomSection(hosts);
-  const withChannel = hosts.filter((id) => intercomFor(id));
+  const body = sidecarBody({ personas: [], hosts });
   const silent = hosts.filter((id) => !intercomFor(id));
 
   assert.ok(hosts.length >= 20, "the catalog is the list this is checked against");
@@ -24,28 +24,24 @@ test("every catalog host either has an intercom channel or a stated fallback", (
   assert.equal(intercomFor("emacs"), null, "a harness with no channel has none");
   assert.equal(intercomFor(), null, "and neither does no harness at all");
 
-  for (const id of withChannel) {
-    assert.ok(section.includes(`**${id}**`), `${id} is named in the section the body carries`);
-  }
-
   assert.ok(
-    silent.every((id) => section.includes(id)),
-    "and every host with no channel is in the fallback list",
+    silent.every((id) => body.includes(id)),
+    "every host with no channel is in the fallback list",
   );
 
-  for (const id of Object.keys(CHANNELS)) {
-    assert.ok(section.includes(`**${id}**`), `${id} has its own line`);
-  }
+  assert.ok(
+    Object.keys(CHANNELS).every((id) => !body.includes(`(${id}`)),
+    "a host with a channel is not listed as one without it",
+  );
 
-  assert.ok(section.includes(OUTBOX), "and the fallback file is named");
+  assert.ok(body.includes(OUTBOX), "and the fallback file is named");
 });
 
-test("the section reads without a catalog too, which is what the body passes", () => {
-  const section = intercomSection();
+test("the body reads without a catalog too", () => {
+  const body = sidecarBody();
 
-  assert.ok(section.includes("**pi**"), "the channels are always there");
-  assert.ok(section.includes(OUTBOX), "and the fallback is always there");
-  assert.doesNotMatch(section, /\(\)/u, "an empty list is not printed as one");
+  assert.ok(body.includes(OUTBOX), "the fallback is always there");
+  assert.doesNotMatch(body, /\(\)/u, "an empty list is not printed as one");
 });
 
 test("every channel row cites a page, and every host looked at says what it found", () => {
@@ -64,4 +60,16 @@ test("every channel row cites a page, and every host looked at says what it foun
   const unaccounted = hosts.filter((id) => !intercomFor(id) && !LOOKED_AT[id]);
 
   assert.deepEqual(unaccounted, [], "a catalog host is either a channel or a row in LOOKED_AT");
+});
+
+test("the evidence sweep has no silent or unreachable rows, and ACP is a finding", () => {
+  for (const [id, entry] of Object.entries(LOOKED_AT)) {
+    assert.doesNotMatch(entry.found, /not searched|unreachable/u, `${id} states what its page said`);
+    assert.match(entry.found, /\b(?:no|not)\b/u, `${id} names the finding: ${entry.found}`);
+  }
+
+  assert.equal(intercomFor("acp"), null, "ACP is not a host channel row");
+  assert.match(ACP_FINDING.spec, /^https:\/\//u);
+  assert.match(ACP_FINDING.finding, /client editor to an agent process/u);
+  assert.match(ACP_FINDING.finding, /No second host documents a chat-to-chat send/u);
 });

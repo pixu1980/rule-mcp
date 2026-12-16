@@ -1,6 +1,6 @@
 /** The generic `/rule-mcp-* help` machinery: trigger tokens, examples, the usage block. */
 import { PROMPT_EXAMPLES } from "./_defs.data.js";
-import { parsePersonaCommand } from "../core/review/roles/index.js";
+import { activeRoles, parsePersonaCommand } from "../core/review/roles/index.js";
 
 /** Tokens that trigger the generic per-prompt help message. */
 export const HELP_TOKENS = new Set(["help", "--help", "-h"]);
@@ -30,6 +30,23 @@ export function promptExamples(name) {
   return [`/${name} help`, `/${name} the /rule-handoff commit flow`, `/${name} review the new checkout page`, `/${name} plan the SSE daemon auth fix`];
 }
 
+/** A boxed table in a code fence: chat keeps the columns aligned, and it is not a markdown table. */
+function personaTable() {
+  const header = ["Persona", "Role"];
+  const entries = [header, ...activeRoles().map((role) => [role.id, role.role])];
+  const widths = [0, 1].map((column) => Math.max(...entries.map((row) => row[column].length)));
+  const border = (left, middle, right) => `${left}${widths.map((width) => "─".repeat(width + 4)).join(middle)}${right}`;
+  const cell = (text, width, center) => {
+    const pad = width + 4 - text.length;
+    const left = center ? Math.floor(pad / 2) : 2;
+
+    return `${" ".repeat(left)}${text}${" ".repeat(pad - left)}`;
+  };
+  const line = (row, center) => `│${row.map((text, index) => cell(text, widths[index], center)).join("│")}│`;
+
+  return ["```", border("┌", "┬", "┐"), line(header, true), border("├", "┼", "┤"), ...entries.slice(1).map((row) => line(row, false)), border("└", "┴", "┘"), "```"];
+}
+
 /**
  * The first line of every help block.
  *
@@ -55,6 +72,10 @@ export function buildHelpMessage(name, def, examples = []) {
   const argumentList = def.arguments.map((a) => (a.required ? `<${a.name}>` : `[${a.name}]`)).join(" ");
   const usage = argumentList ? `Usage: /${name} ${argumentList}` : `Usage: /${name}`;
   const lines = [usage, "", def.description, "", ...def.arguments.map((a) => `  ${a.name}  ${a.description}`)];
+
+  if (def.arguments.some((argument) => argument.name === "persona")) {
+    lines.push("", "Personas:", "", ...personaTable());
+  }
 
   if (examples.length > 0) {
     lines.push("", "Examples:", ...examples.map((e) => `  ${e}`));

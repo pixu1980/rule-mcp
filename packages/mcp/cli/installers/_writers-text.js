@@ -4,6 +4,7 @@
  * @module cli/installers/writers-text
  */
 
+import { generatedMarker } from "../../core/agents/_generated.js";
 import { COMMAND_TEMPLATE_PATH, readText } from "./_paths.js";
 import { INSTRUCTION_BLOCKS, INSTRUCTION_MARKER, RULES_MARKER, closingMarker } from "./_instruction.data.js";
 
@@ -53,9 +54,26 @@ const upsertTomlBlock = (current, blockName, block) => {
 /** Remove a TOML block by name. */
 
 const removeTomlBlock = (current, blockName) => {
-  const re = new RegExp(String.raw`\n?\[${blockName.replaceAll(".", String.raw`\.`)}\][\s\S]*?(?=\n\[[^\]]+\]|$)`, "");
+  const name = blockName.replaceAll(".", String.raw`\.`);
+  // A server's settings live in `[mcp_servers.<name>]` and in its sub-tables,
+  // `[mcp_servers.<name>.tools.<tool>]`. Removing only the parent left five
+  // approvals behind in a Codex config that then still named the server, while the
+  // uninstall reported success. The optional dot segment keeps a server whose name
+  // starts the same (`rule-mcp-other`) out of the match.
+  const pattern = new RegExp(String.raw`\n?\[${name}(?:\.[^\]]*)?\][\s\S]*?(?=\n\[[^\]]+\]|$)`, "u");
+  let text = current;
 
-  return re.test(current) ? current.replace(re, "") : current;
+  while (pattern.test(text)) {
+    const next = text.replace(pattern, "");
+
+    if (next === text) {
+      break;
+    }
+
+    text = next;
+  }
+
+  return text;
 };
 
 /** Whether this text already carries one of the blocks. */
@@ -97,16 +115,27 @@ const removeInstruction = (current) => {
   return text.trimEnd();
 };
 
-const commandTemplate = () => readText(COMMAND_TEMPLATE_PATH);
+const commandTemplate = () => `${readText(COMMAND_TEMPLATE_PATH).trimEnd()}\n\n<!-- ${generatedMarker()} -->\n`;
 
 const commandBody = () =>
   commandTemplate()
     .replace(/^---\s*\n[\s\S]*?\n---\s*\n/, "")
     .trim();
 
-const geminiCommand = () => ['description = "Route coding work through rule-mcp"', 'prompt = """', commandBody().replaceAll("$ARGUMENTS", "{{args}}"), '"""', ""].join("\n");
+const geminiCommand = () =>
+  ['description = "Route coding work through rule-mcp"', 'prompt = """', commandBody().replaceAll("$ARGUMENTS", "{{args}}"), '"""', `# ${generatedMarker()}`, ""].join("\n");
 
 const copilotAgent = () =>
-  ["---", "name: rule-mcp", "description: Route work through rule-mcp MCP skills and enforce validation before completion.", "---", "", commandBody(), ""].join("\n");
+  [
+    "---",
+    "name: rule-mcp",
+    "description: Route work through rule-mcp MCP skills and enforce validation before completion.",
+    "---",
+    "",
+    commandBody(),
+    "",
+    `<!-- ${generatedMarker()} -->`,
+    "",
+  ].join("\n");
 
 export { upsertTomlBlock, removeTomlBlock, appendInstruction, carriesBlock, removeInstruction, commandTemplate, commandBody, geminiCommand, copilotAgent };

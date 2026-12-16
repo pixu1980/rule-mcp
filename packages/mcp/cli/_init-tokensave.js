@@ -1,39 +1,38 @@
-/** The tokensave half of `init`: verify an existing graph, or create one when the CLI is installed. */
+/**
+ * The tokensave half of `init`: create the graph over MCP (`tokensave_init`),
+ * or say why not.
+ *
+ * A server that predates the lifecycle tools falls back to the legacy
+ * `tokensave init` while such servers are still in use.
+ *
+ * @see module:core/tokensave/lifecycle - the MCP call and its result kinds
+ * @see module:core/tokensave/legacy-cli - the temporary CLI fallback
+ */
 
-import { execFileSync } from "node:child_process";
-
-import { findExecutable, probeFilesystem, TOKENSAVE_CLI_BINARY, TOKENSAVE_MCP_BINARY } from "../core/tokensave/index.js";
-
-/** Why a command failed, as one line. */
-const reasonOf = (error) => String(error?.stderr ?? error?.message ?? error);
+import { findExecutable } from "../core/tokensave/_bin.js";
+import { callLifecycleSync } from "../core/tokensave/_lifecycle.js";
+import { legacyInit } from "../core/tokensave/_legacy-cli.js";
+import { probeFilesystem } from "../core/tokensave/index.js";
 
 /**
- * The optional `tokensave` CLI binary on `PATH` (cross-platform), or `undefined`.
+ * The tokensave binary on the PATH, or nothing.
  *
  * @returns {string|undefined}
  */
-export function findTokensave() {
-  return findExecutable(TOKENSAVE_CLI_BINARY) ?? undefined;
+export function findTokensave({ platform = process.platform, path = process.env.PATH ?? process.env.Path, pathExt = process.env.PATHEXT ?? process.env.PathExt } = {}) {
+  return findExecutable("tokensave", { platform, path, pathExt });
+}
+
+/** The `init` report line for one `tokensave_init` answer. */
+function reportOf(value) {
+  return value?.status === "already_initialized" ? "existing" : "initialized";
 }
 
 /**
- * The standalone `tokensave-mcp` server binary on `PATH`, or `undefined`.
- *
- * @returns {string|undefined}
- */
-export function findTokensaveMcp() {
-  return findExecutable(TOKENSAVE_MCP_BINARY) ?? undefined;
-}
-
-/**
- * Prepare or verify the graph for `projectDir`.
- *
- * An existing `.tokensave/tokensave.db` reports `existing` immediately even
- * when only `tokensave-mcp` (and not the full `tokensave` CLI) is installed.
- * Creating a brand-new index uses `tokensave init` when the CLI is available.
+ * Initialize the graph, reporting `existing` for a project that already has one.
  *
  * @param {string} projectDir
- * @param {object} [options]
+ * @param {{ probe?: Function, lifecycle?: Function, tokensaveBinary?: () => (string|undefined), run?: Function }} [options]
  * @returns {string|undefined}
  */
 export function initTokensave(projectDir, options = {}) {
@@ -43,23 +42,20 @@ export function initTokensave(projectDir, options = {}) {
     return "existing";
   }
 
-  const binary = (options.tokensaveBinary ?? findTokensave)();
+  const lifecycle = options.lifecycle ?? callLifecycleSync;
+  const result = lifecycle("init", {}, { projectDir });
 
-  if (!binary) {
-    const mcp = (options.mcpBinary ?? (options.tokensaveBinary ? () => {} : findTokensaveMcp))();
-
-    return mcp ? "tokensave-mcp installed (no index)" : "not installed";
+  if (result.ok) {
+    return reportOf(result.value);
   }
 
-  const run = options.run ?? ((command, args, runOptions) => execFileSync(command, args, { ...runOptions, stdio: "ignore" }));
-
-  try {
-    run(binary, ["init"], { cwd: projectDir });
-
-    return "initialized";
-  } catch (error) {
-    const reason = reasonOf(error);
-
-    return /already initiali[sz]ed/i.test(reason) ? "existing" : `failed: ${reason.split("\n", 1)[0]}`;
+  if (result.unavailable) {
+    return "not installed";
   }
+
+  if (result.unsupported) {
+    return legacyInit(projectDir, { binary: options.tokensaveBinary ?? findTokensave, run: options.run });
+  }
+
+  return `failed: ${result.reason.split("\n", 1)[0]}`;
 }

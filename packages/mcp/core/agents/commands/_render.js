@@ -4,6 +4,7 @@ import { compressText } from "../../text/_compression.js";
 import { compressionEnabled } from "../../text/_level.js";
 import { commandHelp, listAgentCommands } from "./_definitions.js";
 import { ARGUMENTS_PROSE, FORMAT_EXT, FORMATS, quoted } from "./_formats.js";
+import { generatedMarker } from "../_generated.js";
 
 /**
  * What Pi puts between the argument hint and the description of a command.
@@ -12,6 +13,9 @@ import { ARGUMENTS_PROSE, FORMAT_EXT, FORMATS, quoted } from "./_formats.js";
  * shows, and this source file stays ASCII (ai-no-emdash).
  */
 const HINT_SEPARATOR = "\u2014";
+
+/** Append the ownership marker in a comment the format reads. */
+const marked = (content, spec) => `${content.trimEnd()}\n${spec.frontmatter === "toml" ? `# ${generatedMarker()}` : `<!-- ${generatedMarker()} -->`}\n`;
 
 /**
  * The guard every rendered body opens with.
@@ -26,9 +30,12 @@ const HINT_SEPARATOR = "\u2014";
  * the host substitutes every occurrence, so `$ARGUMENTS` here would render as
  * "If ui check this HTML is exactly help" - a condition no reader can apply.
  *
- * The guard travels only where the host cannot answer help itself. A host with
- * an input hook (Pi) or a plugin (opencode) already stops the command before a
- * model turn, and there the block is noise the user reads in the transcript.
+ * The guard travels only where the host cannot answer help itself. Pi stops
+ * `/<command> help` in its input hook and declares `helpGuard: "none"`; there
+ * the block is noise the user reads in the transcript. opencode declared it too
+ * on the assumption that its plugin answered `/<command> help`, but the plugin
+ * registers `/rule-help [command]` only and a plugin command cannot shadow a
+ * same-named markdown command (measured on 2.5.1), so opencode keeps the guard.
  *
  * @param {{ name: string }} command
  * @param {"block"|"none"} [mode]
@@ -74,7 +81,7 @@ export function renderAgentCommand(command, format, options = {}) {
   const body = [guard, taskBody].filter(Boolean).join("\n\n").replaceAll("$ARGUMENTS", placeholder);
 
   if (spec.frontmatter === "toml") {
-    return [`description = ${quoted(description)}`, 'prompt = """', body, '"""', ""].join("\n");
+    return marked([`description = ${quoted(description)}`, 'prompt = """', body, '"""', ""].join("\n"), spec);
   }
 
   if (spec.frontmatter === "yaml") {
@@ -90,7 +97,7 @@ export function renderAgentCommand(command, format, options = {}) {
       frontmatter.push(`argument-hint: "${argumentHint}"`);
     }
 
-    return [...frontmatter, "---", body, ""].join("\n");
+    return marked([...frontmatter, "---", body, ""].join("\n"), spec);
   }
 
   if (spec.frontmatter === "skill") {
@@ -100,10 +107,10 @@ export function renderAgentCommand(command, format, options = {}) {
     // what made Copilot CLI report "Failed to load 62 skills": every installed
     // skill answered a name the loader does not accept, so it rejected the set
     // instead of the individual entries.
-    return ["---", `name: ${name}`, `description: ${quoted(description)}`, "---", "", `# ${name}`, "", body, ""].join("\n");
+    return marked(["---", `name: ${name}`, `description: ${quoted(description)}`, "---", "", `# ${name}`, "", body, ""].join("\n"), spec);
   }
   // Prose-only workflow file (Windsurf, Cline).
-  return [`# ${name}`, "", body, ""].join("\n");
+  return marked([`# ${name}`, "", body, ""].join("\n"), spec);
 }
 
 /**

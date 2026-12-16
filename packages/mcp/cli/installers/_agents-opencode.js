@@ -11,6 +11,8 @@
  */
 
 import { existsSync } from "node:fs";
+
+import { hasGeneratedMarker } from "../../core/agents/_generated.js";
 import { join } from "node:path";
 import { HOME, readText, removeFile, writeText } from "./_paths.js";
 import { commandConfig } from "./_env-command.js";
@@ -56,8 +58,10 @@ const installOpencode = ({ entrypoint, dryRun = false, global = false, mode = "s
   const dir = join(HOME, ".config", "opencode");
   const file = join(dir, "opencode.json");
   const instructionsFile = join(dir, "instructions.md");
-  // One plugin command answers `/rule-help [command]` without a model turn.
+  // One plugin owns every `/rule-*` command: it answers `help` before a message
+  // exists and forwards the body for everything else.
   const helpFile = join(dir, "plugins", "rule-mcp-help.js");
+  const commandsDir = join(dir, "rule-mcp", "commands");
   const results = [
     writeText({
       file,
@@ -65,7 +69,7 @@ const installOpencode = ({ entrypoint, dryRun = false, global = false, mode = "s
       dryRun,
     }),
     writeText({ file: instructionsFile, content: appendInstruction(readText(instructionsFile)), dryRun }),
-    writeText({ file: helpFile, content: opencodeHelpPlugin(), dryRun }),
+    writeText({ file: helpFile, content: opencodeHelpPlugin(commandsDir), dryRun }),
   ];
   const legacy = sweepJsonServer(join(dir, "mcp.json"), dryRun);
 
@@ -90,11 +94,13 @@ const uninstallOpencode = ({ dryRun }) => {
   const helpFile = join(dir, "plugins", "rule-mcp-help.js");
   const results = [writeText({ file, content: removeOpencode(readText(file), instructionsFile), dryRun })];
 
-  if (!dryRun) {
-    removeFile(helpFile);
-  }
+  if (existsSync(helpFile) && hasGeneratedMarker(readText(helpFile))) {
+    if (!dryRun) {
+      removeFile(helpFile);
+    }
 
-  results.push(helpFile);
+    results.push(helpFile);
+  }
 
   if (existsSync(instructionsFile)) {
     const stripped = removeInstruction(readText(instructionsFile));

@@ -16,19 +16,26 @@
 export const TOKENSAVE_SURFACE = {
   "core/tokensave/_files.js": ["files"],
   "core/tokensave/_routing.js": ["search"],
-  "core/tokensave/_deps.js": ["config"],
   "core/tokensave/_changes.js": ["commit_context", "diff_context", "log"],
   "core/tokensave/_edit.js": ["str_replace"],
   "core/tokensave/_memory.js": ["record_decision", "session_recall"],
+  "core/tokensave/_probe.js": ["status"],
   "core/tokensave/_insights.js": ["status", "affected", "runtime"],
-  "core/tokensave/_ledger.js": ["status"],
+  "core/tokensave/_ledger.js": ["gain", "status"],
+  "core/tokensave/_sync.js": ["sync"],
+  "cli/_init-tokensave.js": ["init"],
   "core/guardrails/project/_checks.js": ["circular", "health", "dead_code", "unsafe_patterns", "unused_imports", "redundancy", "diagnostics"],
 };
 
-/** Optional TokenSave CLI subcommands, invoked only when the full CLI is installed. */
+/**
+ * TokenSave CLI subcommands rule-mcp still runs, all in one temporary module.
+ *
+ * They run only when the MCP server does not define the matching lifecycle tool
+ * (a host on tokensave-mcp older than 0.2.7). Empty this map, and delete the
+ * module, once the supported hosts ship the lifecycle tools.
+ */
 export const TOKENSAVE_COMMANDS = {
-  "cli/_init-tokensave.js": ["init"],
-  "core/tokensave/_sync.js": ["sync"],
+  "core/tokensave/_legacy-cli.js": ["init", "sync"],
 };
 
 /** Every executable tool name, deduplicated. */

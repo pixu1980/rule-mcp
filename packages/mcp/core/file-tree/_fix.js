@@ -1,4 +1,4 @@
-import { scanFileTree } from "./_scan.js";
+import { scanFileTreeAsync } from "./_scan-async.js";
 import { renameUnprefixedFiles } from "./_fix-rename.js";
 import { createMissingBarrels, populateEmptyBarrels } from "./_fix-barrels.js";
 
@@ -13,22 +13,22 @@ import { createMissingBarrels, populateEmptyBarrels } from "./_fix-barrels.js";
  * @param {object} [options]
  * @param {string} [options.srcDir="src"] - Source directory
  * @param {boolean} [options.dryRun=false] - Preview without applying
- * @returns {{
+ * @returns {Promise<{
  *   ok: boolean,
  *   fixed: Array<{ path: string, action: string }>,
  *   errors: Array<{ path: string, error: string }>,
  *   remaining: import("./_conventions.js").FileTreeIssue[]
- * }}
+ * }> }
  */
-export function autoFixFileTree(rootDir, options = {}) {
+export async function autoFixFileTree(rootDir, options = {}) {
   const isDryRun = options.dryRun !== false;
-  const report = scanFileTree(rootDir, options);
+  const report = await scanFileTreeAsync(rootDir, options);
   const fixed = [];
   const errors = [];
 
   renameUnprefixedFiles(report.issues, isDryRun, fixed, errors);
-  createMissingBarrels(report.issues, isDryRun, fixed, errors, rootDir);
-  populateEmptyBarrels(report.issues, isDryRun, fixed, errors, rootDir);
+  await createMissingBarrels(report.issues, isDryRun, fixed, errors, rootDir);
+  await populateEmptyBarrels(report.issues, isDryRun, fixed, errors, rootDir);
 
   const fixableTypes = new Set(["missing-barrel", "wrong-prefix", "empty-barrel"]);
   const remaining = report.issues.filter((index) => !fixableTypes.has(index.type));

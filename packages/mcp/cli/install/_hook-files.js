@@ -1,38 +1,20 @@
 /** @module cli/install/hook-files - where a host's hook document is merged */
 
-import { join } from "node:path";
+import { existsSync } from "node:fs";
 
-import { HOME, atomicWrite, readText, removeFile } from "../installers/_paths.js";
+import { atomicWrite, readText, removeFile } from "../installers/_paths.js";
 import { parseJson, toJson } from "../installers/_writers-json.js";
-import { commandConfig } from "../installers/_env-command.js";
+import { hookLauncher } from "../installers/_env-command.js";
 import { HOOK_MARKER } from "../../core/agents/_hook-commands.js";
 import { withHooks, withoutHooks } from "../../core/agents/_hooks.js";
-import { codexHooks, cursorHooks, geminiHooks, kiroHooks } from "./_hook-writers.js";
+import { codexHooks, copilotHooks, cursorHooks, geminiHooks, kiroHooks } from "./_hook-writers.js";
+import { hookFilePath } from "../installers/hosts/_owned.js";
+
+export { hookLauncher } from "../installers/_env-command.js";
 
 /** The file a native host reads its hooks from, or null when it loads code. */
 export function hookFile(agent) {
-  const files = {
-    claude: join(HOME, ".claude", "settings.json"),
-    codex: join(HOME, ".codex", "hooks.json"),
-    cursor: join(HOME, ".cursor", "hooks.json"),
-    gemini: join(HOME, ".gemini", "settings.json"),
-    kiro: join(HOME, ".kiro", "hooks", "rule-mcp.json"),
-  };
-
-  return files[agent] ?? null;
-}
-
-/**
- * The launcher a hook line runs. It mirrors the stdio config the agent gets:
- * the global shim when one is on PATH, node plus the entrypoint otherwise.
- *
- * @param {string} entrypoint
- * @returns {{ command: string, args?: string[] }}
- */
-export function hookLauncher(entrypoint) {
-  const config = commandConfig(entrypoint);
-
-  return config.command === process.execPath ? { command: config.command, args: [entrypoint] } : { command: config.command };
+  return hookFilePath(agent);
 }
 
 const isNested = (entry) => (entry?.hooks ?? []).some((hook) => typeof hook?.command === "string" && hook.command.includes(HOOK_MARKER));
@@ -40,6 +22,7 @@ const isNested = (entry) => (entry?.hooks ?? []).some((hook) => typeof hook?.com
 const isFlat = (entry) => typeof entry?.command === "string" && entry.command.includes(HOOK_MARKER);
 
 const isNamed = (entry) => typeof entry?.name === "string" && entry.name.startsWith("rule-mcp-");
+const isMarked = (entry) => entry?.marker === "rule-mcp";
 
 /**
  * Merge one event map, replacing only our entries and leaving every other hook
@@ -97,6 +80,7 @@ export function mergeHookDocument(agent, current, launcher) {
     codex: () => ({ ...current, hooks: mergeEvents(current?.hooks, codexHooks(launcher).hooks) }),
     gemini: () => ({ ...current, hooks: mergeEvents(current?.hooks, geminiHooks(launcher)) }),
     cursor: () => ({ ...current, version: 1, hooks: mergeEvents(current?.hooks, cursorHooks(launcher).hooks, isFlat) }),
+    copilot: () => ({ ...current, version: 1, hooks: mergeEvents(current?.hooks, copilotHooks(launcher).hooks, isMarked) }),
     kiro: () => {
       const others = (current?.hooks ?? []).filter((entry) => !isNamed(entry));
 
@@ -126,7 +110,7 @@ export function stripHookDocument(agent, current) {
     return withoutHooks(current);
   }
 
-  const ours = agent === "cursor" ? isFlat : isNested;
+  const ours = agent === "cursor" ? isFlat : agent === "copilot" ? isMarked : isNested;
   const hooks = stripEvents(current?.hooks, ours);
   const next = { ...current, hooks };
 
@@ -190,7 +174,14 @@ export function installHookFile({ agent, entrypoint, dryRun = false }) {
 export function removeHookFile({ agent, dryRun = false }) {
   const file = hookFile(agent);
 
-  if (!file) {
+  if (!file || !existsSync(file)) {
+    return null;
+  }
+
+  const raw = readText(file);
+  const marked = raw.includes(HOOK_MARKER) || /"marker"\s*:\s*"rule-mcp"/u.test(raw);
+
+  if (!marked) {
     return null;
   }
 

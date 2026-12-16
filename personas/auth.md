@@ -2,8 +2,9 @@
 id: "auth"
 role: "Authentication and Identity Engineer"
 yearsOfExperience: 18
-status: "active"
-version: 1
+status: "deprecated"
+version: 2
+deprecatedBy: "security"
 skills:
   - "session and token lifecycle"
   - "OAuth2 and OIDC flows"

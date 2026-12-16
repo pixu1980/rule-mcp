@@ -24,20 +24,19 @@ export const COMMAND_TARGETS = [
     dirs: (ctx) => [join(ctx.home, ".claude", "commands")],
   },
   {
-    // Codex reads Skills: `$HOME/.agents/skills` is the user scope the Skills
-    // documentation lists, and a skill is a directory holding `SKILL.md` with a
-    // name and a description. Custom prompts in `~/.codex/prompts` still load as
-    // `/prompts:<name>` and were the target until 2026-10-25 (ADR 170, amended):
-    // they are no longer written, and the sync removes them so an install that
-    // has not been migrated does not show every command twice.
+    // Codex discovers native skills recursively. Keep commands separate from
+    // catalog links and from the shared skill root other hosts also scan.
     agent: "codex",
     label: "Codex CLI",
     format: "skill",
     scope: "global",
     namespacedPrompts: false,
-    detect: (ctx) => ctx.exists(join(ctx.home, ".codex")) || ctx.exists(join(ctx.home, ".agents")),
-    dirs: (ctx) => [join(ctx.home, ".agents", "skills")],
-    legacy: [{ format: "args", dirs: (ctx) => [join(ctx.home, ".codex", "prompts")] }],
+    detect: (ctx) => ctx.exists(join(ctx.home, ".codex")),
+    dirs: (ctx) => [join(ctx.home, ".codex", "skills", "rule-commands")],
+    legacy: [
+      { format: "skill", dirs: (ctx) => [join(ctx.home, ".agents", "skills")] },
+      { format: "args", dirs: (ctx) => [join(ctx.home, ".codex", "prompts")] },
+    ],
   },
   {
     // Copilot CLI personal skills: `~/.copilot/skills/<name>/SKILL.md`, invoked
@@ -171,24 +170,29 @@ export const COMMAND_TARGETS = [
     // the field is not there, so `argument-hint` is dropped and the hint has to
     // ride in the description its completion popup renders.
     format: "opencode",
-    // Pi stops `/<command> help` in its input hook, so the block here is text
-    // the user would read in the transcript and the model would never use.
+    // The plugin registers these names, so no guard: `/<command> help` is
+    // answered before a message exists. The files below are data it reads, not
+    // commands opencode loads - a file command would shadow the plugin entry and
+    // put its expanded template in the user turn.
     helpGuard: "none",
     scope: "global",
     namespacedPrompts: false,
     detect: (ctx) => ctx.exists(join(ctx.home, ".config", "opencode")),
-    dirs: (ctx) => ifParentExists(ctx, join(ctx.home, ".config", "opencode"), join(ctx.home, ".config", "opencode", "command")),
+    dirs: (ctx) => ifParentExists(ctx, join(ctx.home, ".config", "opencode"), join(ctx.home, ".config", "opencode", "rule-mcp", "commands")),
+    // Releases before the plugin owned the names wrote them into the directory
+    // opencode scans; those files must go or they keep the plugin's names dead.
+    legacy: [{ format: "opencode", dirs: (ctx) => [join(ctx.home, ".config", "opencode", "command")] }],
   },
   {
     agent: "opencode",
     label: "opencode project",
     format: "opencode",
-    // Pi stops `/<command> help` in its input hook, so the block here is text
-    // the user would read in the transcript and the model would never use.
+    // Same reason as the global target: the plugin owns the names.
     helpGuard: "none",
     scope: "project",
     namespacedPrompts: false,
     detect: (ctx) => ctx.exists(join(ctx.cwd, ".opencode")),
-    dirs: (ctx) => ifParentExists(ctx, join(ctx.cwd, ".opencode"), join(ctx.cwd, ".opencode", "command")),
+    dirs: (ctx) => ifParentExists(ctx, join(ctx.cwd, ".opencode"), join(ctx.cwd, ".opencode", "rule-mcp", "commands")),
+    legacy: [{ format: "opencode", dirs: (ctx) => [join(ctx.cwd, ".opencode", "command")] }],
   },
 ];

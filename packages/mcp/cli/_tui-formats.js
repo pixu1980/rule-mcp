@@ -1,6 +1,7 @@
 /** @module cli/tui-formats - the install/uninstall/tools/skills result views */
 
 import { banner, color, kv, section, table } from "./_tui.js";
+import { uninstallFileSections } from "./_tui-uninstall.js";
 
 /** Format install command result for humans. */
 export function formatInstallResult(result) {
@@ -47,6 +48,34 @@ export function formatUninstallResult(result) {
   if (rows.length > 0) {
     lines.push("", section("Updated configs", "📁"), table(["", "Agent", "Files"], rows));
   }
+
+  const skills = result.skills ?? [];
+
+  if (skills.length > 0) {
+    lines.push(
+      "",
+      section("Skills", "🧠"),
+      table(
+        ["", "Skill"],
+        skills.map((skill) => ["", skill]),
+      ),
+    );
+  }
+
+  const commandFiles = result.commandFiles ?? [];
+
+  if (commandFiles.length > 0) {
+    lines.push(
+      "",
+      section("Command files", "🧩"),
+      table(
+        ["", "File"],
+        commandFiles.map((file) => ["", file]),
+      ),
+    );
+  }
+
+  lines.push(...uninstallFileSections(result));
 
   const reclaimed = result.reclaimed ?? [];
 

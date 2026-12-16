@@ -2,6 +2,7 @@
 
 import { CHARACTER_MAP, SEQUENCE_MAP, RE_ENDINGS, WORDS } from "../_fingerprint.data.js";
 import { BIDI_RE, EM_DASH_ALONE, EM_DASH_CLAUSE, EM_DASH_LIST, ISE_RE, OGUE_RE, OUR_RE, RE_RE, WORD_RE } from "./_patterns.js";
+import { maskLine } from "./_protect.js";
 
 // One body, two passes: "is this data rather than prose" is the same question
 // for the compressor and for the fingerprint rewriter, and two copies of the
@@ -63,13 +64,7 @@ export function asciify(line) {
  * @returns {string}
  */
 export function cleanLine(line, spellingOnly = false) {
-  const spans = [];
-  const protect = (match) => {
-    spans.push(match);
+  const { work, spans } = maskLine(line);
 
-    return `__FP_SPAN_${spans.length - 1}__`;
-  };
-  const work = line.replaceAll(/`[^`]*`/g, protect).replaceAll(/https?:\/\/\S+/g, protect);
-
-  return americanise(spellingOnly ? work : asciify(work)).replaceAll(/__FP_SPAN_(\d+)__/g, (_, index) => spans[Number(index)]);
+  return americanise(spellingOnly ? work : asciify(work)).replaceAll(/__FP_SPAN_(\d+)__/g, (_, where) => spans[Number(where)]);
 }

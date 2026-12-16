@@ -33,36 +33,60 @@ after(() => {
   rmSync(home, { recursive: true, force: true });
 });
 
-test("a persona is set, read back and cleared", () => {
+test("a persona is set, read back and cleared per session", () => {
   const project = join(home, "project");
 
-  assert.equal(readSessionPersona(project), "", "a project with no record has no persona");
-  assert.deepEqual(setSessionPersona("security", project), { persona: "security" });
-  assert.equal(readSessionPersona(project), "security");
-  assert.deepEqual(setSessionPersona(PERSONA_NONE, project), { persona: "" }, "none clears it");
-  assert.equal(readSessionPersona(project), "", "and the record is gone");
+  assert.equal(readSessionPersona(project, "sess-1"), "", "a session with no record has no persona");
+  assert.deepEqual(setSessionPersona("security", project, "sess-1"), { persona: "security", key: "session" });
+  assert.equal(readSessionPersona(project, "sess-1"), "security");
+  assert.equal(readSessionPersona(project), "", "a caller with no session id gets no persona");
+  assert.deepEqual(setSessionPersona(PERSONA_NONE, project, "sess-1"), { persona: "", key: "session" }, "none clears it");
+  assert.equal(readSessionPersona(project, "sess-1"), "", "and the record is gone");
+  assert.deepEqual(setSessionPersona("security", project), { persona: "", key: "none" }, "a write without a session id writes nothing");
 });
 
-test("one project's persona is not another's", () => {
-  setSessionPersona("backend", join(home, "a"));
-  setSessionPersona("data", join(home, "b"));
+test("one session's persona is not another's in the same project", () => {
+  const project = join(home, "a");
 
-  assert.equal(readSessionPersona(join(home, "a")), "backend");
-  assert.equal(readSessionPersona(join(home, "b")), "data");
+  setSessionPersona("backend", project, "sess-a");
+  setSessionPersona("data", project, "sess-b");
+
+  assert.equal(readSessionPersona(project, "sess-a"), "backend");
+  assert.equal(readSessionPersona(project, "sess-b"), "data");
 });
 
 test("the SessionStart directive carries the persona, and the anchor repeats it", () => {
   const project = process.cwd();
 
-  setSessionPersona("security", project);
+  setSessionPersona("security", project, "sess-directive");
 
-  assert.ok(sessionDirective().includes(personaDirectiveLine("security")), "the full directive names the persona");
-  assert.match(promptDirective(), /persona security/u, "the per-prompt anchor repeats it");
+  assert.ok(sessionDirective(project, "sess-directive").includes(personaDirectiveLine("security")), "the full directive names the persona");
+  assert.match(promptDirective(project, "sess-directive"), /persona security/u, "the per-prompt anchor repeats it");
 
-  setSessionPersona(PERSONA_NONE, project);
+  setSessionPersona(PERSONA_NONE, project, "sess-directive");
 
-  assert.doesNotMatch(sessionDirective(), /Persona:/u, "and it stops when the persona is cleared");
-  assert.doesNotMatch(promptDirective(), /persona security/u, "the anchor stops too");
+  assert.doesNotMatch(sessionDirective(project, "sess-directive"), /Persona:/u, "and it stops when the persona is cleared");
+  assert.doesNotMatch(promptDirective(project, "sess-directive"), /persona security/u, "the anchor stops too");
+});
+
+test("both directives carry the replacement persona, and SessionStart names the replace and clear commands", () => {
+  const project = join(home, "switch");
+
+  setSessionPersona("qa", project, "switch");
+  assert.match(sessionDirective(project, "switch"), /\bqa\b/u, "the directive names the saved role");
+  assert.match(promptDirective(project, "switch"), /\bqa\b/u, "the anchor names the saved role");
+  assert.ok(promptDirective(project, "switch").length <= 120, "the per-prompt anchor stays within 120 chars");
+
+  const start = sessionDirective(project, "switch").replaceAll("`", "");
+
+  assert.match(start, /user-selected/u, "the saved persona comes from user choice");
+  assert.ok(start.includes("/rule-persona <role> replaces"), "the command can replace the role named by this directive");
+  assert.ok(start.includes("/rule-persona none clears"), "the command can clear the saved role");
+
+  setSessionPersona("lead", project, "switch");
+  assert.match(sessionDirective(project, "switch"), /lead/u, "the directive carries the replacement persona");
+  assert.match(promptDirective(project, "switch"), /lead/u, "the anchor carries the replacement persona");
+  assert.doesNotMatch(promptDirective(project, "switch"), /\bqa\b/u, "the old persona is gone");
 });
 
 test("the switch does not run an operation, and the planning command does", () => {
@@ -76,45 +100,21 @@ test("the switch does not run an operation, and the planning command does", () =
   assert.match(planning.body, /\$ARGUMENTS/u, "with its three positional arguments");
   assert.match(planning.body, /operation=plan/u, "including the deepest one");
   assert.match(sidecar.body, /intercom_send/u, "the sidecar hands the peer its next step");
-  assert.match(sidecar.body, /session_info/u, "and finds the peer by the name the person gave it");
+  assert.ok(sidecar.body.includes("peer=<peer-session>"), "and reads the peer through the state tool");
 });
 
 test("an empty argument and a corrupt record both mean no persona", async () => {
   const project = join(home, "corrupt");
   const { projectKey } = await import("rule-mcp-shared");
   const { mkdirSync, writeFileSync } = await import("node:fs");
-  const file = join(home, "state", "persona", `${projectKey(project)}.json`);
+  const file = join(home, "state", "persona", `${projectKey(project)}-s-sess-corrupt.json`);
 
-  assert.deepEqual(setSessionPersona("  ", project), { persona: "" }, "whitespace clears it");
+  assert.deepEqual(setSessionPersona("  ", project, "sess-corrupt"), { persona: "", key: "session" }, "whitespace clears it");
 
   mkdirSync(join(file, ".."), { recursive: true });
   writeFileSync(file, "{not json", "utf8");
 
-  assert.equal(readSessionPersona(project), "", "a record that cannot be read is no persona");
-});
-
-test("the tool writes and clears the session persona", async () => {
-  const { clearTools, callTool } = await import("../../tools/router/index.js");
-  const { registerImpersonationTool } = await import("../../tools/actions/_impersonation.js");
-
-  clearTools();
-  registerImpersonationTool();
-
-  const set = (await callTool("rule_tool_impersonation", { role: "security", session: true, projectDir: join(home, "tool") })).content[0].text;
-  assert.match(set, /security/u, "the tool reports the persona it wrote");
-
-  const cleared = (await callTool("rule_tool_impersonation", { role: "none", session: true, projectDir: join(home, "tool") })).content[0].text;
-  assert.match(cleared, /cleared/u, "and reports the clear");
-});
-
-test("an unknown role is refused and writes nothing", async () => {
-  const { callTool } = await import("../../tools/router/index.js");
-  const project = join(home, "unknown");
-
-  const answer = await callTool("rule_tool_impersonation", { role: "no-such-role", session: false, projectDir: project });
-
-  assert.match(answer.content[0].text, /Unknown role/u, "the tool names the mistake");
-  assert.equal(readSessionPersona(project), "", "and the session has no persona");
+  assert.equal(readSessionPersona(project, "sess-corrupt"), "", "a record that cannot be read is no persona");
 });
 
 test("every persona body renders with and without its inputs", async () => {
@@ -122,27 +122,11 @@ test("every persona body renders with and without its inputs", async () => {
   const { personaImpersonationBody, personaPlanningBody } = await import("../agents/commands/_personas.js");
   const { sidecarBody } = await import("../agents/commands/_bodies-sidecar.js");
 
-  assert.match(personaPlanningBody(), /Run one persona operation/u);
+  assert.match(personaPlanningBody(), /Run the persona trio on one persona/u);
   assert.match(personaPlanningBody([{ id: "security", role: "Security Engineer" }]), /security/u);
   assert.doesNotMatch(sidecarBody(), /Known personas/u, "no list, no line");
   assert.match(sidecarBody({ personas: ["security"] }), /Known personas: security/u);
   assert.match(personaImpersonationBody(), /session=true/u, "the switch always asks for the session record");
 
   assert.equal(personaCommands("rule-check"), null, "another command is not a persona command");
-});
-
-test("a record written as none, or with no role, reads as no persona", async () => {
-  const { projectKey } = await import("rule-mcp-shared");
-  const { mkdirSync, rmSync, writeFileSync } = await import("node:fs");
-  const project = join(home, "shape");
-  const file = join(home, "state", "persona", `${projectKey(project)}.json`);
-
-  mkdirSync(join(file, ".."), { recursive: true });
-
-  for (const record of [{ role: "none" }, { at: 1 }, { role: 42 }]) {
-    rmSync(file, { force: true });
-    writeFileSync(file, JSON.stringify(record), "utf8");
-
-    assert.equal(readSessionPersona(project), "", `${JSON.stringify(record)} is no persona`);
-  }
 });

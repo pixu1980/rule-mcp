@@ -25,6 +25,7 @@ import { test } from "node:test";
 // `init` records the project it initializes, and homedir() reads HOME, so the
 // recording lands in a temporary home instead of the person's own.
 process.env.HOME = mkdtempSync(join(tmpdir(), "rule-init-home-"));
+process.env.USERPROFILE = mkdtempSync(join(tmpdir(), "rule-init-home-"));
 
 const { GIT_HOOK_MARKER, HOOKED_GIT_EVENTS, gitHooksDir, uninstallGitHooks } = await import("../../core/index.js");
 const { initProject } = await import("../index.js");
@@ -90,6 +91,9 @@ test("removal is silent when there is nothing of ours to remove", () => {
   assert.equal(readFileSync(join(dir, "post-merge"), "utf8"), "#!/bin/sh\ntokensave sync\n");
 });
 
+/** A server that predates `tokensave_init`, so init falls back to the CLI. */
+const legacyServer = () => ({ ok: false, unsupported: true, reason: "unknown tool: tokensave_init" });
+
 test("an already initialized tokensave is reported as existing, not as a failure", () => {
   const project = workspace();
   const run = () => {
@@ -98,7 +102,7 @@ test("an already initialized tokensave is reported as existing, not as a failure
     });
   };
 
-  const result = initProject({ projectDir: project, tokensaveBinary: () => "tokensave", run });
+  const result = initProject({ projectDir: project, lifecycle: legacyServer, tokensaveBinary: () => "tokensave", run });
 
   assert.equal(result.tokensave, "existing", "the correct state must not read as a failure in the report");
 });
@@ -109,7 +113,7 @@ test("a real tokensave failure still says failed, with the reason", () => {
     throw Object.assign(new Error("Command failed: tokensave init"), { stderr: "error: disk full" });
   };
 
-  const result = initProject({ projectDir: project, tokensaveBinary: () => "tokensave", run });
+  const result = initProject({ projectDir: project, lifecycle: legacyServer, tokensaveBinary: () => "tokensave", run });
 
   assert.match(result.tokensave, /^failed: /, "an actual failure is not softened");
   assert.match(result.tokensave, /disk full/);

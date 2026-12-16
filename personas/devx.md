@@ -2,8 +2,9 @@
 id: "devx"
 role: "Developer Experience and Toolchain Engineer"
 yearsOfExperience: 15
-status: "active"
-version: 2
+status: "deprecated"
+version: 3
+deprecatedBy: "engineer"
 skills:
   - "pnpm"
   - "bundlers"
