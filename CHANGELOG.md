@@ -93,6 +93,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **skills**: move rule-frontend-angular examples to signal-based APIs (`c2f4909`)
 - **skills**: add a version and official-guidance step to rule-frontend-angular (`52d3a09`)
 - **skills**: add role=button and button-name a11y guardrails and a web components guide (`7b81bb3`)
+- **tokensave**: use MCP stdio for graph tools (`b5577d3`)
 - **persona**: rename game roles and merge artists into game-artist (`c5593df`)
 - **persona**: rename devrel and lead, merge project manager into lead (`6850c7a`)
 - **persona**: merge partnerships into sales and add privacy (`b21532c`)
