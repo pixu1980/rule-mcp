@@ -129,7 +129,7 @@ Audit the feature history and normalize it: base branch, merge base, commit rang
 
 ### rule_tool_init
 
-Prepare project for rule-mcp. Create central recorder directory under state dir. Install or integrate git governance: commit-msg gate and pre-push gate that enforce type(scope): subject. Add three tokensave sync hooks (post-commit, post-merge, post-rewrite) that keep code graph on HEAD. Install Husky only when Node project has no hook mechanism. Migrate leftover local.rule-mcp if present. Run tokensave init when it is installed. Recorder state is never written into repository. Pass noTokensave: true to skip tokensave.
+Prepare project for rule-mcp. Create central recorder directory under state dir. Install or integrate git governance: commit-msg gate and pre-push gate that enforce type(scope): subject. Add three tokensave sync hooks (post-commit, post-merge, post-rewrite) that keep code graph on HEAD. Install Husky only when Node project has no hook mechanism. Migrate leftover local.rule-mcp if present. Create code graph with tokensave_init over MCP when TokenSave is installed. Recorder state is never written into repository. Pass noTokensave: true to skip tokensave.
 
 | Parameter     | Type    | Required | Default | Description                 |
 | ------------- | ------- | -------- | ------- | --------------------------- |

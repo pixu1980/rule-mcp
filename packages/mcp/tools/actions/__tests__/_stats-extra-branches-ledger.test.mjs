@@ -1,12 +1,4 @@
-/**
- * The shapes `rule_tool_stats` reads from a machine that is not this one: a
- * ledger entry with no figures, a graph with no recorded timestamp, a server
- * that reports no pid, and a project with no graph at all.
- *
- * The TokenSave CLI is a shell script on PATH. Every arm below exists because
- * the real CLI can answer with any of those shapes, so the adapter's defaults
- * are asserted against the documented contract and not against a live install.
- */
+/** Stats rendering for missing and measured TokenSave ledger and graph fields. */
 import assert from "node:assert/strict";
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -37,25 +29,27 @@ const bin = join(home, "bin");
 mkdirSync(fakes, { recursive: true });
 mkdirSync(bin, { recursive: true });
 
-// One script, three answers: `gain` prints the raw ledger, the two tools print
-// an MCP envelope. Anything else fails the way a missing graph would.
 writeFileSync(
-  join(bin, "tokensave"),
-  [
-    "#!/bin/sh",
-    'case "$1" in',
-    '  gain) cat "$RULE_MCP_FAKE_GAIN" ;;',
-    '  tool) case "$2" in',
-    '          status) cat "$RULE_MCP_FAKE_STATUS" ;;',
-    '          runtime) cat "$RULE_MCP_FAKE_RUNTIME" ;;',
-    "          *) exit 1 ;;",
-    "        esac ;;",
-    "  *) exit 1 ;;",
-    "esac",
-    "",
-  ].join("\n"),
+  join(bin, "tokensave-mcp"),
+  String.raw`#!${process.execPath}
+import { readFileSync } from "node:fs";
+import readline from "node:readline";
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+rl.on("line", (line) => {
+  if (!line.trim()) return;
+  const msg = JSON.parse(line);
+  if (msg.method === "initialize") {
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "tokensave-mcp", version: "0.2.7" } } }) + "\n");
+  } else if (msg.method === "tools/call") {
+    const answers = { tokensave_gain: process.env.RULE_MCP_FAKE_GAIN, tokensave_status: process.env.RULE_MCP_FAKE_STATUS, tokensave_runtime: process.env.RULE_MCP_FAKE_RUNTIME };
+    const file = answers[msg.params.name];
+    const result = file ? { content: [{ type: "text", text: readFileSync(file, "utf8") }] } : { isError: true, content: [{ type: "text", text: "unknown tool: " + msg.params.name }] };
+    process.stdout.write(JSON.stringify({ jsonrpc: "2.0", id: msg.id, result }) + "\n");
+  }
+});
+`,
 );
-chmodSync(join(bin, "tokensave"), 0o755);
+chmodSync(join(bin, "tokensave-mcp"), 0o755);
 process.env.PATH = `${bin}:${process.env.PATH}`;
 
 test.after(() => {
@@ -63,14 +57,14 @@ test.after(() => {
   rmSync(home, { recursive: true, force: true });
 });
 
-/** Write the answers the fake CLI will give, and point it at them. */
+/** Write the answers the fake MCP server will give, and point it at them. */
 function answer({ gain, status, runtime }) {
   writeFileSync(join(fakes, "gain.json"), JSON.stringify(gain));
-  writeFileSync(join(fakes, "status.envelope"), JSON.stringify({ content: [{ type: "text", text: JSON.stringify(status) }] }));
-  writeFileSync(join(fakes, "runtime.envelope"), JSON.stringify({ content: [{ type: "text", text: JSON.stringify(runtime) }] }));
+  writeFileSync(join(fakes, "status.json"), JSON.stringify(status));
+  writeFileSync(join(fakes, "runtime.json"), JSON.stringify(runtime));
   process.env.RULE_MCP_FAKE_GAIN = join(fakes, "gain.json");
-  process.env.RULE_MCP_FAKE_STATUS = join(fakes, "status.envelope");
-  process.env.RULE_MCP_FAKE_RUNTIME = join(fakes, "runtime.envelope");
+  process.env.RULE_MCP_FAKE_STATUS = join(fakes, "status.json");
+  process.env.RULE_MCP_FAKE_RUNTIME = join(fakes, "runtime.json");
 }
 
 /**

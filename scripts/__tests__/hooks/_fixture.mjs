@@ -1,7 +1,7 @@
 /**
  * @module scripts/__tests__/hooks/_fixture
  *
- * A repository with the tracked hooks installed and a stub `tokensave` on PATH,
+ * A repository with the tracked hooks installed and a stub `rule-mcp` on PATH,
  * so a hook test measures the hook's decisions instead of the index.
  */
 
@@ -11,9 +11,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** The `tokensave` that records the HEAD it was asked to index. */
+/**
+ * The `rule-mcp` that records the HEAD `tokensave-sync` was asked to index, and
+ * the directory it was handed. Every other subcommand the hooks run (such as
+ * `handoff land`) answers 0 and records nothing.
+ */
 export const STUB = `#!/bin/sh
-printf '%s\\n' "$(git rev-parse HEAD 2>/dev/null)" >> "$SYNC_LOG"
+[ "$1" = "tokensave-sync" ] || exit 0
+[ "$2" = "--dir" ] && [ -d "$3" ] || exit 2
+printf '%s\\n' "$(git -C "$3" rev-parse HEAD 2>/dev/null)" >> "$SYNC_LOG"
 exit "\${SYNC_EXIT:-0}"
 `;
 
@@ -55,8 +61,8 @@ export function repository(t, { graph = true, binary = true, hook = "post-commit
 
   if (binary) {
     mkdirSync(bin, { recursive: true });
-    writeFileSync(join(bin, "tokensave"), STUB);
-    chmodSync(join(bin, "tokensave"), 0o755);
+    writeFileSync(join(bin, "rule-mcp"), STUB);
+    chmodSync(join(bin, "rule-mcp"), 0o755);
   }
 
   mkdirSync(join(dir, ".git", "hooks"), { recursive: true });

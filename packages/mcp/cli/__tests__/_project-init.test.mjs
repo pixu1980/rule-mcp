@@ -91,6 +91,9 @@ test("removal is silent when there is nothing of ours to remove", () => {
   assert.equal(readFileSync(join(dir, "post-merge"), "utf8"), "#!/bin/sh\ntokensave sync\n");
 });
 
+/** A server that predates `tokensave_init`, so init falls back to the CLI. */
+const legacyServer = () => ({ ok: false, unsupported: true, reason: "unknown tool: tokensave_init" });
+
 test("an already initialized tokensave is reported as existing, not as a failure", () => {
   const project = workspace();
   const run = () => {
@@ -99,7 +102,7 @@ test("an already initialized tokensave is reported as existing, not as a failure
     });
   };
 
-  const result = initProject({ projectDir: project, tokensaveBinary: () => "tokensave", run });
+  const result = initProject({ projectDir: project, lifecycle: legacyServer, tokensaveBinary: () => "tokensave", run });
 
   assert.equal(result.tokensave, "existing", "the correct state must not read as a failure in the report");
 });
@@ -110,7 +113,7 @@ test("a real tokensave failure still says failed, with the reason", () => {
     throw Object.assign(new Error("Command failed: tokensave init"), { stderr: "error: disk full" });
   };
 
-  const result = initProject({ projectDir: project, tokensaveBinary: () => "tokensave", run });
+  const result = initProject({ projectDir: project, lifecycle: legacyServer, tokensaveBinary: () => "tokensave", run });
 
   assert.match(result.tokensave, /^failed: /, "an actual failure is not softened");
   assert.match(result.tokensave, /disk full/);

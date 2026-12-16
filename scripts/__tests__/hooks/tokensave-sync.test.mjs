@@ -3,11 +3,11 @@
  *
  * The index is what every graph call answers from, and it drifts the moment a
  * commit, a merge or a rewrite moves `HEAD`. The three tracked hooks sync it,
- * and they must do that without ever costing a commit: a missing binary, an
+ * and they must do that without ever costing a commit: a missing launcher, an
  * absent graph, a switched-off hook and a refusing sync all end with a commit
  * that landed and nothing else said.
  *
- * The stub binary stands in for `tokensave`, so this file measures the hook's
+ * The stub `rule-mcp` stands in for `rule-mcp tokensave-sync`, so this file measures the hook's
  * decisions rather than the index.
  */
 

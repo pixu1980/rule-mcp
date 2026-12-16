@@ -25,8 +25,8 @@ cd "$root" || exit 0
 # hook (packages/mcp/core/tokensave/_hook.js); a test fails when they drift.
 tokensave_sync() {
   [ -d "$root/.tokensave" ] || return 0
-  command -v tokensave >/dev/null 2>&1 || return 0
-  tokensave sync >/dev/null 2>&1 || true
+  command -v rule-mcp >/dev/null 2>&1 || return 0
+  rule-mcp tokensave-sync --dir "$root" >/dev/null 2>&1 || true
 }
 tokensave_sync
 

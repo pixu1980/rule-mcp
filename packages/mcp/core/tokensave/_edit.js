@@ -9,7 +9,7 @@
  * bytes land; the caller keeps the containment check and the receipt, which is
  * the contract `rule_tool_apply` exists to enforce.
  *
- * @see module:core/tokensave/client - the async CLI call
+ * @see module:core/tokensave/client - the async MCP stdio call
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
