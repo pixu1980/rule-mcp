@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ci**: install dependencies before the TokenSave integration tests (`a85f086`)
 - **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
 
 ### Documentation
