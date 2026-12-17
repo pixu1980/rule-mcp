@@ -35,6 +35,12 @@ guardrails:
     ai-no-placeholder-implementation,
     ai-no-speculative-audit-table,
     ai-no-suppressed-errors,
+    ai-bidi-controls,
+    ai-no-emoji,
+    ai-nfc-text,
+    ai-plain-sentence-length,
+    ai-repeated-opener,
+    ai-structural-tells,
   ]
 ---
 
