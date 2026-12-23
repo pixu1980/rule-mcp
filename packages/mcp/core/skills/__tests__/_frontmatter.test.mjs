@@ -100,3 +100,35 @@ test("an empty wrapped flow sequence is an empty list", () => {
 
   assert.deepEqual(meta.guardrails, []);
 });
+
+// A Windows checkout with core.autocrlf=true writes every SKILL.md with CRLF
+// endings. The parser must read the same fields from CRLF as from LF, or every
+// inherits and guardrails line on that checkout is silently dropped.
+test("a CRLF SKILL.md parses the same fields as its LF twin", () => {
+  const lf = skill(["name: rule-backend-express", "guardrails: [express-helmet]", "inherits: [rule-backend]", "exposeTool: true", "tags:", "  - express", "  - api"].join("\n"));
+  const crlf = lf.replaceAll("\n", "\r\n");
+
+  assert.deepEqual(parseSkillFrontmatter(crlf), parseSkillFrontmatter(lf), "the same meta from either line ending");
+  assert.deepEqual(parseSkillFrontmatter(crlf).inherits, ["rule-backend"], "inline inherits survives CRLF");
+});
+
+test("a CRLF SKILL.md parses block lists and folded descriptions", () => {
+  const lf = skill(
+    [
+      "name: rule-backend",
+      "description: >-",
+      "  Use when designing a backend.",
+      "  Covers routing.",
+      "guardrails:",
+      "  - cors-explicit",
+      "  - sql-injection",
+      "inherits:",
+      "  - rule-styleguide-javascript",
+    ].join("\n"),
+  );
+  const meta = parseSkillFrontmatter(lf.replaceAll("\n", "\r\n"));
+
+  assert.deepEqual(meta.guardrails, ["cors-explicit", "sql-injection"], "block guardrails under CRLF");
+  assert.deepEqual(meta.inherits, ["rule-styleguide-javascript"], "block inherits under CRLF");
+  assert.equal(meta.description, "Use when designing a backend. Covers routing.", "folded description under CRLF");
+});

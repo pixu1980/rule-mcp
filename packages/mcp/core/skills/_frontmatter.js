@@ -13,7 +13,10 @@ const LIST_KEYS = ["tags", "guardrails", "inherits"];
  */
 export function parseSkillFrontmatter(content) {
   const result = {};
-  const match = content?.match(/^---\s*\n([\s\S]*?)\n---\s*\n/);
+  // A Windows checkout with core.autocrlf=true writes CRLF. In JavaScript `.`
+  // and `$` do not match `\r`, so every inline list keeps a trailing `\r` and
+  // fails to match: guardrails and inherits silently vanish. Normalize first.
+  const match = content?.replaceAll(/\r\n?/g, "\n").match(/^---\s*\n([\s\S]*?)\n---\s*\n/);
 
   if (!match) {
     return result;
