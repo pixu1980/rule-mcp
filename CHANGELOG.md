@@ -89,6 +89,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: ship the Turborepo config, CI and upgrade templates (`76073f4`)
 - **toolchain**: close the Rspack verification steps (`620d5b8`)
 - **adr**: record the Rspack 2.x baseline (`e4849f9`)
 - **toolchain**: ship the Rspack config, upgrade and dev-server templates (`f490acd`)
