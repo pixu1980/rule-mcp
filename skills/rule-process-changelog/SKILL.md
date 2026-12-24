@@ -11,6 +11,7 @@ tags:
   - git
   - keep-a-changelog
 frameworks: [all]
+guardrails: [changelog-header-generated, changelog-entry-shape, changelog-release-fetch-depth, changelog-omitted-types-stated, changelog-formatter-ignored]
 ---
 
 # rule-process-changelog - Derive it from the commits, at the tag
