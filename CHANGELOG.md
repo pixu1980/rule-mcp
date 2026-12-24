@@ -105,6 +105,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **a11y**: add the APG pattern matrix (`4a7c2e4`)
 - **plans**: close rule-process-readme at 17/17 (`63dd7e5`)
 - **plans**: tick readme guardrails and assets phase (`c79c0c7`)
 - **readme**: ship the three README templates (`b5672eb`)
