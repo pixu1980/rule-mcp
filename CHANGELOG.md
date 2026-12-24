@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: add the three Husky guardrails with corpus fixtures (`4356604`)
 - **toolchain**: update the Husky skill to v9 hooks, scoped commitlint and CI parity (`d11a61e`)
 - **toolchain**: add the four ESLint 10 guardrails with corpus fixtures (`b7f492c`)
 - **toolchain**: update the ESLint skill to 10.16, unicorn 80 and migrate-config (`f8ded8a`)
