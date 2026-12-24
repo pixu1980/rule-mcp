@@ -21,6 +21,7 @@ import { TOOLCHAIN_CORPUS } from "../../../../../scripts/__tests__/fixtures/tool
 import { A11Y_CORPUS } from "../../../../../scripts/__tests__/fixtures/a11y-corpus.mjs";
 import { UI_CORPUS } from "../../../../../scripts/__tests__/fixtures/ui-corpus.mjs";
 import { METHOD_CORPUS } from "../../../../../scripts/__tests__/fixtures/method-corpus.mjs";
+import { CHANGELOG_CORPUS } from "../../../../../scripts/__tests__/fixtures/changelog-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -47,6 +48,7 @@ export const CORPUS = [
   ...TOOLCHAIN_CORPUS,
   ...UI_CORPUS,
   ...METHOD_CORPUS,
+  ...CHANGELOG_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */

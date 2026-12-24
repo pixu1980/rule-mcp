@@ -17,7 +17,7 @@ const optedOut = "<!-- changelog: hand-written -->\n# Changelog\n\n## [1.1.0]\n\
 test("changelog-entry-shape passes generated entries and an explicit opt-out", () => {
   assert.equal(rule.check(good, { fileName: "CHANGELOG.md" }).pass, true);
   assert.equal(rule.check(optedOut, { fileName: "CHANGELOG.md" }).pass, true);
-  assert.equal(rule.check(readFileSync(new URL("../../../../../CHANGELOG.md", import.meta.url), "utf8"), { fileName: "CHANGELOG.md" }).pass, true);
+  assert.equal(rule.check(readFileSync(new URL("../../../../CHANGELOG.md", import.meta.url), "utf8"), { fileName: "CHANGELOG.md" }).pass, true);
 });
 
 test("changelog-entry-shape rejects free-prose bullets under a release heading", () => {

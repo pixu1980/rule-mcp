@@ -16,7 +16,7 @@ const bad = "# Changelog\n\n## [1.0.0] - 2026-01-01\n\n### Added\n\n- A feature\
 test("changelog-header-generated passes the generated preamble and an explicit opt-out", () => {
   assert.equal(rule.check(preamble, { fileName: "CHANGELOG.md" }).pass, true);
   assert.equal(rule.check(handWritten, { fileName: "CHANGELOG.md" }).pass, true);
-  assert.equal(rule.check(readFileSync(new URL("../../../../../CHANGELOG.md", import.meta.url), "utf8"), { fileName: "CHANGELOG.md" }).pass, true);
+  assert.equal(rule.check(readFileSync(new URL("../../../../CHANGELOG.md", import.meta.url), "utf8"), { fileName: "CHANGELOG.md" }).pass, true);
 });
 
 test("changelog-header-generated rejects a hand-written header with no preamble or marker", () => {

@@ -16,7 +16,7 @@ const optedOut = "<!-- changelog: hand-written -->\n# Changelog\n\n- our own not
 test("changelog-omitted-types-stated passes a preamble listing every omitted type and an explicit opt-out", () => {
   assert.equal(rule.check(good, { fileName: "CHANGELOG.md" }).pass, true);
   assert.equal(rule.check(optedOut, { fileName: "CHANGELOG.md" }).pass, true);
-  assert.equal(rule.check(readFileSync(new URL("../../../../../CHANGELOG.md", import.meta.url), "utf8"), { fileName: "CHANGELOG.md" }).pass, true);
+  assert.equal(rule.check(readFileSync(new URL("../../../../CHANGELOG.md", import.meta.url), "utf8"), { fileName: "CHANGELOG.md" }).pass, true);
 });
 
 test("changelog-omitted-types-stated rejects a generated changelog that never names the omitted types", () => {
