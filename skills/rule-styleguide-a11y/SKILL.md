@@ -324,14 +324,27 @@ When identifying an unmapped or highly complex component:
 
 Compliance must be verified through these steps:
 
-- [ ] **Technical Check:** Clean code, testable via integrated linter (`eslint-plugin-jsx-a11y` or similar), passing without critical violations through engines like **axe-core**.
-- [ ] **Tab Order:** `Tab` key path manually validated (ensures absence of frontend dead-ends).
-- [ ] **User Flow:** Dynamic interactions (SPAs) tested for feedback via `aria-live` in error and success scenarios without mouse use.
+- [ ] **Technical Check:** Clean code that passes the integrated linter (`eslint-plugin-jsx-a11y` or similar) and **axe-core** in development and CI/CD without critical violations.
+- [ ] **Keyboard & Tab Order:** All interactive components are keyboard-navigable; the `Tab` path is manually validated (no frontend dead-ends) and keyboard-only navigation is tested before release.
+- [ ] **User Flow:** Dynamic interactions (SPAs) are tested for feedback via `aria-live` in error and success scenarios without mouse use.
 - [ ] **Zoom & Reflow:** Text resizes up to 200% without loss of content or function (SC 1.4.4); content reflows at 320 CSS px width - equivalent to 400% zoom on a 1280px viewport - without two-dimensional scrolling (SC 1.4.10).
-- [ ] **Color & Perception:** No functional loss when losing the exclusive use of colors (vision deficiency simulators).
+- [ ] **Semantic HTML & ARIA:** Semantic HTML is used wherever possible; ARIA is used only when necessary and correctly implemented.
+- [ ] **Contrast & Color:** No color contrast violations (AA: >= 4.5:1 text, >= 3:1 UI; AAA: >= 7:1 where required); no functional loss when losing the exclusive use of colors (vision deficiency simulators).
+- [ ] **Focus Visibility:** Visible focus indicators appear on all interactive elements.
+- [ ] **Forms:** Fields have proper labels, error messages, and instructions.
+- [ ] **Media:** Captions and transcripts are present (sign language for AAA).
 - [ ] **Exceptions Audit:** `templates/EXCEPTIONS.md` reviewed - every active entry has a risk owner, approver, tracking issue and expiry; no expired entries left unaddressed.
-- [ ] **Screen Reader:** Manual validation with NVDA (Windows), VoiceOver (macOS/iOS), or TalkBack (Android) - the AI MUST NOT claim it performed this test.
+- [ ] **Screen Reader:** Manual validation with NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), or TalkBack (Android) - the AI MUST NOT claim it performed this test.
 - [ ] **EAA Compliance:** For EU-market products, verify compliance with EN 301 549 (see [`EAA.md`](./EAA.md)).
+
+### Validation tools
+
+- **axe-core** - automated validation in CI/CD. Integrates with Vitest, Cypress, and Playwright.
+- **Lighthouse** (Chrome DevTools) - accessibility audits.
+- **Wave** - manual WCAG verification tool.
+- **Contrast Checker** (e.g., WebAIM) - AA/AAA color contrast compliance.
+- **Screen readers**: NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android).
+- Keyboard-only navigation testing is mandatory before release.
 
 ### CI/CD Integration
 
@@ -480,125 +493,6 @@ To use this framework with any AI coding agent, add **one rule** to your agent's
 > **Do not duplicate** accessibility rules outside this skill - prevents rule fragmentation and ensures the AI always loads the complete context.
 
 ---
-
-## Conventions (rules -> skills merge)
-
-# Accessibility Rules
-
-## Scope
-
-These rules apply to all frontend services (web and mobile). Accessibility (a11y) is a legal requirement under the **European Accessibility Act (EAA, Directive 2019/882)**, enforceable from June 28, 2025, and must be integrated into design, development, and QA workflows - not treated as an afterthought.
-
-## Core principles
-
-- Products must comply with the **EAA** and follow **WCAG 2.1 AA** standards. WCAG 2.1 AAA is recommended for critical use cases (e.g., healthcare, public services, enterprise clients).
-- Use semantic HTML before introducing ARIA attributes.
-- Accessibility validation starts early - at design stage, not just at release (shift-left).
-- Combine automated testing (axe-core, Lighthouse) with manual validation (screen readers, keyboard navigation, contrast checks).
-
-## WCAG 2.1 compliance levels
-
-| Level              | Requirement                                     | Key thresholds                                                                                |
-| ------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **A** (Minimum)    | Not sufficient for EAA compliance               | Basic keyboard nav, text alternatives                                                         |
-| **AA** (Required)  | Mandatory baseline for all projects             | Color contrast >= 4.5:1, text resize to 200%, visible focus indicators, consistent navigation |
-| **AAA** (Enhanced) | Recommended for high-accessibility environments | Color contrast >= 7:1, sign language for media, extended timeouts                             |
-
-## Semantic HTML
-
-- Always prefer native elements over ARIA workarounds:
-  - ✅ `<button>` instead of `<div role="button">`
-  - ✅ `<nav>` for navigation instead of generic containers
-- Provide meaningful `alt` text for images: `alt="Product photo of X"`
-- Use headings in hierarchical order: `<h1>` -> `<h2>` -> `<h3>`
-- Ensure all form inputs have associated labels: `<label for="email">Email</label>`
-
-## ARIA roles & attributes
-
-Use ARIA only when native HTML is insufficient (e.g., custom UI components).
-
-### Landmark roles
-
-| Role                 | Usage             |
-| -------------------- | ----------------- |
-| `role="banner"`      | Page header       |
-| `role="navigation"`  | Navigation menus  |
-| `role="main"`        | Main content area |
-| `role="contentinfo"` | Footer            |
-
-### Interactive components
-
-- ARIA states must reflect actual behavior: `aria-expanded`, `aria-pressed`, `aria-disabled`.
-- All interactive elements must be accessible via `Tab` / `Shift+Tab`.
-
-```html
-<!-- ✅ Correct -->
-<button aria-expanded="false" aria-controls="menu">Menu</button>
-<ul id="menu" hidden>
-  ...
-</ul>
-
-<!-- ❌ Wrong - no role, not keyboard accessible -->
-<div onClick="openMenu()">Menu</div>
-```
-
-## Verification process
-
-### Design stage
-
-- Use accessibility-ready design tools (e.g., Figma plugins for contrast and color blindness simulation).
-- Define color, typography, and spacing tokens that meet AA (and AAA where required) contrast ratios.
-
-### Development stage
-
-- Use semantic HTML and ARIA only when required.
-- Validate against WCAG 2.1 AA checklists during implementation.
-- Add automated accessibility tests with `axe-core` or `jest-axe`.
-
-### Testing & QA stage
-
-- Run Lighthouse accessibility audits.
-- Validate with screen readers (NVDA, JAWS, VoiceOver, TalkBack).
-- Perform keyboard-only navigation testing.
-- Perform manual color contrast checks (AA/AAA ratios).
-
-### CI/CD integration
-
-- Block deployments if automated tests reveal critical WCAG AA violations.
-- Generate accessibility reports per release cycle.
-
-## Validation tools
-
-- **axe-core** - automated validation in CI/CD. Integrates with Vitest, Cypress, and Playwright.
-- **Lighthouse** (Chrome DevTools) - accessibility audits.
-- **Wave** - manual WCAG verification tool.
-- **Contrast Checker** (e.g., WebAIM) - AA/AAA color contrast compliance.
-- **Screen readers**: NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android).
-- Keyboard-only navigation testing is mandatory before release.
-
-## European Accessibility Act (EAA)
-
-- **Scope**: applies to digital services (websites, apps, e-commerce, online banking, etc.) sold in the EU.
-- **Deadline**: mandatory compliance from June 28, 2025.
-- **Standard**: EN 301 549, aligned with WCAG 2.1 AA.
-- **Key requirements**: accessible UI and functionality, compatibility with assistive technologies, non-discrimination in accessing digital services.
-- **Enforcement**: non-compliance can result in legal penalties, financial sanctions, and exclusion from EU markets.
-
-## Development checklist
-
-Before shipping any frontend feature, verify:
-
-- [ ] Semantic HTML used wherever possible
-- [ ] ARIA used only when necessary and correctly implemented
-- [ ] All interactive components keyboard-navigable
-- [ ] No color contrast violations (AA: >= 4.5:1; AAA: >= 7:1 where required)
-- [ ] Text resizable to 200% without loss of content or functionality
-- [ ] Visible focus indicators on all interactive elements
-- [ ] Forms have proper labels, error messages, and instructions
-- [ ] Media includes captions and transcripts (sign language for AAA)
-- [ ] Tested with axe-core in development and CI/CD
-- [ ] Validated with manual testing (screen readers, keyboard-only)
-- [ ] Compliant with WCAG 2.1 AA and EAA requirements
 
 ## See also
 
