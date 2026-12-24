@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: add the four Turborepo 2.x guardrails and fixtures (`6ddc57e`)
 - **toolchain**: update the Turborepo skill to 2.x tasks, cache and filters (`944f7a6`)
 - **toolchain**: add the four Rspack 2.x guardrails and fixtures (`60b628e`)
 - **toolchain**: update the Rspack skill to 2.x ESM, CSS types and profiling (`3db36a0`)
