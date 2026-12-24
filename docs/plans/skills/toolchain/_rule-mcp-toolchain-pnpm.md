@@ -187,8 +187,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
       `minimumReleaseAge` in `bunfig.toml`) and the Python and Rust spellings (`exclude-newer` /
       `UV_EXCLUDE_NEWER`, and whatever cargo adopts) stay unowned until an area skill claims
       them; this plan records the hand-off so they are not forgotten mid-implementation.
-- [ ] Ship the workspace, npmrc, CI, Docker and upgrade templates.
-- [ ] Promote the Tier A rule after the corpus gate reports 100%.
+- [x] Ship the workspace, npmrc, CI, Docker and upgrade templates.
+- [x] Promote the Tier A rule after the corpus gate reports 100%.
 - [ ] Write the ADR for the supply-chain policy, since it changes what an
       install is allowed to do.
 

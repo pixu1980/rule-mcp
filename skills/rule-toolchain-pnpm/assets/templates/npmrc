@@ -1,0 +1,6 @@
+# .npmrc carries registry, auth, TLS, proxy and local-address settings only.
+# pnpm 12 settings live in pnpm-workspace.yaml:
+#   saveExact: true
+#   strictDepBuilds: true
+#   allowBuilds: { electron: true }
+#   minimumReleaseAge: 1440
