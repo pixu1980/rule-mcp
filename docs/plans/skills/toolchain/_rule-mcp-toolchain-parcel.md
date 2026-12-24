@@ -193,7 +193,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
       them.
 - [x] Ship the package, parcelrc and CI templates.
 - [x] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the Parcel inlining policy, since it changes what may
+- [x] Write the ADR for the Parcel inlining policy, since it changes what may
       reach the browser bundle.
 
 ### Phase 3 - Verification
