@@ -77,6 +77,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the ESLint 10 flat config and formatting policy (`b77536f`)
 - **toolchain**: ship the ESLint config, CI and migration templates (`fba3c1d`)
 - **census**: update the CLAUDE.md guardrail surface counts (`664742b`)
 - **adr**: amend ADR 286 for the Biome 2.6.11 pin (`5d750db`)
