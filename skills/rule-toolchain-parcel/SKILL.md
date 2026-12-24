@@ -157,6 +157,10 @@ Scope hoisting concatenates modules into one scope, which makes tree shaking and
 
 Cache `.parcel-cache` in CI and restore it before the build so builds stay incremental; `--cache-dir` moves the folder and `--no-cache` stops reading it. Use `--reporter @parcel/reporter-bundle-analyzer` or `--detailed-report` when bundle size regresses.
 
+## Known issue (pnpm)
+
+pnpm can resolve `@lezer/lr` 1.4.14 alongside `@mischnic/json-sourcemap` 0.1.1, and a build then fails with "Undefined dialect json specified". Pin `@lezer/lr` 1.4.9 through `overrides` in `pnpm-workspace.yaml` when this error appears.
+
 ## Migrating from Vite
 
 | Feature     | Vite           | Parcel              |
