@@ -2,6 +2,10 @@
 
 > **Scope:** OKLCH color model, Delta E, APCA contrast, chart redundancy, colorblindness QA | **WCAG:** 1.4.1, 1.4.3, 1.4.11
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 ## 1. Color Models and Perceptual Distance
 
 Use the **OKLCH** color space (Luminance, Chroma, Hue), which is perceptually uniform.

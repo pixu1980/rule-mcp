@@ -2,6 +2,10 @@
 
 > **Target:** Semantic Equivalence | **Scope:** AI Code Generation
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 The examples in this skill use **React/TSX** syntax for ubiquity. The underlying accessibility requirements (ARIA attributes, semantic HTML, keyboard events) are **framework-agnostic**.
 
 When generating or reviewing code, **transpose** these patterns into the active framework while preserving semantic equivalence.

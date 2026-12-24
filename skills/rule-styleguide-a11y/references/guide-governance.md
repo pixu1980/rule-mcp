@@ -2,6 +2,10 @@
 
 > **Scope:** Static verification, VPAT strategy, ADA/EAA compliance, EN 301 549, audit readiness | **WCAG:** EN 301 549, ADA, EAA
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 ## 1. Static Verification (The Engineering Minimum)
 
 - **Code Standard:** Code MUST pass linters or accessibility-focused evaluators (`eslint-plugin-jsx-a11y`, `axe-core`) without critical/serious violations before consolidation.

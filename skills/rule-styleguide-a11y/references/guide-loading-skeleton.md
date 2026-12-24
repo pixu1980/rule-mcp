@@ -2,6 +2,10 @@
 
 > **Scope:** Loading States | **WCAG:** 2.2.1, 2.3.1, 4.1.3
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 ## Core Rules
 
 1. **Aria-busy:** Use `aria-busy="true"` on the container being updated.

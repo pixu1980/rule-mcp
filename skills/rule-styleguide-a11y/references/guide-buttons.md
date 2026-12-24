@@ -2,6 +2,10 @@
 
 > **Scope:** Semantic button usage, ARIA patterns, keyboard interactions | **WCAG:** 2.1.1, 2.4.4, 2.5.8, 4.1.2
 
+| APG pattern | Native first    | Verdict     |
+| ----------- | --------------- | ----------- |
+| Button      | `<button type>` | native only |
+
 ## Core Rules
 
 1. **Native `<button>`:** Always use `<button>` for actions. Built-in keyboard (Enter/Space) and screen reader semantics.

@@ -2,6 +2,11 @@
 
 > **Scope:** Sliding Content | **WCAG:** 2.1.1, 2.2.2, 2.3.1, 4.1.2
 
+| APG pattern | Native first                                     | Verdict     |
+| ----------- | ------------------------------------------------ | ----------- |
+| Carousel    | scroll-snap + buttons, no `aria-roledescription` | native only |
+| Slider      | `<input type="range">`                           | native only |
+
 ## Core Rules
 
 1. **Pause Control:** Auto-playing carousels MUST have a mechanism to pause/stop.

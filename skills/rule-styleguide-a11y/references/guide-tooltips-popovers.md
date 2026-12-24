@@ -2,6 +2,10 @@
 
 > **Scope:** Contextual Information | **WCAG:** 1.4.1, 1.4.13, 2.1.1, 2.4.3, 4.1.2
 
+| APG pattern | Native first                                        | Verdict          |
+| ----------- | --------------------------------------------------- | ---------------- |
+| Tooltip     | `popover` + `aria-describedby`, never `title` alone | native preferred |
+
 ## Core Rules
 
 1. **Trigger:** Must be focusable (button, link) - not just hoverable.

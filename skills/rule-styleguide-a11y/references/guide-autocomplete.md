@@ -2,6 +2,10 @@
 
 > **Scope:** Search & Selects | **WCAG:** 1.3.1, 1.4.1, 2.1.1, 4.1.2
 
+| APG pattern | Native first                                               | Verdict          |
+| ----------- | ---------------------------------------------------------- | ---------------- |
+| Combobox    | `<select>` (customizable) or `<input list>` + `<datalist>` | native preferred |
+
 ## Core Rules
 
 1. **Roles:** Input MUST have `role="combobox"`, list MUST have `role="listbox"`, options MUST have `role="option"`.

@@ -2,6 +2,10 @@
 
 > **Scope:** Interactive Lists & Boards | **WCAG:** 2.1.1, 2.4.7, 2.5.1, 4.1.3
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 ## Core Rules
 
 1. **Keyboard Alternative:** Every drag/drop action MUST have a keyboard equivalent (Space to select, arrows to move, Space to drop).

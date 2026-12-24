@@ -2,6 +2,10 @@
 
 > **Target:** Semantic Equivalence | **Scope:** iOS (SwiftUI/UIKit), Android (Compose/Views), React Native, Flutter
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 The normative layer of this skill (Principle Zero, POUR, Compliance Profiles, Severity, Governance) is platform-agnostic - WCAG 2.2 is technology-neutral, and [WCAG2ICT](https://www.w3.org/TR/wcag2ict-22/) maps it to non-web software.
 
 ## Core Rules

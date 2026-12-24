@@ -2,6 +2,11 @@
 
 > **Scope:** Data Grids & Tables | **WCAG:** 1.3.1, 1.4.1, 2.4.6, 4.1.2
 
+| APG pattern | Native first                                                      | Verdict          |
+| ----------- | ----------------------------------------------------------------- | ---------------- |
+| Grid        | `<table>` for data, `role="grid"` only for spreadsheet navigation | native preferred |
+| Table       | `<table>` + `<caption>` + `<th scope>`                            | native only      |
+
 ## Core Rules
 
 1. Use `<caption>` to describe the table.
