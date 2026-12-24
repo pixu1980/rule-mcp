@@ -104,6 +104,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-process-code-review at 16/16 (`cb45d2a`)
 - **review**: normalize oss severities and evidence paths (`bcbf242`)
 - **code-review**: add the five reviewable sections to the PR template (`dc67d2e`)
 - **plans**: tick code-review rules phase (`8adcb42`)
