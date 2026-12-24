@@ -75,6 +75,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **census**: update the CLAUDE.md guardrail surface counts (`664742b`)
 - **adr**: amend ADR 286 for the Biome 2.6.11 pin (`5d750db`)
 - **toolchain**: close the Biome guardrail verification steps (`4c49236`)
 - **toolchain**: record the Biome 2.x policy ADR (`da18e5a`)
