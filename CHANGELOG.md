@@ -108,6 +108,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the Markdown-reading baseline guardrails (`997b417`)
 - **plans**: close rule-styleguide-a11y at 18/18 (`1b4c493`)
 - **adr**: record the vendored WAI-ARIA snapshot (`2f62b34`)
 - **plans**: tick a11y tools phase (`7b3a685`)
