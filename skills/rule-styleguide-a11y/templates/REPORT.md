@@ -15,7 +15,8 @@ This report compiles the compliance evidence for a given _Feature_, ensuring its
 
 ## 1. Technical Verification (Automated & Semantics)
 
-- [ ] **Axe-Core / Lighthouse:** Zero "Critical" or "Serious" violations? (Score: ___)
+- [ ] **Automated gate (Playwright + axe-core):** Zero "Critical" or "Serious" violations?
+- [ ] **Lighthouse (advisory):** Score recorded for reference; a score is not a conformance claim.
 - [ ] **HTML Semantics:** Appropriate native elements used instead of generic divs?
 - [ ] **Heading Hierarchy (H1-H6):** Respected with no level skips?
 

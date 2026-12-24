@@ -358,6 +358,9 @@ Compliance must be verified through these steps:
 `@axe-core/playwright`, run `AxeBuilder`, and assert that `violations` are empty.
 The other rows are advisory or manual and do not replace it.
 
+Lighthouse produces a score from an axe subset plus heuristics, not a conformance
+claim; its result is advisory and never a gate. WAVE is a manual browser tool.
+
 Keyboard-only navigation testing is mandatory before release.
 
 ### CI/CD Integration
