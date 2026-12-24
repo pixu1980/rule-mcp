@@ -96,11 +96,12 @@ export function columnIndex(table, name) {
   return table.headers.findIndex((header) => header.toLowerCase() === wanted);
 }
 
-/** Tables that look like findings tables, not a historical audit table with its own layout. */
+/** Tables that look like findings tables, not a historical audit table or a follow-up table. */
 export function findingTables(body) {
   return parseTables(body).filter((table) => {
     const headers = table.headers.map((header) => header.toLowerCase());
+    const known = headers.filter((header) => REVIEW_COLUMNS.some((column) => column.toLowerCase() === header)).length;
 
-    return headers[0] === "finding" || OTHER_COLUMNS.filter((column) => headers.includes(column.toLowerCase())).length >= 3;
+    return (headers[0] === "finding" && known >= 2) || OTHER_COLUMNS.filter((column) => headers.includes(column.toLowerCase())).length >= 3;
   });
 }

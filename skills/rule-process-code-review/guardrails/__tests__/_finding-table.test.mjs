@@ -18,10 +18,12 @@ const legacy = [
   "| F1 | blocker | Legacy audit record | section 8, M2 | apply later | ge |",
   "",
 ].join("\n");
+const followUp = `${good}\n| Finding | Resolution |\n| --- | --- |\n| F1 | fixed |\n`;
 
-test("review-finding-table passes a findings table, a document with two tables, and a legacy audit table", () => {
+test("review-finding-table passes a findings table, a document with two tables, a follow-up table and a legacy audit table", () => {
   assert.equal(rule.check(good, { fileName: "docs/reviews/security.md" }).pass, true);
   assert.equal(rule.check(twoTables, { fileName: "docs/reviews/security.md" }).pass, true);
+  assert.equal(rule.check(followUp, { fileName: "docs/reviews/security.md" }).pass, true);
   assert.equal(rule.check(legacy, { fileName: "docs/reviews/plan-graph.md" }).pass, true);
   assert.match(rule.check("| A | B |\n| - | - |\n| 1 | 2 |\n", { fileName: "README.md" }).note, /skip/i);
 });
