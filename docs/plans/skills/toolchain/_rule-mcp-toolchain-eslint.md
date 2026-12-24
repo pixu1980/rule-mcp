@@ -1,6 +1,6 @@
 # rule-toolchain-eslint - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, ninth skill.
@@ -178,10 +178,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture and run `eslint` with the reference config.
-- [ ] Confirm a `var` or `==` violation fails the run.
-- [ ] Run the migrator on a sample `.eslintrc` and check the output.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the fixture and run `eslint` with the reference config.
+- [x] Confirm a `var` or `==` violation fails the run.
+- [x] Run the migrator on a sample `.eslintrc` and check the output.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
