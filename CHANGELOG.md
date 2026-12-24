@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ui**: document component contracts, states matrix and framework CSS mechanisms (`7152650`)
 - **ui**: add the design-token model, DTCG template and CSS partials (`27cf466`)
 - **toolchain**: add the two Vite guardrails and fixtures (`e23cc5d`)
 - **toolchain**: update the Vite skill to 8.x config, env and security (`7f3ec08`)
