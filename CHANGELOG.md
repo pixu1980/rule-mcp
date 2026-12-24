@@ -55,6 +55,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **peers**: register live impersonated peers from connection evidence (`4abfb49`)
 - **sidecar**: drive the plan one workstream at a time and stop at the human gate (`a7ff9ec`)
 
+### Changed
+
+- **split**: bring the over-cap files under 150 lines (`6a8da09`)
+
 ### Fixed
 
 - **server**: use worktree isolation in the team identity test (`6f14586`)
