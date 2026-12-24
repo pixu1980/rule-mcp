@@ -1,0 +1,17 @@
+# lefthook.yml
+pre-commit:
+  commands:
+    lint:
+      glob: "*.{js,ts,tsx}"
+      run: pnpm biome check --fix {staged_files}
+    format:
+      glob: "*.{js,ts,tsx,json,md}"
+      run: pnpm biome format --write {staged_files}
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+pre-push:
+  commands:
+    test:
+      run: pnpm test
