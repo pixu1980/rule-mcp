@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **changelog**: add the five changelog guardrails and fixtures (`1b414d9`)
 - **method**: add spec-kit, openspec and gsd leaf guardrails (`a633504`)
 - **method**: implement the five method guardrails and corpus pairs (`daddd06`)
 - **method**: split the methodology family into rule-method skills (`b9c41b1`)
