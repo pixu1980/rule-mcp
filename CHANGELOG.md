@@ -100,6 +100,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **changelog**: point neighbor skills at the generated changelog (`a60a021`)
 - **changelog**: align the changelog skill with ADR 119 and cut the body (`18c182c`)
 - **method**: close the method node (`100668e`)
 - **method**: add the methodology landscape reference (`66cd1ae`)
