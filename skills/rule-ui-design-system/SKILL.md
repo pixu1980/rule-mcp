@@ -116,6 +116,63 @@ Two categories: **foundations** and **components**. Foundations hold the primiti
 
 **Decision rule:** add the token build step only when a second platform consumes the tokens. Until then the CSS partials are the source and no token tooling is added. Templates: `assets/templates/tokens.json`, `assets/templates/tokens.foundations.css`, `assets/templates/tokens.components.css`.
 
+## Component contract and API rules
+
+- **Compound components over configuration.** A component with many boolean
+  variants is a design smell; compose parts instead. `article[data-part="card"]`
+  with `header`, `body` and `footer` parts beats `showHeader`, `showFooter` and
+  `compact` flags.
+- **Rule of Three.** The third real occurrence earns the abstraction. Two
+  duplicates are cheaper than the wrong shared component.
+- **No prop explosion.** Beyond a small, documented surface, split or compose.
+  A component that accepts every visual decision as a prop is a design system
+  in disguise.
+- **Reuse before creating.** Search the system before accepting a new local
+  component. A system component reimplemented locally is a divergence, not a
+  feature.
+- **Semantics stay rule-mcp.** `[data-part]`, element selectors and semantic
+  HTML; no CSS classes, no inline styles, external CSS only. Component APIs
+  expose parts and states, never class names or style objects.
+
+## States matrix
+
+Every interactive control covers the states that apply to it; the a11y skill
+owns focus visibility (`a11y-focus-visible`) and this matrix owns the rest.
+Attribute and ARIA conventions, not classes, carry the state.
+
+| State          | Attribute / ARIA                                          | Requirement                                                              |
+| -------------- | --------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Default        | none                                                      | Rest state; contrast meets WCAG 2.2 AA                                   |
+| Hover          | `:hover`                                                  | Pointer affordance only; never the sole signal of availability           |
+| Focus-visible  | `:focus-visible`                                          | Visible ring with sufficient contrast; owned by `a11y-focus-visible`     |
+| Active         | `:active`, `aria-pressed`, `[data-state="active"]`        | Pressed/selected feedback, not carried by color alone                    |
+| Disabled       | `disabled`, `aria-disabled="true"`                        | Explains why when the reason is not obvious; no opacity-only cue         |
+| Loading        | `aria-busy="true"`, `[data-state="loading"]`              | Keeps layout stable, announces progress where needed, disables re-submit |
+| Empty          | `[data-state="empty"]`                                    | States what is missing and offers the next action                        |
+| Error          | `aria-invalid="true"`, `aria-describedby`, `role="alert"` | Labels the field, explains the fix, not color alone                      |
+| Success        | `role="status"`, `[data-state="success"]`                 | Confirms the outcome and what happens next, not color alone              |
+| Reduced motion | `@media (prefers-reduced-motion: reduce)`                 | Removes or replaces motion; content and interaction stay intact          |
+
+Template: `assets/templates/states-matrix.md` expands each row with the CSS
+attribute selector and the accessibility note.
+
+## Framework CSS mechanisms
+
+The framework skill remains implementation truth; this matrix shows where the
+external CSS lives so the design system never introduces classes or inline
+styles.
+
+| Framework                | CSS mechanism                                                             | Notes                                                             |
+| ------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Vanilla / Web Components | External `.css` file, `CSSStyleSheet.replaceSync`, `adoptedStyleSheets`   | One shared sheet per stylesheet; `[data-part]` inside the element |
+| React / Solid            | External `.css` at module scope (`import` or adoptedStyleSheets)          | No CSS-in-JS, no Tailwind, no class names                         |
+| Vue                      | External `.css` loaded at module scope                                    | No scoped `<style>` blocks                                        |
+| Angular                  | `styleUrl: "./_Name.component.css"` on the standalone component           | No inline `styles` array with design values                       |
+| Svelte                   | Scoped `<style>` block in the `.svelte` file, external import for globals | Svelte's native scoping; still element and `data-part` selectors  |
+
+Embedding a web component in a framework: check Custom Elements Everywhere for
+property/event mapping before adding adapters.
+
 ## Implementation pattern
 
 ### Web component / vanilla

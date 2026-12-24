@@ -199,9 +199,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Component contract
 
-- [ ] Write the API rules (compound, Rule of Three, no prop explosion, reuse).
-- [ ] Ship the states matrix.
-- [ ] Add per-framework CSS mechanism examples and the matrix.
+- [x] Write the API rules (compound, Rule of Three, no prop explosion, reuse).
+- [x] Ship the states matrix.
+- [x] Add per-framework CSS mechanism examples and the matrix.
 
 ### Phase 3 - Critique and documentation
 
