@@ -216,7 +216,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 - [x] Implement the six rules with the file-scoped trigger and the escape hatch.
 - [x] Add good and bad fixtures per rule and a unit test per rule.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
 - [ ] Write the ADR for the token model and the guardrail family, since both
       are structural decisions.
 
