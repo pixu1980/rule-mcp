@@ -1,6 +1,6 @@
 # rule-mcp-method - the methodology family and its guardrails
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes:revision 2, 2026-10-21. Written for `skills/rule-process-bmad`; the family it describes is now `rule-mcp-method`. This file replaces the previous "best-practice implementation plan" in place, and then supersedes its own single-skill scope: the owner decided on 2026-10-21 that each methodology gets a skill, under a new `rule-mcp-method` area.
 
 Area: method. Old index row: `#32`, `rule-process-bmad` (process). Read this
@@ -239,7 +239,7 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
       workflow matrix into dated `references/`.
 - [x] `rule-method/references/landscape.md`: the comparison table, the
       "pick one framework for 90 days" rule, the Kiro data-posture note.
-- [ ] A leaf rule for Spec Kit, OpenSpec and GSD once a failing fixture tree
+- [x] A leaf rule for Spec Kit, OpenSpec and GSD once a failing fixture tree
       exists for each.
 
 ## Model assignment
@@ -298,3 +298,9 @@ pnpm lint
   in skills, packages, prompts, personas or scripts; matches are ADRs,
   handoffs, reviews, working plans and the recorded decision-model baseline
   snapshot.
+
+- Phase 7 note: leaf rules ship as `spec-kit-constitution-required`
+  (`rule-method-spec-kit`), `openspec-change-proposal` (`rule-method-openspec`)
+  and `gsd-verification-required` (`rule-method-gsd`), all Tier B, each with a
+  failing versioned fixture tree, a red suite first, then a green suite and
+  corpus pairs.
