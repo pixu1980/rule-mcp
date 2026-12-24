@@ -101,6 +101,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick code-review content phase (`3d9b904`)
 - **code-review**: rewrite around rules and machinery and move AI essays (`55abda5`)
 - **plans**: close rule-process-changelog at 18/18 (`32f5dda`)
 - **changelog**: declare the five guardrails in skill frontmatter (`efb4946`)
