@@ -731,8 +731,8 @@ overflow belongs to the component, deliberately.
 sidebar on a large screen and wide on a small one. Breakpoints named after device
 categories encode an assumption about where a component will be placed. Prefer
 intrinsic layouts first, grid adding and removing columns by the minimum each
-item needs, and reach for a container query when a component genuinely has to
-restructure on its own width. **Breakpoints come from where the design stops
+item needs, and reach for a widely available container query when a component genuinely
+has to restructure on its own width. **Breakpoints come from where the design stops
 working**, found by narrowing until it does, not from a list of popular screen
 sizes. Viewport queries keep their place for page-level structure and for
 environmental preferences.
