@@ -82,6 +82,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the Parcel inlining policy (`2501b1d`)
 - **toolchain**: ship the Parcel package, parcelrc and CI templates (`4e5199f`)
 - **toolchain**: close the Husky verification steps (`09ae9b1`)
 - **adr**: record the hook mechanism decision rule (`7ab20bc`)
