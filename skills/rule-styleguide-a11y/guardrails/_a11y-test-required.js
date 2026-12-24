@@ -1,8 +1,8 @@
 /** Require axe coverage for browser tests, not server-side Node tests. */
 export const a11yTestRequired = {
   id: "a11y-test-required",
-  label: "Playwright + axe-core a11y tests",
-  description: "Browser tests require Playwright, AxeBuilder and a violation assertion.",
+  label: "Automated gate: Playwright + axe-core a11y tests",
+  description: "The automated gate in rule-styleguide-a11y Section 8: browser tests require Playwright, AxeBuilder and a violation assertion.",
   check: (code, context) => {
     const { maskLiterals } = context.helpers;
     const isTestFile = context?.fileName?.includes(".spec.") || context?.fileName?.includes(".test.") || context?.mode === "test";

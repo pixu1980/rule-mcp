@@ -344,7 +344,7 @@ Compliance must be verified through these steps:
 | -------------- | ------------------------------------------------------------ | ----------------------------- | ------------------------------ | ---------------------- |
 | Static markup  | HTML-validate                                                | element and attribute rules   | anything computed at runtime   | yes, in lint           |
 | Static JSX     | `eslint-plugin-jsx-a11y`                                     | JSX props and roles           | rendered DOM, dynamic ids      | yes, in lint           |
-| Runtime DOM    | `@axe-core/playwright`                                       | the rendered page             | whether alt text is meaningful | yes, in CI             |
+| Runtime DOM    | `@axe-core/playwright`                                       | the rendered page             | whether alt text is meaningful | automated gate, in CI  |
 | Runtime DOM    | `vitest-axe` or `jest-axe`                                   | a rendered component          | the page it sits in            | yes, in unit tests     |
 | Runtime DOM    | `cypress-axe`                                                | the page under test           | anything outside the test      | yes, in e2e            |
 | CLI            | `pa11y-ci`                                                   | a URL, second engine          | interaction and state          | advisory               |
@@ -352,6 +352,11 @@ Compliance must be verified through these steps:
 | Score          | Lighthouse                                                   | an axe subset plus heuristics | most criteria                  | advisory, never a gate |
 | Contrast       | WebAIM Contrast Checker; APCA as a design aid                | the two colors you paste      | the rendered stack             | manual                 |
 | Assistive tech | NVDA, JAWS, VoiceOver, TalkBack                              | the actual experience         | nothing automatic              | manual, mandatory      |
+
+**Automated gate.** `a11y-test-required` enforces the Runtime DOM
+`@axe-core/playwright` row: browser tests use Playwright plus
+`@axe-core/playwright`, run `AxeBuilder`, and assert that `violations` are empty.
+The other rows are advisory or manual and do not replace it.
 
 Keyboard-only navigation testing is mandatory before release.
 
