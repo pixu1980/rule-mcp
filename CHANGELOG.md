@@ -74,6 +74,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: record the Biome 2.x policy ADR (`da18e5a`)
 - **toolchain**: ship the Biome config, CI and migration templates (`f646b76`)
 - **docs**: wrap raw placeholders in code spans (`ce2b3cb`)
 - **oss**: close out the oss plan into an ADR (`d66db4d`)
