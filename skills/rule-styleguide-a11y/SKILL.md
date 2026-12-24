@@ -340,12 +340,20 @@ Compliance must be verified through these steps:
 
 ### Validation tools
 
-- **axe-core** - automated validation in CI/CD. Integrates with Vitest, Cypress, and Playwright.
-- **Lighthouse** (Chrome DevTools) - accessibility audits.
-- **Wave** - manual WCAG verification tool.
-- **Contrast Checker** (e.g., WebAIM) - AA/AAA color contrast compliance.
-- **Screen readers**: NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android).
-- Keyboard-only navigation testing is mandatory before release.
+| Layer          | Tool                                                         | Sees                          | Cannot see                     | Gate                   |
+| -------------- | ------------------------------------------------------------ | ----------------------------- | ------------------------------ | ---------------------- |
+| Static markup  | HTML-validate                                                | element and attribute rules   | anything computed at runtime   | yes, in lint           |
+| Static JSX     | `eslint-plugin-jsx-a11y`                                     | JSX props and roles           | rendered DOM, dynamic ids      | yes, in lint           |
+| Runtime DOM    | `@axe-core/playwright`                                       | the rendered page             | whether alt text is meaningful | yes, in CI             |
+| Runtime DOM    | `vitest-axe` or `jest-axe`                                   | a rendered component          | the page it sits in            | yes, in unit tests     |
+| Runtime DOM    | `cypress-axe`                                                | the page under test           | anything outside the test      | yes, in e2e            |
+| CLI            | `pa11y-ci`                                                   | a URL, second engine          | interaction and state          | advisory               |
+| Browser        | WAVE, Accessibility Insights, IBM Equal Access, axe DevTools | structure and surprises       | nothing reproducibly           | manual review          |
+| Score          | Lighthouse                                                   | an axe subset plus heuristics | most criteria                  | advisory, never a gate |
+| Contrast       | WebAIM Contrast Checker; APCA as a design aid                | the two colors you paste      | the rendered stack             | manual                 |
+| Assistive tech | NVDA, JAWS, VoiceOver, TalkBack                              | the actual experience         | nothing automatic              | manual, mandatory      |
+
+Keyboard-only navigation testing is mandatory before release.
 
 ### CI/CD Integration
 
