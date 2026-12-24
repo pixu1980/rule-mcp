@@ -153,7 +153,7 @@ jobs:
           subject-path: |
             dist/rule-mcp-*.tgz
             dist/SHA256SUMS
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5 # zizmor: ignore[superfluous-actions] -- pinned SHA with scoped contents:write; keep the audited release path stable
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.5 # zizmor: ignore[superfluous-actions] -- pinned SHA with scoped contents:write; keep the audited release path stable
         with:
           body: ${{ steps.changelog.outputs.body }}
           generate_release_notes: false
