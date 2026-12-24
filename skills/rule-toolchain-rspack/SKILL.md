@@ -10,6 +10,7 @@ tags:
   - "frontend"
 frameworks: [all]
 inherits: [rule-toolchain]
+guardrails: [rspack-no-experiments-css, rspack-html-plugin, rspack-devtool-not-sourcemap, rspack-no-bundler-analyzer]
 ---
 
 # rule-toolchain-rspack - Rspack Build Toolchain

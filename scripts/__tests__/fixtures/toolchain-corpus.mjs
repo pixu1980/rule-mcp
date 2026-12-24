@@ -11,6 +11,7 @@ const ESLINT = "rule-toolchain-eslint";
 const HUSKY = "rule-toolchain-husky";
 const PARCEL = "rule-toolchain-parcel";
 const PNPM = "rule-toolchain-pnpm";
+const RSPACK = "rule-toolchain-rspack";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, fileList?: string[], why: string, code: string}>} */
 export const TOOLCHAIN_CORPUS = [
@@ -309,5 +310,70 @@ export const TOOLCHAIN_CORPUS = [
     fileName: "pnpm-workspace.yaml",
     why: "the catalog entry is one exact version",
     code: `packages:\n  - "packages/*"\ncatalog:\n  react: 18.3.1\n`,
+  },
+  // ── Rspack 2.x config ──
+  {
+    rule: "rspack-no-experiments-css",
+    skill: RSPACK,
+    label: "bad",
+    fileName: "rspack.config.mjs",
+    why: "experiments.css is removed in 2.x; CSS works by default",
+    code: `export default {\n  experiments: {\n    css: true\n  }\n};\n`,
+  },
+  {
+    rule: "rspack-no-experiments-css",
+    skill: RSPACK,
+    label: "good",
+    fileName: "rspack.config.mjs",
+    why: "module.rules type is the 2.x CSS switch",
+    code: `export default {\n  module: {\n    rules: [{ test: /\\.css$/i, type: "css/auto" }]\n  }\n};\n`,
+  },
+  {
+    rule: "rspack-html-plugin",
+    skill: RSPACK,
+    label: "bad",
+    fileName: "rspack.config.mjs",
+    why: "builtins.html is removed in 2.x",
+    code: `export default {\n  builtins: {\n    html: [{ template: "./src/index.html" }]\n  }\n};\n`,
+  },
+  {
+    rule: "rspack-html-plugin",
+    skill: RSPACK,
+    label: "good",
+    fileName: "rspack.config.mjs",
+    why: "HtmlRspackPlugin generates HTML in 2.x",
+    code: `import { rspack } from "@rspack/core";\n\nexport default {\n  plugins: [new rspack.HtmlRspackPlugin({ template: "./src/index.html" })]\n};\n`,
+  },
+  {
+    rule: "rspack-devtool-not-sourcemap",
+    skill: RSPACK,
+    label: "bad",
+    fileName: "rspack.config.mjs",
+    why: "a sourcemap key is ignored configuration",
+    code: `export default {\n  sourcemap: true\n};\n`,
+  },
+  {
+    rule: "rspack-devtool-not-sourcemap",
+    skill: RSPACK,
+    label: "good",
+    fileName: "rspack.config.mjs",
+    why: "devtool is the source-map option",
+    code: `export default {\n  devtool: process.env.NODE_ENV === "production" ? false : "cheap-module-source-map"\n};\n`,
+  },
+  {
+    rule: "rspack-no-bundler-analyzer",
+    skill: RSPACK,
+    label: "bad",
+    fileName: "package.json",
+    why: "--analyze is removed from @rspack/cli in 2.x",
+    code: `{\n  "scripts": {\n    "build": "rspack build --analyze"\n  }\n}\n`,
+  },
+  {
+    rule: "rspack-no-bundler-analyzer",
+    skill: RSPACK,
+    label: "good",
+    fileName: "package.json",
+    why: "a plain build command uses no removed analyzer flag",
+    code: `{\n  "scripts": {\n    "build": "rspack build"\n  }\n}\n`,
   },
 ];
