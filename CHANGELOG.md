@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **method**: implement the five method guardrails and corpus pairs (`daddd06`)
 - **method**: split the methodology family into rule-method skills (`b9c41b1`)
 - **ui**: add the six design-system guardrails and fixtures (`e24d482`)
 - **ui**: add SemVer and deprecation rules for design-system tokens (`16467b0`)
