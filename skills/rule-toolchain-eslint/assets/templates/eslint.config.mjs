@@ -12,6 +12,10 @@ export default defineConfig([
   {
     files: ["**/*.{js,mjs,cjs,jsx}"],
     extends: [js.configs.recommended],
+    rules: {
+      eqeqeq: ["error", "always"],
+      "no-var": "error",
+    },
   },
   {
     files: ["**/*.{js,mjs,cjs,jsx,ts,tsx}"],
