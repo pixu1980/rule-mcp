@@ -196,11 +196,11 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 
 ### Phase 3 - The rules
 
-- [ ] `skills/rule-method/guardrails/`: `_single-framework.js`,
+- [x] `skills/rule-method/guardrails/`: `_single-framework.js`,
       `_output-not-in-src.js`, `index.js`.
-- [ ] `skills/rule-method-bmad/guardrails/`: `_expansion-current.js`,
+- [x] `skills/rule-method-bmad/guardrails/`: `_expansion-current.js`,
       `_install-stale.js`, `_dual-scaffold.js`, `index.js`.
-- [ ] Frontmatter `guardrails:` on both skills, ids equal to the exports.
+- [x] Frontmatter `guardrails:` on both skills, ids equal to the exports.
 - [ ] Green the Phase 2 suites.
 
 ### Phase 4 - Correct what the rules measure

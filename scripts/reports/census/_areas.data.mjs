@@ -43,6 +43,7 @@ export const FAMILY_SCOPE = {
   "framework:solid": "A check whose framework is Solid",
   "framework:vanilla": "A check with no framework named",
   js: "Any JavaScript or TypeScript source",
+  method: "A check against a `rule-method*` skill",
   quality: "Every check: types, manifests, prose, comments, simplicity",
   react: "A check against a `rule-frontend-react` skill",
   scaffold: "Generated project scaffolding",

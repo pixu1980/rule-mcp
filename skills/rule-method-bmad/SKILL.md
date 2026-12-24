@@ -13,6 +13,7 @@ tags:
   - "agile"
   - "development-framework"
 frameworks: [all]
+guardrails: [bmad-expansion-current, bmad-install-stale, bmad-dual-scaffold]
 ---
 
 # rule-method-bmad - BMAD Method Framework

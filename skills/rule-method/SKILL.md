@@ -14,6 +14,7 @@ tags:
   - "router"
   - "index"
 frameworks: [all]
+guardrails: [method-single-framework, method-output-not-in-src]
 ---
 
 # rule-method - Development Methodology Skills Index
