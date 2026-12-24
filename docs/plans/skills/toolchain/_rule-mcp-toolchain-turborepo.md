@@ -182,7 +182,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [x] Implement the four rules with good and bad fixtures and a unit test each.
 - [x] Ship the `turbo.jsonc`, CI and upgrade templates.
 - [x] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the Turborepo 2.x baseline and the cache-integrity
+- [x] Write the ADR for the Turborepo 2.x baseline and the cache-integrity
       family, since both are structural decisions.
 
 ### Phase 3 - Verification
