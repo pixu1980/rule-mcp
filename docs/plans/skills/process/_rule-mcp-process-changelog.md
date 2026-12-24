@@ -182,8 +182,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 - [x] Fixtures first for the three Tier A rules, then implement.
 - [x] Two Tier B rules with their exception fixtures (opt-out marker; no formatter configured).
-- [ ] Add this repository's `CHANGELOG.md` to the active formatter ignore list if a formatter is configured to touch markdown.
-- [ ] Gate: rule suites green; `rule_tool_check` on this repository stays clean or only reports pre-agreed exceptions.
+- [x] Add this repository's `CHANGELOG.md` to the active formatter ignore list if a formatter is configured to touch markdown.
+- [x] Gate: rule suites green; `rule_tool_check` on this repository stays clean or only reports pre-agreed exceptions.
 
 ### Phase 4 - Verification
 

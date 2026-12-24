@@ -14,7 +14,7 @@
 export const STEPS = [
   { job: "lint", name: "version sync", command: ["node", "scripts/build/version/index.mjs", "--check"] },
   { job: "lint", name: "census is current", command: ["node", "--import", "./scripts/alias-hook.mjs", "scripts/reports/census/index.mjs", "--check"] },
-  { job: "lint", name: "prettier", command: ["pnpm", "exec", "prettier", "--check", "**/*.{js,mjs,json,md}", "--ignore-path", ".gitignore"] },
+  { job: "lint", name: "prettier", command: ["pnpm", "exec", "prettier", "--check", "**/*.{js,mjs,json,md}", "--ignore-path", ".gitignore", "--ignore-path", ".prettierignore"] },
   { job: "lint", name: "eslint", command: ["pnpm", "exec", "eslint", "bin/", "packages/", "scripts/__tests__/", "--max-warnings", "50"] },
   { job: "test", name: "quick suite", command: ["node", "--import", "./scripts/alias-hook.mjs", "scripts/ci/run-tests/index.mjs", "quick"] },
   { job: "audit", name: "dependency audit", command: ["pnpm", "audit:gate"] },
