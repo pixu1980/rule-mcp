@@ -226,11 +226,11 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 
 ### Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-method/guardrails/ skills/rule-method-bmad/guardrails/`
-- [ ] `pnpm census && pnpm census:check`
-- [ ] `rule_tool_check` on the touched files
-- [ ] `pnpm lint` and the typecheck task
-- [ ] `grep -rn "rule-process-bmad" skills src docs tests prompts` returns only
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-method/guardrails/ skills/rule-method-bmad/guardrails/`
+- [x] `pnpm census && pnpm census:check`
+- [x] `rule_tool_check` on the touched files
+- [x] `pnpm lint` and the typecheck task
+- [x] `grep -rn "rule-process-bmad" skills src docs tests prompts` returns only
       historical records (ADRs, changelog)
 
 ### Phase 7 - Deferred (not this pass)
@@ -287,3 +287,14 @@ pnpm lint
   `rule_tool_method_*`; the `rule-mcp-method` spellings in the older plan text
   name the same family. Generated skill and surface docs are `docs/13-skills.md`
   and `docs/21-surface-map.md`.
+
+- Verification note (Phase 6): both guardrails directory suites pass 10/10;
+  census and census:check are current. `rule_tool_check` is not offered as an
+  MCP tool in this session, so the nearest gates were the guardrail suites, the
+  accuracy corpus gate, and the content/corpus/routing/router suites, all
+  green. No typecheck script or tsconfig exists in this vanilla JS repository
+  (ADR 002), so `node --check` on every guardrail module and `pnpm lint` (0
+  errors) stood in. No non-historical reference to `rule-process-bmad` remains
+  in skills, packages, prompts, personas or scripts; matches are ADRs,
+  handoffs, reviews, working plans and the recorded decision-model baseline
+  snapshot.
