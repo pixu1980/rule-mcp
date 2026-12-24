@@ -71,6 +71,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **docs**: wrap raw placeholders in code spans (`ce2b3cb`)
 - **oss**: close out the oss plan into an ADR (`d66db4d`)
 - **oss**: tick WS4-T3 and WS4-T4 (`83133e6`)
 - **oss**: tick WS4-T1 and WS4-T2 with the profile check (`ef0782a`)
