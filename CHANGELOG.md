@@ -104,6 +104,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick readme content phase (`460c8a7`)
 - **readme**: align description, badges, OSS sections and boundaries (`d34f987`)
 - **plans**: close rule-process-code-review at 16/16 (`cb45d2a`)
 - **review**: normalize oss severities and evidence paths (`bcbf242`)
