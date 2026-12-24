@@ -97,6 +97,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **ui**: promote the Tier A design-system guardrails (`a73ca49`)
 - **toolchain**: close the Vite verification steps (`7ab33dd`)
 - **adr**: record the Vite 8 baseline (`5ac0d01`)
 - **toolchain**: ship the Vite config, env and upgrade templates (`c9d5606`)
