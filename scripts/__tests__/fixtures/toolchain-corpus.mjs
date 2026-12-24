@@ -13,6 +13,7 @@ const PARCEL = "rule-toolchain-parcel";
 const PNPM = "rule-toolchain-pnpm";
 const RSPACK = "rule-toolchain-rspack";
 const TURBO = "rule-toolchain-turborepo";
+const VITE = "rule-toolchain-vite";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, fileList?: string[], why: string, code: string}>} */
 export const TOOLCHAIN_CORPUS = [
@@ -441,5 +442,38 @@ export const TOOLCHAIN_CORPUS = [
     fileName: "turbo.json",
     why: "public names may enter the hash",
     code: `{\n  "globalEnv": ["NODE_ENV"],\n  "tasks": {\n    "build": { "env": ["PUBLIC_API_*"], "outputs": ["dist/**"] }\n  }\n}\n`,
+  },
+  // ── Vite 8 config ──
+  {
+    rule: "vite-no-public-secret",
+    skill: VITE,
+    label: "bad",
+    fileName: ".env",
+    why: "a VITE_ secret is statically replaced into the client bundle",
+    code: `VITE_API_SECRET=hidden\n`,
+  },
+  {
+    rule: "vite-no-public-secret",
+    skill: VITE,
+    label: "good",
+    fileName: ".env",
+    why: "a public API base URL may use the VITE_ prefix",
+    code: `VITE_API_BASE_URL=http://localhost:3000\n`,
+  },
+  {
+    rule: "vite-host-local",
+    skill: VITE,
+    label: "bad",
+    fileName: "vite.config.ts",
+    why: "host true listens on every interface without an allowedHosts list",
+    code: `export default {\n  server: {\n    port: 3000,\n    host: true\n  }\n};\n`,
+  },
+  {
+    rule: "vite-host-local",
+    skill: VITE,
+    label: "good",
+    fileName: "vite.config.ts",
+    why: "an exposed server names its allowed hosts explicitly",
+    code: `export default {\n  server: {\n    port: 3000,\n    host: true,\n    allowedHosts: ["dev.example.test"]\n  }\n};\n`,
   },
 ];

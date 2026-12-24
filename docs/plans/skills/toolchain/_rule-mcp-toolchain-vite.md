@@ -206,8 +206,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement `vite-no-public-secret` and `vite-host-local`.
-- [ ] Add good and bad fixtures and a unit test per rule.
+- [x] Implement `vite-no-public-secret` and `vite-host-local`.
+- [x] Add good and bad fixtures and a unit test per rule.
 - [ ] Ship the config, env and upgrade templates.
 - [ ] Promote the Tier A rules after the corpus gate reports 100%.
 - [ ] Write the ADR for the Vite 8 baseline; ADR 269 owns the bundler-family contract.

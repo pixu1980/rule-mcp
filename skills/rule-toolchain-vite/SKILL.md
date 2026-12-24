@@ -10,6 +10,7 @@ tags:
   - "frontend"
 frameworks: [all]
 inherits: [rule-toolchain]
+guardrails: [vite-no-public-secret, vite-host-local]
 ---
 
 # rule-toolchain-vite - Vite Build Toolchain
