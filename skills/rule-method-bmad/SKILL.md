@@ -18,7 +18,7 @@ guardrails: [bmad-expansion-current, bmad-install-stale, bmad-dual-scaffold]
 
 # rule-method-bmad - BMAD Method Framework
 
-The **BMad Method** (Build More Architect Dreams) is an AI-driven development framework for building software through the whole process from ideation and planning all the way through agentic implementation. It provides specialized AI agents, guided workflows, and intelligent planning that adapts to your project's complexity.
+The **BMAD Method** (Breakthrough Method for Agile AI-Driven Development) is an AI-driven development framework for building software through the whole process from ideation and planning all the way through agentic implementation. It provides specialized AI agents, guided workflows, and intelligent planning that adapts to your project's complexity.
 
 ---
 
@@ -108,12 +108,18 @@ _Story counts are guidance, not definitions. Choose based on planning needs, not
 
 ### Install
 
-```bash
-# Latest stable
-pnpx bmad-method install
+**Stable v6 (2026-10-21)** - the current stable line:
 
-# Prerelease
-pnpx bmad-method@next install
+```bash
+# Stable v6 (2026-10-21)
+npx bmad-method install
+```
+
+**Preview v7 (2026-10-21)** - the preview line installed through skills:
+
+```bash
+# Preview v7 (2026-10-21)
+npx skills add bmad-code-org/BMAD-METHOD
 ```
 
 When prompted, select **BMad Method** module.
