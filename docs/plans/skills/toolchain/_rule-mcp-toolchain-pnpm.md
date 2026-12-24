@@ -231,3 +231,8 @@ pnpm test
   might never promote: a project can reasonably decide its own freshness window.
 - No local article covers pnpm, so the plan anchors only to the official
   documentation.
+
+- `pkg-catalog-range` checks that `catalog` and `catalogs` entries are exact
+  versions. A single-file guardrail cannot compare a separate `package.json`
+  against the workspace catalog, so the "range in another file" reading is
+  dropped and recorded in the skill text.

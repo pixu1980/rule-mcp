@@ -193,7 +193,10 @@ catalogs:
 
 Reference an entry with the `catalog:` protocol (`"react": "catalog:"`, or
 `"react": "catalog:legacy"` for a named catalog). Entries follow the exact
-version rule (`pkg-exact-versions`).
+version rule (`pkg-exact-versions`). Guardrail `pkg-catalog-range` checks that
+every `catalog` and `catalogs` entry is an exact version; a single-file
+guardrail cannot compare a separate `package.json` against the workspace
+catalog.
 
 ## Key Commands
 
