@@ -108,6 +108,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **comments**: add license, marker, suppression, deprecation and section policies (`9f370b2`)
 - **plans**: close rule-styleguide-baseline at 15/15 (`73a1b5a`)
 - **adr**: record the Markdown-reading baseline guardrails (`997b417`)
 - **plans**: close rule-styleguide-a11y at 18/18 (`1b4c493`)
