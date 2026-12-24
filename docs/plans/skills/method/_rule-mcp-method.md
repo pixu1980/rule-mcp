@@ -201,16 +201,16 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 - [x] `skills/rule-method-bmad/guardrails/`: `_expansion-current.js`,
       `_install-stale.js`, `_dual-scaffold.js`, `index.js`.
 - [x] Frontmatter `guardrails:` on both skills, ids equal to the exports.
-- [ ] Green the Phase 2 suites.
+- [x] Green the Phase 2 suites.
 
 ### Phase 4 - Correct what the rules measure
 
-- [ ] `rule-mcp-method-bmad/SKILL.md`: retract "Build More Architect Dreams", state
+- [x] `rule-method-bmad/SKILL.md`: retract "Build More Architect Dreams", state
       the current expansion.
-- [ ] Split the install block into stable v6 and preview v7, both dated.
-- [ ] `skills/rule/SKILL.md`: the expansion fix survives regeneration (census
+- [x] Split the install block into stable v6 and preview v7, both dated.
+- [x] `skills/rule/SKILL.md`: the expansion fix survives regeneration (census
       reads the skill, so fix the source, not the table).
-- [ ] `bmad-expansion-current` and `bmad-install-stale` pass on this repository.
+- [x] `bmad-expansion-current` and `bmad-install-stale` pass on this repository.
 
 ### Phase 5 - Router and neighbors
 
