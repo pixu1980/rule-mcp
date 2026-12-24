@@ -1,6 +1,6 @@
 # rule-styleguide-comments - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only, except the JSDoc reception and the span fix, applied now. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-sixth skill.
@@ -141,9 +141,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Content
 
-- [ ] Add the license header, pending markers, suppressions, deprecation and
+- [x] Add the license header, pending markers, suppressions, deprecation and
       section comments.
-- [ ] Cite the standards per section.
+- [x] Cite the standards per section.
 
 ### Phase 3 - Guardrails and verification
 
