@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: update the Biome skill to the 2.x config, CLI and guide (`2ed0fba`)
 - **privacy**: ws3-t7 (`ea202d3`)
 - **privacy**: ws3-t6 (`e57db26`)
 - **privacy**: ws3-t5 (`6f9506b`)
