@@ -1,6 +1,6 @@
 # rule-process-changelog - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Order: `docs/plans/skills/DEPENDENCIES.md`, after `rule-process-ai`.
 
 Area: process. Order: reverse alphabetical, thirty-first skill (`#31` in the index).
@@ -166,11 +166,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Align prose and references
 
-- [ ] Rewrite the freshness / CI section to match ADR 119.
-- [ ] Delete the inline hook; link to `rule-styleguide-git`.
-- [ ] Add `references/ci-and-checkout.md`; cut the body toward 120 lines.
-- [ ] Document the Keep a Changelog house delta (`Documentation`).
-- [ ] Gate: corpus still routes the four changelog prompts; skill corpus tests green.
+- [x] Rewrite the freshness / CI section to match ADR 119.
+- [x] Delete the inline hook; link to `rule-styleguide-git`.
+- [x] Add `references/ci-and-checkout.md`; cut the body toward 120 lines.
+- [x] Document the Keep a Changelog house delta (`Documentation`).
+- [x] Gate: corpus still routes the four changelog prompts; skill corpus tests green.
 
 ### Phase 2 - Boundaries
 
