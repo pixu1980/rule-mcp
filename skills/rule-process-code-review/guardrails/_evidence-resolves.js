@@ -1,6 +1,6 @@
 /** Guardrail `review-evidence-resolves`: every Evidence pointer resolves from the repository root. */
 
-import { columnIndex, isReviewFile, tablesWithColumn } from "./_review-doc.js";
+import { columnIndex, findingTables, isReviewFile } from "./_review-doc.js";
 
 const URL_SCHEME = /^(?:file|https?|mailto):/iu;
 const PATH_LIKE = /[\\/.#]/u;
@@ -95,7 +95,7 @@ export const reviewEvidenceResolves = {
       return { pass: true, note: "No repository file list, skipping" };
     }
 
-    const tables = tablesWithColumn(String(code), "Evidence");
+    const tables = findingTables(String(code)).filter((table) => columnIndex(table, "Evidence") !== -1);
 
     if (tables.length === 0) {
       return { pass: true, note: "No evidence table, skipping" };

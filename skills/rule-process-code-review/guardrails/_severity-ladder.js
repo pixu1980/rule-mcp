@@ -1,6 +1,6 @@
 /** Guardrail `review-severity-ladder`: Severity stays on the six accepted values. */
 
-import { columnIndex, isReviewFile, tablesWithColumn } from "./_review-doc.js";
+import { columnIndex, findingTables, isReviewFile } from "./_review-doc.js";
 
 const ALLOWED = new Set(["high", "medium", "low", "blocking", "non-blocking", "question"]);
 
@@ -14,7 +14,7 @@ export const reviewSeverityLadder = {
       return { pass: true, note: "Not a review document, skipping" };
     }
 
-    const tables = tablesWithColumn(String(code), "Severity");
+    const tables = findingTables(String(code)).filter((table) => columnIndex(table, "Severity") !== -1);
 
     if (tables.length === 0) {
       return { pass: true, note: "No severity table, skipping" };

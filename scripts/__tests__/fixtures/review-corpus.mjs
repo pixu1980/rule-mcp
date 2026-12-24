@@ -104,6 +104,22 @@ export const REVIEW_CORPUS = [
     ),
   },
   {
+    rule: "review-finding-table",
+    skill: REVIEW,
+    label: "good",
+    fileName: "docs/reviews/plan-graph.md",
+    why: "a historical audit record with its own non-trio table layout",
+    code: "| id | Severity | Finding | Evidence | Fix | Branch |\n| --- | --- | --- | --- | --- | --- |\n| F1 | blocker | Legacy record | section 8, M2 | later | ge |\n",
+  },
+  {
+    rule: "review-severity-ladder",
+    skill: REVIEW,
+    label: "good",
+    fileName: "docs/reviews/plan-graph.md",
+    why: "a historical audit record with its own severity vocabulary is not a findings table",
+    code: "| id | Severity | Finding | Evidence | Fix | Branch |\n| --- | --- | --- | --- | --- | --- |\n| F1 | blocker | Legacy record | section 8, M2 | later | ge |\n",
+  },
+  {
     rule: "review-evidence-resolves",
     skill: REVIEW,
     label: "bad",

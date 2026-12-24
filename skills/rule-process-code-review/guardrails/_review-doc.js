@@ -87,6 +87,8 @@ export function parseTables(body) {
   return tables;
 }
 
+const OTHER_COLUMNS = ["Severity", "Status", "Evidence", "Summary"];
+
 /** The 0-based index of a named column, or -1. */
 export function columnIndex(table, name) {
   const wanted = name.toLowerCase();
@@ -94,12 +96,11 @@ export function columnIndex(table, name) {
   return table.headers.findIndex((header) => header.toLowerCase() === wanted);
 }
 
-/** Tables that look like findings tables: at least two of the five review columns. */
+/** Tables that look like findings tables, not a historical audit table with its own layout. */
 export function findingTables(body) {
-  return parseTables(body).filter((table) => table.headers.filter((header) => REVIEW_COLUMNS.some((column) => column.toLowerCase() === header.toLowerCase())).length >= 2);
-}
+  return parseTables(body).filter((table) => {
+    const headers = table.headers.map((header) => header.toLowerCase());
 
-/** Tables that carry a named column. */
-export function tablesWithColumn(body, column) {
-  return parseTables(body).filter((table) => columnIndex(table, column) !== -1);
+    return headers[0] === "finding" || OTHER_COLUMNS.filter((column) => headers.includes(column.toLowerCase())).length >= 3;
+  });
 }
