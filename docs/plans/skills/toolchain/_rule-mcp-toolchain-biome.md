@@ -1,6 +1,6 @@
 # rule-toolchain-biome - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, tenth skill.
@@ -155,12 +155,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Move `organizeImports` into `assist` and align the schema URL.
-- [ ] Replace the migration section with the three real commands.
-- [ ] Add `files.includes`, `vcs.useIgnoreFile` and `overrides`.
-- [ ] Add the domains section.
-- [ ] Add `--changed`, `--staged` and the local write command.
-- [ ] Add the editor integration and the choosing guide.
+- [x] Move `organizeImports` into `assist` and align the schema URL.
+- [x] Replace the migration section with the three real commands.
+- [x] Add `files.includes`, `vcs.useIgnoreFile` and `overrides`.
+- [x] Add the domains section.
+- [x] Add `--changed`, `--staged` and the local write command.
+- [x] Add the editor integration and the choosing guide.
 
 ### Phase 2 - Guardrails and assets
 
