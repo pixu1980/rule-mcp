@@ -235,7 +235,7 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 
 ### Phase 7 - Deferred (not this pass)
 
-- [ ] Cut `rule-mcp-method-bmad/SKILL.md` to ~120-150 lines; move install and the
+- [x] Cut `rule-method-bmad/SKILL.md` to ~120-150 lines; move install and the
       workflow matrix into dated `references/`.
 - [ ] `rule-mcp-method/references/landscape.md`: the comparison table, the
       "pick one framework for 90 days" rule, the Kiro data-posture note.
