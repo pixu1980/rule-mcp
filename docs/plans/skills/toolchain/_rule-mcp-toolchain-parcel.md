@@ -191,8 +191,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
       fixtures and a unit test each.
 - [x] Index `pkg-exact-versions` and `pkg-no-engines` rather than duplicating
       them.
-- [ ] Ship the package, parcelrc and CI templates.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Ship the package, parcelrc and CI templates.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
 - [ ] Write the ADR for the Parcel inlining policy, since it changes what may
       reach the browser bundle.
 
