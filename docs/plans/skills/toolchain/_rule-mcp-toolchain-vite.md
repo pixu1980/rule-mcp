@@ -1,6 +1,6 @@
 # rule-toolchain-vite - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md) (Vite, Rspack, Parcel; webpack removed). This plan covers only what is Vite-specific.
 
 Area: toolchain. Order: reverse alphabetical, third skill.
@@ -214,11 +214,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture project with the reference config and confirm it
+- [x] Build the fixture project with the reference config and confirm it
       produces `dist/`.
-- [ ] Load the reference config in a test so a removed option fails the suite.
-- [ ] Check every option named in the skill against the live Vite docs.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Load the reference config in a test so a removed option fails the suite.
+- [x] Check every option named in the skill against the live Vite docs.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -250,3 +250,9 @@ pnpm test
   implementation; the plan does not freeze an object literal it cannot verify.
 - No local article covers Vite, so this plan anchors only to the official docs
   and the Rolldown documentation.
+
+- Verification note: the fixture built `dist/` with the reference config on
+  vite 8.4.6 and @vitejs/plugin-react 6.4.0; a `loadConfigFromFile` test failed
+  the build when `output.manualChunks` used the removed object form (error
+  names `output.codeSplitting.groups`); every option term in the skill appears
+  on the live Vite or Rolldown docs.
