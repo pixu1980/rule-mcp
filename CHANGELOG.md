@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ui**: add SemVer and deprecation rules for design-system tokens (`16467b0`)
 - **ui**: require criteria reports and add the design-system template (`d9df556`)
 - **ui**: document component contracts, states matrix and framework CSS mechanisms (`7152650`)
 - **ui**: add the design-token model, DTCG template and CSS partials (`27cf466`)
