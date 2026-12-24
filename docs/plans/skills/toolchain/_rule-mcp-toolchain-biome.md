@@ -203,3 +203,7 @@ pnpm test
 - The Prettier-compatibility figure in the local article (about 97%) has no
   primary source, so the plan states the caveat without the number.
 - No local article is cited; the Biome documentation is the only source.
+
+- The 2.5.x evidence line moved to the installed 2.6.11 line (owner decision,
+  2026-12-24): schema 2.6.11 and `linter.rules.preset: "recommended"`, because 2.6
+  deprecates the `recommended` key.
