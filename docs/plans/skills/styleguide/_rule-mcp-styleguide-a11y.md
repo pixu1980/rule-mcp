@@ -1,6 +1,6 @@
 # rule-styleguide-a11y - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-eighth skill.
@@ -218,12 +218,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Structure and compliance
 
-- [ ] Write `references/guide-apg-matrix.md` with the 30 rows.
-- [ ] Add the APG row to every existing guide.
-- [ ] Add the five new guides and the multi-thumb extension.
-- [ ] Delete the merged legacy block and fix the heading structure.
-- [ ] Reconcile `EAA.md` and place the nine 2.2 criteria.
-- [ ] Add the APCA caveat.
+- [x] Write `references/guide-apg-matrix.md` with the 30 rows.
+- [x] Add the APG row to every existing guide.
+- [x] Add the five new guides and the multi-thumb extension.
+- [x] Delete the merged legacy block and fix the heading structure.
+- [x] Reconcile `EAA.md` and place the nine 2.2 criteria.
+- [x] Add the APCA caveat.
 
 ### Phase 2 - Tools
 
