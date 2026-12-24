@@ -146,6 +146,12 @@ the author remembering something they did not write down.
 4. Getting started works from a clean machine.
 5. Skimming only headings + bold text still tells the story.
 
+## Templates
+
+- [readme-oss.md](assets/templates/readme-oss.md) - open source README skeleton with the opening, facts, example, getting started and legal sections
+- [readme-internal.md](assets/templates/readme-internal.md) - internal repository fixed section list
+- [readme-checklist.md](assets/templates/readme-checklist.md) - review checklist before finishing
+
 ## Boundaries
 
 - `rule-styleguide-markdown` owns markdown syntax; this skill owns the structure and the content.
