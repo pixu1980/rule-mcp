@@ -57,8 +57,9 @@ test("the CLI saves only after its review and prints member bootstraps", async (
   const { readTeam } = await import("../../../core/team/index.js");
   const root = join(home, "create");
   mkdirSync(root);
-  const texts = ["worker", "src/"];
-  const selects = ["codex", "architect", "pi", "shared"];
+  mkdirSync(join(root, "w-cli"), { recursive: true });
+  const texts = ["worker", "w-cli", "src/"];
+  const selects = ["codex", "architect", "pi", "worktree"];
   const confirmations = [true, false, true];
   const lines = [];
   const prompts = {
@@ -84,10 +85,11 @@ test("declining the final review leaves both roster and ledger absent", async ()
   const { teamSetupCommand } = await import("../_team-setup.js");
   const { readTeam } = await import("../../../core/team/index.js");
   const root = join(home, "declined");
-  const texts = ["worker"];
-  const selects = ["codex", "architect", "pi", "shared"];
+  const texts = ["worker", "w-decl"];
+  const selects = ["codex", "architect", "pi", "worktree"];
 
   mkdirSync(root);
+  mkdirSync(join(root, "w-decl"), { recursive: true });
   const prompts = { text: async () => texts.shift(), select: async () => selects.shift(), confirm: async () => false, isCancel: () => false };
 
   assert.equal(await teamSetupCommand({ projectDir: root, teamId: "declined", interactive: true, prompts, out: () => {} }), 1);
@@ -109,13 +111,18 @@ test("the default interview asks for neither native ids nor writable path knowle
   const { teamSetupCommand } = await import("../_team-setup.js");
   const { teamRecords } = await import("../../../core/team/index.js");
   const root = join(home, "defaults");
-  const selects = ["codex", "architect", "pi", "shared"];
+  const selects = ["codex", "architect", "pi", "worktree"];
   const confirmations = [false, false, true];
   mkdirSync(root);
+  mkdirSync(join(root, "w-default"), { recursive: true });
   const prompts = {
     select: async () => selects.shift(),
     text: async (options) => {
       assert.doesNotMatch(options.message, /session|runtime|writable|prefix|team name/iu);
+
+      if (/worktree/iu.test(options.message)) {
+        return "w-default";
+      }
 
       return options.initialValue ?? "";
     },
