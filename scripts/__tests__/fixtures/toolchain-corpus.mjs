@@ -10,6 +10,7 @@ const BIOME = "rule-toolchain-biome";
 const ESLINT = "rule-toolchain-eslint";
 const HUSKY = "rule-toolchain-husky";
 const PARCEL = "rule-toolchain-parcel";
+const PNPM = "rule-toolchain-pnpm";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, fileList?: string[], why: string, code: string}>} */
 export const TOOLCHAIN_CORPUS = [
@@ -226,5 +227,38 @@ export const TOOLCHAIN_CORPUS = [
     fileName: "src/config.js",
     why: "a public API URL is a value the browser may hold",
     code: `export const url = process.env.PUBLIC_API_URL;\n`,
+  },
+  // ── pnpm overrides and catalogs ──
+  {
+    rule: "pkg-exact-versions",
+    skill: PNPM,
+    label: "bad",
+    fileName: "package.json",
+    why: "a caret in pnpm.overrides leaves an overridden package free to move",
+    code: `{\n  "pnpm": {\n    "overrides": {\n      "zod": "^3.23.0"\n    }\n  }\n}\n`,
+  },
+  {
+    rule: "pkg-exact-versions",
+    skill: PNPM,
+    label: "good",
+    fileName: "package.json",
+    why: "an exact override pins the resolved tree",
+    code: `{\n  "pnpm": {\n    "overrides": {\n      "zod": "3.23.0"\n    }\n  }\n}\n`,
+  },
+  {
+    rule: "pkg-exact-versions",
+    skill: PNPM,
+    label: "bad",
+    fileName: "pnpm-workspace.yaml",
+    why: "a catalog entry with a range resolves a different version per install",
+    code: `packages:\n  - "packages/*"\ncatalog:\n  react: ^18.3.1\n`,
+  },
+  {
+    rule: "pkg-exact-versions",
+    skill: PNPM,
+    label: "good",
+    fileName: "pnpm-workspace.yaml",
+    why: "the catalog entry is an exact pin",
+    code: `packages:\n  - "packages/*"\ncatalog:\n  react: 18.3.1\n`,
   },
 ];

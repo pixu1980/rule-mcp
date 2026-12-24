@@ -1,6 +1,6 @@
 # rule-toolchain-pnpm - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, sixth skill.
@@ -17,6 +17,13 @@ Read in this session:
 
 Public sources verified in this session:
 
+- Installed CLI on this repository machine: pnpm 12.30.1 (`/opt/homebrew/bin/pnpm`);
+  repository CI workflow pins PNPM_VERSION 11.25.0.
+- Verified with pnpm 12 docs (settings, build, supply-chain-security, workspaces,
+  catalogs, cli fetch and deploy) and a local probe: `.npmrc` `save-exact=true`
+  is ignored in 12.30.1 (`pnpm add -D is-number` wrote `^7.0.0`);
+  `saveExact: true` in `pnpm-workspace.yaml` answers. `minimumReleaseAge` is in
+  minutes, default 1440 (correcting the Phase 2 hand-off note that says seconds).
 - pnpm settings, https://pnpm.io/settings
 - Build settings, https://pnpm.io/settings/build
 - Supply-chain security, https://pnpm.io/supply-chain-security
@@ -156,15 +163,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Update the version references and add the 11 to 12 migration note.
-- [ ] Add the supply-chain section with `allowBuilds` and `strictDepBuilds`.
-- [ ] Move the settings into `pnpm-workspace.yaml` and reduce `.npmrc`.
-- [ ] Extend the exact-version rule to `overrides` and catalogs.
-- [ ] Add the catalogs section as optional.
-- [ ] Rewrite the CI and Docker sections with `fetch`, `deploy` and
+- [x] Update the version references and add the 11 to 12 migration note.
+- [x] Add the supply-chain section with `allowBuilds` and `strictDepBuilds`.
+- [x] Move the settings into `pnpm-workspace.yaml` and reduce `.npmrc`.
+- [x] Extend the exact-version rule to `overrides` and catalogs.
+- [x] Add the catalogs section as optional.
+- [x] Rewrite the CI and Docker sections with `fetch`, `deploy` and
       `--frozen-lockfile`.
-- [ ] Remove the `auto-install-peers=true` advice, which is the default.
-- [ ] Add the audit, dedupe and licenses hygiene section.
+- [x] Remove the `auto-install-peers=true` advice, which is the default.
+- [x] Add the audit, dedupe and licenses hygiene section.
 
 ### Phase 2 - Guardrails and assets
 

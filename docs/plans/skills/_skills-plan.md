@@ -333,7 +333,7 @@ file, so a stale row fails rather than misleads.
 | `rule-toolchain-eslint`         | leaf   | done        | 19/19 | 1     |
 | `rule-toolchain-husky`          | leaf   | done        | 19/19 | 1     |
 | `rule-toolchain-parcel`         | leaf   | done        | 22/22 | 1     |
-| `rule-toolchain-pnpm`           | leaf   | in-progress | 4/21  | 1     |
+| `rule-toolchain-pnpm`           | leaf   | in-progress | 12/21 | 1     |
 | `rule-toolchain-rspack`         | leaf   | in-progress | 4/20  | 1     |
 | `rule-toolchain-turborepo`      | leaf   | in-progress | 4/19  | 1     |
 | `rule-toolchain-vite`           | leaf   | in-progress | 4/19  | 1     |
