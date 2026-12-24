@@ -78,6 +78,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: close the ESLint verification steps (`6db1b23`)
 - **adr**: record the ESLint 10 flat config and formatting policy (`b77536f`)
 - **toolchain**: ship the ESLint config, CI and migration templates (`fba3c1d`)
 - **census**: update the CLAUDE.md guardrail surface counts (`664742b`)
