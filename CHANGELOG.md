@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: update the Rspack skill to 2.x ESM, CSS types and profiling (`3db36a0`)
 - **toolchain**: add the three pnpm supply-chain guardrails and fixtures (`65fa2a2`)
 - **toolchain**: update the pnpm skill to 12.x and extend the exact-version rule (`2317e5b`)
 - **toolchain**: add the two Parcel inlining guardrails and index the pnpm rules (`67cb26f`)
