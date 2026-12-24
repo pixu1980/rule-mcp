@@ -186,12 +186,12 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 
 ### Phase 2 - Fixtures first (red)
 
-- [ ] Synthetic trees in the suite: dual framework, output under `src/`,
+- [x] Synthetic trees in the suite: dual framework, output under `src/`,
       duplicate `_bmad/` roots, clean tree.
-- [ ] Versioned trees under `tests/fixtures/method/`: `clean/`,
+- [x] Versioned trees under `scripts/__tests__/fixtures/method/`: `clean/`,
       `dual-framework/`, `output-in-src/`, `dual-scaffold/`, each with a
       one-line `README.md` stating what the tree proves.
-- [ ] Five suites written against the final paths and watched to fail with
+- [x] Five suites written against the final paths and watched to fail with
       "rule not found".
 
 ### Phase 3 - The rules
