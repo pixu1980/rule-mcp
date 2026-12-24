@@ -1,6 +1,6 @@
 # rule-toolchain-rspack - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md). This plan covers only what is Rspack-specific.
 
 Area: toolchain. Order: reverse alphabetical, fifth skill.
@@ -208,10 +208,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture with `rspack build` and assert `dist/`.
-- [ ] Validate the reference config against the 2.x schema.
-- [ ] Check every option named in the skill against the live documentation.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the fixture with `rspack build` and assert `dist/`.
+- [x] Validate the reference config against the 2.x schema.
+- [x] Check every option named in the skill against the live documentation.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -242,3 +242,9 @@ pnpm test
   as the prerequisite rather than a new decision.
 - No local article covers Rspack, so the plan anchors only to the official
   documentation.
+
+- Verification note: @rspack/core 2.3.7 ships no JSON schema file, so the
+  reference config was validated with the package `Configuration` type through
+  `tsc --noEmit` (clean with the JSDoc annotation; a `sourcemap` key fails with
+  TS2353). `experiments.css` still appears in the 2.x type definitions even
+  though the migration guide removed it, so the docs and the guardrail cover it.
