@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: add the four Biome 2.x guardrails with corpus fixtures (`afb5fcf`)
 - **toolchain**: update the Biome skill to the 2.x config, CLI and guide (`2ed0fba`)
 - **privacy**: ws3-t7 (`ea202d3`)
 - **privacy**: ws3-t6 (`e57db26`)
