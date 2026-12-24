@@ -152,7 +152,7 @@ So the catalog has 82 skills and `skills/` has 83 directories.
 | `rule-toolchain-pnpm`      | `rule_tool_toolchain_pnpm`      | all        | Use when managing packages with pnpm 12.x. Covers workspaces, settings in pnpm-workspace.yaml, supply-chain policy, catalogs, caching, CI, Docker and store management.                                                                   |
 | `rule-toolchain-rspack`    | `rule_tool_toolchain_rspack`    | all        | Use when configuring Rspack 2.x as the build tool. Covers rspack.config.mjs in pure ESM, CSS, bundle optimization, split chunks, asset modules, type checking, profiling and 1.x to 2.x migration.                                        |
 | `rule-toolchain-turborepo` | `rule_tool_toolchain_turborepo` | all        | Use when orchestrating monorepos with Turborepo 2.x. Covers turbo.jsonc tasks, caching, environment inputs, filters and CI, remote caching, prune and migration.                                                                          |
-| `rule-toolchain-vite`      | `rule_tool_toolchain_vite`      | all        | Use when configuring Vite as build tool. Covers vite.config.ts, environment variables, build optimization, and production deployment.                                                                                                     |
+| `rule-toolchain-vite`      | `rule_tool_toolchain_vite`      | all        | Use when configuring Vite 8 as the build tool. Covers vite.config.ts, environment variables and secrets, build defaults and codeSplitting, dev-server security, library and SSR builds, and the Vite 7 to 8 upgrade.                      |
 
 ### ui
 

@@ -1,6 +1,6 @@
 # rule-toolchain-vite - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md) (Vite, Rspack, Parcel; webpack removed). This plan covers only what is Vite-specific.
 
 Area: toolchain. Order: reverse alphabetical, third skill.
@@ -19,6 +19,22 @@ Read in this session:
 
 Public sources verified in this session:
 
+- Repository check: no vite package installed locally; registry latest today is
+  vite 8.4.6 (engines node ^20.19.0 || >=22.12.0).
+- Verified on the live docs (8.4.6): build.target default
+  baseline-widely-available (chrome111, edge111, firefox114, safari16.4,
+  ios16.4, fixed 2026-01-01); build.minify default oxc for client and false for
+  SSR, esbuild deprecated; build.rollupOptions is a deprecated alias of
+  build.rolldownOptions; object manualChunks removed and function form
+  deprecated, replaced by Rolldown output.codeSplitting.groups (not
+  advancedChunks, which is not in the live Vite 8 or Rolldown docs);
+  modulePreload default { polyfill: true }; assetsInlineLimit 4096; cssCodeSplit
+  true (false in lib); sourcemap false; server.host default localhost;
+  allowedHosts default [] and true allows any host; server.fs strict by default
+  with workspace root; server.cors defaults to localhost; build.lib external in
+  rolldownOptions; ssr.external/noExternal/target node or webworker; plugin-react
+  v6 uses Oxc and drops Babel; lightningcss is a normal dependency; Node 20.19+
+  or 22.12+ and ESM only.
 - Vite 8 announcement, https://vite.dev/blog/announcing-vite8
 - Vite build options, https://vite.dev/config/build-options
 - Vite server options, https://vite.dev/config/server-options
@@ -181,12 +197,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Replace the config baseline with the Vite 8 reference.
-- [ ] Rewrite the env section with the secret rule and the mode precedence.
-- [ ] Rewrite the build section around `advancedChunks` and the defaults.
-- [ ] Add the dev-security, library/SSR and plugin sections.
-- [ ] Remove the `vitest.config.ts` block and link `rule-devops-testing`.
-- [ ] Add the Vite 7 to 8 upgrade section.
+- [x] Replace the config baseline with the Vite 8 reference.
+- [x] Rewrite the env section with the secret rule and the mode precedence.
+- [x] Rewrite the build section around `advancedChunks` and the defaults.
+- [x] Add the dev-security, library/SSR and plugin sections.
+- [x] Remove the `vitest.config.ts` block and link `rule-devops-testing`.
+- [x] Add the Vite 7 to 8 upgrade section.
 
 ### Phase 2 - Guardrails and assets
 
