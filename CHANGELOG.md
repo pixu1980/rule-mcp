@@ -103,6 +103,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **code-review**: add the five reviewable sections to the PR template (`dc67d2e`)
 - **plans**: tick code-review rules phase (`8adcb42`)
 - **plans**: tick code-review content phase (`3d9b904`)
 - **code-review**: rewrite around rules and machinery and move AI essays (`55abda5`)
