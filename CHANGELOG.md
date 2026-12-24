@@ -97,6 +97,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **ui**: close the design-system verification steps (`3207ee2`)
 - **ui**: add CSS file headers to the design-system templates (`189178f`)
 - **adr**: record the design-system token model and guardrail family (`497fa0e`)
 - **ui**: promote the Tier A design-system guardrails (`a73ca49`)
