@@ -1,6 +1,6 @@
 # rule-toolchain-pnpm - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, sixth skill.
@@ -194,10 +194,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the two-package fixture and run a frozen install.
-- [ ] Run the Docker snippet with `pnpm fetch` and an offline install.
-- [ ] Validate the reference settings against pnpm 12.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the two-package fixture and run a frozen install.
+- [x] Run the Docker snippet with `pnpm fetch` and an offline install.
+- [x] Validate the reference settings against pnpm 12.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
