@@ -3,7 +3,6 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import { createOpencodeAdapter } from "../_opencode.js";
-import { createOpencodeApi } from "../_opencode-api.js";
 import { fakeRuntime } from "./_opencode.fixture.mjs";
 
 test("a claim keeps the caller-chosen id and the runtime reports the session's own directory", async () => {

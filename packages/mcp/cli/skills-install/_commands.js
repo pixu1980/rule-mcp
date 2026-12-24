@@ -1,6 +1,6 @@
 /** @module cli/skills-install/commands - the install CLI command; list lives in _list.js */
 
-import { existsSync, mkdirSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { cancel } from "@clack/prompts";
 import { join } from "node:path";
 import { homedir } from "node:os";

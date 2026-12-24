@@ -96,7 +96,7 @@ test("a join whose OpenCode session lives in another project is refused and name
 
   assert.throws(
     () => bindMember({ repository, teamId: "t-cross-open", name: "opencode-worker", host: "opencode", sessionId: "ses_ws11_elsewhere" }),
-    new RegExp(elsewhere.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&"), "u"),
+    new RegExp(elsewhere.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`), "u"),
     "the refusal names the project the session belongs to",
   );
   assert.equal(readTeam(repository, "t-cross-open").members[0].sessionId, null);

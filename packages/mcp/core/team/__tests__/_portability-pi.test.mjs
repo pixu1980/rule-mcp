@@ -13,7 +13,7 @@ process.env.HOME = home;
 process.env.USERPROFILE = home;
 process.env.RULE_MCP_HOME = home;
 
-const { bindMember, createTeam, readTeam } = await import("../index.js");
+const { bindMember, createTeam } = await import("../index.js");
 
 after(() => {
   process.env.HOME = previousHome;

@@ -19,7 +19,6 @@ import { PI_SESSIONS, readSessionAt, sessionAt, sessionFiles } from "./_pi-sessi
 import { runPiIntercomSend } from "./_pi-intercom-run.js";
 import { presenceOf, readPresence } from "./_pi-presence.js";
 import { observePi } from "./_pi-observe.js";
-import { stateFromRows } from "./_pi-state.js";
 
 /** The capability rows this host reports. */
 const CAPABILITIES = capabilityRows({

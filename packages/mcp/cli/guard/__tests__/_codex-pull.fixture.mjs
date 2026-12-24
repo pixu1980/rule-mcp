@@ -11,8 +11,7 @@ export async function codexPullHarness() {
   process.env.RULE_MCP_HOME = home;
 
   const { runGuard } = await import("../index.js");
-  const team = await import("../../../core/team/index.js");
-  const { acknowledgeItems, bindMember, createTeam, item, readTeam, writeTeam } = team;
+  const { acknowledgeItems, bindMember, createTeam, item, readTeam, writeTeam } = await import("../../../core/team/index.js");
   const repository = join(home, "repo");
 
   async function run(kind, payload) {

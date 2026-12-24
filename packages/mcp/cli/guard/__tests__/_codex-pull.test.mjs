@@ -7,8 +7,7 @@ import { test } from "node:test";
 
 import { codexPullHarness } from "./_codex-pull.fixture.mjs";
 
-const harness = await codexPullHarness();
-const { acknowledgeItems, cleanup, readTeam, repository, run, teamWithItems } = harness;
+const { acknowledgeItems, cleanup, readTeam, repository, run, teamWithItems } = await codexPullHarness();
 
 test.after(cleanup);
 

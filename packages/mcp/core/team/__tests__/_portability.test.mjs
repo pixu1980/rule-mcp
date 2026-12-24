@@ -75,7 +75,7 @@ test("a Codex session whose rollout belongs to another project is refused at joi
 
   assert.throws(
     () => bindMember({ repository, teamId: "t-cross", name: "codex-worker", host: "codex", sessionId: UUID }),
-    new RegExp(other.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&"), "u"),
+    new RegExp(other.replaceAll(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`), "u"),
     "the refusal names the project the session actually belongs to",
   );
   assert.equal(readTeam(repository, "t-cross").members[0].sessionId, null, "the refused join binds nothing");

@@ -9,7 +9,7 @@ import test from "node:test";
 
 import { withHome as withHomePrefix } from "rule-mcp-shared";
 
-import { appendEvents, eventsFile, readEvents } from "../index.js";
+import { eventsFile, readEvents } from "../index.js";
 
 test("a malformed line is skipped and valid lines around it stay; a bad prefix loses only itself", () => {
   withHomePrefix(() => {

@@ -10,8 +10,6 @@ import { dirname, join, resolve } from "node:path";
 import { homedir } from "node:os";
 
 import { claudeSlugsFor, readJsonl, slugsFor } from "./_fs.js";
-import { sessionProjectDir } from "./_session-project-dir.js";
-
 export { sessionProjectDir } from "./_session-project-dir.js";
 import { AGENT_TRANSCRIPTS } from "./_registry.js";
 

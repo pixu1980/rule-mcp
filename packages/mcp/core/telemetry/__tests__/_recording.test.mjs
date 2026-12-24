@@ -119,7 +119,10 @@ check(
 recordToolCall({ tool: "rule_tool", durationMs: 1, ok: true, cacheHit: false });
 flush();
 const after = readAll();
-check("TS2 an 8-day-old event is dropped after a recorder write", !after.some((event) => event.ts === oldTs));
+check(
+  "TS2 an 8-day-old event is dropped after a recorder write",
+  after.every((event) => !(event.ts === oldTs)),
+);
 check(
   "TS2.1 and the fresh event stays",
   after.some((event) => event.tool === "rule_tool" && event.ts > oldTs),
