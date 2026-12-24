@@ -12,9 +12,17 @@ const doc = (...rows) => ["# Review", "", "| Finding | Severity | Status | Evide
 const good = doc("| F1 | high | open | docs/audits/a.md#f1 | A real finding |");
 const twoTables = ["# Review", "", "| Field | Value |", "| --- | --- |", "| Role | security |", "", good, "| Severity | Count |", "| --- | --- |", "| high | 1 |"].join("\n");
 
-test("review-finding-table passes a findings table and a document with two tables", () => {
+const legacy = [
+  "| id | Severity | Finding | Evidence | Fix | Branch |",
+  "| --- | --- | --- | --- | --- | --- |",
+  "| F1 | blocker | Legacy audit record | section 8, M2 | apply later | ge |",
+  "",
+].join("\n");
+
+test("review-finding-table passes a findings table, a document with two tables, and a legacy audit table", () => {
   assert.equal(rule.check(good, { fileName: "docs/reviews/security.md" }).pass, true);
   assert.equal(rule.check(twoTables, { fileName: "docs/reviews/security.md" }).pass, true);
+  assert.equal(rule.check(legacy, { fileName: "docs/reviews/plan-graph.md" }).pass, true);
   assert.match(rule.check("| A | B |\n| - | - |\n| 1 | 2 |\n", { fileName: "README.md" }).note, /skip/i);
 });
 

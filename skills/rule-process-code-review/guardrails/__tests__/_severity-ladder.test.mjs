@@ -18,8 +18,16 @@ const table = (...severities) =>
     "",
   ].join("\n");
 
-test("review-severity-ladder accepts high, medium, low, blocking, non-blocking and question", () => {
+const legacy = [
+  "| id | Severity | Finding | Evidence | Fix | Branch |",
+  "| --- | --- | --- | --- | --- | --- |",
+  "| F1 | blocker | Legacy record | section 8, M2 | later | ge |",
+  "",
+].join("\n");
+
+test("review-severity-ladder accepts the six values and leaves legacy audit tables alone", () => {
   assert.equal(rule.check(table("high", "medium", "low", "blocking", "non-blocking", "question"), { fileName: "docs/reviews/security.md" }).pass, true);
+  assert.equal(rule.check(legacy, { fileName: "docs/reviews/plan-graph.md" }).pass, true);
   assert.match(rule.check(treeOnly(), { fileName: "docs/reviews/security.md" }).note, /skip/i);
 });
 
