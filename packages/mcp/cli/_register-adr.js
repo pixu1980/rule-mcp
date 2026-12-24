@@ -41,6 +41,7 @@ export function registerAdrCommand(program) {
         // CLI `adr new` is an intentional record; default policy is handoff-only.
         moment: "handoff",
       });
+
       process.stdout.write(`${result.content[0].text}\n`);
     });
 }
