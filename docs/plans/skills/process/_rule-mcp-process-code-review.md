@@ -1,6 +1,6 @@
 # rule-process-code-review - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Order: `docs/plans/skills/DEPENDENCIES.md`, after `rule-process-npm-release`.
 
 Area: process. Order: reverse alphabetical, thirtieth skill.
@@ -109,11 +109,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Add the severity mapping table to section 3.
-- [ ] Move the dependency and debt essays, and the assistant question, to `rule-process-ai`; leave a pointer on both sides.
-- [ ] Replace the workflow narrative with the machinery table.
-- [ ] Merge the seven-item checklist into the rule table and keep only the items no rule can see.
-- [ ] Confirm the file is around 110 lines with no claim lost.
+- [x] Add the severity mapping table to section 3.
+- [x] Move the dependency and debt essays, and the assistant question, to `rule-process-ai`; leave a pointer on both sides.
+- [x] Replace the workflow narrative with the machinery table.
+- [x] Merge the seven-item checklist into the rule table and keep only the items no rule can see.
+- [x] Confirm the file is around 110 lines with no claim lost.
 
 ### Phase 2 - The rules
 
