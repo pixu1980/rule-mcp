@@ -1,0 +1,12 @@
+# Biome CI: format and lint every change against the default branch.
+lint:
+  runs-on: ubuntu-latest
+  steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm biome ci
+    - run: pnpm biome check --changed --error-on-warnings
+      env:
+        GITHUB_BASE_REF: ${{ github.base_ref }}
