@@ -337,6 +337,23 @@ that actually gets used. The default static template is
 `assets/templates/design-system.html` with `design-system.css`, linked to the
 two token partials.
 
+## Versioning and deprecation
+
+Semantic Versioning 2.0.0 applies to the token package and the component API:
+
+- **Major**: token rename or removal, component removal, or any change that
+  breaks an existing consumer contract. Deprecations are announced one major
+  version ahead.
+- **Minor**: a new semantic token, a new component, or a backward-compatible
+  addition.
+- **Patch**: a token value change that keeps the contract and names, or a
+  bug fix.
+- Mark a deprecated token with DTCG `$deprecated` (`true` or a reason string)
+  and keep the old name as an alias for one major release. Keep a deprecated
+  component exported with a deprecation notice for one major release.
+- The changelog is generated from the commit rule (`type(scope): subject`), as
+  in the toolchain area.
+
 ## Design review checklist
 
 - [ ] A clear aesthetic direction is stated before implementation.

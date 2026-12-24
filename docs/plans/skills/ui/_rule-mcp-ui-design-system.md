@@ -210,7 +210,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Versioning
 
-- [ ] Write the SemVer and deprecation rules for tokens and components.
+- [x] Write the SemVer and deprecation rules for tokens and components.
 
 ### Phase 5 - Guardrails
 
