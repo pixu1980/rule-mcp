@@ -105,6 +105,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **a11y**: remove the merged legacy block and fold the checklist (`9704e2c`)
 - **a11y**: add the missing APG guides and multi-thumb slider (`a398bc6`)
 - **a11y**: map every guide to its APG patterns (`48f7d35`)
 - **a11y**: add the APG pattern matrix (`4a7c2e4`)
