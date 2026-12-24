@@ -1,4 +1,8 @@
-/* Static design-system page: element and data-part selectors only. */
+/**
+ * FILE: design-system.css
+ * USAGE: Static design-system page layout, swatches and state demos.
+ * SCOPE: element and [data-part] selectors.
+ */
 @layer tokens, components, documentation;
 
 @layer documentation {
@@ -13,6 +17,7 @@
     margin-block-end: var(--space-md);
   }
 
+  /* ─── Swatches ─── */
   [data-part="swatch-list"] {
     display: flex;
     flex-wrap: wrap;
@@ -71,6 +76,7 @@
     border-radius: var(--radius-md);
   }
 
+  /* ─── Components and states ─── */
   [data-part="card"] {
     margin-block-end: var(--space-md);
     padding: var(--space-md);

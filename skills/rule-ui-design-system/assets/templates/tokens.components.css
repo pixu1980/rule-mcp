@@ -1,4 +1,8 @@
-/* Components: component tokens reference semantic roles, never primitives. */
+/**
+ * FILE: tokens.components.css
+ * USAGE: Component tokens that reference semantic roles only.
+ * SCOPE: :root component custom properties.
+ */
 @layer components {
   :root {
     --button-bg: var(--color-primary);

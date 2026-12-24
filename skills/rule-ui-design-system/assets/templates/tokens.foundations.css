@@ -1,7 +1,12 @@
-/* Foundations: primitives stay fixed; themes remap semantic roles only. */
+/**
+ * FILE: tokens.foundations.css
+ * USAGE: Foundation primitives and semantic roles for every theme.
+ * SCOPE: :root custom properties and prefers-color-scheme/prefers-contrast remaps.
+ */
 @layer tokens, components;
 
 @layer tokens {
+  /* ─── Semantic roles ─── */
   :root {
     --foundation-color-ink-900: #12141c;
     --foundation-color-paper-50: #f4f1ea;
@@ -16,6 +21,7 @@
     --color-on-primary: var(--foundation-color-paper-50);
   }
 
+  /* ─── Theme remaps ─── */
   @media (prefers-color-scheme: dark) {
     :root {
       --color-surface: var(--foundation-color-ink-900);
