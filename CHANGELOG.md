@@ -99,6 +99,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **method**: add the methodology landscape reference (`66cd1ae`)
 - **method**: move the BMAD install and workflow matrix to dated references (`b461dc9`)
 - **method**: close the method verification steps (`e47c54c`)
 - **method**: route methodology prompts and link method boundaries (`43b4064`)
