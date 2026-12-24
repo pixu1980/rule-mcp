@@ -7,6 +7,7 @@ tags:
   - "documentation"
   - "open-source"
 frameworks: [markdown, readme]
+guardrails: [readme-opening-block, readme-getting-started, readme-no-fabricated-numbers, readme-no-directory-tree, readme-no-hand-maintained-changelog]
 ---
 
 # Write a good README
