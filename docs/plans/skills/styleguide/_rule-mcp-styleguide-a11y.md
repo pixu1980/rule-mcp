@@ -1,6 +1,6 @@
 # rule-styleguide-a11y - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-eighth skill.
@@ -233,11 +233,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Guardrails
 
-- [ ] Vendor the role and attribute snapshot.
-- [ ] Add the six rules with fixtures and a unit test each.
-- [ ] Promote Tier A after the corpus gate reports 100%.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
-- [ ] Write the ADR for the vendored ARIA snapshot, since it adds a data source
+- [x] Vendor the role and attribute snapshot.
+- [x] Add the six rules with fixtures and a unit test each.
+- [x] Promote Tier A after the corpus gate reports 100%.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Write the ADR for the vendored ARIA snapshot, since it adds a data source
       the engine did not have before.
 
 ## Model assignment
@@ -256,12 +256,13 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/guardrails/__tests__/_false-positives.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_content.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/docs/link-integrity.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_false-positives.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_content.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/link-integrity.test.mjs
 pnpm lint
-pnpm census
+pnpm census && pnpm census:check
 pnpm test
 ```
 
@@ -276,3 +277,4 @@ pnpm test
   the WCAG 2.x contrast ratios.
 - The APG is guidance, not a specification: the matrix says when its pattern is
   forbidden by the native element, not only when it is available.
+  Phase 3 verified: snapshot generated through `pnpm wcag:update`; vendor test, six rule suites, APG matrix test and false-positive matrix pass; corpus gate 100% for all six rules; `docs/19-guardrails.md` regenerated; ADR 295 accepted.
