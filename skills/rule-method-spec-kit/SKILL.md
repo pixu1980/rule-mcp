@@ -10,6 +10,7 @@ tags:
   - "workflow"
   - "github"
 frameworks: [all]
+guardrails: [spec-kit-constitution-required]
 inherits: [rule-method]
 ---
 

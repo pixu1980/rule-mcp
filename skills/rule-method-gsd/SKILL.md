@@ -11,6 +11,7 @@ tags:
   - "context-engineering"
   - "automation"
 frameworks: [all]
+guardrails: [gsd-verification-required]
 inherits: [rule-method]
 ---
 

@@ -5,6 +5,9 @@
 
 const METHOD = "rule-method";
 const BMAD = "rule-method-bmad";
+const SPEC_KIT = "rule-method-spec-kit";
+const OPENSPEC = "rule-method-openspec";
+const GSD = "rule-method-gsd";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileList?: string[], why: string, code: string}>} */
 export const METHOD_CORPUS = [
@@ -82,6 +85,54 @@ export const METHOD_CORPUS = [
     label: "good",
     fileList: ["_bmad/agents/analyst.md", "_bmad/_manifest.yaml"],
     why: "one _bmad root and one manifest",
+    code: "",
+  },
+  {
+    rule: "spec-kit-constitution-required",
+    skill: SPEC_KIT,
+    label: "bad",
+    fileList: [".specify/specs/001/spec.md"],
+    why: "a .specify tree with no constitution has no principle layer",
+    code: "",
+  },
+  {
+    rule: "spec-kit-constitution-required",
+    skill: SPEC_KIT,
+    label: "good",
+    fileList: [".specify/memory/constitution.md", ".specify/specs/001/spec.md"],
+    why: "the constitution exists beside the specs",
+    code: "",
+  },
+  {
+    rule: "openspec-change-proposal",
+    skill: OPENSPEC,
+    label: "bad",
+    fileList: ["openspec/changes/add-dark-mode/specs/theme/spec.md"],
+    why: "an active change directory with no proposal has no stated why",
+    code: "",
+  },
+  {
+    rule: "openspec-change-proposal",
+    skill: OPENSPEC,
+    label: "good",
+    fileList: ["openspec/changes/add-dark-mode/proposal.md", "openspec/changes/add-dark-mode/specs/theme/spec.md"],
+    why: "the active change carries proposal.md beside its specs",
+    code: "",
+  },
+  {
+    rule: "gsd-verification-required",
+    skill: GSD,
+    label: "bad",
+    fileList: ["planning/phases/01-alpha/01-01-PLAN.md"],
+    why: "a planned phase with no verification skipped the loop's verify step",
+    code: "",
+  },
+  {
+    rule: "gsd-verification-required",
+    skill: GSD,
+    label: "good",
+    fileList: ["planning/phases/01-alpha/01-01-PLAN.md", "planning/phases/01-alpha/01-VERIFICATION.md"],
+    why: "the phase has both its plan and verification",
     code: "",
   },
 ];

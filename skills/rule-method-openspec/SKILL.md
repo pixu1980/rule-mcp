@@ -10,6 +10,7 @@ tags:
   - "delta-spec"
   - "methodology"
 frameworks: [all]
+guardrails: [openspec-change-proposal]
 inherits: [rule-method]
 ---
 
