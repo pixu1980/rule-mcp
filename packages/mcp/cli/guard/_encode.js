@@ -1,5 +1,9 @@
 /** @module cli/guard/encode - host-shaped PreToolUse answers */
 
+import { copilotHookAnswer, copilotLifecycleAnswer, isCopilotHook } from "./_encode-copilot.js";
+
+export { isCopilotHook } from "./_encode-copilot.js";
+
 /**
  * Whether this hook payload (or env) is Codex CLI.
  *
@@ -19,24 +23,6 @@ export function isCodexHook(payload = {}) {
 }
 
 /**
- * Whether this hook payload is Copilot CLI.
- *
- * A Copilot payload carries `toolArgs` or `transcriptPath`, or a camelCase
- * `sessionId` where every other host writes `session_id`.
- *
- * @param {object} [payload]
- * @returns {boolean}
- */
-export function isCopilotHook(payload = {}) {
-  return (
-    process.env.RULE_MCP_HOOK_HOST === "copilot" ||
-    payload?.toolArgs !== undefined ||
-    payload?.transcriptPath !== undefined ||
-    (typeof payload?.sessionId === "string" && payload?.session_id === undefined)
-  );
-}
-
-/**
  * Shape a guard answer for the host that invoked the hook.
  *
  * Non-Codex hosts keep the Claude-compatible `permissionDecision` vocabulary.
@@ -48,20 +34,7 @@ export function isCopilotHook(payload = {}) {
  */
 export function encodeHookAnswer(answer = {}, payload = {}) {
   if (isCopilotHook(payload)) {
-    const specific = answer?.hookSpecificOutput;
-    const decision = specific?.permissionDecision;
-
-    if (!specific || !decision || decision === "allow") {
-      return {};
-    }
-
-    const reason = String(specific.permissionDecisionReason ?? "").trim();
-
-    // Copilot can deny a tool call for real, so an ask becomes a deny with the
-    // reason (WS13-T4): the perimeter is enforced, never left to a model.
-    const copilotDecision = decision === "ask" ? "deny" : decision;
-
-    return { permissionDecision: copilotDecision, ...(reason !== "" && { permissionDecisionReason: reason }) };
+    return copilotHookAnswer(answer);
   }
 
   if (!isCodexHook(payload)) {
@@ -106,18 +79,7 @@ export function encodeHookAnswer(answer = {}, payload = {}) {
  */
 export function encodeLifecycleAnswer(kind, answer = {}, payload = {}) {
   if (isCopilotHook(payload)) {
-    if (kind === "stop") {
-      return typeof answer?.decision === "string" ? { decision: answer.decision, ...(typeof answer.reason === "string" && { reason: answer.reason }) } : {};
-    }
-
-    if (kind === "session-start") {
-      const context = answer?.hookSpecificOutput?.additionalContext;
-
-      return typeof context === "string" && context !== "" ? { additionalContext: context } : {};
-    }
-
-    // Copilot drops command-hook output for prompt submission, so nothing is claimed.
-    return {};
+    return copilotLifecycleAnswer(kind, answer);
   }
 
   if (!isCodexHook(payload)) {

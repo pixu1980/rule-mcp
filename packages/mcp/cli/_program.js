@@ -38,7 +38,8 @@ import { registerTeamCommand } from "./_register-team.js";
 import { registerSecretsCommand } from "./_register-secrets.js";
 import { registerInitCommand } from "./_register-init.js";
 import { registerHandoffCommand } from "./_register-handoff.js";
-import { registerAdrCommand, registerSkillsCommand, registerFixCommand, registerHandonCommand } from "./_register-session.js";
+import { registerAdrCommand } from "./_register-adr.js";
+import { registerSkillsCommand, registerFixCommand, registerHandonCommand } from "./_register-session.js";
 import {
   registerHelpCommand,
   registerToolsCommand,

@@ -23,7 +23,7 @@
     },
     {
       "file": "18-personas.md",
-      "sha256": "503e0f0eebeb6fc41a111cbd61402d5c0212fa119b18505ece54002f24ede3ba"
+      "sha256": "892a83c19e70fd4103a8cdd020bdd0ed25dea4ee2b806c04af23c86b1eeb6e19"
     },
     {
       "file": "19-guardrails.md",
@@ -43,7 +43,7 @@
     },
     {
       "file": "23-env-readers.md",
-      "sha256": "95cc8dc7d88ba6781ecc761d04b780f23e0dc2b571a8abb1b83363ecdac015b5"
+      "sha256": "5c00e79b432141ed333d23747c7b726fe2401a422298ab2f5012ef8812cc7afe"
     }
   ]
 }
