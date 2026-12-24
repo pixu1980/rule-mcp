@@ -11,7 +11,7 @@ tags:
   - "toolchain"
   - "nodejs"
 frameworks: [all]
-guardrails: [pkg-exact-versions, pkg-no-corepack, pkg-no-engines, verified-dependencies-only]
+guardrails: [pkg-exact-versions, pkg-no-corepack, pkg-no-engines, verified-dependencies-only, pkg-allow-builds, pkg-minimum-release-age, pkg-catalog-range]
 ---
 
 # rule-toolchain-pnpm - pnpm Package Manager
