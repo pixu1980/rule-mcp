@@ -1,0 +1,111 @@
+/**
+ * FILE: fixture.css
+ * USAGE: Case-study fixture states for button, form and card.
+ * SCOPE: element, [data-part] and state attribute selectors.
+ */
+@layer tokens, components, fixture;
+
+@layer fixture {
+  body {
+    margin: 0;
+    padding: var(--space-md);
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  /* ─── Layout ─── */
+  [data-part="state-row"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+
+  /* ─── Button states ─── */
+  button {
+    padding-inline: var(--button-padding-inline);
+    color: var(--button-fg);
+    background: var(--button-bg);
+    border: 1px solid transparent;
+    border-radius: var(--button-radius);
+    transition: transform 160ms ease;
+  }
+
+  button:hover,
+  button[data-demo-state="hover"] {
+    filter: brightness(1.1);
+  }
+
+  button:focus-visible,
+  button[data-demo-state="focus-visible"] {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  button:active,
+  button[aria-pressed="true"] {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  [data-state="loading"] {
+    cursor: progress;
+  }
+
+  /* ─── Form states ─── */
+  [data-part="error"] {
+    color: var(--color-primary);
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--color-primary);
+  }
+
+  /* ─── Card states and motion ─── */
+  [data-part="card"] {
+    margin-block-end: var(--space-md);
+    padding: var(--space-md);
+    color: var(--card-fg);
+    background: var(--card-bg);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-md);
+    animation: card-enter 220ms ease-out both;
+  }
+
+  [data-part="card"][data-state="empty"] {
+    border-style: dashed;
+  }
+
+  [data-part="card"][data-state="success"] {
+    border-width: 2px;
+  }
+
+  @keyframes card-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.4rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button,
+    [data-part="card"] {
+      transition: none;
+      animation: none;
+    }
+
+    button:active,
+    button[aria-pressed="true"] {
+      transform: none;
+    }
+  }
+}

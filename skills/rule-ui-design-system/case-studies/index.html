@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case study: orders panel</title>
+    <link rel="stylesheet" href="./tokens.foundations.css" />
+    <link rel="stylesheet" href="./tokens.components.css" />
+    <link rel="stylesheet" href="./fixture.css" />
+  </head>
+  <body>
+    <header data-part="page-header">
+      <h1>Case study: orders panel</h1>
+      <p>Tokens, button, form and card rendered in every matrix state.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="button-title">
+        <h2 id="button-title">Button states</h2>
+        <div data-part="state-row">
+          <button type="button">Create order</button>
+          <button type="button" data-demo-state="hover">Hover</button>
+          <button type="button" data-demo-state="focus-visible">Focus-visible</button>
+          <button type="button" aria-pressed="true">Pressed</button>
+          <button type="button" disabled>Disabled</button>
+          <button type="button" aria-busy="true" data-state="loading">Saving...</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Form states</h2>
+        <form>
+          <p>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" />
+          </p>
+          <p>
+            <label for="email-error">Email (error)</label>
+            <input id="email-error" name="email-error" type="email" aria-invalid="true" aria-describedby="email-error-message" value="not-an-email" />
+            <span id="email-error-message" data-part="error">Enter a valid email address.</span>
+          </p>
+          <p>
+            <label for="email-disabled">Email (disabled)</label>
+            <input id="email-disabled" name="email-disabled" type="email" disabled />
+          </p>
+          <button type="submit">Save order</button>
+        </form>
+      </section>
+
+      <section aria-labelledby="card-title">
+        <h2 id="card-title">Card states</h2>
+        <article data-part="card">
+          <h3>Order draft</h3>
+          <p>Two items, ready to submit.</p>
+        </article>
+        <article data-part="card" data-state="empty">
+          <h3>No orders yet</h3>
+          <p>Create the first order to see it here.</p>
+          <button type="button">Create order</button>
+        </article>
+        <article data-part="card" data-state="loading">
+          <h3>Loading orders</h3>
+          <p aria-busy="true">Loading orders...</p>
+        </article>
+        <article data-part="card" data-state="error" role="alert">
+          <h3>Could not load orders</h3>
+          <p>Retry in a moment.</p>
+        </article>
+        <article data-part="card" data-state="success" role="status">
+          <h3>Order saved</h3>
+          <p>Reference 4821.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="motion-title">
+        <h2 id="motion-title">Reduced motion</h2>
+        <p>The card entry transition is removed under prefers-reduced-motion.</p>
+      </section>
+    </main>
+  </body>
+</html>

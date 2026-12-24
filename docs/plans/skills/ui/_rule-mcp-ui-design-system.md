@@ -1,6 +1,6 @@
 # rule-ui-design-system - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, started from this skill.
@@ -222,9 +222,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 6 - Verification
 
-- [ ] Build the case-study fixture and confirm the matrix renders every state.
-- [ ] Run the a11y criteria report on the fixture as the Pass 1 sample.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the case-study fixture and confirm the matrix renders every state.
+- [x] Run the a11y criteria report on the fixture as the Pass 1 sample.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -261,3 +261,8 @@ pnpm test
 - The `ui-token-no-hardcoded` rule needs the token set to know that a value is
   replaceable; the plan reads the token file from the project, and skips the
   rule when no token file exists.
+
+- Verification note: the `case-studies/` fixture renders all ten states
+  (jsdom check, zero classes and inline styles); the a11y guardrails passed on
+  `index.html` and `fixture.css` and the Pass 1 report is in
+  `case-studies/a11y-criteria-report.md`.
