@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md)                                  | Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults                                             | 2026-12-24 | accepted   | toolchain, vite, bundler, frontend, decision                                        |
 | [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md)                                                    | Turborepo 2.x baseline fixes tasks and cache integrity                                                               | 2026-12-24 | accepted   | toolchain, turborepo, monorepo, caching, decision                                   |
 | [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md)                                        | Rspack 2.x baseline drops removed options and uses pure ESM config                                                   | 2026-12-24 | accepted   | toolchain, rspack, bundler, config, decision                                        |
 | [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md)                                               | Supply-chain policy pins build approvals, cooldown and trust                                                         | 2026-12-24 | accepted   | toolchain, pnpm, supply-chain, security, decision                                   |
@@ -308,6 +309,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md)                                  | Base the skill on Vite 8 with build.rolldownOptions.output.codeSplitting.groups, the default baseline-widely-available target and Oxc minifier, sourcemap false unless maps are protected, server.host localhost with an...     | A secret VITE_ variable fails the guardrail before it lands in the client bundle.                                                                                                                                               |
 | [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md)                                                    | Base the skill on turbo.jsonc with tasks, globalDependencies for extra root inputs, env/globalEnv for hashed environment names, explicit outputs on cacheable tasks (an empty array for log-only tasks), cache false beside...  | A 1.x pipeline config fails the guardrail with the codemod command named.                                                                                                                                                       |
 | [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md)                                        | Base the skill on rspack.config.mjs in pure ESM with HtmlRspackPlugin, module.rules CSS types (css, css/auto, css/module, css/global), devtool as the source-map option, assets, splitChunks with idHint and documented...      | A copied template works on Rspack 2.x and fails on a removed option before the build does.                                                                                                                                      |
 | [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md)                                               | Set strictDepBuilds: true and list every approved package in allowBuilds (true or false); never set dangerouslyAllowAllBuilds.                                                                                                  | An install fails on an unreviewed package build script until allowBuilds names it.                                                                                                                                              |
@@ -1008,6 +1010,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### toolchain
 
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
 - [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
 - [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
 - [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
@@ -1188,6 +1191,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 
+### decision
+
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+
 ### observability
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1215,19 +1232,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
-
-### decision
-
-- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
-- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### hooks
 
@@ -1356,6 +1360,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### frontend
+
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
+
 ### tool
 
 - [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
@@ -1398,14 +1411,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [070](070-compress-agent-command-files-at-write-time.md) Compress agent command files at write time
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
-
-### frontend
-
-- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
 ### mcp
 
@@ -1490,6 +1495,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
 - [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
 - [005](005-backend-framework-skills.md) Backend Framework Skills
+
+### bundler
+
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
 
 ### codex
 
@@ -1580,12 +1592,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [262](262-the-installer-writes-no-commit-attribution-and-every-agent-keeps-its-own-default.md) The installer writes no commit attribution, and every agent keeps its own default
 - [220](220-attribution-is-one-table-row-per-agent-and-an-undocumented-agent-is-left-alone.md) Attribution is one table row per agent, and an undocumented agent is left alone
 - [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
-
-### bundler
-
-- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
 
 ### code-graph
 
@@ -1712,6 +1718,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
 - [224](224-project-membership-is-a-command-and-an-update-re-applies-what-it-moved.md) Project membership is a command, and an update re-applies what it moved
 - [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
+
+### vite
+
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
 
 ### vscode
 
