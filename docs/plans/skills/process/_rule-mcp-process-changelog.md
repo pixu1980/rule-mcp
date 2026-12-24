@@ -1,6 +1,6 @@
 # rule-process-changelog - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Order: `docs/plans/skills/DEPENDENCIES.md`, after `rule-process-ai`.
 
 Area: process. Order: reverse alphabetical, thirty-first skill (`#31` in the index).
@@ -187,9 +187,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] Run the gates below.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census` and update frontmatter `guardrails:` on the skill.
-- [ ] Confirm `SECTION_FOR_TYPE` lock test fails if the skill table and `_sections.mjs` diverge.
+- [x] Run the gates below.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census` and update frontmatter `guardrails:` on the skill.
+- [x] Confirm `SECTION_FOR_TYPE` lock test fails if the skill table and `_sections.mjs` diverge.
 
 ## Model assignment
 
