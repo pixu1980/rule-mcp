@@ -84,6 +84,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: close the pnpm verification steps (`bc9484d`)
 - **toolchain**: clarify that pkg-catalog-range checks catalog entries (`9ce9bc7`)
 - **adr**: record the pnpm supply-chain policy (`3aab13c`)
 - **toolchain**: ship the pnpm workspace, npmrc, CI, Docker and upgrade templates (`9489b31`)
