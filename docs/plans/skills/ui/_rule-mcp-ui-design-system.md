@@ -1,6 +1,6 @@
 # rule-ui-design-system - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, started from this skill.
@@ -33,6 +33,22 @@ Local articles consulted (inspiration only, see the numeric-claims note):
 
 Public standards verified in this session:
 
+- Repository check: no design-token library or Storybook package is installed
+  locally (no style-dictionary, tokens or storybook package in node_modules).
+- Verified live on 2026-12-24: DTCG Format Module 2025.10 is a Draft Community
+  Group Report (08 Sep 2026) marked preview; its schema URL
+  https://www.designtokens.org/schemas/2025.10/format.json returns 200 and the
+  tokens.json template validates against it with ajv 8.20.0; color is an object
+  with colorSpace/components/alpha/hex, dimension is {value, unit} with px/rem,
+  aliases use {group.token}, and token names cannot contain . { }.
+- WCAG 2.2 is a W3C Recommendation dated 12 December 2024; quickref criteria
+  1.4.3, 1.4.1, 2.1.1, 2.4.7, 2.5.8, 2.3.3, 3.3.1, 3.3.2, 4.1.2, 4.1.3 and
+  2.4.11 were confirmed by name. ARIA APG, Open UI, Custom Elements Everywhere,
+  MDN CSSStyleSheet and @layer, and SemVer 2.0.0 pages return 200.
+- Framework CSS mechanisms confirmed against the framework skills and the
+  external-css guardrail: vanilla adoptedStyleSheets; React/Solid external CSS
+  import or adoptedStyleSheets; Vue external CSS at module scope (no scoped
+  style block); Angular styleUrl; Svelte style block or external CSS import.
 - W3C Design Tokens Format Module 2025.10, https://tr.designtokens.org/format/
 - ARIA Authoring Practices Guide, https://www.w3.org/WAI/ARIA/apg/
 - WCAG 2.2 and Quickref, https://www.w3.org/TR/WCAG22/ and https://www.w3.org/WAI/WCAG22/quickref/
@@ -176,9 +192,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Tokens
 
-- [ ] Write the token guidance and the naming rules into the SKILL.md.
-- [ ] Ship the DTCG template and the two CSS partials.
-- [ ] Add the decision rule for when the build step appears.
+- [x] Write the token guidance and the naming rules into the SKILL.md.
+- [x] Ship the DTCG template and the two CSS partials.
+- [x] Add the decision rule for when the build step appears.
 - [ ] Add a token fixture to the corpus if `ui-token-two-level` ships.
 
 ### Phase 2 - Component contract

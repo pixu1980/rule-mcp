@@ -100,6 +100,22 @@ Commit to one memorable direction. Do not blend unrelated trends.
 - Avoid generic purple gradients on white, stock SaaS cards, and predictable AI
   landing-page layouts.
 
+## Design tokens
+
+Two categories: **foundations** and **components**. Foundations hold the primitive palette and the semantic roles; components hold component-scoped tokens. Only the semantic layer changes for a theme, so primitives and components stay put.
+
+- Primitive tokens live under `foundation.color.primitive.*`; component CSS never references them directly.
+- Semantic roles describe purpose, not appearance: `--color-surface`, `--color-text`, `--color-primary`. Do not name a role after a palette shade at the point of use (`--color-gray-100`).
+- Component tokens reference semantic roles: `--button-bg: var(--color-primary)`, `--button-padding-inline: var(--space-md)`. A component token that points straight at a primitive skips the semantic layer.
+- Dark mode and high-contrast themes remap the semantic layer only.
+- WCAG 2.2 AA contrast is the floor; `rule-styleguide-a11y` owns the check. `rule-styleguide-css` owns CSS syntax and selectors; this skill decides the tokens.
+
+### Source format and build step
+
+`tokens.json` is DTCG-conformant (`$value`, `$type`, `$description`, groups and `{group.token}` aliases) and is the source of truth when more than one platform consumes the tokens: web, mobile, email or native. The two CSS custom property partials are generated from it.
+
+**Decision rule:** add the token build step only when a second platform consumes the tokens. Until then the CSS partials are the source and no token tooling is added. Templates: `assets/templates/tokens.json`, `assets/templates/tokens.foundations.css`, `assets/templates/tokens.components.css`.
+
 ## Implementation pattern
 
 ### Web component / vanilla
