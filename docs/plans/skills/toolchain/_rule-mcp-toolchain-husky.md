@@ -169,7 +169,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [x] Implement the three rules with fixtures and a unit test each.
 - [x] Ship the husky, commitlint, githooks and lefthook templates.
 - [x] Promote the Tier A rule after the corpus gate reports 100%.
-- [ ] Write the ADR for the mechanism decision rule, since choosing the hook
+- [x] Write the ADR for the mechanism decision rule, since choosing the hook
       mechanism is a structural decision.
 
 ### Phase 3 - Verification

@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md)                                          | Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook                                                   | 2026-12-24 | accepted   | toolchain, husky, git-hooks, commitlint, decision                                   |
 | [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md)                                              | ESLint 10 flat config only and no formatting rules in ESLint                                                         | 2026-12-24 | accepted   | toolchain, eslint, config, guardrails, decision                                     |
 | [286](286-biome-2-x-policy-fixes-the-config-shape.md)                                                                   | Biome 2.x policy fixes the config shape                                                                              | 2026-12-24 | accepted   | toolchain, biome, config, guardrails, decision                                      |
 | [285](285-close-out-plan-oss.md)                                                                                        | Close out plan oss                                                                                                   | 2026-12-22 | accepted   | docs, closeout, plan                                                                |
@@ -303,6 +304,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md)                                          | State a decision rule per project shape, not one mandatory tool.                                                                                                                                                                | A repository picks the mechanism that matches its shape and keeps hooks versioned or installed accordingly.                                                                                                                     |
 | [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md)                                              | Require flat config in eslint.config.mjs on ESLint 10.16 with eslint-plugin-unicorn 80 and typescript-eslint 8. Migrate legacy configs with @eslint/migrate-config; keep FlatCompat from @eslint/eslintrc only for plugins...   | A legacy .eslintrc file fails the guardrail with the migrator command named.                                                                                                                                                    |
 | [286](286-biome-2-x-policy-fixes-the-config-shape.md)                                                                   | Pin the policy to the 2.x line, schema 2.5.15 matching the install.                                                                                                                                                             | A copied template passes on Biome 2.5.x.                                                                                                                                                                                        |
 | [285](285-close-out-plan-oss.md)                                                                                        | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/oss.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                                             |
@@ -1054,6 +1056,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### toolchain
 
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
 - [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
 - [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
 - [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
@@ -1327,6 +1330,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### decision
+
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+
 ### tool
 
 - [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
@@ -1369,14 +1381,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [070](070-compress-agent-command-files-at-write-time.md) Compress agent command files at write time
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
-
-### decision
-
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### frontend
 
