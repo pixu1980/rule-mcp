@@ -1,6 +1,6 @@
 # rule-toolchain-parcel - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md). This plan covers only what is Parcel-specific.
 
 Area: toolchain. Order: reverse alphabetical, seventh skill.
@@ -21,7 +21,15 @@ Public sources verified in this session:
 - Targets, https://parceljs.org/features/targets/
 - Production, https://parceljs.org/features/production/
 - CLI, https://parceljs.org/features/cli/
-- Registry metadata for the current release, https://registry.npmjs.org/parcel/latest
+- Repository check: no parcel package installed locally; registry latest today is
+  parcel 2.16.4 (engines node >=16), https://registry.npmjs.org/parcel/latest
+- Official pages read today: development, node-emulation, targets, production,
+  cli, plugins, and the image recipe. Verified: every static `process.env` read
+  is inlined, dynamic lookups are unsupported, `inlineEnvironment` takes a
+  false flag or a glob allowlist, `.env` root files (`.env.local` skipped when
+  `NODE_ENV=test`) load into the build, dev server defaults to all interfaces
+  and CORS with `--host`/`--no-cors`/`--https`, `browserslist` and `targets`.
+  `@parcel/transformer-raw` 2.16.4 exists for the asset exclusion path.
 
 Facts that make the current text wrong or out of date:
 
@@ -167,15 +175,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Correct the environment section: every static `process.env` is inlined,
+- [x] Correct the environment section: every static `process.env` is inlined,
       and the allowlist is the control.
-- [ ] Add the dev-server security section with the Parcel flags.
-- [ ] Replace the engines usage with `browserslist` and `targets`.
-- [ ] Add the production flags, scope hoisting and CI cache.
-- [ ] Describe the default asset transformations and their exclusion.
-- [ ] Replace `npx` with `pnpm dlx` in the scripts.
-- [ ] Remove the webpack column from the migration table.
-- [ ] Correct the version reference to the 2.x line.
+- [x] Add the dev-server security section with the Parcel flags.
+- [x] Replace the engines usage with `browserslist` and `targets`.
+- [x] Add the production flags, scope hoisting and CI cache.
+- [x] Describe the default asset transformations and their exclusion.
+- [x] Replace `npx` with `pnpm dlx` in the scripts.
+- [x] Remove the webpack column from the migration table.
+- [x] Correct the version reference to the 2.x line.
 
 ### Phase 2 - Guardrails and assets
 
