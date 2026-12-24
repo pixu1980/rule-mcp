@@ -74,6 +74,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: ship the Biome config, CI and migration templates (`f646b76`)
 - **docs**: wrap raw placeholders in code spans (`ce2b3cb`)
 - **oss**: close out the oss plan into an ADR (`d66db4d`)
 - **oss**: tick WS4-T3 and WS4-T4 (`83133e6`)
