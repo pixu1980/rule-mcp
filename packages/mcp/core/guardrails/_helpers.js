@@ -18,6 +18,7 @@
 import { countedVerdict, isJavaScriptFile, isTypeScriptFile, jsSkipResult, passResult, tsSkipResult } from "rule-mcp-shared";
 import { extractRealCSS, looksLikeStylesheet, looksLikeStyling, maskLiterals, unjustifiedGrids } from "./_util.js";
 import { INSTALLED_GROUPS, isPinned, manifestOf, stripLiterals } from "./quality/index.js";
+import { ARIA_ABSTRACT_ROLES, ARIA_ATTRIBUTES, ARIA_CONDITIONAL_REQUIRED, ARIA_REQUIRED, ARIA_ROLES } from "../wcag-data/index.js";
 import { findRaggedBoxes } from "../text/ascii-box/index.js";
 import { parseWorkflow } from "./workflow/index.js";
 import { scanCodeForForeign, scanDocumentForForeign, scanPathForForeign } from "../text/en-english/index.js";
@@ -48,6 +49,13 @@ export const GUARDRAIL_HELPERS = Object.freeze({
   INSTALLED_GROUPS,
   isPinned,
   manifestOf,
+
+  // ARIA: the vendored WAI-ARIA 1.2 snapshot, read-only for the a11y rules.
+  ARIA_ROLES,
+  ARIA_ABSTRACT_ROLES,
+  ARIA_ATTRIBUTES,
+  ARIA_REQUIRED,
+  ARIA_CONDITIONAL_REQUIRED,
 
   // Workflows: jobs and steps, for the release rules.
   parseWorkflow,
