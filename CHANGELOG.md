@@ -88,6 +88,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **code-review**: ignore non-trio legacy audit tables (`270864b`)
 - **toolchain**: correct the Turborepo package-manager declaration guidance (`1cb8459`)
 - **toolchain**: type the Rspack config template against Configuration (`2dc508a`)
 - **toolchain**: add eqeqeq and no-var to the ESLint reference config (`35fce8b`)
