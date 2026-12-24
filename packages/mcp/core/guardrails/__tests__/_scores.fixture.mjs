@@ -19,6 +19,7 @@ import { SECRET_CORPUS } from "../../../../../scripts/__tests__/fixtures/secret-
 import { BUNDLER_CORPUS } from "../../../../../scripts/__tests__/fixtures/bundler-corpus.mjs";
 import { TOOLCHAIN_CORPUS } from "../../../../../scripts/__tests__/fixtures/toolchain-corpus.mjs";
 import { A11Y_CORPUS } from "../../../../../scripts/__tests__/fixtures/a11y-corpus.mjs";
+import { UI_CORPUS } from "../../../../../scripts/__tests__/fixtures/ui-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -35,7 +36,7 @@ setSkillGuardrails(LAYERED);
  * precision and recall are read from the same place whether its fixture had a
  * line to spare or not.
  */
-export const CORPUS = [...GUARDRAIL_CORPUS, ...PROSE_CORPUS, ...ADR_CORPUS, ...SECRET_CORPUS, ...BUNDLER_CORPUS, ...A11Y_CORPUS, ...TOOLCHAIN_CORPUS];
+export const CORPUS = [...GUARDRAIL_CORPUS, ...PROSE_CORPUS, ...ADR_CORPUS, ...SECRET_CORPUS, ...BUNDLER_CORPUS, ...A11Y_CORPUS, ...TOOLCHAIN_CORPUS, ...UI_CORPUS];
 
 /** Every rule id the checker knows about, across every group. */
 export function allRuleIds() {

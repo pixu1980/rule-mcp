@@ -10,6 +10,7 @@ tags:
   - aesthetics
   - accessibility
 frameworks: [all]
+guardrails: [ui-token-no-hardcoded, ui-token-two-level, ui-states-required, ui-reduced-motion, ui-no-remote-font, ui-reuse-system-component]
 ---
 
 # rule-ui-design-system - Distinctive UI design within rule-mcp rules
@@ -336,6 +337,23 @@ The artifact renders every token and every component state; that is the part
 that actually gets used. The default static template is
 `assets/templates/design-system.html` with `design-system.css`, linked to the
 two token partials.
+
+## Guardrails and escape hatch
+
+The six guardrails trigger on files under `src/`; `ui-token-two-level` also checks
+`tokens.json`. The a11y skill keeps focus visibility (`a11y-focus-visible`) and
+`rule-styleguide-css` keeps CSS syntax.
+
+| Rule id                     | Rejects                                                         | Tier |
+| --------------------------- | --------------------------------------------------------------- | ---- |
+| `ui-token-no-hardcoded`     | raw hex or spacing where a token exists                         | A    |
+| `ui-token-two-level`        | a component token that skips the semantic layer                 | A    |
+| `ui-states-required`        | an interactive control with no disabled, loading or error state | A    |
+| `ui-reduced-motion`         | animation or transition with no `prefers-reduced-motion`        | A    |
+| `ui-no-remote-font`         | an unapproved remote font dependency                            | B    |
+| `ui-reuse-system-component` | a system component reimplemented locally                        | B    |
+
+**Escape hatch:** add a reasoned comment in the file, `/* rule-mcp-allow: <rule-id> -- <reason> */` (or `// ...` in JS/TS). The reason is required and the exception is reviewed in the commit diff. `ui-token-no-hardcoded` skips files with no token usage, and `ui-reuse-system-component` skips when no system component listing is available.
 
 ## Versioning and deprecation
 

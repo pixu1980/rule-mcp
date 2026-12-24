@@ -195,7 +195,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [x] Write the token guidance and the naming rules into the SKILL.md.
 - [x] Ship the DTCG template and the two CSS partials.
 - [x] Add the decision rule for when the build step appears.
-- [ ] Add a token fixture to the corpus if `ui-token-two-level` ships.
+- [x] Add a token fixture to the corpus if `ui-token-two-level` ships.
 
 ### Phase 2 - Component contract
 
@@ -214,8 +214,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 5 - Guardrails
 
-- [ ] Implement the six rules with the file-scoped trigger and the escape hatch.
-- [ ] Add good and bad fixtures per rule and a unit test per rule.
+- [x] Implement the six rules with the file-scoped trigger and the escape hatch.
+- [x] Add good and bad fixtures per rule and a unit test per rule.
 - [ ] Promote the Tier A rules after the corpus gate reports 100%.
 - [ ] Write the ADR for the token model and the guardrail family, since both
       are structural decisions.
