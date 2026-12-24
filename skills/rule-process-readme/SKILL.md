@@ -74,7 +74,7 @@ nanoid(); //=> "V1StGXR8_Z5jdHi6B-myT"
 ```
 ````
 
-Note: one sentence packs what + differentiators; each bullet leads with a bold keyword and backs it with a real number; the example is 2 lines with the output in a comment.
+Note: one sentence packs what + differentiators; each bullet leads with a bold keyword and backs it with a real number; the example is 2 lines with the output in a comment. The numbers and example are from the [Nano ID README](https://github.com/ai/nanoid/blob/main/README.md).
 
 ### 4. Getting started
 

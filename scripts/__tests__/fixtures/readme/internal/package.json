@@ -1,0 +1,12 @@
+{
+  "name": "billing-fixture",
+  "private": true,
+  "scripts": {
+    "dev": "node src/index.js",
+    "test": "node --test",
+    "lint": "eslint .",
+    "format": "prettier --check .",
+    "seed": "node scripts/seed.js",
+    "docs": "node scripts/docs.js"
+  }
+}
