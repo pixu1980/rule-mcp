@@ -283,7 +283,7 @@ Prefer the **OKLCH** color space (Luminance, Chroma, Hue) for perceptually unifo
 - **Delta E (ΔE):** Measure of distance between two colors.
   - ΔE > 20: Noticeable difference for most users.
   - ΔE > 40: High-security difference for colorblind users.
-- **APCA** (Advanced Perceptual Contrast Algorithm): Future standard (WCAG 3). Aim for **Lc (Lightness Contrast) >= 60** for body text.
+- **APCA** (Advanced Perceptual Contrast Algorithm): a perceptual model under discussion, not a WCAG 2.2 success criterion. Use it as design input (aim for **Lc (Lightness Contrast) >= 60** for body text); a conformance claim still cites the WCAG 2.x contrast ratios (SC 1.4.3, 1.4.6, 1.4.11). APCA never replaces those ratios.
 
 ### 5.3 Visual Redundancy for Charts
 
