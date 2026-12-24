@@ -2,7 +2,8 @@ import { rspack } from "@rspack/core";
 
 const isProduction = process.env.NODE_ENV === "production";
 
-export default {
+/** @type {import("@rspack/core").Configuration} */
+const config = {
   entry: { main: "./src/index.js" },
   output: {
     path: "./dist",
@@ -40,3 +41,5 @@ export default {
     },
   },
 };
+
+export default config;
