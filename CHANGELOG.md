@@ -103,6 +103,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **review**: normalize oss severities and evidence paths (`bcbf242`)
 - **code-review**: add the five reviewable sections to the PR template (`dc67d2e`)
 - **plans**: tick code-review rules phase (`8adcb42`)
 - **plans**: tick code-review content phase (`3d9b904`)
