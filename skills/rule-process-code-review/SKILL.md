@@ -9,6 +9,7 @@ tags:
   - quality
   - collaboration
 frameworks: [all]
+guardrails: [review-pr-template, review-finding-table, review-severity-ladder, review-evidence-resolves]
 ---
 
 # Code Review Workflow
