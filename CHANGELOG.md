@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **readme**: add the five readme guardrails and fixtures (`2bcb6c6`)
 - **code-review**: add the four review guardrails and fixtures (`36a8294`)
 - **changelog**: add the five changelog guardrails and fixtures (`1b414d9`)
 - **method**: add spec-kit, openspec and gsd leaf guardrails (`a633504`)
