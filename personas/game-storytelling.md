@@ -15,7 +15,7 @@ evidenceSkills:
   - "rule-styleguide-markdown"
   - "rule-styleguide-i18n"
   - "rule-process-readme"
-  - "rule-process-bmad"
+  - "rule-method-bmad"
 aliases:
   - "narrative designer"
   - "game writer"

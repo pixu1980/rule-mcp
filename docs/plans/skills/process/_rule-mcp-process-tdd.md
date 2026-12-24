@@ -117,13 +117,13 @@ sections that survive, rewritten where the evidence demands it:
 
 A boundary table closes the section, so the reader knows where to go next:
 
-| Question                                           | Owner                                      |
-| -------------------------------------------------- | ------------------------------------------ |
-| Which runner, config, mocking                      | `rule-devops-testing`                      |
-| Coverage thresholds and the CI gate                | `rule-devops-testing`                      |
-| What to cover and how to name the test             | this skill                                 |
-| a11y criteria, tools and the Playwright spec shape | `rule-styleguide-a11y`                     |
-| E2E journeys that protect the product              | `rule-devops-testing`, `rule-process-bmad` |
+| Question                                           | Owner                                     |
+| -------------------------------------------------- | ----------------------------------------- |
+| Which runner, config, mocking                      | `rule-devops-testing`                     |
+| Coverage thresholds and the CI gate                | `rule-devops-testing`                     |
+| What to cover and how to name the test             | this skill                                |
+| a11y criteria, tools and the Playwright spec shape | `rule-styleguide-a11y`                    |
+| E2E journeys that protect the product              | `rule-devops-testing`, `rule-method-bmad` |
 
 ## Workstream B - The merged legacy block
 

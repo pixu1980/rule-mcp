@@ -24,7 +24,7 @@ skills:
   - "task tracking and reporting"
 evidenceSkills:
   - "rule-process-ai"
-  - "rule-process-bmad"
+  - "rule-method-bmad"
   - "rule-process-code-review"
   - "rule-styleguide-git"
   - "rule-styleguide-markdown"

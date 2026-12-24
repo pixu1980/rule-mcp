@@ -150,7 +150,7 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-process` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 Produces: `rule-mcp-method`
 
@@ -166,23 +166,23 @@ Produces: `rule-mcp-method`
 
 ### Phase 1 - Structure before content (pure moves)
 
-- [ ] `git mv skills/rule-process-bmad skills/rule-method-bmad`; frontmatter
+- [x] `git mv skills/rule-process-bmad skills/rule-method-bmad`; frontmatter
       `name:`, title line, description.
-- [ ] New `skills/rule-method/SKILL.md`: router table with four rows, the
+- [x] New `skills/rule-method/SKILL.md`: router table with four rows, the
       chooser, `guardrails: [method-single-framework, method-output-not-in-src]`.
-- [ ] New leaves `skills/rule-method-spec-kit/`, `rule-mcp-method-openspec/`,
+- [x] New leaves `skills/rule-method-spec-kit/`, `rule-mcp-method-openspec/`,
       `rule-mcp-method-gsd/`: command spine, upstream links, `inherits: [rule-mcp-method]`.
-- [ ] `skills/rule-process/SKILL.md` drops the methodology rows and points at
+- [x] `skills/rule-process/SKILL.md` drops the methodology rows and points at
       `rule-mcp-method`.
-- [ ] Census regenerates `skills/rule/SKILL.md`, `docs/09-skills.md`,
+- [x] Census regenerates `skills/rule/SKILL.md`, `docs/09-skills.md`,
       `docs/17-surface-map.md`; README counts move from 85 to 89 skills.
-- [ ] `git mv docs/plans/skills/process/rule-process-bmad.md
+- [x] `git mv docs/plans/skills/process/rule-process-bmad.md
 docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
       the new area.
-- [ ] Index rows: `rule-mcp-method`, `rule-mcp-method-bmad`, `rule-mcp-method-spec-kit`,
+- [x] Index rows: `rule-mcp-method`, `rule-mcp-method-bmad`, `rule-mcp-method-spec-kit`,
       `rule-mcp-method-openspec`, `rule-mcp-method-gsd` in `docs/plans/skills/README.md`
       and `DEPENDENCIES.md`.
-- [ ] Gate: `_router-child-coverage`, `_corpus`, `census:check`, docs accuracy.
+- [x] Gate: `_router-child-coverage`, `_corpus`, `census:check`, docs accuracy.
 
 ### Phase 2 - Fixtures first (red)
 
@@ -282,3 +282,8 @@ pnpm lint
 - Four framework skills invite the "install both" anti-pattern the landscape
   research warns about. That is exactly why `method-single-framework` sits in
   the router: the family is only safe if the choice is enforceable.
+- Naming note: the repository directory convention is `rule-<area>-<topic>`, so
+  the family ships as `rule-method` and `rule-method-*` leaves with tools
+  `rule_tool_method_*`; the `rule-mcp-method` spellings in the older plan text
+  name the same family. Generated skill and surface docs are `docs/13-skills.md`
+  and `docs/21-surface-map.md`.

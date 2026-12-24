@@ -9,7 +9,7 @@
  * with: with nothing enforcing "one chat at a time", both sessions execute at
  * once and the verification finds a tree that is still moving.
  *
- * @see skills/rule-process-bmad/SKILL.md - the review-before-plan sequence
+ * @see skills/rule-method-bmad/SKILL.md - the review-before-plan sequence
  */
 
 import { CHANNELS, OUTBOX } from "../_intercom-hosts.js";

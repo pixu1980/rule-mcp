@@ -31,7 +31,6 @@ frameworks: [all]
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | [rule-process-ai](../rule-process-ai/SKILL.md)                       | Intent to incident, plan before code, gates, review, scope and prose discipline | Planning how AI fits the lifecycle, or writing anything a reader will see         |
 | [rule-process-adr](../rule-process-adr/SKILL.md)                     | Architecture Decision Records                                                   | After every scaffold/detect/detect call                                           |
-| [rule-process-bmad](../rule-process-bmad/SKILL.md)                   | BMAD Method Framework                                                           | Full-project AI-driven delivery lifecycle                                         |
 | [rule-process-code-review](../rule-process-code-review/SKILL.md)     | Code Review Workflow                                                            | Preparing and conducting risk-based PR/MR review                                  |
 | [rule-process-tdd](../rule-process-tdd/SKILL.md)                     | Test-first development                                                          | Red-green-refactor, what to cover, accessibility tests                            |
 | [rule-process-changelog](../rule-process-changelog/SKILL.md)         | Changelog generated from the commits                                            | Adding a changelog, or fixing one that drifted from the history                   |
@@ -46,7 +45,7 @@ frameworks: [all]
 
 ```
 Need to record a decision?              -> rule-process-adr
-Need a development methodology?         -> rule-process-bmad
+Need a development methodology?         -> rule-method
 Need PR/MR review guidance?             -> rule-process-code-review
 Need shorter answers without losing facts? -> rule_tool_compress
 Need to close/resume a session?         -> rule_tool_handoff
@@ -58,4 +57,5 @@ Need to keep a change minimal, or write English prose? -> rule-process-ai
 
 ## See also
 
+- [rule-method](../rule-method/SKILL.md) - Development methodology chooser: BMAD, Spec Kit, OpenSpec, GSD
 - [rule-mcp](../rule/SKILL.md) - Central skill index

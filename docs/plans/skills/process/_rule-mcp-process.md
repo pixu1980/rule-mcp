@@ -6,11 +6,11 @@ Notes:`planned` Notes: plan only, 2026-10-21. Index row `#35`, `pending` until t
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
 and scope rules), `rule-process-adr` (the guardrail shape this plan copies),
-`rule-process-bmad` (now `rule-mcp-method`, and a hard dependency, see below).
+`rule-method` (formerly `rule-process-bmad`, and a hard dependency, see below).
 
 ## Dependency on rule-mcp-method
 
-The plan `rule-mcp-method` (formerly `rule-process-bmad`) edits this same file in its
+The plan `rule-method` (formerly `rule-process-bmad`) edits this same file in its
 Phase 1: it removes the BMAD row and points methodology questions at
 `rule-mcp-method`. This plan **assumes that edit landed** and describes the state
 after it, so the two plans never fight over the table:
@@ -119,7 +119,7 @@ the source and fixing the two headings that do not match it.
 | `router-tool-name`        | A tool name in the table that the registry does not know, ignoring the `rule_tool_<skill>` placeholder form | `code` + `context.toolNames` | B    | `rule-process` |
 | `router-child-listed`     | A skill under the area with no row in the table                                                             | `code` + `context.fileList`  | B    | `rule-process` |
 | `router-quick-selection`  | A skill in the table that the Quick Selection block cannot reach                                            | `code`                       | B    | `rule-process` |
-| `router-no-stale-name`    | A reference to a skill name that no longer exists (first catch: `rule-process-bmad`)                        | `code` + `context.fileList`  | B    | `rule-process` |
+| `router-no-stale-name`    | A reference to a skill name that no longer exists (first catch: retired `rule-process-bmad`)                | `code` + `context.fileList`  | B    | `rule-process` |
 | `router-tag-single-owner` | The same subject tag claimed by a router and a leaf that compete for one prompt                             | `code` + frontmatter         | B    | `rule-process` |
 
 All six land in `rule-process` because that is the area whose router this plan
@@ -214,7 +214,7 @@ pnpm lint
 
 The router closes after its leaves. The shared rules and the route-table generator are its own phases 2 and 3, not dependencies: this is the node that exports them.
 
-Depends on: `rule-process-adr` (HARD), `rule-process-ai` (HARD), `rule-process-bmad` (HARD), `rule-process-changelog` (HARD), `rule-process-code-review` (HARD), `rule-process-npm-release` (HARD), `rule-process-readme` (HARD), `rule-process-tdd` (HARD)
+Depends on: `rule-process-adr` (HARD), `rule-process-ai` (HARD), `rule-method` (HARD), `rule-process-changelog` (HARD), `rule-process-code-review` (HARD), `rule-process-npm-release` (HARD), `rule-process-readme` (HARD), `rule-process-tdd` (HARD)
 
 Feeds:,
 

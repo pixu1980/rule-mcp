@@ -3,15 +3,15 @@
   "files": [
     {
       "file": "13-skills.md",
-      "sha256": "e874b156610854bdaaeaec4b01d9f11e85b9d102367954d06fc5487f9ad6c193"
+      "sha256": "9bcecc121e67aa037a712b55e6a367bf11bd86b17b97c86f54c00bd834f02dad"
     },
     {
       "file": "14-tools.md",
-      "sha256": "9b09bed3e6a4a770bbd024cd62f29985a2afbb6827f8292e5ba70aa2a270287b"
+      "sha256": "bede6fb3edca5d992fc446808af6d41274c663cfc1259a394a1c631ec017d976"
     },
     {
       "file": "15-prompts.md",
-      "sha256": "a282170e1f2fa5ec1e2108a1b70814a792351863dc48f03abe9a54e209647825"
+      "sha256": "7b190e7473042b5eaa6fcf552f77d9578d4d66df37bccd85255eb245e5fc022f"
     },
     {
       "file": "16-instructions.md",
@@ -23,7 +23,7 @@
     },
     {
       "file": "18-personas.md",
-      "sha256": "892a83c19e70fd4103a8cdd020bdd0ed25dea4ee2b806c04af23c86b1eeb6e19"
+      "sha256": "2695271d1c91f9703e1b97711d002a3b6775ebf3632c4c0a8261e7dbca96b58c"
     },
     {
       "file": "19-guardrails.md",
@@ -31,11 +31,11 @@
     },
     {
       "file": "20-resources.md",
-      "sha256": "b288f4f84667257ce4a2629189d701c4c2da7219df05887d92dcb625f50cde59"
+      "sha256": "e2c8b4ba0ebca4f3b4c5449b901eb18ecc2288317b7362e27f25f8dc2e998c1e"
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "ef11039a0cfd55925c85a76dc7ca6c263947d13debc25275e9827f9d31b73f72"
+      "sha256": "03139fa29391637f4f462e22cb27b1922ff3f562fd88b0601a0112f78ddb6278"
     },
     {
       "file": "22-install-targets.md",

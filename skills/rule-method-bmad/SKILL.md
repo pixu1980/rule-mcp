@@ -1,7 +1,7 @@
 ---
-name: rule-process-bmad
+name: rule-method-bmad
 description: >-
-  Use when following the BMad structured delivery method. Covers 4-phase workflow (analysis, planning, solution, implementation) with agent-guided execution.
+  Use when following the BMAD Method, the Breakthrough Method for Agile AI-Driven Development. Covers the 4-phase workflow (analysis, planning, solution, implementation) with agent-guided execution.
 tags:
   - "bmad"
   - "method"
@@ -15,7 +15,7 @@ tags:
 frameworks: [all]
 ---
 
-# rule-process-bmad - BMAD Method Framework
+# rule-method-bmad - BMAD Method Framework
 
 The **BMad Method** (Build More Architect Dreams) is an AI-driven development framework for building software through the whole process from ideation and planning all the way through agentic implementation. It provides specialized AI agents, guided workflows, and intelligent planning that adapts to your project's complexity.
 

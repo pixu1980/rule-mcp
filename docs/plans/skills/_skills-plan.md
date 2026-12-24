@@ -88,7 +88,7 @@ other marker form. The test normalizes `[X]` rather than rejecting it.
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | P1  | `rule-process-ai` closes before any other plan starts                                                                                                             | `DEPENDENCIES.md`: it owns prose, scope and gates, and every plan is a document  |
 | P2  | A leaf closes before the router of its area                                                                                                                       | a router table can only list children that exist                                 |
-| P3  | `rule-process-bmad` (= `rule-mcp-method`) closes before `rule-process`                                                                                            | its plan edits the `rule-process` table and removes the BMAD row                 |
+| P3  | `rule-method` (= `rule-mcp-method`) closes before `rule-process`                                                                                                  | its plan edits the `rule-process` table and removes the BMAD row                 |
 | P4  | `rule-process#2` (shared router rules) and `rule-process#3` (route-table generator) close before the 7 routers that consume them                                  | measured: ai, backend, data, devops, frontend, meta, platform each wait for both |
 | P5  | `rule-platform-desktop#3` (served-references surface) closes before the 9 plans that move files into `references/`                                                | measured: 9 plan files name that surface                                         |
 | P6  | Areas run in the order `ui, toolchain, styleguide, process, platform, meta, frontend, devops, data, backend, ai`, except where P3-P5 or P7 move a node            | `DEPENDENCIES.md`                                                                |
@@ -144,7 +144,7 @@ from the stage rule, because what closes first is the phase, not the plan (ADR 1
 
 | Node                            | Kind | Exits                                           |
 | ------------------------------- | ---- | ----------------------------------------------- |
-| `rule-process-bmad`             | leaf | the area router, and produces `rule-mcp-method` |
+| `rule-method`                   | leaf | the area router, and produces `rule-mcp-method` |
 | `rule-process-cargo-release`    | leaf | router of the area                              |
 | `rule-process-changelog`        | leaf | router of the area                              |
 | `rule-process-code-review`      | leaf | router of the area                              |
@@ -313,12 +313,12 @@ declares have run. Nothing else is required.
 
 Human gates, exactly where they are worth a human:
 
-| Gate              | Where                                                        | Why                                                          |
-| ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Stage 0           | before stage 1                                               | the prose rules and the ADR format govern every later commit |
-| Area close        | after stage 10, per area                                     | the router table is the last chance to notice a missing leaf |
-| Contract commits  | any node touching the 5 shared files                         | a mistake there multiplies across stages                     |
-| Destructive nodes | `rule-process-bmad` (rename), any node following ADR 143/152 | removal and rename are one-way in review terms               |
+| Gate              | Where                                                  | Why                                                          |
+| ----------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| Stage 0           | before stage 1                                         | the prose rules and the ADR format govern every later commit |
+| Area close        | after stage 10, per area                               | the router table is the last chance to notice a missing leaf |
+| Contract commits  | any node touching the 5 shared files                   | a mistake there multiplies across stages                     |
+| Destructive nodes | `rule-method` (rename), any node following ADR 143/152 | removal and rename are one-way in review terms               |
 
 ## 9 - Progress table
 
@@ -338,7 +338,7 @@ file, so a stale row fails rather than misleads.
 | `rule-toolchain-turborepo`      | leaf   | done        | 19/19 | 1     |
 | `rule-toolchain-vite`           | leaf   | done        | 19/19 | 1     |
 | `rule-ui-design-system`         | leaf   | done        | 21/21 | 1     |
-| `rule-process-bmad`             | leaf   | in-progress | 5/37  | 2     |
+| `rule-method`                   | leaf   | in-progress | 13/37 | 2     |
 | `rule-process-cargo-release`    | leaf   | retired     | 19/19 | 2     |
 | `rule-process-changelog`        | leaf   | in-progress | 3/18  | 2     |
 | `rule-process-code-review`      | leaf   | in-progress | 3/16  | 2     |

@@ -19,7 +19,7 @@ connection-pool, migration-safety, parameterized-queries, transaction-safety
 
 Verified by running the engine: a string-concatenated query checked as
 `rule-data-postgresql` fails `parameterized-queries`. That is the pattern the
-`rule-process-bmad` plan proposed for its family, and the data area already ships
+`rule-method` plan proposed for its family, and the data area already ships
 it. The router plan's job is to protect it, not to re-architect it.
 
 ## Evidence base (measured 2026-10-21)

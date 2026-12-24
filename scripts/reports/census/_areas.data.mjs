@@ -19,6 +19,7 @@ export const AREA_SUBJECT = {
   data: "Databases and storage, and the shape and validation of the data that reaches them",
   devops: "Pipelines, containers, observability, testing, versioning",
   frontend: "Frameworks and the code that runs in a browser",
+  method: "Development methodologies: BMAD, Spec Kit, OpenSpec, GSD",
   platform: "Where the code ships: web, desktop, mobile, library, agent",
   process: "How work is done: reviews, ADRs, changelogs, handoffs, simplicity",
   styleguide: "The rules code is written to, per language and concern",

@@ -22,7 +22,7 @@ skills:
   - "competitive analysis"
   - "sales enablement content"
 evidenceSkills:
-  - "rule-process-bmad"
+  - "rule-method-bmad"
   - "rule-process-ai"
   - "rule-process-readme"
   - "rule-styleguide-markdown"

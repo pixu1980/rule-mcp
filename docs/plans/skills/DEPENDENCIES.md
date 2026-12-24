@@ -2,7 +2,7 @@
 
 Live ordering authority: [_skills-plan.md](_skills-plan.md).
 
-One plan per skill, and an order to run them in that does not leave two people editing the same contract at the same time. The index is `docs/plans/skills/README.md`; this file says what must be true before a plan starts.
+The method family plan covers `rule-method` and its four leaves. One plan per skill area, and an order to run them in that does not leave two people editing the same contract at the same time. The index is `docs/plans/skills/README.md`; this file says what must be true before a plan starts.
 
 ## The rule
 
@@ -36,10 +36,10 @@ rule-process-ai                    <- first: every other plan writes prose, scop
 
 1. **`rule-process-ai`** - merged, renamed and applied. Everything after it inherits its rules.
 2. **The 81 skill plans** (78 built, 3 planned), area by area in this order:
-   ui, toolchain, styleguide, process, platform, meta, frontend, devops, data,
+   ui, toolchain, styleguide, process, method, platform, meta, frontend, devops, data,
    backend, ai. Inside an area, reverse alphabetical, which is the order the
    index already carries.
-3. **The area routers**, each after its own children: `rule-styleguide`, `rule-process`, `rule-toolchain`, `rule-ui`, `rule-platform`, `rule-meta`, `rule-frontend`, `rule-devops`, `rule-data`, `rule-backend`, `rule-ai`.
+3. **The area routers**, each after its own children: `rule-styleguide`, `rule-process`, `rule-method`, `rule-toolchain`, `rule-ui`, `rule-platform`, `rule-meta`, `rule-frontend`, `rule-devops`, `rule-data`, `rule-backend`, `rule-ai`.
 
 ## What is not a dependency
 
