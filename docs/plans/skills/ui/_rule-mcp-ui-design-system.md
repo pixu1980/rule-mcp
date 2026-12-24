@@ -205,8 +205,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Critique and documentation
 
-- [ ] Fold the criteria report and the exclusion line into the critique passes.
-- [ ] Ship the documentation decision rule and the `design-system.html` template.
+- [x] Fold the criteria report and the exclusion line into the critique passes.
+- [x] Ship the documentation decision rule and the `design-system.html` template.
 
 ### Phase 4 - Versioning
 
