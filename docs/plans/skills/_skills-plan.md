@@ -340,7 +340,7 @@ file, so a stale row fails rather than misleads.
 | `rule-ui-design-system`         | leaf   | done        | 21/21 | 1     |
 | `rule-method`                   | leaf   | done        | 37/37 | 2     |
 | `rule-process-cargo-release`    | leaf   | retired     | 19/19 | 2     |
-| `rule-process-changelog`        | leaf   | in-progress | 8/18  | 2     |
+| `rule-process-changelog`        | leaf   | in-progress | 11/18 | 2     |
 | `rule-process-code-review`      | leaf   | in-progress | 3/16  | 2     |
 | `rule-process-npm-release`      | leaf   | retired     | 20/20 | 2     |
 | `rule-process-readme`           | leaf   | in-progress | 5/17  | 2     |

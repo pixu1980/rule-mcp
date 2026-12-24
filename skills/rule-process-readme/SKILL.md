@@ -108,7 +108,9 @@ tool, because that is the change every newcomer makes first.
 
 Two things stay out. **No directory tree** - it is generated once, wrong within a
 month, and says less than the architecture paragraph it displaced. **No
-hand-maintained changelog** - release notes come from the tags.
+changelog section** - release notes are generated from the commits
+([rule-process-changelog](../rule-process-changelog/SKILL.md)), not copied into
+the README.
 
 Copy-pasteable is the standard the whole list is held to. "Configure as needed"
 and "set the appropriate environment variables" are not instructions; they are
@@ -136,4 +138,5 @@ the author remembering something they did not write down.
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Styleguide skill index
 - [rule-styleguide-markdown](../rule-styleguide-markdown/SKILL.md) - Markdown conventions this README must follow
 - [rule-process-npm-release](../rule-process-npm-release/SKILL.md) - Publishing the package the README advertises
+- [rule-process-changelog](../rule-process-changelog/SKILL.md) - Release notes generated from the commits
 - [How to make your open source popular](https://evilmartians.com/chronicles/how-to-make-your-open-source-popular) - The Evil Martians article this structure comes from

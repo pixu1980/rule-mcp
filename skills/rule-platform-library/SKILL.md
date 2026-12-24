@@ -29,7 +29,7 @@ This skill covers **reusable code packages** published to pnpm or bundled into o
 5. **Barrel pattern** - `index.js` re-exports the public API, internal files prefixed with `_`
 6. **JSDoc required** on all public exports - types, params, returns, examples
 7. **Tests required** - node:test or Vitest, minimum 80% coverage on public API
-8. **CHANGELOG.md** - keep a human-readable changelog per release
+8. **CHANGELOG.md** - generated from the commits at each release tag
 
 ## Tree-Shaking & Bundle Size
 
@@ -126,7 +126,7 @@ When developing in a pnpm workspace:
 
 - Use `workspace:*` protocol for local development, `^x.y.z` before publishing
 - Run `pnpm publish` from the library's directory
-- Use `pnpm changeset` for versioning across multiple packages
+- Use `pnpm changeset` for versioning across multiple packages: changesets remain a valid alternative for multi-package version trains, while the generated changelog is the default for a library release ([rule-process-changelog](../rule-process-changelog/SKILL.md))
 
 ## Public API Contract
 
@@ -195,45 +195,27 @@ Focus:    public API contracts, edge cases, error paths
 
 ## Publishing
 
-```
-1. pnpm changeset     # Describe changes (semver bumps)
-2. pnpm changeset version  # Update versions + changelog
-3. pnpm build         # Build dist/
-4. pnpm test          # Run tests
-5. pnpm publish       # Publish to pnpm
+Generate the changelog from the commits before tagging a release
+([rule-process-changelog](../rule-process-changelog/SKILL.md)):
 
-Or manually:
-1. Update CHANGELOG.md
+```
+1. pnpm changelog     # Regenerate CHANGELOG.md from the commits
 2. Bump version in package.json (semver)
 3. pnpm build && pnpm test
 4. pnpm publish --access public
 ```
 
+For a multi-package workspace, changesets remain a valid alternative for
+version trains (`pnpm changeset`, `pnpm changeset version`); the generated
+changelog is the default for a library release.
+
 ## Changelog Format
 
-Keep a human-readable `CHANGELOG.md`:
-
-```markdown
-# Changelog
-
-## [1.1.0] - 2026-06-15
-
-### Added
-
-- `createStore(options)` now accepts `onError` callback
-- New `defineComponent(schema)` for typed component definitions
-
-### Fixed
-
-- Memory leak in the render helper when used with SVG
-- Type export for `StoreOptions` interface
-
-## [1.0.0] - 2026-05-01
-
-### Added
-
-- Initial release: `createStore`, `html`, `render`, `defineComponent`
-```
+Generate `CHANGELOG.md` from the commits with
+[rule-process-changelog](../rule-process-changelog/SKILL.md) rather than writing
+it by hand. The generated file starts with the standard preamble, lists sections
+Added, Changed, Fixed, Removed and Documentation, and each entry reads
+`- **scope**: subject (hash)`.
 
 ## Quick Reference
 
@@ -256,3 +238,4 @@ Keep a human-readable `CHANGELOG.md`:
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
 - [rule-platform](../rule-platform/SKILL.md) - Platform skill index
+- [rule-process-changelog](../rule-process-changelog/SKILL.md) - Changelog generated from the commits at release tags

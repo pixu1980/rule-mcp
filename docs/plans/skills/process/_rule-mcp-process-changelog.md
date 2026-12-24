@@ -174,9 +174,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Boundaries
 
-- [ ] Quick-selection line in `rule-process`.
-- [ ] `rule-platform-library` and `rule-process-readme` contradiction fixes.
-- [ ] Gate: router-child-coverage green; grep shows no "hand-maintained changelog" left in those two skills.
+- [x] Quick-selection line in `rule-process`.
+- [x] `rule-platform-library` and `rule-process-readme` contradiction fixes.
+- [x] Gate: router-child-coverage green; grep shows no "hand-maintained changelog" left in those two skills.
 
 ### Phase 3 - Guardrails
 
