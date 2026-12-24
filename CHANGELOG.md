@@ -105,6 +105,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **readme**: ship the three README templates (`b5672eb`)
 - **plans**: tick readme content phase (`460c8a7`)
 - **readme**: align description, badges, OSS sections and boundaries (`d34f987`)
 - **plans**: close rule-process-code-review at 16/16 (`cb45d2a`)
