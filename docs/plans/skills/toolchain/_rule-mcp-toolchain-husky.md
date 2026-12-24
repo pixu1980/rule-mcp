@@ -1,6 +1,6 @@
 # rule-toolchain-husky - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eighth skill.
@@ -174,11 +174,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture repository and confirm a commit without a scope is
+- [x] Build the fixture repository and confirm a commit without a scope is
       rejected.
-- [ ] Confirm lint-staged touches only staged files.
-- [ ] Confirm `HUSKY=0` disables the hooks cleanly.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Confirm lint-staged touches only staged files.
+- [x] Confirm `HUSKY=0` disables the hooks cleanly.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
