@@ -12,6 +12,7 @@ tags:
   - "static-analysis"
   - "dx"
 frameworks: [all]
+guardrails: [biome-no-organize-imports, biome-files-includes, biome-no-linter-all, biome-schema-version]
 ---
 
 # rule-toolchain-biome - Biome Linter & Formatter

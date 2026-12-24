@@ -329,7 +329,7 @@ file, so a stale row fails rather than misleads.
 | ------------------------------- | ------ | ----------- | ----- | ----- |
 | `rule-process-adr`              | leaf   | retired     | 22/22 | 0     |
 | `rule-process-ai`               | leaf   | retired     | 23/23 | 0     |
-| `rule-toolchain-biome`          | leaf   | in-progress | 10/18 | 1     |
+| `rule-toolchain-biome`          | leaf   | in-progress | 11/18 | 1     |
 | `rule-toolchain-eslint`         | leaf   | in-progress | 4/19  | 1     |
 | `rule-toolchain-husky`          | leaf   | in-progress | 4/19  | 1     |
 | `rule-toolchain-parcel`         | leaf   | in-progress | 4/22  | 1     |

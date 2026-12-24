@@ -164,7 +164,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the four rules with fixtures and a unit test each.
+- [x] Implement the four rules with fixtures and a unit test each.
 - [ ] Ship the config, CI and migration templates.
 - [ ] Promote the Tier A rules after the corpus gate reports 100%.
 - [ ] Write the ADR for the Biome 2.x policy, since it fixes the config shape.

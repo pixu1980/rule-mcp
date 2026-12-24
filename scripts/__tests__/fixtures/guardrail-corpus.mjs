@@ -35,6 +35,7 @@ const PNPM = "rule-toolchain-pnpm";
 const RELEASE = "rule-process-npm-release";
 const UV = "rule-process-uv-release";
 const CARGO = "rule-process-cargo-release";
+const BIOME = "rule-toolchain-biome";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, isComponent?: boolean, mode?: string, why: string, code: string}>} */
 export const CORPUS = [
@@ -1915,5 +1916,70 @@ export const CORPUS = [
     fileName: ".github/workflows/publish.yaml",
     why: "the version comes from the manifest, bumped in the commit the tag points at",
     code: `on:\n  push:\n    tags: ['v*']\njobs:\n  publish:\n    runs-on: ubuntu-latest\n    steps:\n      - run: cargo publish --locked`,
+  },
+  // ── Biome 2.x configuration ──
+  {
+    rule: "biome-no-organize-imports",
+    skill: BIOME,
+    label: "bad",
+    fileName: "biome.json",
+    why: "the top-level organizeImports key is 1.x configuration",
+    code: `{\n  "organizeImports": {\n    "enabled": true\n  }\n}\n`,
+  },
+  {
+    rule: "biome-no-organize-imports",
+    skill: BIOME,
+    label: "good",
+    fileName: "biome.json",
+    why: "import ordering lives under assist in 2.x",
+    code: `{\n  "assist": {\n    "enabled": true,\n    "actions": {\n      "source": {\n        "organizeImports": "on"\n      }\n    }\n  }\n}\n`,
+  },
+  {
+    rule: "biome-files-includes",
+    skill: BIOME,
+    label: "bad",
+    fileName: "biome.json",
+    why: "files.include and files.ignore are removed in 2.x",
+    code: `{\n  "files": {\n    "include": ["src/**"]\n  }\n}\n`,
+  },
+  {
+    rule: "biome-files-includes",
+    skill: BIOME,
+    label: "good",
+    fileName: "biome.json",
+    why: "files.includes carries both sides of the selection",
+    code: `{\n  "files": {\n    "includes": ["**", "!**/dist"]\n  }\n}\n`,
+  },
+  {
+    rule: "biome-no-linter-all",
+    skill: BIOME,
+    label: "bad",
+    fileName: "biome.json",
+    why: "linter.rules.all is removed in 2.x",
+    code: `{\n  "linter": {\n    "rules": {\n      "all": true\n    }\n  }\n}\n`,
+  },
+  {
+    rule: "biome-no-linter-all",
+    skill: BIOME,
+    label: "good",
+    fileName: "biome.json",
+    why: "recommended plus named group overrides is the 2.x shape",
+    code: `{\n  "linter": {\n    "rules": {\n      "recommended": true,\n      "complexity": {\n        "noUselessConstructor": "error"\n      }\n    }\n  }\n}\n`,
+  },
+  {
+    rule: "biome-schema-version",
+    skill: BIOME,
+    label: "bad",
+    fileName: "biome.json",
+    why: "a 1.x schema does not match the 2.x install",
+    code: `{\n  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json"\n}\n`,
+  },
+  {
+    rule: "biome-schema-version",
+    skill: BIOME,
+    label: "good",
+    fileName: "biome.json",
+    why: "the schema URL carries the pinned 2.x version",
+    code: `{\n  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json"\n}\n`,
   },
 ];
