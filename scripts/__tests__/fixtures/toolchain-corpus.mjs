@@ -9,6 +9,7 @@
 const BIOME = "rule-toolchain-biome";
 const ESLINT = "rule-toolchain-eslint";
 const HUSKY = "rule-toolchain-husky";
+const PARCEL = "rule-toolchain-parcel";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, fileList?: string[], why: string, code: string}>} */
 export const TOOLCHAIN_CORPUS = [
@@ -192,5 +193,38 @@ export const TOOLCHAIN_CORPUS = [
     fileList: [".githooks/pre-commit", ".githooks/commit-msg"],
     why: "every declared hook has a matching tracked hook file",
     code: `pre-commit:\n  commands:\n    lint:\n      run: pnpm lint\ncommit-msg:\n  commands:\n    message:\n      run: pnpm exec commitlint --edit {1}\n`,
+  },
+  // ── Parcel 2.x inlining ──
+  {
+    rule: "parcel-env-allowlist",
+    skill: PARCEL,
+    label: "bad",
+    fileName: "package.json",
+    why: "a Parcel manifest with no inlineEnvironment lets every static process.env read into the bundle",
+    code: `{\n  "devDependencies": {\n    "parcel": "2.16.4"\n  }\n}\n`,
+  },
+  {
+    rule: "parcel-env-allowlist",
+    skill: PARCEL,
+    label: "good",
+    fileName: "package.json",
+    why: "the allowlist names the variables allowed into the bundle",
+    code: `{\n  "devDependencies": {\n    "parcel": "2.16.4"\n  },\n  "@parcel/transformer-js": {\n    "inlineEnvironment": ["SENTRY_*"]\n  }\n}\n`,
+  },
+  {
+    rule: "parcel-no-client-secret-env",
+    skill: PARCEL,
+    label: "bad",
+    fileName: "src/config.js",
+    why: "a secret-looking env name read in client code is inlined into the public bundle",
+    code: `export const key = process.env.STRIPE_SECRET_KEY;\n`,
+  },
+  {
+    rule: "parcel-no-client-secret-env",
+    skill: PARCEL,
+    label: "good",
+    fileName: "src/config.js",
+    why: "a public API URL is a value the browser may hold",
+    code: `export const url = process.env.PUBLIC_API_URL;\n`,
   },
 ];

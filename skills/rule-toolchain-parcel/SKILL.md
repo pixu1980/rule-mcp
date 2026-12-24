@@ -11,6 +11,7 @@ tags:
   - "frontend"
 frameworks: [all]
 inherits: [rule-toolchain]
+guardrails: [parcel-env-allowlist, parcel-no-client-secret-env]
 ---
 
 # rule-toolchain-parcel - Parcel Bundler
@@ -166,6 +167,10 @@ Cache `.parcel-cache` in CI and restore it before the build so builds stay incre
 | TypeScript  | esbuild        | Built-in            |
 | CSS modules | *.module.css   | *.module.css        |
 | Build speed | Fast (esbuild) | Fastest (multicore) |
+
+## Guardrails owned elsewhere
+
+Pinning `parcel` in `devDependencies` is enforced by `pkg-exact-versions`, and the top-level `engines` ban is enforced by `pkg-no-engines`, both owned by [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md). This skill does not duplicate them.
 
 ## See also
 
