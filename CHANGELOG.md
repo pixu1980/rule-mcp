@@ -97,6 +97,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the design-system token model and guardrail family (`497fa0e`)
 - **ui**: promote the Tier A design-system guardrails (`a73ca49`)
 - **toolchain**: close the Vite verification steps (`7ab33dd`)
 - **adr**: record the Vite 8 baseline (`5ac0d01`)
