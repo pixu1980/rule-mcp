@@ -1,116 +1,40 @@
-# Accessibility Rules
+# European Accessibility Act (EAA) Compliance
 
-## Scope
+## Scope and enforcement
 
-These rules apply to all frontend services (web and mobile). Accessibility (a11y) is a legal requirement under the **European Accessibility Act (EAA, Directive 2019/882)**, enforceable from June 28, 2025, and must be integrated into design, development, and QA workflows - not treated as an afterthought.
+The European Accessibility Act (EAA, Directive 2019/882) applies to digital
+services (websites, apps, e-commerce, online banking, and similar services)
+sold in the EU. Mandatory compliance starts on June 28, 2025. It covers
+accessible UI and functionality, compatibility with assistive technologies,
+and non-discrimination in access to digital services. Enforcement can bring
+legal penalties, financial sanctions, and exclusion from EU markets.
 
-## Core principles
+## Legal chain and target
 
-- Products must comply with the **EAA** and follow **WCAG 2.1 AA** standards. WCAG 2.1 AAA is recommended for critical use cases (e.g., healthcare, public services, enterprise clients).
-- Use semantic HTML before introducing ARIA attributes.
-- Accessibility validation starts early - at design stage, not just at release (shift-left).
-- Combine automated testing (axe-core, Lighthouse) with manual validation (screen readers, keyboard navigation, contrast checks).
+- The EAA points at **EN 301 549**.
+- The harmonized edition of EN 301 549 references **WCAG 2.1 AA**.
+- This framework targets **WCAG 2.2 AA**, which covers WCAG 2.1 except
+  **4.1.1 Parsing**, removed as obsolete in WCAG 2.2.
+- Check the current EN 301 549 edition at adoption time; this guide does not
+  pin an edition that may have moved.
 
-## WCAG 2.1 compliance levels
+## WCAG 2.2 criteria and their homes
 
-| Level              | Requirement                                     | Key thresholds                                                                                |
-| ------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **A** (Minimum)    | Not sufficient for EAA compliance               | Basic keyboard nav, text alternatives                                                         |
-| **AA** (Required)  | Mandatory baseline for all projects             | Color contrast >= 4.5:1, text resize to 200%, visible focus indicators, consistent navigation |
-| **AAA** (Enhanced) | Recommended for high-accessibility environments | Color contrast >= 7:1, sign language for media, extended timeouts                             |
+| Criterion | Name                                 | Level | Home                                         |
+| --------- | ------------------------------------ | ----- | -------------------------------------------- |
+| 2.4.11    | Focus Not Obscured (Minimum)         | AA    | [SKILL.md](./SKILL.md) §3.2 Focus            |
+| 2.4.12    | Focus Not Obscured (Enhanced)        | AAA   | [SKILL.md](./SKILL.md) §3.2 Focus            |
+| 2.4.13    | Focus Appearance                     | AAA   | [SKILL.md](./SKILL.md) §5 Focus Indicator    |
+| 2.5.7     | Dragging Movements                   | AA    | [SKILL.md](./SKILL.md) §3.2 Input            |
+| 2.5.8     | Target Size (Minimum)                | AA    | [SKILL.md](./SKILL.md) §3.2 Input            |
+| 3.2.6     | Consistent Help                      | A     | [SKILL.md](./SKILL.md) §3.3 Predictability   |
+| 3.3.7     | Redundant Entry                      | A     | [SKILL.md](./SKILL.md) §3.3 Input assistance |
+| 3.3.8     | Accessible Authentication (Minimum)  | AA    | [SKILL.md](./SKILL.md) §3.3 Input assistance |
+| 3.3.9     | Accessible Authentication (Enhanced) | AAA   | [SKILL.md](./SKILL.md) §3.3 Input assistance |
 
-## Semantic HTML
+## Using this guide
 
-- Always prefer native elements over ARIA workarounds:
-  - ✅ `<button>` instead of `<div role="button">`
-  - ✅ `<nav>` for navigation instead of generic containers
-- Provide meaningful `alt` text for images: `alt="Product photo of X"`
-- Use headings in hierarchical order: `<h1>` -> `<h2>` -> `<h3>`
-- Ensure all form inputs have associated labels: `<label for="email">Email</label>`
-
-## ARIA roles & attributes
-
-Use ARIA only when native HTML is insufficient (e.g., custom UI components).
-
-### Landmark roles
-
-| Role                 | Usage             |
-| -------------------- | ----------------- |
-| `role="banner"`      | Page header       |
-| `role="navigation"`  | Navigation menus  |
-| `role="main"`        | Main content area |
-| `role="contentinfo"` | Footer            |
-
-### Interactive components
-
-- ARIA states must reflect actual behavior: `aria-expanded`, `aria-pressed`, `aria-disabled`.
-- All interactive elements must be accessible via `Tab` / `Shift+Tab`.
-
-```html
-<!-- ✅ Correct -->
-<button aria-expanded="false" aria-controls="menu">Menu</button>
-<ul id="menu" hidden>
-  ...
-</ul>
-
-<!-- ❌ Wrong - no role, not keyboard accessible -->
-<div onClick="openMenu()">Menu</div>
-```
-
-## Verification process
-
-### Design stage
-
-- Use accessibility-ready design tools (e.g., Figma plugins for contrast and color blindness simulation).
-- Define color, typography, and spacing tokens that meet AA (and AAA where required) contrast ratios.
-
-### Development stage
-
-- Use semantic HTML and ARIA only when required.
-- Validate against WCAG 2.1 AA checklists during implementation.
-- Add automated accessibility tests with `axe-core` or `jest-axe`.
-
-### Testing & QA stage
-
-- Run Lighthouse accessibility audits.
-- Validate with screen readers (NVDA, JAWS, VoiceOver, TalkBack).
-- Perform keyboard-only navigation testing.
-- Perform manual color contrast checks (AA/AAA ratios).
-
-### CI/CD integration
-
-- Block deployments if automated tests reveal critical WCAG AA violations.
-- Generate accessibility reports per release cycle.
-
-## Validation tools
-
-- **axe-core** - automated validation in CI/CD. Integrates with Vitest, Cypress, and Playwright.
-- **Lighthouse** (Chrome DevTools) - accessibility audits.
-- **Wave** - manual WCAG verification tool.
-- **Contrast Checker** (e.g., WebAIM) - AA/AAA color contrast compliance.
-- **Screen readers**: NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android).
-- Keyboard-only navigation testing is mandatory before release.
-
-## European Accessibility Act (EAA)
-
-- **Scope**: applies to digital services (websites, apps, e-commerce, online banking, etc.) sold in the EU.
-- **Deadline**: mandatory compliance from June 28, 2025.
-- **Standard**: EN 301 549, aligned with WCAG 2.1 AA.
-- **Key requirements**: accessible UI and functionality, compatibility with assistive technologies, non-discrimination in accessing digital services.
-- **Enforcement**: non-compliance can result in legal penalties, financial sanctions, and exclusion from EU markets.
-
-## Development checklist
-
-Before shipping any frontend feature, verify:
-
-- [ ] Semantic HTML used wherever possible
-- [ ] ARIA used only when necessary and correctly implemented
-- [ ] All interactive components keyboard-navigable
-- [ ] No color contrast violations (AA: >= 4.5:1; AAA: >= 7:1 where required)
-- [ ] Text resizable to 200% without loss of content or functionality
-- [ ] Visible focus indicators on all interactive elements
-- [ ] Forms have proper labels, error messages, and instructions
-- [ ] Media includes captions and transcripts (sign language for AAA)
-- [ ] Tested with axe-core in development and CI/CD
-- [ ] Validated with manual testing (screen readers, keyboard-only)
-- [ ] Compliant with WCAG 2.1 AA and EAA requirements
+Run the [SKILL.md](./SKILL.md) verification workflow for every change and
+record justified deviations in [templates/EXCEPTIONS.md](./templates/EXCEPTIONS.md).
+For EU-market products, confirm the EAA legal chain and the current EN 301 549
+edition before making a conformance claim.

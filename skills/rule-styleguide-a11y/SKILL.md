@@ -130,9 +130,9 @@ To ensure technical integrity, any agent interacting with this framework **MUST*
 **References:** [`references/guide-buttons.md`](./references/guide-buttons.md) | [`references/guide-modals.md`](./references/guide-modals.md) | [`references/guide-navigation.md`](./references/guide-navigation.md) | [`references/guide-tabs-accordion.md`](./references/guide-tabs-accordion.md) | [`references/guide-carousels-sliders.md`](./references/guide-carousels-sliders.md) | [`references/guide-drag-drop.md`](./references/guide-drag-drop.md) | [`references/guide-autocomplete.md`](./references/guide-autocomplete.md) | [`references/guide-infinite-scroll.md`](./references/guide-infinite-scroll.md)
 
 - **Keyboard (SC 2.1.1):** 100% of functionalities **MUST** be operable without a mouse. Avoid purely pointer-based listeners without keyboard event equivalents.
-- **Focus (SC 2.4.7, 2.4.11):** Focus **MUST** be visible, never entirely obscured by author content (e.g., sticky headers/footers), persistent, and never suppressed via CSS (`outline: none` without fallback is forbidden).
+- **Focus (SC 2.4.7, 2.4.11, 2.4.12):** Focus **MUST** be visible, never entirely obscured by author content (e.g., sticky headers/footers), persistent, and never suppressed via CSS (`outline: none` without fallback is forbidden). SC 2.4.11 is the AA minimum; SC 2.4.12 is the enhanced Shield requirement.
+- **Input (SC 2.5.7, 2.5.8):** Dragging movements **MUST** have a single-pointer alternative (SC 2.5.7). Interactive elements **MUST** have a minimum size of **24x24 CSS pixels** (SC 2.5.8, the WCAG 2.2 AA floor). **House Rule†:** design to **44x44px** (48x48 under Shield), the ergonomic floor shared by Apple HIG and Material Design.
 - **SPA Routing (Single Page Applications):** After client-side routing changes, focus **MUST** be managed and properly reset (e.g., sending focus to the top or an H1).
-- **Targets (SC 2.5.8):** Interactive elements MUST have a minimum size of **24x24 CSS pixels** - the WCAG 2.2 AA floor. **House Rule†:** design to **44x44px** (48x48 under Shield), the ergonomic floor shared by Apple HIG and Material Design.
 - **Motion (SC 2.3.3 AAA - enforced as House Rule† at every profile):** **MUST** respect `@media (prefers-reduced-motion)`.
 
 ### 3.3 Understandable
@@ -140,7 +140,8 @@ To ensure technical integrity, any agent interacting with this framework **MUST*
 **References:** [`references/guide-forms.md`](./references/guide-forms.md) | [`references/guide-content-interaction.md`](./references/guide-content-interaction.md) | [`references/guide-tables.md`](./references/guide-tables.md) | [`references/guide-toasts-notifications.md`](./references/guide-toasts-notifications.md) | [`references/guide-loading-skeleton.md`](./references/guide-loading-skeleton.md) | [`references/guide-tooltips-popovers.md`](./references/guide-tooltips-popovers.md)
 
 - **Labels (SC 1.3.1, 3.3.2):** Forms **MUST** have explicit labels connected via `id` and `for`, or via tag wrapping.
-- **Predictability:** Navigation behavior **MUST** be consistent and interactions must not cause unannounced sudden structural changes.
+- **Predictability (SC 3.2.6):** Navigation behavior **MUST** be consistent and interactions must not cause unannounced sudden structural changes. Help mechanisms (contact details, chat, self-help) **MUST** appear in the same relative order across pages (SC 3.2.6 Consistent Help).
+- **Input assistance (SC 3.3.7, 3.3.8, 3.3.9):** Forms **MUST NOT** ask for information already provided in the same process unless re-entry is essential (SC 3.3.7 Redundant Entry). Authentication **MUST NOT** rely on a cognitive function test unless an alternative or assistance exists, and **MUST** allow password managers and paste (SC 3.3.8 Accessible Authentication Minimum; SC 3.3.9 Enhanced under Shield).
 - **Dynamic Feedback (SC 4.1.3):** Dynamic events (toasts, loading, AJAX/fetch successes) **MUST** be actively read or informed through `aria-live` regions or modern equivalents (`role="status"`, `role="alert"`).
 
 ### 3.4 Robust
@@ -325,17 +326,17 @@ When identifying an unmapped or highly complex component:
 Compliance must be verified through these steps:
 
 - [ ] **Technical Check:** Clean code that passes the integrated linter (`eslint-plugin-jsx-a11y` or similar) and **axe-core** in development and CI/CD without critical violations.
-- [ ] **Keyboard & Tab Order:** All interactive components are keyboard-navigable; the `Tab` path is manually validated (no frontend dead-ends) and keyboard-only navigation is tested before release.
+- [ ] **Keyboard, Input & Tab Order:** All interactive components are keyboard-navigable, dragging movements have a single-pointer alternative (SC 2.5.7), and targets meet the 24x24 CSS pixel minimum (SC 2.5.8). The `Tab` path is manually validated (no frontend dead-ends) and keyboard-only navigation is tested before release.
 - [ ] **User Flow:** Dynamic interactions (SPAs) are tested for feedback via `aria-live` in error and success scenarios without mouse use.
 - [ ] **Zoom & Reflow:** Text resizes up to 200% without loss of content or function (SC 1.4.4); content reflows at 320 CSS px width - equivalent to 400% zoom on a 1280px viewport - without two-dimensional scrolling (SC 1.4.10).
 - [ ] **Semantic HTML & ARIA:** Semantic HTML is used wherever possible; ARIA is used only when necessary and correctly implemented.
 - [ ] **Contrast & Color:** No color contrast violations (AA: >= 4.5:1 text, >= 3:1 UI; AAA: >= 7:1 where required); no functional loss when losing the exclusive use of colors (vision deficiency simulators).
-- [ ] **Focus Visibility:** Visible focus indicators appear on all interactive elements.
-- [ ] **Forms:** Fields have proper labels, error messages, and instructions.
+- [ ] **Focus Visibility:** Visible focus indicators appear on all interactive elements and focus is not obscured by author content (SC 2.4.7, 2.4.11; SC 2.4.12 and 2.4.13 under Shield).
+- [ ] **Forms & Input Assistance:** Fields have proper labels, error messages, and instructions. Help stays in a consistent relative order (SC 3.2.6); forms avoid redundant entry (SC 3.3.7) and authentication allows password managers, paste and no cognitive test without an alternative (SC 3.3.8; SC 3.3.9 under Shield).
 - [ ] **Media:** Captions and transcripts are present (sign language for AAA).
 - [ ] **Exceptions Audit:** `templates/EXCEPTIONS.md` reviewed - every active entry has a risk owner, approver, tracking issue and expiry; no expired entries left unaddressed.
 - [ ] **Screen Reader:** Manual validation with NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), or TalkBack (Android) - the AI MUST NOT claim it performed this test.
-- [ ] **EAA Compliance:** For EU-market products, verify compliance with EN 301 549 (see [`EAA.md`](./EAA.md)).
+- [ ] **Target & EAA Compliance:** The product targets WCAG 2.2 AA; for EU-market products, verify compliance with the EAA and EN 301 549 (see [`EAA.md`](./EAA.md)).
 
 ### Validation tools
 
