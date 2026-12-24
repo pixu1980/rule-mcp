@@ -66,6 +66,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **toolchain**: add eqeqeq and no-var to the ESLint reference config (`35fce8b`)
 - **census**: shorten the sidecar sentence for STE100 (`06abdcf`)
 - **server**: use worktree isolation in the team identity test (`6f14586`)
 - **cli**: use worktree isolation in the team setup tests (`1bbefe1`)
