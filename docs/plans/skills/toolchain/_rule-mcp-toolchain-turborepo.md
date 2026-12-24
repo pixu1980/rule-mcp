@@ -1,6 +1,6 @@
 # rule-toolchain-turborepo - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, fourth skill.
@@ -17,6 +17,22 @@ Read in this session:
 
 Public sources verified in this session:
 
+- Repository check: no turbo package installed locally; registry latest today is
+  turbo 2.11.17. Docs moved to https://turborepo.dev (pages read as markdown).
+- Verified facts: tasks replaces pipeline and turbo.jsonc carries
+  https://turborepo.dev/schema.json; root package.json, turbo.json and lockfile
+  are always global inputs so globalDependencies holds extra root files;
+  persistent does not state an automatic cache false and the docs example sets
+  cache false explicitly; --affected needs full history (actions/checkout
+  fetch-depth 0, filter blob:none); --continue defaults to always with
+  dependencies-successful and never options; concurrency default "10" accepts a
+  percentage; TURBO_SCM_BASE/TURBO_SCM_HEAD override the affected base/head;
+  remoteCache.signature with TURBO_REMOTE_CACHE_SIGNATURE_KEY and
+  futureFlags.longerSignatureKey; TURBO_TOKEN/TURBO_TEAM for CI; prune flags
+  --docker, --production, --out-dir and futureFlags.pruneIncludesGlobalFiles;
+  codemod pnpm dlx @turbo/codemod migrate and rename-pipeline; Turborepo 2.x
+  expects devEngines.packageManager or packageManager, conflicting with
+  pkg-no-corepack, with dangerouslyDisablePackageManagerCheck as the opt-out.
 - Turborepo configuration reference, https://turborepo.com/docs/reference/configuration
 - Configuring tasks, https://turborepo.com/docs/crafting-your-repository/configuring-tasks
 - Caching, https://turborepo.com/docs/crafting-your-repository/caching
@@ -152,13 +168,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Replace the `pipeline` baseline with `tasks` and the reference config.
-- [ ] Rewrite the cache section with outputs, global inputs and env.
-- [ ] Add filters, `--affected`, `--dry=json` and `--continue`.
-- [ ] Rewrite the remote-cache section as provider-agnostic.
-- [ ] Add the prune section with the Docker pointer.
-- [ ] Keep, verify and reduce the migration section; add the 1.x to 2.x note.
-- [ ] Remove any duplicated workspace, test or Docker guidance and link the
+- [x] Replace the `pipeline` baseline with `tasks` and the reference config.
+- [x] Rewrite the cache section with outputs, global inputs and env.
+- [x] Add filters, `--affected`, `--dry=json` and `--continue`.
+- [x] Rewrite the remote-cache section as provider-agnostic.
+- [x] Add the prune section with the Docker pointer.
+- [x] Keep, verify and reduce the migration section; add the 1.x to 2.x note.
+- [x] Remove any duplicated workspace, test or Docker guidance and link the
       owners.
 
 ### Phase 2 - Guardrails and assets

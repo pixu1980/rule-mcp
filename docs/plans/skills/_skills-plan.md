@@ -335,7 +335,7 @@ file, so a stale row fails rather than misleads.
 | `rule-toolchain-parcel`         | leaf   | done        | 22/22 | 1     |
 | `rule-toolchain-pnpm`           | leaf   | done        | 21/21 | 1     |
 | `rule-toolchain-rspack`         | leaf   | done        | 20/20 | 1     |
-| `rule-toolchain-turborepo`      | leaf   | in-progress | 4/19  | 1     |
+| `rule-toolchain-turborepo`      | leaf   | in-progress | 11/19 | 1     |
 | `rule-toolchain-vite`           | leaf   | in-progress | 4/19  | 1     |
 | `rule-ui-design-system`         | leaf   | in-progress | 4/21  | 1     |
 | `rule-process-bmad`             | leaf   | in-progress | 4/37  | 2     |
