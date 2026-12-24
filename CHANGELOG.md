@@ -80,6 +80,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: close the Husky verification steps (`09ae9b1`)
 - **adr**: record the hook mechanism decision rule (`7ab20bc`)
 - **toolchain**: ship the Husky, commitlint, githooks and lefthook templates (`1776a1f`)
 - **toolchain**: close the ESLint verification steps (`6db1b23`)
