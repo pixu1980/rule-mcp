@@ -101,6 +101,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **code-review**: rewrite around rules and machinery and move AI essays (`55abda5`)
 - **plans**: close rule-process-changelog at 18/18 (`32f5dda`)
 - **changelog**: declare the five guardrails in skill frontmatter (`efb4946`)
 - **changelog**: point neighbor skills at the generated changelog (`a60a021`)
