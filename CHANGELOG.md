@@ -106,6 +106,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick a11y tools phase (`7b3a685`)
 - **a11y**: demote Lighthouse to advisory in the report and skill (`7c880c2`)
 - **a11y**: replace validation bullets with the six-layer tool matrix (`058994f`)
 - **plans**: tick a11y structure and compliance phase (`3c751fb`)
