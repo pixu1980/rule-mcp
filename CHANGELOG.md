@@ -99,6 +99,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **method**: close the method verification steps (`e47c54c`)
 - **method**: route methodology prompts and link method boundaries (`43b4064`)
 - **method**: correct the BMAD expansion and split the install block (`fcf4949`)
 - **adr**: record the method guardrail file-list contract in ADR 143 (`27a0c9c`)
