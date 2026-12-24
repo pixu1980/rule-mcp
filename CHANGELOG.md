@@ -84,6 +84,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the pnpm supply-chain policy (`3aab13c`)
 - **toolchain**: ship the pnpm workspace, npmrc, CI, Docker and upgrade templates (`9489b31`)
 - **toolchain**: note the Parcel lezer-lr pnpm override (`ff873ef`)
 - **toolchain**: close the Parcel verification steps (`34e6228`)
