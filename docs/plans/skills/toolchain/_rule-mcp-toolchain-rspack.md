@@ -1,6 +1,6 @@
 # rule-toolchain-rspack - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md). This plan covers only what is Rspack-specific.
 
 Area: toolchain. Order: reverse alphabetical, fifth skill.
@@ -18,6 +18,20 @@ Read in this session:
 
 Public sources verified in this session:
 
+- Repository check: no @rspack package installed locally; registry latest today
+  is @rspack/core 2.3.7 (engines node ^20.19.0 || >=22.12.0).
+- Verified on the v2 docs today: pure ESM packages and rspack.config.mjs;
+  `@rspack/dev-server` is no longer a CLI dependency; HtmlRspackPlugin template
+  option; CSS types css, css/auto, css/module, css/global with default
+  exportType link; CssExtractRspackPlugin requires css-loader and cannot be
+  combined with built-in CSS types; target defaults to browserslist or web;
+  devtool defaults cheap-module-source-map in development and false in
+  production; asset modules and output.assetModuleFilename; allowedHosts
+  defaults to auto and all is discouraged; profiling uses RSPACK_PROFILE
+  OVERVIEW/ALL or a level with RSPACK_TRACE_LAYER logger/perfetto and
+  RSPACK_TRACE_OUTPUT, while @rspack-debug setup scripts and LLDB are not
+  documented and were removed; @rspack-debug/core IS documented for the
+  perfetto layer.
 - Rspack CLI, https://rspack.rs/api/cli
 - HtmlRspackPlugin, https://rspack.rs/plugins/html-rspack-plugin
 - Target, https://rspack.rs/config/target
@@ -175,14 +189,14 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Replace the config baseline with the 2.x ESM reference.
-- [ ] Rewrite the CSS section around the default and the four variants.
-- [ ] Add the route and vendor split examples.
-- [ ] Add the type-check decision rule.
-- [ ] Keep and verify the asset section.
-- [ ] Reduce the profiling section to the supported commands.
-- [ ] Rewrite the migration section for 1.x to 2.x.
-- [ ] Link the family rules instead of restating them.
+- [x] Replace the config baseline with the 2.x ESM reference.
+- [x] Rewrite the CSS section around the default and the four variants.
+- [x] Add the route and vendor split examples.
+- [x] Add the type-check decision rule.
+- [x] Keep and verify the asset section.
+- [x] Reduce the profiling section to the supported commands.
+- [x] Rewrite the migration section for 1.x to 2.x.
+- [x] Link the family rules instead of restating them.
 
 ### Phase 2 - Guardrails and assets
 
