@@ -21,13 +21,13 @@ guardrails: [biome-no-organize-imports, biome-files-includes, biome-no-linter-al
 
 Biome is a unified linter and formatter for JavaScript, TypeScript, and JSON/JSX.
 It replaces ESLint and Prettier with one fast binary written in Rust.
-This skill pins the 2.5.x line; 1.x keys are migration input, not current configuration.
+This skill pins the 2.6.11 line; 1.x keys are migration input, not current configuration.
 
-## Configuration (biome.json, 2.5.x)
+## Configuration (biome.json, 2.6.x)
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": {
     "includes": ["**", "!**/dist", "!**/node_modules", "!**/coverage"]
   },
@@ -47,7 +47,7 @@ This skill pins the 2.5.x line; 1.x keys are migration input, not current config
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "complexity": {
         "noUselessConstructor": "error"
       },
@@ -94,7 +94,7 @@ This skill pins the 2.5.x line; 1.x keys are migration input, not current config
 }
 ```
 
-`$schema` matches the installed version, so the editor completes the keys that exist.
+`$schema` matches the pinned 2.6.11 version, so the editor completes the keys that exist.
 
 ## Assist, files, overrides and domains
 
@@ -104,9 +104,10 @@ This skill pins the 2.5.x line; 1.x keys are migration input, not current config
   `ignore` keys never appear.
 - `vcs.useIgnoreFile` reuses `.gitignore` instead of duplicating patterns.
 - `overrides` narrows rules for specific folders; tests are the usual case.
-- `linter.rules.recommended` is the base; name only a few group overrides (`complexity`,
-  `correctness`, `style`). Nursery rules enter only after an explicit decision, and
-  `linter.rules.all` is gone in 2.x.
+- `linter.rules.preset` is the base at `"recommended"` (the 2.5 `recommended` key is
+  deprecated in 2.6); name only a few group overrides (`complexity`, `correctness`,
+  `style`). Nursery rules enter only after an explicit decision, and `linter.rules.all`
+  is gone in 2.x.
 - `linter.domains` enables `react`, `next` and `test` where the project uses them.
 
 ## CLI commands

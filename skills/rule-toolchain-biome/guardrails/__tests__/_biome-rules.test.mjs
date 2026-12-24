@@ -31,22 +31,24 @@ test("biome-files-includes rejects files.include and files.ignore and passes fil
   assert.equal(biomeFilesIncludes.check(good).pass, true, "files.includes carries both sides");
 });
 
-test("biome-no-linter-all rejects linter.rules.all and passes recommended with group overrides", () => {
+test("biome-no-linter-all rejects linter.rules.all and passes preset with group overrides", () => {
   const bad = config({ linter: { rules: { all: true } } });
-  const good = config({ linter: { rules: { recommended: true, complexity: { noUselessConstructor: "error" } } } });
+  const good = config({ linter: { rules: { preset: "recommended", complexity: { noUselessConstructor: "error" } } } });
 
   assert.equal(biomeNoLinterAll.check(bad).pass, false, "linter.rules.all is gone in 2.x");
   assert.equal(biomeNoLinterAll.check(good).pass, true);
   assert.equal(biomeNoLinterAll.check(config({ linter: { enabled: true } })).pass, true, "no rules key is not all");
 });
 
-test("biome-schema-version rejects a 1.x schema and passes the 2.x line", () => {
+test("biome-schema-version rejects a 1.x or 2.5 schema and passes the 2.6.11 pin", () => {
   const old = config({ $schema: "https://biomejs.dev/schemas/1.9.4/schema.json" });
-  const good = config({ $schema: "https://biomejs.dev/schemas/2.5.15/schema.json" });
+  const older = config({ $schema: "https://biomejs.dev/schemas/2.5.15/schema.json" });
+  const good = config({ $schema: "https://biomejs.dev/schemas/2.6.11/schema.json" });
   const none = config({ linter: { enabled: true } });
 
-  assert.equal(biomeSchemaVersion.check(old).pass, false, "the 1.x schema line does not match the 2.x install");
-  assert.equal(biomeSchemaVersion.check(good).pass, true, "a 2.x schema matches the pinned line");
+  assert.equal(biomeSchemaVersion.check(old).pass, false, "the 1.x schema line does not match the 2.6.11 install");
+  assert.equal(biomeSchemaVersion.check(older).pass, false, "a 2.5 schema does not match the 2.6.11 pin");
+  assert.equal(biomeSchemaVersion.check(good).pass, true, "the pinned 2.6.11 schema passes");
   assert.match(biomeSchemaVersion.check(none).note, /skip/i, "no $schema is not a version mismatch");
   assert.equal(biomeSchemaVersion.check(none).pass, true);
 });

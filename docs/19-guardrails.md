@@ -276,8 +276,8 @@ anywhere it is allowed to; worktree isolation is the answer to that, not the che
 | --------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ------- |
 | `biome-no-organize-imports` | No top-level organizeImports               | Biome 2.x moved import ordering to assist.actions.source.organizeImports; a top-level organizeImports key is old configuration. | -       |
 | `biome-files-includes`      | files.includes replaces include and ignore | Biome 2.x removed files.include and files.ignore; files.includes carries both the inclusion and the exclusion patterns.         | -       |
-| `biome-no-linter-all`       | No linter.rules.all                        | Biome 2.x removed linter.rules.all; recommended is the base and a few group overrides are named explicitly.                     | -       |
-| `biome-schema-version`      | $schema matches the 2.x line               | A $schema on the 1.x line or off the 2.x version keeps the editor completing keys that no longer exist.                         | -       |
+| `biome-no-linter-all`       | No linter.rules.all                        | Biome 2.x removed linter.rules.all; rules.preset is the base and a few group overrides are named explicitly.                    | -       |
+| `biome-schema-version`      | $schema matches the pinned 2.6.11 line     | A $schema on the 1.x or 2.5 line keeps the editor completing keys that the pinned 2.6.11 install no longer has.                 | -       |
 
 ### rule-toolchain-pnpm
 

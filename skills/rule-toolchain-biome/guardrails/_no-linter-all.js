@@ -4,7 +4,7 @@ import { parseBiomeConfig } from "./_biome-config.js";
 export const biomeNoLinterAll = {
   id: "biome-no-linter-all",
   label: "No linter.rules.all",
-  description: "Biome 2.x removed linter.rules.all; recommended is the base and a few group overrides are named explicitly.",
+  description: "Biome 2.x removed linter.rules.all; rules.preset is the base and a few group overrides are named explicitly.",
   check: (code) => {
     const config = parseBiomeConfig(code);
 
@@ -17,7 +17,7 @@ export const biomeNoLinterAll = {
         pass: false,
         failCount: 1,
         detail: ["linter.rules.all key"],
-        suggestion: "Use linter.rules.recommended and name only the group overrides you need.",
+        suggestion: 'Use linter.rules.preset: "recommended" and name only the group overrides you need.',
       };
     }
 

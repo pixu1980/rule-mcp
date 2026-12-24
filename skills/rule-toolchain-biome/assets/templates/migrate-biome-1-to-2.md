@@ -6,7 +6,7 @@ Removed or renamed keys, and what replaces each one:
 | ---------------------------------- | ------------------------------------------------------------------------------ |
 | `organizeImports.enabled`          | `assist.enabled` plus `assist.actions.source.organizeImports: "on"`            |
 | `files.include` and `files.ignore` | `files.includes` with negated patterns (`"!**/dist"`)                          |
-| `linter.rules.all`                 | `linter.rules.recommended` plus named group overrides                          |
+| `linter.rules.all`                 | `linter.rules.preset` at `"recommended"` plus named group overrides            |
 | `$schema` on the 1.x line          | the matching `https://biomejs.dev/schemas/<installed 2.x version>/schema.json` |
 
 Commands, in order:

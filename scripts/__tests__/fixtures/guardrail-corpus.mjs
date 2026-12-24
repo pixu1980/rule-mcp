@@ -1963,15 +1963,15 @@ export const CORPUS = [
     skill: BIOME,
     label: "good",
     fileName: "biome.json",
-    why: "recommended plus named group overrides is the 2.x shape",
-    code: `{\n  "linter": {\n    "rules": {\n      "recommended": true,\n      "complexity": {\n        "noUselessConstructor": "error"\n      }\n    }\n  }\n}\n`,
+    why: "preset recommended plus named group overrides is the 2.6 shape",
+    code: `{\n  "linter": {\n    "rules": {\n      "preset": "recommended",\n      "complexity": {\n        "noUselessConstructor": "error"\n      }\n    }\n  }\n}\n`,
   },
   {
     rule: "biome-schema-version",
     skill: BIOME,
     label: "bad",
     fileName: "biome.json",
-    why: "a 1.x schema does not match the 2.x install",
+    why: "a 1.x schema does not match the pinned 2.6.11 install",
     code: `{\n  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json"\n}\n`,
   },
   {
@@ -1979,7 +1979,7 @@ export const CORPUS = [
     skill: BIOME,
     label: "good",
     fileName: "biome.json",
-    why: "the schema URL carries the pinned 2.x version",
-    code: `{\n  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json"\n}\n`,
+    why: "the schema URL carries the pinned 2.6.11 version",
+    code: `{\n  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json"\n}\n`,
   },
 ];
