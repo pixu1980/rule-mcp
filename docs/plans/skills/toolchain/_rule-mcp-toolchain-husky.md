@@ -166,7 +166,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the three rules with fixtures and a unit test each.
+- [x] Implement the three rules with fixtures and a unit test each.
 - [ ] Ship the husky, commitlint, githooks and lefthook templates.
 - [ ] Promote the Tier A rule after the corpus gate reports 100%.
 - [ ] Write the ADR for the mechanism decision rule, since choosing the hook

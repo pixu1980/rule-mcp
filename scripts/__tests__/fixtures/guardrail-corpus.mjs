@@ -37,8 +37,9 @@ const UV = "rule-process-uv-release";
 const CARGO = "rule-process-cargo-release";
 const BIOME = "rule-toolchain-biome";
 const ESLINT = "rule-toolchain-eslint";
+const HUSKY = "rule-toolchain-husky";
 
-/** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, isComponent?: boolean, mode?: string, why: string, code: string}>} */
+/** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, fileList?: string[], isComponent?: boolean, mode?: string, why: string, code: string}>} */
 export const CORPUS = [
   // ── The core principles ──
   {
@@ -2047,5 +2048,56 @@ export const CORPUS = [
     fileName: "src/app.js",
     why: "the text after -- explains why the rule stays off on that line",
     code: `// eslint-disable-next-line no-console -- CLI startup banner\nconsole.log("ready");\n`,
+  },
+  // ── Husky, commitlint and lint-staged ──
+  {
+    rule: "husky-commitlint-scope",
+    skill: HUSKY,
+    label: "bad",
+    fileName: "commitlint.config.js",
+    why: "no scope-empty rule lets a bare fix: message through the commit-msg hook",
+    code: `export default {\n  extends: ["@commitlint/config-conventional"],\n  rules: {\n    "type-enum": [2, "always", ["feat", "fix"]]\n  }\n};\n`,
+  },
+  {
+    rule: "husky-commitlint-scope",
+    skill: HUSKY,
+    label: "good",
+    fileName: "commitlint.config.js",
+    why: "scope-empty never enforces the mandatory scope",
+    code: `export default {\n  extends: ["@commitlint/config-conventional"],\n  rules: {\n    "scope-empty": [2, "never"]\n  }\n};\n`,
+  },
+  {
+    rule: "husky-lint-staged-scope",
+    skill: HUSKY,
+    label: "bad",
+    fileName: "package.json",
+    why: "a dot target lints the whole tree instead of the staged files",
+    code: `{\n  "lint-staged": {\n    "*.{js,ts}": ["biome check --write ."]\n  }\n}\n`,
+  },
+  {
+    rule: "husky-lint-staged-scope",
+    skill: HUSKY,
+    label: "good",
+    fileName: "package.json",
+    why: "lint-staged appends the staged files to the command",
+    code: `{\n  "lint-staged": {\n    "*.{js,ts}": ["biome check --write"]\n  }\n}\n`,
+  },
+  {
+    rule: "husky-hooks-present",
+    skill: HUSKY,
+    label: "bad",
+    fileName: "lefthook.yml",
+    fileList: [".githooks/pre-commit"],
+    why: "commit-msg is declared in the config with no matching hook file",
+    code: `pre-commit:\n  commands:\n    lint:\n      run: pnpm lint\ncommit-msg:\n  commands:\n    message:\n      run: pnpm exec commitlint --edit {1}\n`,
+  },
+  {
+    rule: "husky-hooks-present",
+    skill: HUSKY,
+    label: "good",
+    fileName: "lefthook.yml",
+    fileList: [".githooks/pre-commit", ".githooks/commit-msg"],
+    why: "every declared hook has a matching tracked hook file",
+    code: `pre-commit:\n  commands:\n    lint:\n      run: pnpm lint\ncommit-msg:\n  commands:\n    message:\n      run: pnpm exec commitlint --edit {1}\n`,
   },
 ];

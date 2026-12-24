@@ -11,6 +11,7 @@ tags:
   - "toolchain"
   - "quality"
 frameworks: [all]
+guardrails: [husky-commitlint-scope, husky-lint-staged-scope, husky-hooks-present]
 ---
 
 # rule-toolchain-husky - Git Hooks & Commit Quality
