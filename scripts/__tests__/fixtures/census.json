@@ -3,7 +3,7 @@
   "files": [
     {
       "file": "13-skills.md",
-      "sha256": "9bcecc121e67aa037a712b55e6a367bf11bd86b17b97c86f54c00bd834f02dad"
+      "sha256": "59358753ee5047baa8e101762742a88e15485cb135be13d8a382b7788aff78df"
     },
     {
       "file": "14-tools.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "48f1293dbdd5767fe5971856121425c38b8a3f64a91348b3d358fc5c308a1b6f"
+      "sha256": "f74bdae6d6a4f6ada0cd615331a12a6927ef0df7a1d6d2b3479bb2bc0f0872af"
     },
     {
       "file": "22-install-targets.md",
