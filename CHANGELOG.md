@@ -76,6 +76,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **toolchain**: correct the Turborepo package-manager declaration guidance (`1cb8459`)
 - **toolchain**: type the Rspack config template against Configuration (`2dc508a`)
 - **toolchain**: add eqeqeq and no-var to the ESLint reference config (`35fce8b`)
 - **census**: shorten the sidecar sentence for STE100 (`06abdcf`)
