@@ -117,11 +117,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `review-pr-template` with the four filename spellings and a fixture per shape.
-- [ ] `review-finding-table`, including a document with two tables, which is the false positive that matters.
-- [ ] `review-severity-ladder`, accepting the three names and the three stored values.
-- [ ] `review-evidence-resolves`, with a file-URL and an anchor case that must pass.
-- [ ] Register all four in `guardrails/index.js` and the frontmatter, and regenerate the census.
+- [x] `review-pr-template` with the four filename spellings and a fixture per shape.
+- [x] `review-finding-table`, including a document with two tables, which is the false positive that matters.
+- [x] `review-severity-ladder`, accepting the three names and the three stored values.
+- [x] `review-evidence-resolves`, with a file-URL and an anchor case that must pass.
+- [x] Register all four in `guardrails/index.js` and the frontmatter, and regenerate the census.
 
 ### Phase 3 - Verification
 
