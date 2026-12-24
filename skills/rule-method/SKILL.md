@@ -54,4 +54,5 @@ stay advisory; framework-specific rules live with the leaf that owns them.
 ## See also
 
 - [rule-process](../rule-process/SKILL.md) - Process skills: ADRs, review, changelog, handoff
+- [references/landscape.md](references/landscape.md) - Framework comparison, 90-day rule and Kiro data-posture note
 - [rule-mcp](../rule/SKILL.md) - Central skill index

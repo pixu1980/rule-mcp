@@ -237,7 +237,7 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 
 - [x] Cut `rule-method-bmad/SKILL.md` to ~120-150 lines; move install and the
       workflow matrix into dated `references/`.
-- [ ] `rule-mcp-method/references/landscape.md`: the comparison table, the
+- [x] `rule-method/references/landscape.md`: the comparison table, the
       "pick one framework for 90 days" rule, the Kiro data-posture note.
 - [ ] A leaf rule for Spec Kit, OpenSpec and GSD once a failing fixture tree
       exists for each.
