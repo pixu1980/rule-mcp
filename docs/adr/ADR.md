@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md)                                        | Rspack 2.x baseline drops removed options and uses pure ESM config                                                   | 2026-12-24 | accepted   | toolchain, rspack, bundler, config, decision                                        |
 | [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md)                                               | Supply-chain policy pins build approvals, cooldown and trust                                                         | 2026-12-24 | accepted   | toolchain, pnpm, supply-chain, security, decision                                   |
 | [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md)                               | Parcel inlining policy puts an allowlist over every static process.env read                                          | 2026-12-24 | accepted   | toolchain, parcel, bundler, environment, decision                                   |
 | [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md)                                          | Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook                                                   | 2026-12-24 | accepted   | toolchain, husky, git-hooks, commitlint, decision                                   |
@@ -306,6 +307,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md)                                        | Base the skill on rspack.config.mjs in pure ESM with HtmlRspackPlugin, module.rules CSS types (css, css/auto, css/module, css/global), devtool as the source-map option, assets, splitChunks with idHint and documented...      | A copied template works on Rspack 2.x and fails on a removed option before the build does.                                                                                                                                      |
 | [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md)                                               | Set strictDepBuilds: true and list every approved package in allowBuilds (true or false); never set dangerouslyAllowAllBuilds.                                                                                                  | An install fails on an unreviewed package build script until allowBuilds names it.                                                                                                                                              |
 | [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md)                               | Require a Parcel project to declare @parcel/transformer-js.inlineEnvironment in package.json, either a glob allowlist such as ["SENTRY_*"] or false to disable inlining.                                                        | A Parcel manifest without an allowlist fails the rule with the config shape named.                                                                                                                                              |
 | [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md)                                          | State a decision rule per project shape, not one mandatory tool.                                                                                                                                                                | A repository picks the mechanism that matches its shape and keeps hooks versioned or installed accordingly.                                                                                                                     |
@@ -1022,6 +1024,26 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 - [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
+### toolchain
+
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
+
 ### breaking
 
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
@@ -1040,25 +1062,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-
-### toolchain
-
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
-- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
 
 ### git
 
@@ -1223,6 +1226,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
 
+### decision
+
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+
 ### tokensave
 
 - [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
@@ -1234,17 +1249,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
-
-### decision
-
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### handoff
 
@@ -1573,11 +1577,23 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [220](220-attribution-is-one-table-row-per-agent-and-an-undocumented-agent-is-left-alone.md) Attribution is one table row per agent, and an undocumented agent is left alone
 - [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
 
+### bundler
+
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+
 ### code-graph
 
 - [100](100-the-handoff-family-gets-a-generated-index-and-the-root-handoff-summary-retires.md) The handoff family gets a generated index, and the root HANDOFF summary retires
 - [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
 - [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
+
+### config
+
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
 
 ### database
 
