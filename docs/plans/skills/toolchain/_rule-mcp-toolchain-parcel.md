@@ -1,6 +1,6 @@
 # rule-toolchain-parcel - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Family contract: [ADR 269](../../../adr/269-retire-the-bundler-family-plan-into-the-toolchain-record.md). This plan covers only what is Parcel-specific.
 
 Area: toolchain. Order: reverse alphabetical, seventh skill.
@@ -198,11 +198,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture with `parcel build` and assert `dist/`.
-- [ ] Test what `process.env` inlining actually puts in the bundle.
-- [ ] Exercise the dev-server flags (`--host`, `--no-cors`).
-- [ ] Verify the `.env` loading claim against the current documentation.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the fixture with `parcel build` and assert `dist/`.
+- [x] Test what `process.env` inlining actually puts in the bundle.
+- [x] Exercise the dev-server flags (`--host`, `--no-cors`).
+- [x] Verify the `.env` loading claim against the current documentation.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
