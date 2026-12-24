@@ -1,6 +1,6 @@
 # rule-styleguide-baseline - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan plus the vocabulary alignment, the floor section and the three corpus fixes, applied now. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-seventh skill.
@@ -148,12 +148,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails and verification
 
-- [ ] Add the three rules with prose fixtures and a unit test each.
-- [ ] Add the corpus scan with the curated feature list.
-- [ ] Add the alignment fixture.
-- [ ] Promote Tier A after the corpus gate reports 100%.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
-- [ ] Write the ADR only if the Markdown-reading guardrail family is new to the
+- [x] Add the three rules with prose fixtures and a unit test each.
+- [x] Add the corpus scan with the curated feature list.
+- [x] Add the alignment fixture.
+- [x] Promote Tier A after the corpus gate reports 100%.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Write the ADR only if the Markdown-reading guardrail family is new to the
       engine, which it is: record the decision there.
 
 ## Model assignment
@@ -171,11 +171,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_content.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/docs/link-integrity.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_content.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/link-integrity.test.mjs
 pnpm lint
-pnpm census
+pnpm census && pnpm census:check
 pnpm test
 ```
 
@@ -187,3 +188,4 @@ pnpm test
 - The floor is documented, not configured, in this repository: there is no
   browser build to feed.
 - No local article is cited; the definitions are the sources.
+  Phase 2 verified: three baseline rules corpus gate 100% (all precision 1.00 / recall 1.00); corpus scan over skills found the unannotated container-query recommendation in rule-styleguide-css and fixed it to widely available; alignment fixture pins the three states, 2.5-year window, browser set and MDN source; docs/19-guardrails.md regenerated; ADR 296 records the Markdown-reading family.
