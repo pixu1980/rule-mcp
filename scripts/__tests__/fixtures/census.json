@@ -27,7 +27,7 @@
     },
     {
       "file": "19-guardrails.md",
-      "sha256": "e8a6da51451812116caa67eef88f274515d08e936ead4dd48259493002225efa"
+      "sha256": "be4874c6bb03c94bcd98a0c4d4890ccf091258ea044bec38802cb541be8e1acb"
     },
     {
       "file": "20-resources.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "f70c8e31af6da09f76114f37fe51ced3c10a090fa5568ae87b77ebae12c5968c"
+      "sha256": "d798a1ee0e9fac33f8efbdebda369e58415d766e1bb9839d40ad29a0a0aacba3"
     },
     {
       "file": "22-install-targets.md",

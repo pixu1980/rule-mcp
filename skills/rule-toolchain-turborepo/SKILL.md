@@ -13,6 +13,7 @@ tags:
   - "pnpm"
 frameworks: [all]
 inherits: [rule-toolchain]
+guardrails: [turbo-tasks-key, turbo-outputs-declared, turbo-dev-not-cached, turbo-env-no-secrets]
 ---
 
 # rule-toolchain-turborepo - Turborepo Monorepo Orchestration
@@ -53,6 +54,7 @@ Docs: https://turborepo.dev/docs
     },
     "typecheck": {
       "dependsOn": ["^build"],
+      "outputs": [],
     },
     "dev": {
       "cache": false,

@@ -12,6 +12,7 @@ const HUSKY = "rule-toolchain-husky";
 const PARCEL = "rule-toolchain-parcel";
 const PNPM = "rule-toolchain-pnpm";
 const RSPACK = "rule-toolchain-rspack";
+const TURBO = "rule-toolchain-turborepo";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, fileList?: string[], why: string, code: string}>} */
 export const TOOLCHAIN_CORPUS = [
@@ -375,5 +376,70 @@ export const TOOLCHAIN_CORPUS = [
     fileName: "package.json",
     why: "a plain build command uses no removed analyzer flag",
     code: `{\n  "scripts": {\n    "build": "rspack build"\n  }\n}\n`,
+  },
+  // ── Turborepo 2.x config ──
+  {
+    rule: "turbo-tasks-key",
+    skill: TURBO,
+    label: "bad",
+    fileName: "turbo.json",
+    why: "pipeline is not read in Turborepo 2.x",
+    code: `{\n  "pipeline": {\n    "build": { "outputs": ["dist/**"] }\n  }\n}\n`,
+  },
+  {
+    rule: "turbo-tasks-key",
+    skill: TURBO,
+    label: "good",
+    fileName: "turbo.json",
+    why: "tasks is the 2.x task map",
+    code: `{\n  "tasks": {\n    "build": { "outputs": ["dist/**"] }\n  }\n}\n`,
+  },
+  {
+    rule: "turbo-outputs-declared",
+    skill: TURBO,
+    label: "bad",
+    fileName: "turbo.json",
+    why: "a cacheable build with no outputs restores nothing",
+    code: `{\n  "tasks": {\n    "build": { "dependsOn": ["^build"] }\n  }\n}\n`,
+  },
+  {
+    rule: "turbo-outputs-declared",
+    skill: TURBO,
+    label: "good",
+    fileName: "turbo.json",
+    why: "build declares dist and dev is not cached",
+    code: `{\n  "tasks": {\n    "build": { "outputs": ["dist/**"] },\n    "dev": { "cache": false, "persistent": true }\n  }\n}\n`,
+  },
+  {
+    rule: "turbo-dev-not-cached",
+    skill: TURBO,
+    label: "bad",
+    fileName: "turbo.json",
+    why: "a persistent dev task left cacheable",
+    code: `{\n  "tasks": {\n    "dev": { "persistent": true }\n  }\n}\n`,
+  },
+  {
+    rule: "turbo-dev-not-cached",
+    skill: TURBO,
+    label: "good",
+    fileName: "turbo.json",
+    why: "persistent true sits beside cache false",
+    code: `{\n  "tasks": {\n    "dev": { "cache": false, "persistent": true }\n  }\n}\n`,
+  },
+  {
+    rule: "turbo-env-no-secrets",
+    skill: TURBO,
+    label: "bad",
+    fileName: "turbo.json",
+    why: "a token in globalEnv is hashed as an input",
+    code: `{\n  "globalEnv": ["GITHUB_TOKEN"],\n  "tasks": {}\n}\n`,
+  },
+  {
+    rule: "turbo-env-no-secrets",
+    skill: TURBO,
+    label: "good",
+    fileName: "turbo.json",
+    why: "public names may enter the hash",
+    code: `{\n  "globalEnv": ["NODE_ENV"],\n  "tasks": {\n    "build": { "env": ["PUBLIC_API_*"], "outputs": ["dist/**"] }\n  }\n}\n`,
   },
 ];
