@@ -13,6 +13,7 @@ tags:
   - css
   - feature-detection
 frameworks: [all]
+guardrails: [baseline-no-date, baseline-state-annotation, baseline-vague]
 ---
 
 # rule-styleguide-baseline - Is this CSS or platform feature safe to use yet
