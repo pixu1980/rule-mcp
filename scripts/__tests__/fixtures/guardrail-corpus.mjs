@@ -36,6 +36,7 @@ const RELEASE = "rule-process-npm-release";
 const UV = "rule-process-uv-release";
 const CARGO = "rule-process-cargo-release";
 const BIOME = "rule-toolchain-biome";
+const ESLINT = "rule-toolchain-eslint";
 
 /** @type {Array<{rule: string, skill: string, label: "good"|"bad", fileName?: string, isComponent?: boolean, mode?: string, why: string, code: string}>} */
 export const CORPUS = [
@@ -1981,5 +1982,70 @@ export const CORPUS = [
     fileName: "biome.json",
     why: "the schema URL carries the pinned 2.6.11 version",
     code: `{\n  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json"\n}\n`,
+  },
+  // ── ESLint 10 flat config ──
+  {
+    rule: "eslint-no-eslintrc",
+    skill: ESLINT,
+    label: "bad",
+    fileName: ".eslintrc.json",
+    why: "ESLint 10 removed the .eslintrc system and reads flat config only",
+    code: `{\n  "env": { "node": true },\n  "extends": ["eslint:recommended"]\n}\n`,
+  },
+  {
+    rule: "eslint-no-eslintrc",
+    skill: ESLINT,
+    label: "good",
+    fileName: "eslint.config.mjs",
+    why: "eslint.config.mjs is the flat config file ESLint 10 reads",
+    code: `import unicorn from "eslint-plugin-unicorn";\nimport { defineConfig } from "eslint/config";\n\nexport default defineConfig([unicorn.configs.recommended]);\n`,
+  },
+  {
+    rule: "eslint-no-formatting-rules",
+    skill: ESLINT,
+    label: "bad",
+    fileName: "eslint.config.mjs",
+    why: "quotes and semi are formatting and belong to the formatter",
+    code: `export default [\n  {\n    rules: {\n      "quotes": "error",\n      "semi": ["error", "always"]\n    }\n  }\n];\n`,
+  },
+  {
+    rule: "eslint-no-formatting-rules",
+    skill: ESLINT,
+    label: "good",
+    fileName: "eslint.config.mjs",
+    why: "the rules block keeps logic rules and leaves formatting to Prettier or Biome",
+    code: `export default [\n  {\n    extends: [unicorn.configs.recommended],\n    rules: {\n      "no-console": "warn",\n      "eqeqeq": "error"\n    }\n  }\n];\n`,
+  },
+  {
+    rule: "eslint-preset-required",
+    skill: ESLINT,
+    label: "bad",
+    fileName: "eslint.config.mjs",
+    why: "a hand-picked rules block with no preset drifts from every release",
+    code: `export default [\n  {\n    files: ["**/*.js"],\n    rules: {\n      "no-console": "warn"\n    }\n  }\n];\n`,
+  },
+  {
+    rule: "eslint-preset-required",
+    skill: ESLINT,
+    label: "good",
+    fileName: "eslint.config.mjs",
+    why: "the preset is the base and the override names only the exception",
+    code: `export default [\n  {\n    extends: [unicorn.configs.recommended],\n    rules: {\n      "unicorn/no-null": "off"\n    }\n  }\n];\n`,
+  },
+  {
+    rule: "eslint-suppression-reason",
+    skill: ESLINT,
+    label: "bad",
+    fileName: "src/app.js",
+    why: "a disable comment with no reason is an exception nobody can review",
+    code: `// eslint-disable-next-line no-console\nconsole.log("ready");\n`,
+  },
+  {
+    rule: "eslint-suppression-reason",
+    skill: ESLINT,
+    label: "good",
+    fileName: "src/app.js",
+    why: "the text after -- explains why the rule stays off on that line",
+    code: `// eslint-disable-next-line no-console -- CLI startup banner\nconsole.log("ready");\n`,
   },
 ];

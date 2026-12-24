@@ -12,6 +12,7 @@ tags:
   - "toolchain"
   - "quality"
 frameworks: [all]
+guardrails: [eslint-no-eslintrc, eslint-no-formatting-rules, eslint-preset-required, eslint-suppression-reason]
 ---
 
 # rule-toolchain-eslint - ESLint Configuration
