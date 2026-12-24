@@ -44,7 +44,7 @@ guardrails:
 > - [`naming-and-file-tree.md`][rule-styleguide-naming](../rule-styleguide-naming/SKILL.md) for project structure
 > - [`html.md`][rule-styleguide-html](../rule-styleguide-html/SKILL.md) for semantic HTML conventions
 > - [`EAA.md`](./EAA.md) for the European Accessibility Act compliance checklist
-> - [`references/`](./references/) for 21 actionable reference guides (WAI-ARIA APG patterns)
+> - [`references/`](./references/) for 26 actionable reference guides plus the APG pattern matrix (WAI-ARIA APG patterns)
 > - [`templates/`](./templates/) for decision log, exceptions log, and verification report
 
 ---
@@ -415,12 +415,13 @@ would be the most expensive kind of false confidence.
 
 ## 10. Reference & Templates Library
 
-### Technical Guides (21 references)
+### Technical Guides (26 references + APG matrix)
 
 These files in `references/` are **lazy-loaded** - read only the guide relevant to the component type you are building.
 
 | Guide                         | Component Type             | File                                                                                     |
 | :---------------------------- | :------------------------- | :--------------------------------------------------------------------------------------- |
+| APG Pattern Matrix            | Pattern Selection          | [`references/guide-apg-matrix.md`](./references/guide-apg-matrix.md)                     |
 | Autocomplete & Combobox       | Search & Selects           | [`references/guide-autocomplete.md`](./references/guide-autocomplete.md)                 |
 | Buttons & Actions             | Buttons                    | [`references/guide-buttons.md`](./references/guide-buttons.md)                           |
 | Carousels & Sliders           | Sliding Content            | [`references/guide-carousels-sliders.md`](./references/guide-carousels-sliders.md)       |
@@ -433,6 +434,8 @@ These files in `references/` are **lazy-loaded** - read only the guide relevant 
 | Images & Alt Text             | Images                     | [`references/guide-images.md`](./references/guide-images.md)                             |
 | Infinite Scroll               | Pagination & Feeds         | [`references/guide-infinite-scroll.md`](./references/guide-infinite-scroll.md)           |
 | Loading & Skeletons           | Loading States             | [`references/guide-loading-skeleton.md`](./references/guide-loading-skeleton.md)         |
+| Menus, Toolbars & Listbox     | Menus & Selection          | [`references/guide-menus-listbox.md`](./references/guide-menus-listbox.md)               |
+| Meter                         | Meter & Gauge              | [`references/guide-meter.md`](./references/guide-meter.md)                               |
 | Modals & Dialogs              | Modals                     | [`references/guide-modals.md`](./references/guide-modals.md)                             |
 | Navigation                    | Navigation                 | [`references/guide-navigation.md`](./references/guide-navigation.md)                     |
 | Platform-Native Mapping       | iOS, Android, RN, Flutter  | [`references/guide-platform-native.md`](./references/guide-platform-native.md)           |
@@ -441,8 +444,10 @@ These files in `references/` are **lazy-loaded** - read only the guide relevant 
 | Tabs & Accordions             | Content Disclosure         | [`references/guide-tabs-accordion.md`](./references/guide-tabs-accordion.md)             |
 | Toasts & Notifications        | Dynamic Feedback           | [`references/guide-toasts-notifications.md`](./references/guide-toasts-notifications.md) |
 | Tooltips & Popovers           | Contextual Information     | [`references/guide-tooltips-popovers.md`](./references/guide-tooltips-popovers.md)       |
+| Tree Views & Treegrids        | Hierarchical Data          | [`references/guide-tree.md`](./references/guide-tree.md)                                 |
 | Visual Perception & Color     | Color & Contrast           | [`references/guide-visual-perception.md`](./references/guide-visual-perception.md)       |
 | Web Components                | Custom Elements            | [`references/guide-web-components.md`](./references/guide-web-components.md)             |
+| Window Splitter               | Resizable Panes            | [`references/guide-window-splitter.md`](./references/guide-window-splitter.md)           |
 
 ### Templates
 
