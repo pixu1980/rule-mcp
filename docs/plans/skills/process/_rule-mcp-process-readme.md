@@ -159,10 +159,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the five rules with fixtures and a unit test each.
-- [ ] Ship the three templates.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the badge criterion and the guardrail family if either
+- [x] Implement the five rules with fixtures and a unit test each.
+- [x] Ship the three templates.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the badge criterion and the guardrail family if either
       turns out to be structural.
 
 ### Phase 3 - Verification
@@ -202,3 +202,4 @@ pnpm test
   keeps the skill and follows the rename.
 - No local article is cited; the standards and the existing Evil Martians
   reference are the sources.
+- Phase 2: neither the badge criterion nor the guardrail family is structural, so no ADR was written; the five rules and three templates follow the existing skill-guardrail pattern.

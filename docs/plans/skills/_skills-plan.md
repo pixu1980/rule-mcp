@@ -343,7 +343,7 @@ file, so a stale row fails rather than misleads.
 | `rule-process-changelog`        | leaf   | done        | 18/18 | 2     |
 | `rule-process-code-review`      | leaf   | done        | 16/16 | 2     |
 | `rule-process-npm-release`      | leaf   | retired     | 20/20 | 2     |
-| `rule-process-readme`           | leaf   | in-progress | 9/17  | 2     |
+| `rule-process-readme`           | leaf   | in-progress | 13/17 | 2     |
 | `rule-process-uv-release`       | leaf   | retired     | 20/20 | 2     |
 | `rule-styleguide-a11y`          | leaf   | in-progress | 4/18  | 2     |
 | `rule-styleguide-baseline`      | leaf   | in-progress | 9/15  | 2     |
