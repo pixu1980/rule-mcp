@@ -3,12 +3,13 @@ import { strict as assert } from "node:assert";
 import test from "node:test";
 
 import { loadLayerGuardrails } from "@mcp/core/layers/_guardrails.js";
+import { GUARDRAIL_HELPERS } from "@mcp/core/guardrails/_helpers.js";
 
 const layered = await loadLayerGuardrails();
 const rule = (layered.get("rule-styleguide-a11y")?.guardrails ?? []).find((entry) => entry.id === "a11y-aria-valid");
 assert.ok(rule, "rule not found: a11y-aria-valid");
 
-const html = (code, fileName = "page.html") => rule.check(code, { fileName });
+const html = (code, fileName = "page.html") => rule.check(code, { fileName, helpers: GUARDRAIL_HELPERS });
 
 test("a11y-aria-valid passes known attributes, concrete roles and dynamic values", () => {
   for (const code of [

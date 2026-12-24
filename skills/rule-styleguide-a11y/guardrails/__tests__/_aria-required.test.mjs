@@ -3,12 +3,13 @@ import { strict as assert } from "node:assert";
 import test from "node:test";
 
 import { loadLayerGuardrails } from "@mcp/core/layers/_guardrails.js";
+import { GUARDRAIL_HELPERS } from "@mcp/core/guardrails/_helpers.js";
 
 const layered = await loadLayerGuardrails();
 const rule = (layered.get("rule-styleguide-a11y")?.guardrails ?? []).find((entry) => entry.id === "a11y-aria-required");
 assert.ok(rule, "rule not found: a11y-aria-required");
 
-const html = (code, fileName = "page.html") => rule.check(code, { fileName });
+const html = (code, fileName = "page.html") => rule.check(code, { fileName, helpers: GUARDRAIL_HELPERS });
 
 test("a11y-aria-required passes roles with their required states and conditional separators", () => {
   for (const code of [
@@ -22,6 +23,10 @@ test("a11y-aria-required passes roles with their required states and conditional
     '<Widget role="checkbox" />',
   ]) {
     assert.equal(html(code).pass, true, code);
+  }
+
+  for (const code of ["const sample = '<div role=\"checkbox\"></div>';", 'const template = `<div role="slider"></div>`;']) {
+    assert.equal(html(code, "View.tsx").pass, true, code);
   }
 });
 

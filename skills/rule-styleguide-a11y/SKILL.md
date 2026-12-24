@@ -21,14 +21,20 @@ frameworks: [all]
 guardrails:
   [
     a11y-aria-hidden-focusable,
+    a11y-aria-ref,
+    a11y-aria-required,
+    a11y-aria-valid,
     a11y-button-name,
     a11y-focus-visible,
     a11y-form-label,
+    a11y-heading-order,
     a11y-html-lang,
     a11y-iframe-title,
     a11y-img-alt,
+    a11y-landmark-unique,
     a11y-no-autoplay,
     a11y-positive-tabindex,
+    a11y-redundant-role,
     a11y-role-button-focusable,
     a11y-test-required,
     a11y-video-captions,
@@ -435,10 +441,16 @@ each failure names the criterion rather than only the fix:
 | `a11y-form-label`            | 3.3.2 Labels or Instructions |
 | `a11y-iframe-title`          | 4.1.2 Name, Role, Value      |
 | `a11y-aria-hidden-focusable` | 4.1.2 Name, Role, Value      |
+| `a11y-aria-valid`            | 4.1.2 Name, Role, Value      |
+| `a11y-aria-required`         | 4.1.2 Name, Role, Value      |
+| `a11y-aria-ref`              | 4.1.2 Name, Role, Value      |
+| `a11y-redundant-role`        | 4.1.2 Name, Role, Value      |
 | `a11y-button-name`           | 4.1.2 Name, Role, Value      |
+| `a11y-heading-order`         | 1.3.1 Info and Relationships |
+| `a11y-landmark-unique`       | 1.3.1 Info and Relationships |
 
 **These are a floor, not an audit.** A clean run means no machine-detectable
-violation of nine criteria out of 55. Contrast ratios need rendering; whether
+violation of ten criteria out of 55. Contrast ratios need rendering; whether
 alt text is meaningful, whether focus order matches reading order, and whether
 an error message actually helps all need a person. A tool that claimed otherwise
 would be the most expensive kind of false confidence.
