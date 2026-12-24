@@ -74,7 +74,7 @@ Docs: https://turborepo.dev/docs
 
 ## Package manager declaration boundary
 
-Turborepo 2.x expects a package manager declaration in root `package.json` (`devEngines.packageManager`, or the legacy `packageManager` field). [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md) forbids both fields (`pkg-no-corepack`), so a project under that policy sets `"dangerouslyDisablePackageManagerCheck": true` in `turbo.json` and relies on the lockfile; Turborepo then falls back to best-effort package manager detection. Otherwise use the declaration the package manager allows.
+Turborepo 2.x requires a package manager declaration in root `package.json` (`devEngines.packageManager`, or the legacy `packageManager` field) to resolve a workspace. [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md) forbids both fields (`pkg-no-corepack`), and `"dangerouslyDisablePackageManagerCheck": true` only silences the error: in turbo 2.11.17 a pnpm workspace without the declaration then reported no monorepo and ran zero tasks. A Turborepo monorepo under that policy needs an explicit exception for the declaration; the escape suits a setup that does not rely on workspace discovery, not a pnpm workspace.
 
 ## package.json Scripts
 
@@ -181,7 +181,7 @@ pnpm dlx @turbo/codemod migrate
 
 - `pipeline` becomes `tasks`; a config that still has `pipeline` is not read.
 - The codemod also updates the schema URL, renames `outputMode` to `outputLogs`, renames `experimentalUI` to `ui` and migrates `.env` globs; `pnpm dlx @turbo/codemod rename-pipeline` renames only that key.
-- 2.x expects the package manager declaration described above; a project that forbids it sets `dangerouslyDisablePackageManagerCheck: true` in `turbo.json`.
+- 2.x requires the package manager declaration described above; the disable flag only silences the check and left a pnpm workspace undetected in 2.11.17, so a monorepo needs the declaration.
 - Follow the upgrade guide: https://turborepo.dev/docs/crafting-your-repository/upgrading
 
 ## See also

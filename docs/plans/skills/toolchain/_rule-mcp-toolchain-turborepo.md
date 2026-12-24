@@ -1,6 +1,6 @@
 # rule-toolchain-turborepo - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, fourth skill.
@@ -187,10 +187,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture monorepo and run `turbo run build`.
-- [ ] Run `turbo run build --dry=json` and assert the graph.
-- [ ] Validate the reference `turbo.jsonc` against the schema.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the fixture monorepo and run `turbo run build`.
+- [x] Run `turbo run build --dry=json` and assert the graph.
+- [x] Validate the reference `turbo.jsonc` against the schema.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -222,3 +222,9 @@ pnpm test
   `js-blank-lines-blocks` guardrail reads fenced JSON as JavaScript and reports
   a false positive on them. The reference template ships as `jsonc` and is
   validated against the schema instead.
+
+- Verification note: with turbo 2.11.17 the fixture ran the two-package graph
+  only after root `package.json` declared `devEngines.packageManager`;
+  `dangerouslyDisablePackageManagerCheck: true` left `monorepo: false` and ran
+  zero tasks. The skill, upgrade template and ADR 292 amendment record the
+  corrected guidance.

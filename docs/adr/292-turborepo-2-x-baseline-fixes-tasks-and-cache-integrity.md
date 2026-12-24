@@ -13,6 +13,8 @@ Turborepo 2.x replaced pipeline with tasks, reads turbo.jsonc, and hashes declar
 
 Base the skill on turbo.jsonc with tasks, globalDependencies for extra root inputs, env/globalEnv for hashed environment names, explicit outputs on cacheable tasks (an empty array for log-only tasks), cache false beside persistent true, and remoteCache.signature with TURBO_REMOTE_CACHE_SIGNATURE_KEY for artifact integrity. Keep remote caching provider-agnostic with TURBO_TOKEN and TURBO_TEAM in CI, and require full git history for --affected. Where pkg-no-corepack forbids devEngines.packageManager, set dangerouslyDisablePackageManagerCheck true in turbo.json. Guard the shape with turbo-tasks-key, turbo-outputs-declared and turbo-dev-not-cached (Tier A), and turbo-env-no-secrets (Tier B).
 
+**Amendment 2026-12-24 (fixture verification):** `dangerouslyDisablePackageManagerCheck: true` only silences the missing declaration error. With turbo 2.11.17, a pnpm workspace without `devEngines.packageManager` or `packageManager` reported no monorepo and ran zero tasks even with `pnpm-workspace.yaml` and the lockfile present. A Turborepo monorepo under `pkg-no-corepack` needs an explicit exception for the package manager declaration.
+
 ## Consequences
 
 A 1.x pipeline config fails the guardrail with the codemod command named. A cacheable task without outputs fails before a silent empty restore. A secret-looking env name surfaces as a hash-input risk. A repository under the pnpm policy can still run Turborepo with lockfile discovery.

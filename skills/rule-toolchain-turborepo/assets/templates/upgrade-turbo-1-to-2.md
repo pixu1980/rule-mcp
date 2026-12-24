@@ -12,11 +12,12 @@
    only the task map key.
 
 2. A config that still uses `pipeline` is not read in 2.x; keep `tasks`.
-3. Turborepo 2.x expects a package manager declaration in root `package.json`
+3. Turborepo 2.x requires a package manager declaration in root `package.json`
    (`devEngines.packageManager` or the legacy `packageManager`). Where the
-   repository policy forbids both fields (`pkg-no-corepack`), set
-   `"dangerouslyDisablePackageManagerCheck": true` in `turbo.json` and rely on
-   the lockfile.
+   repository policy forbids both fields (`pkg-no-corepack`), note that
+   `"dangerouslyDisablePackageManagerCheck": true` only silences the check: in
+   turbo 2.11.17 it left a pnpm workspace undetected (zero tasks), so a
+   monorepo needs an explicit exception for the declaration.
 4. Root `package.json`, `turbo.json` and the lockfile are always global inputs.
    Put other root files that affect every package in `globalDependencies`, and
    keep the repository root as light as possible.
