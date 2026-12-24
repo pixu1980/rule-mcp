@@ -100,6 +100,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **changelog**: align the changelog skill with ADR 119 and cut the body (`18c182c`)
 - **method**: close the method node (`100668e`)
 - **method**: add the methodology landscape reference (`66cd1ae`)
 - **method**: move the BMAD install and workflow matrix to dated references (`b461dc9`)
