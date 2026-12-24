@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: add the four ESLint 10 guardrails with corpus fixtures (`b7f492c`)
 - **toolchain**: update the ESLint skill to 10.16, unicorn 80 and migrate-config (`f8ded8a`)
 - **toolchain**: move the Biome pin to 2.6.11 and use preset (`f68bb82`)
 - **toolchain**: add the four Biome 2.x guardrails with corpus fixtures (`afb5fcf`)
