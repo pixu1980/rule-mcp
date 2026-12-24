@@ -227,9 +227,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Tools
 
-- [ ] Replace the five bullets with the matrix.
-- [ ] Name the automated gate once and let `a11y-test-required` point at it.
-- [ ] Correct WAVE and demote Lighthouse to advisory.
+- [x] Replace the five bullets with the matrix.
+- [x] Name the automated gate once and let `a11y-test-required` point at it.
+- [x] Correct WAVE and demote Lighthouse to advisory.
 
 ### Phase 3 - Guardrails
 
