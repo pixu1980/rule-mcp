@@ -1,6 +1,6 @@
 # rule-mcp-method - the methodology family and its guardrails
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes:revision 2, 2026-10-21. Written for `skills/rule-process-bmad`; the family it describes is now `rule-mcp-method`. This file replaces the previous "best-practice implementation plan" in place, and then supersedes its own single-skill scope: the owner decided on 2026-10-21 that each methodology gets a skill, under a new `rule-mcp-method` area.
 
 Area: method. Old index row: `#32`, `rule-process-bmad` (process). Read this
@@ -162,7 +162,7 @@ Produces: `rule-mcp-method`
 - [x] ADR 142 - open the `rule-mcp-method` area, one skill per framework, rename
       `rule-process-bmad` to `rule-mcp-method-bmad`. Supersedes 149; 149 flipped to
       `superseded` and the ADR index was rebuilt in the same step.
-- [ ] ADR 143 - filesystem-shaped rules read an injected file list, all Tier B.
+- [x] ADR 143 - filesystem-shaped rules read an injected file list, all Tier B.
 
 ### Phase 1 - Structure before content (pure moves)
 
