@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **a11y**: point a11y-test-required at the automated gate (`71f8169`)
 - **readme**: add the five readme guardrails and fixtures (`2bcb6c6`)
 - **code-review**: add the four review guardrails and fixtures (`36a8294`)
 - **changelog**: add the five changelog guardrails and fixtures (`1b414d9`)
