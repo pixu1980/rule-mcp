@@ -61,6 +61,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **census**: shorten the sidecar sentence for STE100 (`06abdcf`)
 - **server**: use worktree isolation in the team identity test (`6f14586`)
 - **cli**: use worktree isolation in the team setup tests (`1bbefe1`)
 - **skills**: scope the skill sweep to the agent selection (`24c3f87`)
