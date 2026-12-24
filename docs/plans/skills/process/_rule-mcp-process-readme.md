@@ -1,6 +1,6 @@
 # rule-process-readme - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: process. Order: after the move from styleguide (ADR 137).
@@ -167,10 +167,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Build the open source and internal fixtures and run the checklist.
-- [ ] Check every relative link and every command in the samples.
-- [ ] Confirm that each number in the samples has a stated source.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the open source and internal fixtures and run the checklist.
+- [x] Check every relative link and every command in the samples.
+- [x] Confirm that each number in the samples has a stated source.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -202,4 +202,5 @@ pnpm test
   keeps the skill and follows the rename.
 - No local article is cited; the standards and the existing Evil Martians
   reference are the sources.
+- Phase 3 verified: `scripts/__tests__/fixtures/readme/{oss,internal}/` pass the five rules and the checklist; relative links resolve; fixture commands match `package.json` scripts and `compose.yaml`; numbers carry sources; the Nano ID sample cites its README.
 - Phase 2: neither the badge criterion nor the guardrail family is structural, so no ADR was written; the five rules and three templates follow the existing skill-guardrail pattern.
