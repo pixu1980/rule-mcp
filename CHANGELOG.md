@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain**: update the Parcel skill to the 2.16 config, targets and security (`ee3bcd2`)
 - **toolchain**: add the three Husky guardrails with corpus fixtures (`4356604`)
 - **toolchain**: update the Husky skill to v9 hooks, scoped commitlint and CI parity (`d11a61e`)
 - **toolchain**: add the four ESLint 10 guardrails with corpus fixtures (`b7f492c`)
