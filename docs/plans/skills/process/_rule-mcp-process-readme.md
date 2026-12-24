@@ -1,6 +1,6 @@
 # rule-process-readme - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: process. Order: after the move from styleguide (ADR 137).
@@ -152,10 +152,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Fix the description contradiction.
-- [ ] Replace the badge ban with the criterion.
-- [ ] Add the open source sections and their sources.
-- [ ] State the boundaries with markdown, configuration and the changelog.
+- [x] Fix the description contradiction.
+- [x] Replace the badge ban with the criterion.
+- [x] Add the open source sections and their sources.
+- [x] State the boundaries with markdown, configuration and the changelog.
 
 ### Phase 2 - Guardrails and assets
 
