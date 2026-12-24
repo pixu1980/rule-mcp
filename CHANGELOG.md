@@ -105,6 +105,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **a11y**: replace validation bullets with the six-layer tool matrix (`058994f`)
 - **plans**: tick a11y structure and compliance phase (`3c751fb`)
 - **a11y**: add the APCA conformance caveat (`6469043`)
 - **a11y**: reconcile EAA and place the WCAG 2.2 criteria (`7d8813f`)
