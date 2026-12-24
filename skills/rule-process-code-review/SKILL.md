@@ -155,6 +155,8 @@ So the review reads the diff against the request, not only against itself:
 - [ ] Required changes and accepted follow-ups have an owner.
 - [ ] Release, flag, migration, and rollback implications are understood.
 
+Methodology frameworks ([rule-method](../rule-method/SKILL.md)) organize delivery; human review here stays authoritative whatever framework runs.
+
 ## See also
 
 - [rule-process](../rule-process/SKILL.md) - Process skill index

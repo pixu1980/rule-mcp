@@ -165,6 +165,13 @@ export const CORPUS = [
   { prompt: "vite config for a library build", expect: "toolchain-vite", area: "toolchain" },
   { prompt: "should dependencies use a caret or an exact version", expect: "toolchain-pnpm", area: "toolchain" },
   { prompt: "do I need the packageManager field for corepack", expect: "toolchain-pnpm", area: "toolchain" },
+
+  // ── Method: the methodology router and its four framework leaves ──
+  { prompt: "which development methodology framework should this repo use", expect: "rule-method", area: "method" },
+  { prompt: "follow the BMAD Method phases with the analyst and architect agents", expect: "method-bmad", area: "method" },
+  { prompt: "use GitHub Spec Kit constitution specify plan tasks implement converge", expect: "method-spec-kit", area: "method" },
+  { prompt: "OpenSpec delta specs for a brownfield change", expect: "method-openspec", area: "method" },
+  { prompt: "run a GSD Core phase loop or a Ralph loop unattended", expect: "method-gsd", area: "method" },
 ];
 
 /** Nonsense must stay uncertain. A scorer that always answers is worse than one that admits it. */

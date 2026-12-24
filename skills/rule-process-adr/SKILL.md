@@ -173,6 +173,8 @@ proposed -> accepted -> deprecated
         superseded (names its successor)
 ```
 
+Methodology frameworks ([rule-method](../rule-method/SKILL.md)) organize delivery; the ADR policy here stays authoritative whatever framework runs.
+
 ---
 
 ## See also

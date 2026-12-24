@@ -313,3 +313,4 @@ gates before automating anything that writes.
 - [rule-process-adr](../rule-process-adr/SKILL.md) - decisions that outlive the plan that produced them
 - [rule-process-code-review](../rule-process-code-review/SKILL.md) - what the review passes look for
 - [rule-ai-prompting](../rule-ai-prompting/SKILL.md) - working with the agent inside these stages
+- [rule-method](../rule-method/SKILL.md) - external methodology packs (BMAD, Spec Kit, OpenSpec, GSD loop) for the workflow around these stages

@@ -45,7 +45,7 @@ frameworks: [all]
 
 ```
 Need to record a decision?              -> rule-process-adr
-Need a development methodology?         -> rule-method
+Need spec-driven / Spec Kit / OpenSpec / loop methodology? -> rule-method
 Need PR/MR review guidance?             -> rule-process-code-review
 Need shorter answers without losing facts? -> rule_tool_compress
 Need to close/resume a session?         -> rule_tool_handoff

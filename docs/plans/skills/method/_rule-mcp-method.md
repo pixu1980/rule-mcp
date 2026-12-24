@@ -214,14 +214,14 @@ docs/plans/skills/method/rule-mcp-method.md`: the plan follows its skill into
 
 ### Phase 5 - Router and neighbors
 
-- [ ] `skills/rule-process/SKILL.md` quick selection: "spec-driven / Spec Kit /
-      OpenSpec / loop" routes to `rule-mcp-method`.
-- [ ] BM25 tags on `rule-mcp-method` gain `spec-driven`, `sdd`, `spec-kit`,
+- [x] `skills/rule-process/SKILL.md` quick selection: "spec-driven / Spec Kit /
+      OpenSpec / loop" routes to `rule-method`.
+- [x] BM25 tags on `rule-method` gain `spec-driven`, `sdd`, `spec-kit`,
       `openspec`, `gsd`.
-- [ ] Routing corpus gains prompts for each of the five skills.
-- [ ] One cross-link from `rule-process-ai`: external methodology packs go to
-      `rule-mcp-method`.
-- [ ] Boundary lines for `rule-process-adr` and `rule-process-code-review`: ADR
+- [x] Routing corpus gains prompts for each of the five skills.
+- [x] One cross-link from `rule-process-ai`: external methodology packs go to
+      `rule-method`.
+- [x] Boundary lines for `rule-process-adr` and `rule-process-code-review`: ADR
       policy and human review stay authoritative whatever framework runs.
 
 ### Phase 6 - Verification
