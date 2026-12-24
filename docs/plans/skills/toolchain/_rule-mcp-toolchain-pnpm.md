@@ -189,7 +189,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
       them; this plan records the hand-off so they are not forgotten mid-implementation.
 - [x] Ship the workspace, npmrc, CI, Docker and upgrade templates.
 - [x] Promote the Tier A rule after the corpus gate reports 100%.
-- [ ] Write the ADR for the supply-chain policy, since it changes what an
+- [x] Write the ADR for the supply-chain policy, since it changes what an
       install is allowed to do.
 
 ### Phase 3 - Verification
