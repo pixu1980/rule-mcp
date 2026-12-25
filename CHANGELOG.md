@@ -154,6 +154,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick web decisions phase (`d5b9be3`)
 - **adr**: define the web umbrella guardrail set and detection (`c3574d2`)
 - **adr**: define the web umbrella boundary (`ab834d2`)
 - **plans**: close the mobile plan (`9098423`)
