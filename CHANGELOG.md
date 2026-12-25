@@ -163,6 +163,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: point toolchain-tauri at the desktop family boundary (`ab06f29`)
 - **plans**: close the toolchain-electron plan (`9aa1ae9`)
 - **plans**: tick electron guardrails phase (`6840bc4`)
 - **plans**: tick electron fixture phase (`410fecf`)
