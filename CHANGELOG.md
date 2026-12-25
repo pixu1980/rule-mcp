@@ -143,6 +143,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: index the desktop runtime skills (`9048091`)
 - **plans**: tick desktop references phase (`90a8bec`)
 - **platform-desktop**: split the desktop body into references (`651c69b`)
 - **plans**: tick desktop guardrails phase (`fd09db3`)
