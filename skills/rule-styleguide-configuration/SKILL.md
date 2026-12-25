@@ -62,6 +62,8 @@ coverage/
 *.tsbuildinfo
 ```
 
+Source: [Git gitignore documentation](https://git-scm.com/docs/gitignore).
+
 ## .gitattributes
 
 Normalize text files to LF in every clone and keep binary assets out of line-ending conversion:
@@ -81,6 +83,8 @@ Normalize text files to LF in every clone and keep binary assets out of line-end
 *.otf binary
 *.pdf binary
 ```
+
+Source: [Git gitattributes documentation](https://git-scm.com/docs/gitattributes).
 
 ## .editorconfig
 
@@ -102,11 +106,15 @@ trim_trailing_whitespace = false
 insert_final_newline = false
 ```
 
+Source: [EditorConfig](https://editorconfig.org/).
+
 ## .nvmrc
 
 ```
 lts/*
 ```
+
+Source: [nvm .nvmrc](https://github.com/nvm-sh/nvm#nvmrc).
 
 ## .env.example
 
@@ -128,10 +136,12 @@ API_BASE_URL=http://localhost:3000/api
 VITE_API_BASE_URL=http://localhost:3000/api
 ```
 
+Source: [The Twelve-Factor App: Config](https://12factor.net/config).
+
 ## Repository health files
 
 - `README.md` - project name, description, quick start, prerequisites, scripts; copy the structure from [rule-process-readme](../rule-process-readme/SKILL.md)
-- `LICENSE` - MIT by default for open source
+- `LICENSE` - MIT by default for open source; [REUSE](https://reuse.software/) metadata can make the grant machine-readable
 - `CONTRIBUTING.md` - branch policy, commit convention, PR process; see [GitHub contributing guidelines](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors)
 - `SECURITY.md` - how to report a vulnerability privately and the expected response window; see [GitHub community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions)
 - `SUPPORT.md` - where to ask for help and where to report a bug; see [GitHub community health files](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions)
@@ -140,8 +150,8 @@ VITE_API_BASE_URL=http://localhost:3000/api
 
 Health extras:
 
-- `.gitmessage` - commit message template installed with `git config commit.template .gitmessage`
-- `.git-blame-ignore-revs` - hashes of bulk formatting commits that `git blame` skips
+- `.gitmessage` - commit message template installed with `git config commit.template .gitmessage` (see [git-config](https://git-scm.com/docs/git-config))
+- `.git-blame-ignore-revs` - hashes of bulk formatting commits that `git blame` skips (see [git-blame](https://git-scm.com/docs/git-blame))
 - `.node-version` - Node version file for tools that read it instead of `.nvmrc`
 
 ## Framework Configuration Files
