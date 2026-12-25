@@ -133,6 +133,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-naming at 16/16 (`e174c4b`)
 - **plans**: update naming progress row (`a70d483`)
 - **plans**: tick naming guardrails phase (`f451b74`)
 - **adr**: record the naming and filename-case boundary (`142eaca`)
