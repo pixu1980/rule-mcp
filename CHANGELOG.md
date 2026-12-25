@@ -135,6 +135,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the TypeScript guardrail and ESLint boundary (`4af1ac0`)
 - **plans**: tick typescript content phases (`76b7793`)
 - **typescript**: add the six missing type patterns (`32864ad`)
 - **typescript**: update COMPILER for TypeScript 7 and the dual install (`499a4b8`)
