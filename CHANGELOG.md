@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **frontend-angular**: add the six new angular guardrails (`34b2562`)
 - **detector**: map tauri projects to the tauri runtime skill (`3e3577e`)
 - **toolchain-tauri**: add the four tauri guardrails (`db13a57`)
 - **toolchain-electron**: add the five electron guardrails (`b423d2c`)
