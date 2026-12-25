@@ -1,7 +1,7 @@
 # rule-toolchain-electron - plan
 
 Status: `in-progress`
-Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#86`. Phase 0 boundary ADR 323; existing skill work from bd3011a4 satisfies Phase 3 and Phase 4.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#86`.
 
 Area: toolchain, leaf. It takes the Electron depth that today lives inside
 `rule-platform-desktop` (808 lines, the largest skill in the catalog) and gives
@@ -58,11 +58,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/toolchain-electron/`: `clean/`, `node-integration/`,
+- [x] `tests/fixtures/toolchain-electron/`: `clean/`, `node-integration/`,
       `web-security-off/`, `wide-preload/`, `unsigned-update/`, each with a
       one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-toolchain-electron`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-toolchain-electron`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -114,6 +114,9 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
   by `bd3011a4` (`rule-toolchain-electron` body 117 lines, twelve served
   references, umbrella links, router/Quick Selection row and detector mapping
   with fallback); they were ticked with that record instead of redone.
+- Phase 1 complete: five fixture trees, `toolchain-electron-corpus.mjs` with
+  five pairs (ten entries) spread into the scores fixture, and five red suites
+  failing with `rule not found`.
 - Path corrections: fixtures live under
   `scripts/__tests__/fixtures/toolchain-electron/`, corpus pairs in
   `toolchain-electron-corpus.mjs` spread into the scores fixture (not the
