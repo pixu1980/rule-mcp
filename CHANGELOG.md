@@ -160,6 +160,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta-nuxt guardrails phase (`e0a14b0`)
 - **plans**: tick meta-nuxt fixture phase (`9917bca`)
 - **plans**: tick meta-nuxt decisions phase (`ff2d55b`)
 - **adr**: point meta-nuxt at the family shape and guardrail records (`89ff729`)
