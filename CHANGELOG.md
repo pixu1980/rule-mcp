@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **scaffold**: add the four configuration scaffold rules (`540dfad`)
 - **comments**: add the four comment guardrails and fixtures (`e85a499`)
 - **baseline**: add the three baseline guardrails (`f72c48b`)
 - **a11y**: add the six ARIA guardrails and fixtures (`a558297`)
