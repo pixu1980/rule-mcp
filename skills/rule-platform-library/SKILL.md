@@ -6,6 +6,13 @@ tags:
   - "platform"
   - "library"
 frameworks: [all]
+guardrails:
+  - library-changelog-generated
+  - library-no-duplicate-file-tree
+  - library-no-local-publish
+  - library-no-stale-skill-id
+  - library-owner-named
+  - library-semver-language
 ---
 
 # rule-platform-library - Library / Package Development with rule-mcp Principles
