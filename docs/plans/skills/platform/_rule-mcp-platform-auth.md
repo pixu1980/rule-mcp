@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
 Status: `in-progress`
-Notes: Phase 3 complete: seven references split out, body trimmed, reviewed date and dated-claims sources fixed. Index row `#39`.
+Notes: Phase 4 complete: auth/backend-security boundary resolved and rule-clean. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -155,12 +155,12 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 4 - Resolve the boundary
 
-- [ ] This skill keeps strategy, protocols and passkeys; it links
+- [x] This skill keeps strategy, protocols and passkeys; it links
       `rule-backend-security` for verification, revocation, logout, reset and
       step-up.
-- [ ] `rule-backend-security` keeps the lifecycle and links here for the choice
+- [x] `rule-backend-security` keeps the lifecycle and links here for the choice
       and the protocols; its description stops claiming the whole of auth.
-- [ ] Neither skill restates the other's rules; the rule enforces it.
+- [x] Neither skill restates the other's rules; the rule enforces it.
 
 ## Phase 5 - Open the doors
 
@@ -238,6 +238,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `reviewed: 2026-12-25` added; the two unsourced 2026 years lost the year
   (description and the managed-provider lead). The references resource count
   moved from 194 to 195.
+- Phase 4 complete: `rule-platform-auth` keeps strategy, protocols, passkeys and
+  credential storage and links `rule-backend-security` for verification,
+  revocation, logout, reset, step-up and remembered devices; `rule-backend-security`
+  keeps the lifecycle, links auth for strategy and protocols, stops claiming the
+  whole of auth in its description, and drops the duplicated cookie/OAuth
+  sections; the owner-link exception was added to `auth-no-duplicate-security-rules`
+  and both SKILL.md files scan clean.
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
