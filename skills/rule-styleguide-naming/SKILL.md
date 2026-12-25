@@ -9,7 +9,12 @@ tags:
   - "barrel"
   - "structure"
 frameworks: [all]
-guardrails: [file-naming]
+guardrails:
+  - file-naming
+  - naming-boolean-prefix
+  - naming-constants-upper-snake
+  - naming-file-suffix
+  - naming-no-type-prefix
 ---
 
 # Naming and File Tree Conventions
