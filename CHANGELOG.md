@@ -117,6 +117,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **naming**: move the tree and add the six naming conventions (`ed01652`)
 - **plans**: close rule-styleguide-css at 17/17 (`d783705`)
 - **plans**: tick css guardrails phase (`19eabed`)
 - **adr**: record stylelint and lightningcss as the CSS tooling (`7acf183`)
