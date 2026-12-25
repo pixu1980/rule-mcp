@@ -166,6 +166,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **frontend-react**: align the CSS Modules rule with the area verdict (`6dfd0dd`)
 - **frontend-angular**: replace the invented checklist with owner links (`909909e`)
 - **plans**: tick angular guardrails phase (`3684eac`)
 - **plans**: tick angular fixture phase (`4c6bd96`)
