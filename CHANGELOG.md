@@ -161,6 +161,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta-remix trim phase (`d4e8f72`)
 - **meta-remix**: trim and wire the Remix leaf (`b5ea0a6`)
 - **plans**: tick meta-remix guardrails phase (`02cfe41`)
 - **plans**: tick meta-remix fixture phase (`41e927d`)
