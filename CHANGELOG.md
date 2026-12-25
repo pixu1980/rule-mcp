@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **resources**: list and fetch skill references (`29b6bb1`)
 - **platform-desktop**: add the six desktop guardrails (`a12de43`)
 - **typescript**: add the four TypeScript guardrails (`7591c2e`)
 - **naming**: add the four naming guardrails and fixtures (`f17761b`)
