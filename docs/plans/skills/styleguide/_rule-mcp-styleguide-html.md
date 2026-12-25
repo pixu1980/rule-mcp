@@ -1,6 +1,6 @@
 # rule-styleguide-html - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, nineteenth skill.
@@ -148,11 +148,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Cite the standards behind each section.
-- [ ] Reduce the accessibility section to a link.
-- [ ] Add obsolete elements, responsive images, forms and metadata.
-- [ ] Verify the modern element section against WHATWG.
-- [ ] Turn validation into HTML-validate in CI.
+- [x] Cite the standards behind each section.
+- [x] Reduce the accessibility section to a link.
+- [x] Add obsolete elements, responsive images, forms and metadata.
+- [x] Verify the modern element section against WHATWG.
+- [x] Turn validation into HTML-validate in CI.
 
 ### Phase 2 - Guardrails
 
@@ -165,7 +165,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 - [ ] Run the HTML-validate fixture.
 - [ ] Check the boilerplate identity across the examples.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -183,7 +183,7 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
