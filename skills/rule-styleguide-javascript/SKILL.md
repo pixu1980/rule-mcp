@@ -686,8 +686,10 @@ Modern JS/TS idioms and their tuning live in
 `eslint-plugin-unicorn` rule set. The idioms this skill relies on include
 `new Set([...])` with `Set.has()`, `for...of` over `.forEach()`, `node:fs`
 protocol imports, `throw new Error(...)`, `replaceAll`, `flatMap`,
-`new Map()` and `prefer-const`. Follow the rule table there instead of copying
-it here.
+`new Map()` and `prefer-const`. The six semantic core rules (`no-var`,
+`no-with`, `no-eval`, `no-new-wrappers`, `prefer-rest-params` and
+`no-extend-native`) are errors in [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md);
+this skill states the mapping once and does not duplicate the rule bodies.
 
 ## Types and safety
 

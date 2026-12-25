@@ -35,7 +35,12 @@ export default defineConfig([
     files: ["**/*.{js,mjs,cjs,ts,tsx}"],
     extends: [unicorn.configs.recommended],
     rules: {
-      // overrides go here
+      "no-var": "error",
+      "no-with": "error",
+      "no-eval": "error",
+      "no-new-wrappers": "error",
+      "prefer-rest-params": "error",
+      "no-extend-native": "error",
     },
   },
 ]);
@@ -90,6 +95,20 @@ export default defineConfig([
 ```bash
 pnpm add -D eslint eslint-plugin-unicorn
 ```
+
+### Core semantic rules (errors)
+
+Six language rules from `rule-styleguide-javascript` are ESLint core rules, not
+new guardrails. Enable them as errors in every project config:
+
+| Rule                 | Rejects                                            |
+| -------------------- | -------------------------------------------------- |
+| `no-var`             | `var` declarations; use `const` or `let`           |
+| `no-with`            | `with` statements                                  |
+| `no-eval`            | `eval()` and implied eval                          |
+| `no-new-wrappers`    | `new String`, `new Number`, `new Boolean` wrappers |
+| `prefer-rest-params` | `arguments` in favor of rest parameters            |
+| `no-extend-native`   | modifying native prototypes                        |
 
 ### Presets
 
