@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: six Tier B rules green; catalog scan reports the documented family gaps; no promotion step. Index row `#45`.
+Notes: Phase 3 complete: scaffold blocks terminated across the audit list; extraction catalog test green. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -124,11 +124,11 @@ Around 160 lines.
 
 ## Phase 3 - Fix the scaffold contract
 
-- [ ] Move `## Project Scaffolding` above `## Guardrails`, or give the scaffold
+- [x] Move `## Project Scaffolding` above `## Guardrails`, or give the scaffold
       block its own explicit end marker, so the parser stops at the block.
-- [ ] Assert in the suite that the extracted block is shorter than the body and
+- [x] Assert in the suite that the extracted block is shorter than the body and
       contains no See-also link.
-- [ ] Report the same check against every skill with a scaffold block, so the
+- [x] Report the same check against every skill with a scaffold block, so the
       next unterminated block fails on the day it is written.
 
 ## Phase 4 - Split the body and serve the references
@@ -209,6 +209,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   shows duplicate core rules and stale file refs; owner-named and router-linked
   flag all four meta leaves; scaffold-terminated flags Astro, the five frontend
   leaves and rule-styleguide-configuration for the Phase 3 scaffold audit.
+- Phase 3 complete: `## Project Scaffolding` moved above `## Guardrails` in
+  Astro and the five frontend leaves; `rule-styleguide-configuration` remains
+  the EOF-terminated template block and the rule now accepts a scaffold block
+  with no later section; `_scaffold-catalog.test.mjs` asserts every audited
+  block is shorter than its body and contains no See-also link; catalog scan
+  `meta-scaffold-terminated` reports 0 findings.
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix
