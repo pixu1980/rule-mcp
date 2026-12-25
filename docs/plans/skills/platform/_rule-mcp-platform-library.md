@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#37`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 complete: ADRs 312 and 313 recorded. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -93,9 +93,9 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the boundary. Release and changelog move out; the API contract,
+- [x] ADR: the boundary. Release and changelog move out; the API contract,
       dual build, exports map and tree-shaking stay.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ## Phase 1 - Fixtures first (red)
 
@@ -178,8 +178,8 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-library/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -196,6 +196,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 312 fixes the boundary between
+  `rule-platform-library` (public API contract, dual build, exports map,
+  tree-shaking, monorepo consumer note) and the release/changelog/file-tree/
+  pnpm/testing/typing owners; ADR 313 fixes the six Tier B advisory rules with
+  section parsing plus `fileList` detection.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its
