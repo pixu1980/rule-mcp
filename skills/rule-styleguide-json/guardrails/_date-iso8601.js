@@ -1,8 +1,9 @@
 /** Guardrail `json-date-iso8601`: *At fields are ISO 8601 UTC timestamp strings. */
 
-import { isJsonLike, parseJson } from "./_json.js";
+import { isJsonLike, normalize, parseJson } from "./_json.js";
 
 const DATE_KEY = /At$/u;
+const SCHEMA_FILE = /\.schema\.jsonc?$/iu;
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/u;
 
 function walk(value, path, detail) {
@@ -38,6 +39,10 @@ export const jsonDateIso8601 = {
   check: (code, context) => {
     if (!isJsonLike(context?.fileName)) {
       return { pass: true, note: "Not a JSON file, skipping" };
+    }
+
+    if (SCHEMA_FILE.test(normalize(context.fileName))) {
+      return { pass: true, note: "JSON Schema document, skipping data date fields" };
     }
 
     let parsed;

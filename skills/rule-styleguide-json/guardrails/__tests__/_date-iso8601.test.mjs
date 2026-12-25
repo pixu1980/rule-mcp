@@ -11,6 +11,7 @@ test("json-date-iso8601 passes UTC timestamps, nested timestamps, null and no da
   assert.equal(check('{"deletedAt":null,"updatedAt":"2026-01-19T10:15:00.250Z"}\n').pass, true);
   assert.equal(check('{"events":[{"at":"2026-01-19T10:15:00Z"}]}\n').pass, true);
   assert.equal(check('{"id":"a","count":2}\n').pass, true);
+  assert.equal(check('{"properties":{"createdAt":{"type":"string"}}}\n', "order.schema.json").pass, true, "JSON Schema property definitions are not data timestamps");
   assert.match(check('{"createdAt":"bad"}', "README.md").note, /skip/i);
 });
 
