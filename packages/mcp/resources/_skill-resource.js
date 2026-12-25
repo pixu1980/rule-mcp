@@ -7,7 +7,7 @@ function json(uri, value) {
   return { contents: [{ uri, mimeType: "application/json", text: JSON.stringify(value, null, 2) }] };
 }
 
-/** The answer for a rule://<skill>[/<section>] URI, or null when the skill is unknown. */
+/** The answer for a rule:// skill URI with an optional section, or null when the skill is unknown. */
 export function serveSkillResource(uri, skillName, section) {
   const content = readSkill(skillName);
 
