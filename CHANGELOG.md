@@ -160,6 +160,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the meta-nuxt plan (`f2e55f6`)
 - **plans**: tick meta-nuxt trim phase (`d3ec176`)
 - **meta-nuxt**: trim and wire the Nuxt leaf (`287f079`)
 - **plans**: tick meta-nuxt guardrails phase (`e0a14b0`)
