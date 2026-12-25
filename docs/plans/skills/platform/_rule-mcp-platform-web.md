@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
 Status: `in-progress`
-Notes: Phase 4 complete: project-skeleton templates created and consumed by init; react scaffold block moved; scaffold heading rule clean on catalog. Index row `#36`.
+Notes: Phase 3 complete: web umbrella trimmed to 98 lines with four owned topics and owner pointers; scaffold block removed. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -139,14 +139,14 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 3 - Trim to the umbrella
 
-- [ ] Delete the framework table and link `rule-frontend`.
-- [ ] Collapse Core Rules to one pointer line naming
+- [x] Delete the framework table and link `rule-frontend`.
+- [x] Collapse Core Rules to one pointer line naming
       `rule-styleguide-css` and `rule-styleguide-html`.
-- [ ] Replace the sections in the ownership table with one line each, owner
+- [x] Replace the sections in the ownership table with one line each, owner
       named.
-- [ ] Keep and sharpen: budgets, PWA and offline, browser APIs, SEO.
-- [ ] Remove the scaffold block (Phase 4 gives it a home first).
-- [ ] Target: ~80 lines. Anything longer needs a reason in the diff.
+- [x] Keep and sharpen: budgets, PWA and offline, browser APIs, SEO.
+- [x] Remove the scaffold block (Phase 4 gives it a home first).
+- [x] Target: ~80 lines. Anything longer needs a reason in the diff.
 
 ## Phase 4 - Give the scaffold block a home
 
@@ -230,6 +230,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - Phase 4 complete: `_project-skeleton.data.js` and `_project-skeleton.js`
   live beside the component lookup with `web` and `react` skeletons; `initProject`
   reports the matching skeleton in its result and render output; the React `# Scaffolding:` block moved out of `rule-frontend-react` with a pointer to the template; the web scaffold heading became parser-readable (`## Project Scaffolding`) for this intermediate step; `platform-scaffold-heading` scans 0 findings on the catalog.
+- Phase 3 complete: the web body is 98 lines (about 80 excluding
+  frontmatter), keeps budgets, PWA/offline, browser APIs and SEO, collapses
+  Core Rules to the css/html pointer, deletes the framework table and scaffold
+  block, and gives every other section an owner link; the web tree scans 0
+  findings and the catalog scan leaves only the 13 documented duplicate-core
+  skills.
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
