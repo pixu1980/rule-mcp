@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **file-tree**: add the five file-tree guardrails and fixtures (`60e8820`)
 - **css**: add the four CSS guardrails and fixtures (`20b1653`)
 - **scaffold**: add the four configuration scaffold rules (`540dfad`)
 - **comments**: add the four comment guardrails and fixtures (`e85a499`)
