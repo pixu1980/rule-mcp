@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
 Status: `in-progress`
-Notes: Phase 3 complete: auxiliary files and body split under references, served by the references resource, census current. Index row `#38`.
+Notes: Phase 4 complete: Electron and Tauri runtime skills created, references moved, umbrella and planner index updated. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -238,6 +238,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   confirmed the shortlist, adding Capacitor to the watchlist with no skill yet.
 - Phase 2 complete: all six rules are Tier B advisory and registered in `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no promotion step.
 - Phase 3 complete: the four auxiliary folders moved under `references/`; the body split into nine references (eight guides plus the moved performance playbook); the thin umbrella keeps the framework table, core-rule pointers, process split, security guards and reference pointers; the new references resource lists name/path/size and fetches by relative name; resource count moved from 180 to 189 and docs/tests are green.
+- Phase 4 complete: `rule-toolchain-electron` (with the moved Electron references and performance kit) and `rule-toolchain-tauri` (with moved Tauri config, updater, deep links) exist as real skills; the desktop umbrella links both and keeps Neutralinojs as a roadmap line with no path; the planner README and DEPENDENCIES counts are updated and the toolchain area now has 10 leaves. Phase 1 fixture boxes were still open from the earlier report and are ticked here.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill
