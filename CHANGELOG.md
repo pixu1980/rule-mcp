@@ -165,6 +165,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick angular frontend decisions phase (`0417caf`)
 - **adr**: record the frontend rule design (`39a0682`)
 - **adr**: record the frontend family shape (`f771b51`)
 - **plans**: close the toolchain-tauri plan (`f472373`)
