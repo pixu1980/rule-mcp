@@ -104,6 +104,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **typescript**: allow a reasoned const-enum waiver (`32543ce`)
 - **naming**: use UPPER_SNAKE constant in fixture tree (`126ad6b`)
 - **json**: keep string placeholders in trailing comma scan (`83d0a00`)
 - **json**: skip JSON Schema documents in date guardrail (`6ca509d`)
