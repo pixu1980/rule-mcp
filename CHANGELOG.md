@@ -166,6 +166,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick angular guardrails phase (`3684eac`)
 - **plans**: tick angular fixture phase (`4c6bd96`)
 - **plans**: tick angular frontend decisions phase (`0417caf`)
 - **adr**: record the frontend rule design (`39a0682`)
