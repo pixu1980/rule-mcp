@@ -63,10 +63,12 @@ type: version bumps use the `chore(release)` scope instead.
 Use `pnpm release` to publish a version. It makes the annotated tag and pushes
 it with `main`. [The release chapter](docs/08-release.md) tells each step.
 
-There is no CLA and no DCO sign-off requirement. Inbound contributions are
-licensed under the MIT License (`inbound = outbound MIT`, matching `LICENSE`
-and `REUSE.toml`): by opening a pull request you agree that your contribution
-is provided under that license.
+There is no CLA. Commits carry a DCO `Signed-off-by` trailer under the
+Developer Certificate of Origin: `git commit -s` adds it, and the `commit-msg`
+hook rejects a message without it. Inbound contributions are licensed under the
+MIT License (`inbound = outbound MIT`, matching `LICENSE` and `REUSE.toml`): by
+opening a pull request you agree that your contribution is provided under that
+license.
 
 ## Pull requests from forks
 

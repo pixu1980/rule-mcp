@@ -1,7 +1,7 @@
 # 164: Drop the DCO sign-off requirement
 
 - **Date**: 2026-10-24
-- **Status**: accepted
+- **Status**: superseded by 301
 - **Tags**: governance, ci, process
 - **Author**: Emiliano Pisu <pisuemiliano.1980@gmail.com>
 
