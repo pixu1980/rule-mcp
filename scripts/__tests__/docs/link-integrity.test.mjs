@@ -30,10 +30,10 @@ function markdownFiles(dir) {
   return found;
 }
 
-test("every relative link in docs/ resolves", () => {
+function deadLinks(files) {
   const dead = [];
 
-  for (const file of markdownFiles(docs)) {
+  for (const file of files) {
     const text = readFileSync(file, "utf8");
 
     for (const match of text.matchAll(LINK)) {
@@ -56,7 +56,17 @@ test("every relative link in docs/ resolves", () => {
     }
   }
 
-  assert.deepEqual(dead, [], "a dead link ships a 404");
+  return dead;
+}
+
+test("every relative link in docs/ resolves", () => {
+  assert.deepEqual(deadLinks(markdownFiles(docs)), [], "a dead link ships a 404");
+});
+
+test("the Markdown fixture sample links resolve", () => {
+  const samples = join(root, "scripts", "__tests__", "fixtures", "markdown");
+
+  assert.deepEqual(deadLinks(markdownFiles(samples)), [], "the Markdown sample links must resolve");
 });
 
 test("README.md links the five repository governance policies and all resolve locally (OSS-08)", () => {
