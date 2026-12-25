@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: six Tier B rules live and green; no promotion step for Tier B. Index row `#38`.
+Notes: Phase 3 complete: auxiliary files and body split under references, served by the references resource, census current. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -162,11 +162,11 @@ docs-accuracy test move with it:
 
 ## Phase 3 - References and the served surface
 
-- [ ] Move `checklists/`, `knowledge/`, `prompts/`, `templates/` under
+- [x] Move `checklists/`, `knowledge/`, `prompts/`, `templates/` under
       `references/`, keeping the file names.
-- [ ] Split the body into the nine reference files in the table above.
-- [ ] New resource: list and fetch a skill's references.
-- [ ] `pnpm census && pnpm census:check`; resource counts and the docs-accuracy
+- [x] Split the body into the nine reference files in the table above.
+- [x] New resource: list and fetch a skill's references.
+- [x] `pnpm census && pnpm census:check`; resource counts and the docs-accuracy
       test updated together.
 
 ## Phase 4 - Real plugin skills
@@ -237,6 +237,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   six Tier B advisory rules and dual section/fileList detection. The owner
   confirmed the shortlist, adding Capacitor to the watchlist with no skill yet.
 - Phase 2 complete: all six rules are Tier B advisory and registered in `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no promotion step.
+- Phase 3 complete: the four auxiliary folders moved under `references/`; the body split into nine references (eight guides plus the moved performance playbook); the thin umbrella keeps the framework table, core-rule pointers, process split, security guards and reference pointers; the new references resource lists name/path/size and fetches by relative name; resource count moved from 180 to 189 and docs/tests are green.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill
