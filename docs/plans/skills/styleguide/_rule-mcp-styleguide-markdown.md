@@ -162,9 +162,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the six rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the Prettier plus markdownlint split and the `.md`-only
+- [x] Add the six rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the Prettier plus markdownlint split and the `.md`-only
       trigger, since the tooling decision is structural.
 
 ### Phase 3 - Verification
@@ -199,6 +199,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 2 verified: six Markdown guardrails added (`md-single-h1`, `md-heading-order`, `md-fence-language` Tier A; `md-relative-links`, `md-no-trailing-spaces`, `md-final-newline` Tier B), registered in index/frontmatter, with one unit suite each and 12 labeled corpus pairs. Corpus gate: `md-fence-language` bad 1 good 1 precision 1.00 recall 1.00; `md-final-newline` 1/1 1.00/1.00; `md-heading-order` 1/1 1.00/1.00; `md-no-trailing-spaces` 1/1 1.00/1.00; `md-relative-links` 1/1 1.00/1.00; `md-single-h1` 1/1 1.00/1.00. Tier A rules promoted. ADR 305 records the Prettier/markdownlint split and `.md`-only trigger; `.markdownlint.json` commits the selected rule set, with wiring pending.
 - Phase 1 verified: structure rewritten with TOC threshold and docs-site YAML frontmatter; GFM section added with tables, task lists, footnotes, alerts, HTML comment markers and explicit anchors; link section rewritten for relative paths, descriptive text and verified anchors; validation rewritten for Prettier plus markdownlint rule catalog; census markers and generated-doc registry documented; four boundaries link `rule-process-ai`, `rule-process-readme` and `rule-process-adr` (the fingerprint and english skills were merged into `rule-process-ai`).
 - markdownlint is not installed today; the plan adds it deliberately and records
   the dependency rather than assuming it exists.
