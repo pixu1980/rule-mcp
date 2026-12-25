@@ -36,6 +36,95 @@ opening the file. `index.js` is what a caller imports; everything beside it is
 internal to the folder, and the tooling can say so without a convention
 document in someone's head.
 
+## Standard project structure
+
+The tree every rule-mcp project starts from. Each comment names the rule it
+illustrates; the seven structural rules follow.
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│ project/                                                                │
+│ ├── src/                                                                │
+│ │   ├── index.html                <- Entry point HTML (only index.html) │
+│ │   ├── index.js                  <- Entry point JS (main barrel)       │
+│ │   │                                                                   │
+│ │   ├── components/               <- UI components (PascalCase folders) │
+│ │   │   ├── TodoList/                                                   │
+│ │   │   │   ├── index.js          <- Barrel (no prefix)                 │
+│ │   │   │   ├── _TodoList.js      <- Component (underscore prefix)      │
+│ │   │   │   ├── _TodoList.css     <- Styles                             │
+│ │   │   │   ├── _TodoList.consts.js                                     │
+│ │   │   │   ├── _TodoList.helpers.js                                    │
+│ │   │   │   └── __tests__/                                              │
+│ │   │   │       ├── _TodoList.test.js                                   │
+│ │   │   │       └── _TodoList.helpers.test.js                           │
+│ │   │   │                                                               │
+│ │   │   └── TodoItem/             <- Sibling of TodoList (same parent)  │
+│ │   │       ├── index.js                                                │
+│ │   │       ├── _TodoItem.js                                            │
+│ │   │       ├── _TodoItem.css                                           │
+│ │   │       └── __tests__/                                              │
+│ │   │           └── _TodoItem.test.js                                   │
+│ │   │                                                                   │
+│ │   ├── core/                     <- Engine (kebab-case folder)         │
+│ │   │   ├── index.js              <- Barrel                             │
+│ │   │   ├── _signal.js            <- Underscore file                    │
+│ │   │   └── _store.js                                                   │
+│ │   │                                                                   │
+│ │   ├── helpers/                  <- Utilities (kebab-case folder)      │
+│ │   │   ├── index.js              <- Barrel                             │
+│ │   │   ├── _addTodo.js           <- Underscore file                    │
+│ │   │   ├── _formatDate.js                                              │
+│ │   │   └── __tests__/                                                  │
+│ │   │       └── _addTodo.test.js                                        │
+│ │   │                                                                   │
+│ │   └── styles/                   <- Global CSS (kebab-case folder)     │
+│ │       ├── index.css             <- Barrel (imports all)               │
+│ │       ├── _base.css                                                   │
+│ │       └── _components.css                                             │
+│ │                                                                       │
+│ ├── .nvmrc                                                              │
+│ ├── package.json                                                        │
+│ ├── pnpm-lock.yaml                                                      │
+│ └── README.md                                                           │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+## Structural rules
+
+1. **Every component folder** must have an `index.js` barrel that re-exports the public API.
+2. **All other files** inside a component folder MUST be prefixed with `_` (underscore).
+3. **Non-component folders** (helpers, core, styles) with an `index.*` barrel also use the `_` prefix for non-index files.
+4. **Test files** live in a `__tests__/` subfolder and use the `_` prefix.
+5. **Sibling components** live in the same parent folder, not nested under each other (e.g. `TodoList/` and `TodoItem/` are siblings under `components/`).
+6. **`index.html`** is the only entry point HTML and lives inside `src/`.
+7. **Generic non-component files** (utility modules, config, standalone scripts) use `kebab-case.js` naming and live in the appropriate `kebab-case` folder.
+
+## Barrel pattern
+
+```js
+// components/TodoItem/index.js
+export { TodoItem } from "./_TodoItem.js";
+export { TODO_ITEM_DEFAULTS } from "./_TodoItem.consts.js";
+export { formatTodoTitle } from "./_TodoItem.helpers.js";
+```
+
+```js
+// helpers/index.js
+export { addTodo } from "./_addTodo.js";
+export { formatDate } from "./_formatDate.js";
+```
+
+```css
+/* styles/index.css */
+@import "./_base.css";
+@import "./_components.css";
+```
+
+## Barrel exception
+
+If a folder has only one meaningful export and no additional files, the barrel may be omitted and the file itself may serve as the entry point - but only for top-level or trivial cases. For components, always use the barrel pattern.
+
 ## Checking and fixing
 
 `rule_tool_check` with this skill reports the drift. The repairs - renaming an
