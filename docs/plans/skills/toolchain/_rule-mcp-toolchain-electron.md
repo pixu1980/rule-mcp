@@ -1,7 +1,7 @@
 # rule-toolchain-electron - plan
 
-Status: `in-progress`
-Notes: Phase 2 five electron rules registered and green; all Tier B advisory, no promotion. Index row `#86`.
+Status: `done`
+Notes: Phase 5 verification green; electron suite, corpus/routing, census and lint clean. Index row `#86`.
 
 Area: toolchain, leaf. It takes the Electron depth that today lives inside
 `rule-platform-desktop` (808 lines, the largest skill in the catalog) and gives
@@ -87,9 +87,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain-electron/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain-electron/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -114,6 +114,9 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
   by `bd3011a4` (`rule-toolchain-electron` body 117 lines, twelve served
   references, umbrella links, router/Quick Selection row and detector mapping
   with fallback); they were ticked with that record instead of redone.
+- Phase 5 complete: electron guardrail suite 15/15; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 2 complete: five Tier B advisory rules (`electron-no-node-integration`,
   `electron-web-security-on`, `electron-preload-minimal`,
   `electron-update-signed`, `electron-owner-named`) with `_electron-source.js`
