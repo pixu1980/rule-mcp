@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md)                | Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules                           | 2026-12-26 | accepted   | styleguide, typescript, guardrails, eslint, decision                                |
 | [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md)                   | Component file names and suffixes stay with naming guardrails and the rest with unicorn                              | 2026-12-25 | accepted   | styleguide, naming, file-tree, guardrails, unicorn, decision                        |
 | [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md)                     | Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only                              | 2026-12-25 | accepted   | styleguide, markdown, guardrails, trigger, prettier, markdownlint, decision         |
 | [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The JSON rules split .json and .jsonc with comments scoped to .json                                                  | 2026-12-25 | accepted   | styleguide, json, jsonc, guardrails, trigger, decision                              |
@@ -322,6 +323,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md)                | The TypeScript skill owns deterministic patterns that a single file can judge.                                                                                                                                                  | The four new guardrails add 4 baseline rules (104 total) and raise the owned.                                                                                                                                                   |
 | [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md)                   | `rule-styleguide-naming` owns component file names and suffixes: `file-naming` checks the `_PascalCase.ext` component file name, and `naming-file-suffix` checks that a component file uses no suffix or one of `.consts`,...   | Component file names have one check for prefix and one for suffix, both in the naming skill; general file casing stays in ESLint and is tuned in one place.                                                                     |
 | [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md)                     | Prettier is the Markdown formatter and keeps the repository `.prettierrc` settings. markdownlint is the rule linter for the rules Prettier does not cover; `.markdownlint.json` commits the selected rule set (`MD001`,...      | Formatters and rule linters do not fight: Prettier writes bytes and markdownlint reports semantic rule failures.                                                                                                                |
 | [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The five JSON guardrails trigger only on `.json` and `.jsonc`; every other extension skips with a note.                                                                                                                         | A configuration file with comments is accepted only under `.jsonc`; a `.json` file with comments fails both `json-no-comments` and `json-valid`. The validity rule never contradicts the comment rule because each dialect...   |
@@ -738,6 +740,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
 - [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
 - [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
@@ -925,6 +928,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
 - [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
 - [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
@@ -1072,6 +1076,28 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
 
+### styleguide
+
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
 ### toolchain
 
 - [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
@@ -1093,27 +1119,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 - [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
-
-### styleguide
-
-- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
-- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
-- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
-- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### ci
 
@@ -1587,6 +1592,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 
+### eslint
+
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
 ### file-tree
 
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
@@ -1650,6 +1662,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
 - [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
 
+### typescript
+
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
+
 ### uninstall
 
 - [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
@@ -1711,12 +1730,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [094](094-reinstall-is-one-shell-script-behind-three-entry-points.md) Reinstall is one shell script behind three entry points
 - [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
 - [062](062-installer-mode-step-replaces-the-agent-picker-instead-of-stacking-under-it.md) Installer mode step replaces the agent picker instead of stacking under it
-
-### eslint
-
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### legal
 
@@ -1807,12 +1820,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
 - [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
 - [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-
-### typescript
-
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 
 ### unicorn
 
