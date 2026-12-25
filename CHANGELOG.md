@@ -161,6 +161,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick process-tdd router and runner phase (`a3dcb5c`)
 - **process-tdd**: admit node:test as a runner (`6fbc66f`)
 - **plans**: tick process-tdd content phase (`76daddd`)
 - **process-tdd**: rewrite the TDD skill content (`7dafbe2`)
