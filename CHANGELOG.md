@@ -111,6 +111,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **configuration**: add gitattributes, env template and health files (`0dae796`)
 - **plans**: close rule-styleguide-comments at 15/15 (`a46b095`)
 - **adr**: record the comments skill owning JSDoc (`b6f1334`)
 - **plans**: tick comments content phase (`eebf199`)
