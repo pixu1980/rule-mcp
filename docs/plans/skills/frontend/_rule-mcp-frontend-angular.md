@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
-Status: `in-progress`
-Notes: Phase 4 split and served references done; angular rule scan clean. Index row `#55`.
+Status: `done`
+Notes: Phase 5 verification green; rule-id and scaffold catalog checks 0 findings. Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -163,10 +163,10 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-angular/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Rule-id and scaffold checks across the catalog.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-angular/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Rule-id and scaffold checks across the catalog.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -214,6 +214,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   the seven Angular rule ids. Existing state re-measured at 607 lines with ten
   auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
   plan (496) is stale.
+- Phase 5 complete: angular guardrail suite 17/17; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); rule-id check scoped to the Angular leaf
+  and 0 findings across the catalog; scaffold check 0 findings; census current,
+  lint exit 0 and `node --check` ok; no `typecheck` script. Other catalog
+  findings from Angular-owned global rules are documented gaps on other leaves
+  (aux-served, duplicate-core, CSS Modules) for their own plans.
 - Phase 4 complete: four auxiliary folders moved under `references/`
   (`checklists/`, `knowledge/`, `prompts/`, `templates/`); file tree, CSS
   loading, performance and forms detail moved to
