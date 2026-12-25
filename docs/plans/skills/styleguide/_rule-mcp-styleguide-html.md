@@ -156,9 +156,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the five rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the `lang` delegation and the HTML-validate choice, if
+- [x] Add the five rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the `lang` delegation and the HTML-validate choice, if
       either turns out to be structural.
 
 ### Phase 3 - Verification
@@ -191,6 +191,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 2 verified: five HTML guardrails added (`html-boilerplate`, `html-valid-nesting`, `html-no-obsolete-elements` Tier A; `html-img-dimensions`, `html-landmarks` Tier B), registered in `guardrails/index.js` and the SKILL frontmatter, with one unit suite each and 10 labeled corpus pairs. Corpus gate: `html-boilerplate` bad 1 good 1 precision 1.00 recall 1.00; `html-img-dimensions` bad 1 good 1 precision 1.00 recall 1.00; `html-landmarks` bad 1 good 1 precision 1.00 recall 1.00; `html-no-obsolete-elements` bad 1 good 1 precision 1.00 recall 1.00; `html-valid-nesting` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. `lang` stays with `a11y-html-lang`; `html-boilerplate` checks doctype, charset, viewport and title only. ADR 302 records the HTML-validate choice and the lang delegation; `html-validate` is not installed yet (Phase 3).
 - The `lang` attribute is deliberately left to `rule-styleguide-a11y`; the
   boilerplate rule names the split so a reader is not surprised.
 - HTML-validate is not installed today; the plan adds it deliberately and
