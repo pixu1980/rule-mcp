@@ -101,6 +101,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **platform-desktop**: move auxiliary files under references (`36e34a9`)
 - **scaffold**: move scaffold ownership to configuration skill (`b355d42`)
 - **split**: bring the over-cap files under 150 lines (`6a8da09`)
 
