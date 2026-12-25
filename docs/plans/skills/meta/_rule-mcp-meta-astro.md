@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
-Status: `in-progress`
-Notes: Phase 4 complete: 10 aux files and five references served; body 171 lines; dangling refs fixed. Index row `#45`.
+Status: `done`
+Notes: Phase 5 complete: verification green; astro tree 0 findings on all six rules. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -144,10 +144,10 @@ Around 160 lines.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-astro/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold extraction check across the catalog.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-astro/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold extraction check across the catalog.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -224,6 +224,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   resource lists and fetches the files through the served-references surface
   (resources 197 -> 198); catalog scan leaves 0 Astro findings and only the
   three sibling meta leaves for owner-named/router-linked.
+- Phase 5 complete: meta guardrail suite 16/16; corpus/routing/router-child
+  11/11; scaffold extraction catalog check 1/1; census, lint and `node --check`
+  green; no `typecheck` script.
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix
