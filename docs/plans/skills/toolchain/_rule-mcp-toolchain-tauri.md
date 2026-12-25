@@ -1,7 +1,7 @@
 # rule-toolchain-tauri - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#87`.
+Notes: Phase 2 four tauri rules registered and green; all Tier B advisory, no promotion. Index row `#87`.
 
 Area: toolchain, leaf. It takes the Tauri material that today sits inside
 `rule-platform-desktop` as a second framework under an Electron-shaped umbrella.
@@ -58,9 +58,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-toolchain-tauri/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-toolchain-tauri/guardrails/`: four rule files plus `index.js`.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - The skill
 
@@ -103,6 +103,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
   umbrella links, router row and Quick Selection, roadmap line without path) and
   are ticked with that record. The `tauri` detector entry is still absent from
   `packages/mcp/core/detector/_rules.data.js` and remains open for Phase 4.
+- Phase 2 complete: four Tier B advisory rules (`tauri-command-allowlisted`,
+  `tauri-csp-configured`, `tauri-update-signed`, `tauri-owner-named`) with
+  `_tauri-source.js` helper, `index.js` and matching frontmatter; corpus each
+  1.00/1.00 (1/1); no promotion step exists for Tier B. Catalog scan: tauri
+  tree 0 findings, direct 0, whole catalog 0 findings; census 276 rules in 56
+  skill directories.
 - Phase 1 complete: four fixture trees, `toolchain-tauri-corpus.mjs` with four
   pairs (eight entries) spread into the scores fixture, and four red suites
   failing with `rule not found`.
