@@ -9,6 +9,13 @@ tags:
   - "formatting"
   - "gfm"
 frameworks: [all]
+guardrails:
+  - md-fence-language
+  - md-final-newline
+  - md-heading-order
+  - md-no-trailing-spaces
+  - md-relative-links
+  - md-single-h1
 ---
 
 # Markdown Style Guide and Standards

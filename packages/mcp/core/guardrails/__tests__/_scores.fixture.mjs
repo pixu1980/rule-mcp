@@ -34,6 +34,7 @@ import { GIT_MESSAGE_CORPUS } from "../../../../../scripts/__tests__/fixtures/gi
 import { HTML_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/html-rules-corpus.mjs";
 import { I18N_CORPUS } from "../../../../../scripts/__tests__/fixtures/i18n-corpus.mjs";
 import { JSON_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/json-rules-corpus.mjs";
+import { MARKDOWN_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/markdown-rules-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -73,6 +74,7 @@ export const CORPUS = [
   ...HTML_RULES_CORPUS,
   ...I18N_CORPUS,
   ...JSON_RULES_CORPUS,
+  ...MARKDOWN_RULES_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
