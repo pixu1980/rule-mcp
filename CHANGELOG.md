@@ -110,6 +110,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-comments at 15/15 (`a46b095`)
 - **adr**: record the comments skill owning JSDoc (`b6f1334`)
 - **plans**: tick comments content phase (`eebf199`)
 - **comments**: add license, marker, suppression, deprecation and section policies (`9f370b2`)
