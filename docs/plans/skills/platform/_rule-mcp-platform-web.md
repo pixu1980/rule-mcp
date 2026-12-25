@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
 Status: `in-progress`
-Notes: Phase 3 complete: web umbrella trimmed to 98 lines with four owned topics and owner pointers; scaffold block removed. Index row `#36`.
+Notes: Phase 5 complete: framework choice owned by frontend; linking sentences and platform router updated. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -158,11 +158,11 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 5 - Neighbors
 
-- [ ] `rule-frontend` gains the sentence that it owns the choice, and the
+- [x] `rule-frontend` gains the sentence that it owns the choice, and the
       umbrella stops advertising it.
-- [ ] The eight linking skills keep a valid target: check each link and each
+- [x] The eight linking skills keep a valid target: check each link and each
       sentence describing this skill.
-- [ ] `rule-platform` router row matches the new identity (it already describes
+- [x] `rule-platform` router row matches the new identity (it already describes
       the shorter skill better than the body does).
 
 ## Phase 6 - Verification
@@ -236,6 +236,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   block, and gives every other section an owner link; the web tree scans 0
   findings and the catalog scan leaves only the 13 documented duplicate-core
   skills.
+- Phase 5 complete: `rule-frontend` states that it owns the framework choice;
+  the umbrella no longer advertises a chooser; `rule-platform`, `rule-meta`,
+  `rule-devops-observability`, `rule-frontend-workers`, `rule-platform-desktop`
+  and the other inbound links keep valid targets and describe the shorter
+  identity; the router row names PWA/offline, browser APIs, budgets and SEO.
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
