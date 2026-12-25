@@ -1,7 +1,7 @@
 # rule-meta-next - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#44`.
+Notes: Phase 2 complete: six Tier B rules green; catalog scan leaves only meta-next/nuxt/remix owner+router gaps; no promotion step. Index row `#44`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-nuxt`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -93,9 +93,9 @@ around 120 lines.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-next/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-next/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Trim and wire
 
@@ -166,6 +166,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/meta-next-corpus.mjs` (spread into the scores
   fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
   `guardrail-corpus.mjs` (ADR 320).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; suites and corpus green
+  (1.00/1.00 on all six); all Tier B so no promotion step. Catalog scan leaves
+  `meta-owner-named` + `meta-router-linked` on meta-next, meta-nuxt and
+  meta-remix; duplicate-core, stale-file-ref and scaffold-termination findings
+  are 0.
 - The server/client split is the section a reader actually comes for, and it is
   also the one most likely to be copied into `rule-frontend-react`. It stays
   here because it is a property of this framework's compiler, not of React.
