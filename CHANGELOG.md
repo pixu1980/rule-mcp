@@ -132,6 +132,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the naming and filename-case boundary (`142eaca`)
 - **plans**: close rule-styleguide-markdown at 17/17 (`8bc931b`)
 - **plans**: tick markdown guardrails phase (`8adff91`)
 - **markdown**: record Prettier/markdownlint split and .md trigger (`8d196b2`)
