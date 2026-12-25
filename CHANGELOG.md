@@ -119,6 +119,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-git at 17/17 (`29a3860`)
 - **plans**: tick git guardrails phase (`71f8eb0`)
 - **adr**: record free commit scope and hook ownership (`177b82e`)
 - **plans**: tick git content phase (`2a74fa0`)
