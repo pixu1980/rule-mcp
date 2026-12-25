@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#36`.
+Notes: Phase 2 complete: six Tier B rules green; catalog scan shows only documented cases; no promotion step. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -132,9 +132,9 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-web/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites; the catalog scan reports only the known
+- [x] `skills/rule-platform-web/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites; the catalog scan reports only the known
       duplication in the other eight skills.
 
 ## Phase 3 - Trim to the umbrella
@@ -221,6 +221,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/platform-web-corpus.mjs` (spread into the scores
   fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
   `guardrail-corpus.mjs` (ADR 317).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; suites and corpus green
+  (1.00/1.00 on all six); all Tier B so no promotion step. Catalog scan reports
+  the known red web skill (budget, second chooser, owner, scaffold) plus the
+  documented follow-up: duplicate core rules in 13 other frontend/meta/ui skills
+  and the scaffold heading in `rule-frontend-react`.
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
