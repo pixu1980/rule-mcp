@@ -1,24 +1,20 @@
 ---
----
-
 name: rule-platform-desktop
 description: >-
-Use when building desktop applications with Electron or Tauri. Covers main/preload/renderer process split, security guards, native APIs, packaging, auto-update, signing, CI, and the performance review kit.
+  Use when building desktop applications with Electron or Tauri. Covers main/preload/renderer process split, security guards, native APIs, packaging, auto-update, signing, CI, and the performance review kit.
 tags:
-
-- platform
-- desktop
-- electron
-- tauri
-  frameworks: [electron, tauri, desktop]
-  guardrails:
-- desktop-aux-served
-- desktop-no-duplicate-core-rules
-- desktop-no-ghost-plugin
-- desktop-no-stale-skill-id
-- desktop-owner-named
-- desktop-platform-matrix
-
+  - "platform"
+  - "desktop"
+  - "electron"
+  - "tauri"
+frameworks: [electron, tauri, desktop]
+guardrails:
+  - desktop-aux-served
+  - desktop-no-duplicate-core-rules
+  - desktop-no-ghost-plugin
+  - desktop-no-stale-skill-id
+  - desktop-owner-named
+  - desktop-platform-matrix
 ---
 
 # rule-platform-desktop - Desktop Applications with rule-mcp Principles
