@@ -149,6 +149,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **auth**: resolve the boundary with backend security (`52ea3a3`)
 - **plans**: tick auth references phase (`7644245`)
 - **platform-auth**: split the auth body into references (`ccd5635`)
 - **plans**: tick auth guardrails phase (`9fe6b23`)
