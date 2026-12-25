@@ -126,6 +126,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick json content phase (`e7f5259`)
 - **json**: cite standards and cover I-JSON, dialects and canonical payloads (`0d5131a`)
 - **plans**: close rule-styleguide-javascript at 16/16 (`8b06318`)
 - **plans**: tick javascript content phases (`f79f0d2`)
