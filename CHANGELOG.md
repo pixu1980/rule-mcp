@@ -148,6 +148,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick auth references phase (`7644245`)
 - **platform-auth**: split the auth body into references (`ccd5635`)
 - **plans**: tick auth guardrails phase (`9fe6b23`)
 - **plans**: tick auth fixture phase (`23a9079`)
