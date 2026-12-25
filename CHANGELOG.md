@@ -161,6 +161,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta-remix guardrails phase (`02cfe41`)
 - **plans**: tick meta-remix fixture phase (`41e927d`)
 - **plans**: tick meta-remix decisions phase (`619e049`)
 - **adr**: point meta-remix at the family shape and guardrail records (`c84d54c`)
