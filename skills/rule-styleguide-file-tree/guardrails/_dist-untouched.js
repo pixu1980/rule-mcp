@@ -1,7 +1,7 @@
 /** Guardrail `file-tree-dist-untouched`: dist/ and generated files are never edited by hand. */
 
 const DIST_PATH = /(?:^|\/)dist\//u;
-const GENERATED_HEADER = /^\s*(?:\/\/|\/\*|\*|#|<!--)\s*(?:@generated\b|generated file\b|auto-?generated\b|do not edit\b)/imu;
+const GENERATED_HEADER = /^\s*(?:\/\/|\/\*|\*|#|<!--)\s*(?:@generated\b|GENERATED FILE\b|AUTO-?GENERATED\b|DO NOT EDIT\b)/mu;
 
 function normalize(file) {
   return String(file).replaceAll("\\", "/");

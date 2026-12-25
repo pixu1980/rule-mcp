@@ -10,6 +10,7 @@ test("file-tree-dist-untouched passes source files and ordinary mentions of dist
   assert.equal(check("export const value = 1;\n", "src/components/TodoItem/_TodoItem.js").pass, true);
   assert.equal(check("// The bundler writes dist output from source.\nexport const value = 1;\n", "src/index.js").pass, true);
   assert.equal(check("// The parser is generated from the grammar at build time.\n", "src/parser.js").pass, true);
+  assert.equal(check("/** A generated file carries the marker in its header. */\n", "src/owned.js").pass, true, "prose about a generated file is not a generated header");
 });
 
 test("file-tree-dist-untouched rejects files inside dist and generated headers", () => {

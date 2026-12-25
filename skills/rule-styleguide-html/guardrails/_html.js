@@ -15,6 +15,16 @@ export function isHtmlDocument(fileName) {
   return DOCUMENT.test(normalize(fileName));
 }
 
+function templateHasMarkup(code) {
+  for (const match of String(code).matchAll(/`(?:\\.|[^`\\])*`/gu)) {
+    if (/<[a-z][\w-]*[\s/>]/u.test(match[0])) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 /** Is this markup, or a component script that returns markup? */
 export function isMarkup(fileName, code) {
   const file = normalize(fileName);
@@ -23,7 +33,7 @@ export function isMarkup(fileName, code) {
     return true;
   }
 
-  return SCRIPT.test(file) && /<[a-z][\w-]*[\s/>]/iu.test(String(code));
+  return SCRIPT.test(file) && templateHasMarkup(code);
 }
 
 /** Strip HTML comments so prose inside them cannot trigger a rule. */

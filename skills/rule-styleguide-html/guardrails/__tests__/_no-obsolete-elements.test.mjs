@@ -9,6 +9,7 @@ const check = (code, fileName = "index.html") => htmlNoObsoleteElements.check(co
 test("html-no-obsolete-elements passes current elements and skips non-markup", () => {
   assert.equal(check("<main><p><strong>Bold</strong> and <em>italic</em></p></main>").pass, true);
   assert.equal(check("const x = 1;", "src/app.js").pass, true);
+  assert.equal(check('throw new Error("agent-commands requires --dir <dir>.");', "src/_targets.js").pass, true, "a quoted tag in JS is not markup");
   assert.match(check("<font>x</font>", "styles.css").note, /skip/i);
 });
 
