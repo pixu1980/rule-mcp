@@ -109,6 +109,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **resources**: keep the skill resource comment free of markup (`00597ae`)
 - **resources**: restore the readSkill import (`259421f`)
 - **platform-desktop**: restore the skill frontmatter (`8b92d2b`)
 - **typescript**: allow a reasoned const-enum waiver (`32543ce`)
