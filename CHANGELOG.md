@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the web plan (`d7e1eb6`)
 - **platform**: align the remaining web link wording (`46acc64`)
 - **plans**: tick web neighbors phase (`0066888`)
 - **platform**: point framework choice at frontend and align web links (`111e963`)
