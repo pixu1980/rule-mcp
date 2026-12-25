@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **platform-library**: add the six library guardrails (`f68480b`)
 - **platform-auth**: add the six auth guardrails (`0f0d238`)
 - **skills**: support the reviewed frontmatter date (`3137a04`)
 - **detector**: map electron to the runtime skill with an umbrella fallback (`255b433`)
