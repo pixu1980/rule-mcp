@@ -15,6 +15,7 @@ const check = (code, fileList = [SKILL]) => rule.check(code, { fileName: SKILL, 
 test("desktop-no-stale-skill-id passes ids that have a skill directory", () => {
   assert.equal(check("Use rule-toolchain-electron for the runtime.\n", [SKILL, ELECTRON]).pass, true);
   assert.equal(check("See [desktop](SKILL.md) for the umbrella.\n").pass, true);
+  assert.equal(check("Run /rule-handoff with rule-mcp-allow and rule-id.\n").pass, true, "commands, markers and placeholders are not skill ids");
 });
 
 test("desktop-no-stale-skill-id rejects an id with no skill directory", () => {
