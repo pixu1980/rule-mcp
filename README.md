@@ -5,9 +5,9 @@
 rule-mcp is an MCP server. It sends a free-text request to the correct skill. It serves styleguides and templates as tools and resources. It checks generated code with guardrails. It runs on your machine and works with any model.
 
 - **Node 24+**
-- **88 skills**
-- **116 tools**
-- **195 resources**
+- **89 skills**
+- **117 tools**
+- **197 resources**
 - **14 prompts**
 - **22 slash commands**
 
