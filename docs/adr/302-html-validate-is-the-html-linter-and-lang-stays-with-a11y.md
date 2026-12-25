@@ -15,6 +15,8 @@ HTML-validate is the static HTML linter. It runs in CI with a committed configur
 
 `rule-styleguide-html` owns structure, semantics, modern elements, media, forms, metadata and validation. `rule-styleguide-a11y` owns attribute-level accessibility: `lang` stays with `a11y-html-lang`, form labels with `a11y-form-label` and image `alt` with `a11y-img-alt`. The `html-boilerplate` guardrail checks doctype, charset, viewport and title only; it does not duplicate the `lang` check. Element behavior is verified against WHATWG HTML and documented through MDN HTML.
 
+**Amendment 2026-12-25 (Phase 3 fixture):** the HTML-validate fixture runs version `11.30.0` through `pnpm dlx` over `scripts/__tests__/fixtures/html/` with `--rule=void-style:off`, because the fixture follows the Prettier self-closing void-tag style. It reports zero errors. The exact dev dependency, committed configuration and CI step are still to be installed; this amendment records the version the fixture was verified with.
+
 ## Consequences
 
 A page with missing `lang` gets one finding from the a11y family, not two from two skills. The CI gate is offline, runs against a committed configuration and can enforce repository rules beside the HTML standard. Validation no longer means a manual W3C request for every change; W3C and Nu remain the independent reference. The repository takes on one new exact-pinned dev dependency and one configuration file.
