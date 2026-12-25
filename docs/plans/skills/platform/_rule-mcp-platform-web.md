@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#36`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 complete: ADRs 316 and 317 recorded. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -116,10 +116,10 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the umbrella boundary. `rule-frontend` owns the framework choice,
+- [x] ADR: the umbrella boundary. `rule-frontend` owns the framework choice,
       `rule-styleguide-*` own the markup and CSS rules, the umbrella owns the
       three web-platform topics.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ## Phase 1 - Fixtures first (red)
 
@@ -192,8 +192,8 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-web/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -210,6 +210,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 316 fixes the umbrella boundary (`rule-frontend`
+  owns the framework choice; `rule-styleguide-*` own markup and CSS; the umbrella
+  keeps performance budgets, PWA/offline, browser APIs and SEO; scaffold moves
+  to the template catalog); ADR 317 fixes the six Tier B advisory rules with
+  section/table plus `fileList` detection and the documented duplicate-core-rule
+  legacy handling.
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
