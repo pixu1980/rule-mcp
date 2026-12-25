@@ -146,12 +146,12 @@ docs-accuracy test move with it:
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-desktop/`: `clean/`, `ghost-plugin/`,
+- [x] `tests/fixtures/platform-desktop/`: `clean/`, `ghost-plugin/`,
       `unserved-aux/`, `duplicate-core-rules/`, `unnamed-owner/`,
       `matrix-drift/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-desktop`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -171,12 +171,12 @@ docs-accuracy test move with it:
 
 ## Phase 4 - Real plugin skills
 
-- [ ] `rule-toolchain-electron`: main/preload/IPC, native APIs, packaging,
+- [x] `rule-toolchain-electron`: main/preload/IPC, native APIs, packaging,
       signing, auto-update, the performance playbook.
-- [ ] `rule-toolchain-tauri`: Rust commands, config, updater, deep links.
-- [ ] The umbrella table keeps one row per real skill and a roadmap line for
+- [x] `rule-toolchain-tauri`: Rust commands, config, updater, deep links.
+- [x] The umbrella table keeps one row per real skill and a roadmap line for
       Neutralinojs with no path in it.
-- [ ] Index rows in `docs/plans/skills/README.md` and `DEPENDENCIES.md`; the
+- [x] Index rows in `docs/plans/skills/README.md` and `DEPENDENCIES.md`; the
       toolchain area count moves from 8 to 10.
 
 ## Phase 5 - Neighbors
