@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#45`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 complete: area ADRs 318 and 319 recorded. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -103,8 +103,8 @@ Around 160 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape, shared with the other three leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the scaffold
+- [x] ADR (area): the meta family shape, shared with the other three leaves.
+- [x] ADR (area): the rule design, Tier B, dual detection, and the scaffold
       terminator rule that this leaf motivated.
 
 ## Phase 1 - Fixtures first (red)
@@ -176,8 +176,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-astro/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -194,6 +194,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 318 fixes the meta family shape (thin body,
+  served `references/`, named outside owners, router reachability, one family
+  rule set); ADR 319 fixes the six Tier B family rules, dual section/table plus
+  `fileList` detection, and the scaffold terminator contract.
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix
