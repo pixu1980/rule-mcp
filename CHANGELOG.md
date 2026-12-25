@@ -150,6 +150,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: define the library guardrail set and detection (`1a10b34`)
 - **adr**: define the library boundary with release and changelog owners (`b4306b8`)
 - **plans**: close the auth plan (`0a8a1be`)
 - **plans**: tick auth doors phase (`b48029c`)
