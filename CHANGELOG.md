@@ -161,6 +161,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick process-tdd content phase (`76daddd`)
 - **process-tdd**: rewrite the TDD skill content (`7dafbe2`)
 - **plans**: close the meta-remix plan (`d018241`)
 - **plans**: tick meta-remix trim phase (`d4e8f72`)
