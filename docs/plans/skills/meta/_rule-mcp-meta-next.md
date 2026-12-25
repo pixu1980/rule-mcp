@@ -1,7 +1,7 @@
 # rule-meta-next - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete via pointer ADR 320: ADRs 318 and 319 already cover the family shape and rule set. Index row `#44`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#44`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-nuxt`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -85,11 +85,11 @@ around 120 lines.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-next/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-next/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-next`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-meta-next`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -161,6 +161,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   leaf, noting its kept sections, its named owners, the absence of a scaffold
   block today, the absence of auxiliary files, and the fixture/corpus path
   correction. No area decision is duplicated.
+- Phase 1 path correction: fixture trees live under
+  `scripts/__tests__/fixtures/meta-next/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-next-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 320).
 - The server/client split is the section a reader actually comes for, and it is
   also the one most likely to be copied into `rule-frontend-react`. It stays
   here because it is a property of this framework's compiler, not of React.
