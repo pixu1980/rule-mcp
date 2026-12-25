@@ -160,10 +160,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails
 
-- [ ] Implement the six message rules and wire them into the `commit-msg` hook.
-- [ ] Add the fixtures and the hook test.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the free-scope rule and the hook ownership, since both
+- [x] Implement the six message rules and wire them into the `commit-msg` hook.
+- [x] Add the fixtures and the hook test.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the free-scope rule and the hook ownership, since both
       decide where a future commit rule lives.
 
 ### Phase 3 - Verification
@@ -198,6 +198,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 2 verified: six message guardrails added (`commit-subject-pattern`, `commit-scope-required`, `commit-dco-trailer` Tier A; `commit-subject-length`, `commit-body-wrap`, `commit-no-wip` Tier B), registered in the skill index and frontmatter, with a unit suite, corpus pairs and a temporary-repository hook test. Corpus gate: `commit-body-wrap` bad 1 good 1 precision 1.00 recall 1.00; `commit-dco-trailer` bad 1 good 1 precision 1.00 recall 1.00; `commit-no-wip` bad 1 good 1 precision 1.00 recall 1.00; `commit-scope-required` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-length` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-pattern` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. ADR 301 records free scope and message-guardrail ownership; ADR 164 is superseded and the DCO trailer is now enforced.
 - The commit guardrails are a new kind of rule: they judge a message, not a
   source file. If the engine cannot carry them, the hook keeps them and the
   corpus gains message fixtures anyway.
