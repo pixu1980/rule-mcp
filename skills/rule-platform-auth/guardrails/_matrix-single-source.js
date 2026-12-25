@@ -44,12 +44,19 @@ function isArchetypeMatrix(table) {
   return table.header.some((cell) => /\b(?:archetype|use ?case|scenario)\b/iu.test(cell));
 }
 
+const AUTH_DOCUMENT = /(?:^|\/)(?:skills\/)?rule-platform-auth\/(?:SKILL\.md|references\/)/u;
+
 export const authMatrixSingleSource = {
   id: "auth-matrix-single-source",
   label: "The archetype matrix has one source",
   description: "The archetype decision matrix belongs once in the auth skill body. A second table or a copy in references drifts and gives two answers to the same question.",
   check: (code, context) => {
     const fileName = normalize(context?.fileName ?? "");
+
+    if (fileName && !AUTH_DOCUMENT.test(fileName)) {
+      return { pass: true, note: "Not an auth skill document, skipping" };
+    }
+
     const references = /(?:^|\/)references\//u.test(fileName);
     const matrices = parseTables(code).filter(isArchetypeMatrix);
     const detail = [];

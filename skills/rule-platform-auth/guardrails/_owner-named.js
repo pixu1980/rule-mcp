@@ -2,6 +2,7 @@
 
 const DELEGATING_HEADING = /^#{2,3}\s+(see also|related|core rules?|references|lifecycle|delegat\w*)\b/iu;
 const OWNER_ID = /\brule-[a-z0-9]+(?:-[a-z0-9]+)*\b/u;
+const AUTH_DOCUMENT = /(?:^|\/)(?:skills\/)?rule-platform-auth\/(?:SKILL\.md|references\/)/u;
 
 export const authOwnerNamed = {
   id: "auth-owner-named",
@@ -9,8 +10,8 @@ export const authOwnerNamed = {
   description:
     "A section that delegates lifecycle or protocol guidance must name the owning rule skill. A bare reference to the backend or the styleguide gives the reader no owner to load.",
   check: (code, context) => {
-    if (context?.fileName && !/\.md$/iu.test(String(context.fileName))) {
-      return { pass: true, note: "Not a skill document, skipping" };
+    if (context?.fileName && !AUTH_DOCUMENT.test(String(context.fileName).replaceAll("\\", "/"))) {
+      return { pass: true, note: "Not an auth skill document, skipping" };
     }
 
     const lines = String(code).split("\n");

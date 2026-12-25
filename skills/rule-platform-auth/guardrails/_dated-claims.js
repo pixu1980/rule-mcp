@@ -34,11 +34,17 @@ function proseLines(code) {
   return lines;
 }
 
+const AUTH_DOCUMENT = /(?:^|\/)(?:skills\/)?rule-platform-auth\/(?:SKILL\.md|references\/)/u;
+
 export const authDatedClaims = {
   id: "auth-dated-claims",
   label: "Year-stamped claims carry a nearby source",
   description: "A year in auth prose is a dated claim that rots silently unless it names its source. Name the RFC, standard, vendor or URL near the year, or remove the year.",
   check: (code, context) => {
+    if (context?.fileName && !AUTH_DOCUMENT.test(String(context.fileName).replaceAll("\\", "/"))) {
+      return { pass: true, note: "Not an auth skill document, skipping" };
+    }
+
     const detail = [];
     const reviewed = context?.metadata?.reviewed;
 
