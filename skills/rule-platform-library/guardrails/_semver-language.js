@@ -2,25 +2,24 @@
 
 const LIBRARY_DOCUMENT = /(?:^|\/)(?:skills\/)?rule-platform-library\/(?:SKILL\.md|references\/)/u;
 
-function contradicts(clause) {
-  if (/\bbreaking changes?\b/iu.test(clause) && /\b(?:minor|patch)\b/iu.test(clause)) {
-    return "breaking changes must bump major";
-  }
-
-  if (/\b(?:new\s+)?features?\b/iu.test(clause) && /\b(?:major|patch)\b/iu.test(clause)) {
-    return "new features must bump minor";
-  }
-
-  if (/\bfix(?:es)?\b/iu.test(clause) && /\b(?:major|minor)\b/iu.test(clause)) {
-    return "fixes must bump patch";
-  }
-
-  if (/\bdeprecat\w*\b/iu.test(clause) && /\b(?:immediately|without notice|patch)\b/iu.test(clause)) {
-    return "deprecations need a migration path and removal at a major release";
-  }
-
-  return "";
-}
+const CONTRADICTIONS = [
+  {
+    pattern: /\bbreaking changes?\b[^,;.\n]{0,30}\b(?:minor|patch)\b/iu,
+    reason: "breaking changes must bump major",
+  },
+  {
+    pattern: /\b(?:new\s+)?features?\b[^,;.\n]{0,30}\b(?:major|patch)\b/iu,
+    reason: "new features must bump minor",
+  },
+  {
+    pattern: /\bfix(?:es)?\b[^,;.\n]{0,30}\b(?:major|minor)\b/iu,
+    reason: "fixes must bump patch",
+  },
+  {
+    pattern: /\bdeprecat\w*\b[^,;.\n]{0,40}\b(?:immediately|without notice|patch)\b/iu,
+    reason: "deprecations need a migration path and removal at a major release",
+  },
+];
 
 export const librarySemverLanguage = {
   id: "library-semver-language",
@@ -32,13 +31,9 @@ export const librarySemverLanguage = {
       return { pass: true, note: "Not a library skill document, skipping" };
     }
 
-    const detail = String(code)
-      .split(/[.;\n]/u)
-      .map((clause) => clause.trim())
-      .filter(Boolean)
-      .map((clause) => ({ clause, reason: contradicts(clause) }))
-      .filter(({ reason }) => reason)
-      .map(({ clause, reason }) => `semver or deprecation wording disagrees with the release owner (${reason}): ${clause}`);
+    const detail = CONTRADICTIONS.filter(({ pattern }) => pattern.test(String(code))).map(
+      ({ reason, pattern }) => `semver or deprecation wording disagrees with the release owner (${reason}): ${String(code).match(pattern)?.[0] ?? ""}`,
+    );
 
     return {
       pass: detail.length === 0,

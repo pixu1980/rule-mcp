@@ -14,6 +14,7 @@ const check = (code) => rule.check(code, { fileName: LIB });
 test("library-semver-language passes the release owner's vocabulary", () => {
   assert.equal(check("Breaking changes bump major; new features bump minor; fixes bump patch.\n").pass, true);
   assert.equal(check("Mark deprecated exports with @deprecated and a migration path; remove them at the next major.\n").pass, true);
+  assert.equal(check("Semantic versioning - breaking changes bump major, new features bump minor, fixes bump patch.\n").pass, true, "comma-separated valid mapping passes");
 });
 
 test("library-semver-language rejects contradictory semver or deprecation wording", () => {
