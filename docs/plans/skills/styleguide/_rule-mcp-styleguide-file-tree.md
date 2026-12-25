@@ -158,9 +158,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the five rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the fix boundary, since it decides how much an
+- [x] Add the five rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the fix boundary, since it decides how much an
       automated repair may do.
 
 ### Phase 3 - Verification
@@ -195,6 +195,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 2 verified: five file-tree guardrails added (Tier A: `file-tree-single-html-entry`, `file-tree-test-placement`, `file-tree-dist-untouched`; Tier B: `file-tree-depth`, `file-tree-orphan-stylesheet`) with one unit suite each and labeled corpus pairs. Corpus gate reports 100% precision and 100% recall for all five (`file-tree-depth`, `file-tree-dist-untouched`, `file-tree-orphan-stylesheet`, `file-tree-single-html-entry`, `file-tree-test-placement`: bad 1, good 1, precision 1.00, recall 1.00). Tier A rules promoted; frontmatter drift gate green; ADR 300 records the fix boundary.
 - The tree move depends on the naming plan; this plan performs the reception.
 - The box must stay rectangular, because `fp-box-rectangular` runs on every tool
   result and would fail a diagram that drifts.
