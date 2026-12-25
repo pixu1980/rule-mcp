@@ -164,9 +164,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the six rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the UI-file trigger and the `.md` boundary with the
+- [x] Add the six rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the UI-file trigger and the `.md` boundary with the
       other styleguide skills, if the trigger turns out to be structural.
 
 ### Phase 3 - Verification
@@ -200,6 +200,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 2 verified: six i18n guardrails added (`i18n-no-string-concat`, `i18n-use-intl-date`, `i18n-use-intl-number`, `i18n-rtl-logical-properties` Tier A; `i18n-no-hardcoded-strings`, `i18n-key-convention` Tier B), registered in the index and SKILL frontmatter, with one unit suite each and 12 labeled corpus pairs. Corpus gate: `i18n-key-convention` bad 1 good 1 precision 1.00 recall 1.00; `i18n-no-hardcoded-strings` 1/1 1.00/1.00; `i18n-no-string-concat` 1/1 1.00/1.00; `i18n-rtl-logical-properties` 1/1 1.00/1.00; `i18n-use-intl-date` 1/1 1.00/1.00; `i18n-use-intl-number` 1/1 1.00/1.00. Tier A rules promoted. ADR 303 records the UI-file trigger and the `.md` boundary.
 - The hardcoded-string rule is noisy by nature and stays Tier B; the pseudo
   locale is the stronger check for the same defect.
 - No local article is cited; the standards are the sources.
