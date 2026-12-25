@@ -1,7 +1,7 @@
 # rule-meta-remix - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#42`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 complete via pointer ADR 322: ADRs 318 and 319 already cover the family shape and rule set. Index row `#42`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-nuxt`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher, planned last).
@@ -72,10 +72,10 @@ The See-also block gains the meta dispatcher and the deployment owner.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape. Rendering, routing and data loading
+- [x] ADR (area): the meta family shape. Rendering, routing and data loading
       belong to the meta skills; the component model belongs to the framework
-      skills; deployment belongs to `rule-platform-web`.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+      skills; deployment belongs to `rule-platform-web` (pointer ADR 322).
+- [x] ADR (area): the rule design, Tier B, dual detection (pointer ADR 322).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -126,8 +126,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-remix/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -144,6 +144,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADRs 318 and 319 already decide the family shape and the
+  six Tier B dual-detection rules; ADR 322 is the pointer record for this leaf,
+  naming kept sections (loaders/actions, progressive enhancement, nested routes,
+  resource routes/middleware, Remix session API), owners, absence of a scaffold
+  block and of auxiliary folders, and the path correction. No area decision is
+  duplicated.
 - This is the least broken leaf in the meta area and the smallest edit of the
   five plans. Its value is as the model the other three copy: the Core Rules
   pointer is the pattern Astro, Nuxt and Next should end up with.
