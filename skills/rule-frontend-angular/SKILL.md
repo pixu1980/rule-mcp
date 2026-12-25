@@ -6,7 +6,14 @@ tags:
   - "frontend"
   - "angular"
 frameworks: [angular]
-guardrails: [angular-no-ngclass]
+guardrails:
+  - angular-no-ngclass
+  - angular-no-ngmodule
+  - angular-guardrail-ids-real
+  - angular-css-modules-consistent
+  - angular-scaffold-terminated
+  - angular-aux-served
+  - angular-no-duplicate-core-rules
 ---
 
 # rule-frontend-angular - Angular with rule-mcp Principles

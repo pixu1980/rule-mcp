@@ -140,6 +140,7 @@ function fired(entry) {
     isComponent: entry.isComponent,
     // The ADR index rule reads a listing and the index rows instead of files.
     fileList: entry.fileList,
+    ruleIds: entry.ruleIds,
     indexRows: entry.indexRows,
     // The scaffold rules load only for the styleguide skill in scaffold mode,
     // so an entry that targets one says so.
