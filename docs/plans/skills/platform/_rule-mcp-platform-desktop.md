@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#38`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 in progress: ADRs 308 and 309 recorded; owner verdict on the shortlist pending. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -136,9 +136,9 @@ docs-accuracy test move with it:
 
 ## Phase 0 - Decisions and the shortlist
 
-- [ ] ADR: the skill shape and the plugin decision. Electron and Tauri become
+- [x] ADR: the skill shape and the plugin decision. Electron and Tauri become
       real skills; the umbrella stops naming paths that do not exist.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 - [ ] Owner verdict on the shortlist: `rule-platform-mobile` (Expo) is the
       measured gap; Neutralinojs, Wails, NW.js get no skill; Vitest, Playwright,
       webpack, esbuild and Bun stay where they are.
@@ -231,6 +231,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 308 covers the thin umbrella, the served
+  `references/` folder and the two real toolchain skills; ADR 309 covers the
+  six Tier B advisory rules and dual section/fileList detection. The owner
+  verdict on the shortlist stays open until the owner confirms it.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill
