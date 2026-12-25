@@ -23,6 +23,7 @@ anywhere it is allowed to; worktree isolation is the answer to that, not the che
 | [`rule-frontend-svelte`](#rule-frontend-svelte)             | 1     | A check for this skill                               |
 | [`rule-frontend-vue`](#rule-frontend-vue)                   | 1     | A check for this skill                               |
 | [`rule-meta-astro`](#rule-meta-astro)                       | 6     | A check for this skill                               |
+| [`rule-meta-next`](#rule-meta-next)                         | 6     | A check for this skill                               |
 | [`rule-method`](#rule-method)                               | 2     | A check for this skill                               |
 | [`rule-method-bmad`](#rule-method-bmad)                     | 3     | A check for this skill                               |
 | [`rule-method-gsd`](#rule-method-gsd)                       | 1     | A check for this skill                               |
@@ -128,14 +129,25 @@ anywhere it is allowed to; worktree isolation is the answer to that, not the che
 
 ### rule-meta-astro
 
-| Rule                           | Label                                        | What it rejects                                                                                                                                                                         | Also in |
-| ------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `meta-no-duplicate-core-rules` | No duplicated core markup and CSS rules      | Meta leaves inherit the markup and CSS rules from the styleguide owners. Restating them grows the leaf and drifts from the owners; keep one pointer sentence.                           | -       |
-| `meta-no-stale-file-ref`       | File references resolve                      | A linked or named file in a meta leaf must exist in the tree. A reference to comments.md, css.md or a11y.md under rule-styleguide sends the reader to a file that does not exist.       | -       |
-| `meta-no-stale-skill-id`       | No stale skill ids                           | A rule skill id mentioned in the meta leaf must have a matching skill directory. A removed or never-created id sends the reader to a skill that cannot be loaded.                       | -       |
-| `meta-owner-named`             | Delegating sections name their owner         | A section that delegates file tree, CSS, accessibility or related guidance must name the owning rule skill. A bare reference leaves the reader no owner to load.                        | -       |
-| `meta-router-linked`           | Meta leaf links the rule-meta dispatcher     | A meta leaf that does not link rule-meta is unreachable from the area dispatcher. Link the dispatcher from the leaf and let the dispatcher list the leaf.                               | -       |
-| `meta-scaffold-terminated`     | Scaffold block is terminated after its start | The scaffold parser starts at `## Project Scaffolding` and ends at `## Guardrails`. If the terminator is before the start or missing, the block runs to EOF and returns the whole file. | -       |
+| Rule                           | Label                                        | What it rejects                                                                                                                                                                         | Also in        |
+| ------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| `meta-no-duplicate-core-rules` | No duplicated core markup and CSS rules      | Meta leaves inherit the markup and CSS rules from the styleguide owners. Restating them grows the leaf and drifts from the owners; keep one pointer sentence.                           | rule-meta-next |
+| `meta-no-stale-file-ref`       | File references resolve                      | A linked or named file in a meta leaf must exist in the tree. A reference to comments.md, css.md or a11y.md under rule-styleguide sends the reader to a file that does not exist.       | rule-meta-next |
+| `meta-no-stale-skill-id`       | No stale skill ids                           | A rule skill id mentioned in the meta leaf must have a matching skill directory. A removed or never-created id sends the reader to a skill that cannot be loaded.                       | rule-meta-next |
+| `meta-owner-named`             | Delegating sections name their owner         | A section that delegates file tree, CSS, accessibility or related guidance must name the owning rule skill. A bare reference leaves the reader no owner to load.                        | rule-meta-next |
+| `meta-router-linked`           | Meta leaf links the rule-meta dispatcher     | A meta leaf that does not link rule-meta is unreachable from the area dispatcher. Link the dispatcher from the leaf and let the dispatcher list the leaf.                               | rule-meta-next |
+| `meta-scaffold-terminated`     | Scaffold block is terminated after its start | The scaffold parser starts at `## Project Scaffolding` and ends at `## Guardrails`. If the terminator is before the start or missing, the block runs to EOF and returns the whole file. | rule-meta-next |
+
+### rule-meta-next
+
+| Rule                           | Label                                        | What it rejects                                                                                                                                                                         | Also in         |
+| ------------------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `meta-no-duplicate-core-rules` | No duplicated core markup and CSS rules      | Meta leaves inherit the markup and CSS rules from the styleguide owners. Restating them grows the leaf and drifts from the owners; keep one pointer sentence.                           | rule-meta-astro |
+| `meta-no-stale-file-ref`       | File references resolve                      | A linked or named file in a meta leaf must exist in the tree. A reference to comments.md, css.md or a11y.md under rule-styleguide sends the reader to a file that does not exist.       | rule-meta-astro |
+| `meta-no-stale-skill-id`       | No stale skill ids                           | A rule skill id mentioned in the meta leaf must have a matching skill directory. A removed or never-created id sends the reader to a skill that cannot be loaded.                       | rule-meta-astro |
+| `meta-owner-named`             | Delegating sections name their owner         | A section that delegates file tree, CSS, accessibility or related guidance must name the owning rule skill. A bare reference leaves the reader no owner to load.                        | rule-meta-astro |
+| `meta-router-linked`           | Meta leaf links the rule-meta dispatcher     | A meta leaf that does not link rule-meta is unreachable from the area dispatcher. Link the dispatcher from the leaf and let the dispatcher list the leaf.                               | rule-meta-astro |
+| `meta-scaffold-terminated`     | Scaffold block is terminated after its start | The scaffold parser starts at `## Project Scaffolding` and ends at `## Guardrails`. If the terminator is before the start or missing, the block runs to EOF and returns the whole file. | rule-meta-astro |
 
 ### rule-method
 

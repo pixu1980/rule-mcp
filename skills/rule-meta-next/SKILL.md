@@ -7,6 +7,13 @@ tags:
   - "meta"
   - "next"
 frameworks: [next, react]
+guardrails:
+  - meta-no-duplicate-core-rules
+  - meta-no-stale-file-ref
+  - meta-no-stale-skill-id
+  - meta-owner-named
+  - meta-router-linked
+  - meta-scaffold-terminated
 ---
 
 # rule-meta-next - Next.js Applications with rule-mcp Principles
