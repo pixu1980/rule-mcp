@@ -127,6 +127,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick json guardrails phase (`ca75e9e`)
 - **adr**: record the JSON and JSONC dialect split (`f40e98d`)
 - **plans**: tick json content phase (`e7f5259`)
 - **json**: cite standards and cover I-JSON, dialects and canonical payloads (`0d5131a`)
