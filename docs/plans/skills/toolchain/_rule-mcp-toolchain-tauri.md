@@ -1,7 +1,7 @@
 # rule-toolchain-tauri - plan
 
-Status: `in-progress`
-Notes: Phase 2 four tauri rules registered and green; all Tier B advisory, no promotion. Index row `#87`.
+Status: `done`
+Notes: Phase 4 detector and Phase 5 verification green; plan closed. Index row `#87`.
 
 Area: toolchain, leaf. It takes the Tauri material that today sits inside
 `rule-platform-desktop` as a second framework under an Electron-shaped umbrella.
@@ -71,14 +71,14 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 ### Phase 4 - Wire it in
 
 - [x] `rule-toolchain` router row (already present from bd3011a4, with Quick Selection line).
-- [ ] `src/core/detector/_rules.data.js`: `tauri` maps here.
+- [x] `src/core/detector/_rules.data.js`: `tauri` maps here (actual path `packages/mcp/core/detector/_rules.data.js`; `@tauri-apps/api` rule, skill mapping and umbrella fallback, with detector test).
 - [x] `rule-platform-desktop` roadmap line for Neutralinojs keeps no path (already present from bd3011a4).
 
 ### Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain-tauri/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain-tauri/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -103,6 +103,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
   umbrella links, router row and Quick Selection, roadmap line without path) and
   are ticked with that record. The `tauri` detector entry is still absent from
   `packages/mcp/core/detector/_rules.data.js` and remains open for Phase 4.
+- Phase 4/5 complete: `@tauri-apps/api` detects `tauri`, mapped to
+  `rule-toolchain-tauri` with `rule-platform-desktop` fallback and detector
+  tests (9/9); tauri suite 8/8, corpus/routing/router-child 11/11, census
+  current, lint exit 0 and `node --check` ok; no `typecheck` script exists.
 - Phase 2 complete: four Tier B advisory rules (`tauri-command-allowlisted`,
   `tauri-csp-configured`, `tauri-update-signed`, `tauri-owner-named`) with
   `_tauri-source.js` helper, `index.js` and matching frontmatter; corpus each
