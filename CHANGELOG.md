@@ -161,6 +161,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **process-tdd**: admit node:test as a runner (`6fbc66f`)
 - **plans**: tick process-tdd content phase (`76daddd`)
 - **process-tdd**: rewrite the TDD skill content (`7dafbe2`)
 - **plans**: close the meta-remix plan (`d018241`)
