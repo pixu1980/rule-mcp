@@ -350,7 +350,7 @@ file, so a stale row fails rather than misleads.
 | `rule-styleguide-comments`      | leaf   | done        | 15/15 | 2     |
 | `rule-styleguide-configuration` | leaf   | done        | 16/16 | 2     |
 | `rule-styleguide-css`           | leaf   | done        | 17/17 | 2     |
-| `rule-styleguide-file-tree`     | leaf   | in-progress | 4/16  | 2     |
+| `rule-styleguide-file-tree`     | leaf   | in-progress | 9/16  | 2     |
 | `rule-styleguide-git`           | leaf   | in-progress | 4/17  | 2     |
 | `rule-styleguide-html`          | leaf   | in-progress | 4/15  | 2     |
 | `rule-styleguide-i18n`          | leaf   | in-progress | 4/17  | 2     |
