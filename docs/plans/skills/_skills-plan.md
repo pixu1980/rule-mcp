@@ -348,7 +348,7 @@ file, so a stale row fails rather than misleads.
 | `rule-styleguide-a11y`          | leaf   | done        | 18/18 | 2     |
 | `rule-styleguide-baseline`      | leaf   | done        | 15/15 | 2     |
 | `rule-styleguide-comments`      | leaf   | done        | 15/15 | 2     |
-| `rule-styleguide-configuration` | leaf   | in-progress | 9/16  | 2     |
+| `rule-styleguide-configuration` | leaf   | in-progress | 12/16 | 2     |
 | `rule-styleguide-css`           | leaf   | in-progress | 5/17  | 2     |
 | `rule-styleguide-file-tree`     | leaf   | in-progress | 4/16  | 2     |
 | `rule-styleguide-git`           | leaf   | in-progress | 4/17  | 2     |

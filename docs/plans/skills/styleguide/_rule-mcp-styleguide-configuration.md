@@ -1,6 +1,6 @@
 # rule-styleguide-configuration - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only, except the dedupe recorded below, which is applied now. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-fifth skill.
@@ -155,9 +155,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Ownership and content
 
-- [ ] Move the scaffold mode, the family gate, the parser and the templates.
-- [ ] Add `.gitattributes` and the health files.
-- [ ] Cite the standards per file.
+- [x] Move the scaffold mode, the family gate, the parser and the templates.
+- [x] Add `.gitattributes` and the health files.
+- [x] Cite the standards per file.
 
 ### Phase 3 - Guardrails and verification
 
