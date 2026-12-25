@@ -1,7 +1,7 @@
 # rule-meta-nuxt - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete via pointer ADR 321: ADRs 318 and 319 already cover the family shape and rule set. Index row `#43`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#43`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -83,11 +83,11 @@ and deployment to pointers; land around 130 lines.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-nuxt/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-nuxt/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-nuxt`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-meta-nuxt`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -150,6 +150,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   six Tier B dual-detection rules; ADR 321 is the pointer record for this leaf,
   naming kept sections, owners, scaffold state, path correction and the checked
   non-defect about arrows in HTML comments. No area decision is duplicated.
+- Phase 1 path correction: fixture trees live under
+  `scripts/__tests__/fixtures/meta-nuxt/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-nuxt-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 321).
 - Auto-imports are the section most likely to be copied into another skill
   later, because they look like a general Vue convenience. They are not: they
   are Nuxt's build-time transform. The `meta-owner-named` rule is what keeps
