@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                     | Web umbrella guardrails are Tier B advisory with section, table and fileList detection                               | 2026-12-25 | accepted   | platform, web, guardrails, corpus, decision                                         |
 | [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md)   | Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners            | 2026-12-25 | accepted   | platform, web, umbrella, frontend, boundary, decision                               |
 | [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                 | Mobile guardrails are Tier B advisory with section and fileList detection                                            | 2026-12-25 | accepted   | platform, mobile, guardrails, corpus, decision                                      |
 | [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md)                               | Expo and React Native are the supported mobile stack with Capacitor watched                                          | 2026-12-25 | accepted   | platform, mobile, expo, react-native, capacitor, decision                           |
@@ -332,6 +333,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                     | `rule-platform-web` owns six guardrails, all Tier B advisory:.                                                                                                                                                                  | The web umbrella adds six owned guardrails and does not change the baseline rule.                                                                                                                                               |
 | [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md)   | `rule-platform-web` becomes a thin umbrella of roughly 80 lines.                                                                                                                                                                | The umbrella shrinks from 281 to about 80 lines without losing unique material:.                                                                                                                                                |
 | [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                 | `rule-platform-mobile` owns four guardrails, all Tier B advisory:.                                                                                                                                                              | The new mobile skill owns four guardrails and does not change the baseline rule.                                                                                                                                                |
 | [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md)                               | `rule-platform-mobile` is created as the platform leaf for **Expo and React.                                                                                                                                                    | `rule-platform` regains its mobile claim only after this skill lands and the.                                                                                                                                                   |
@@ -712,6 +714,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
 - [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
 - [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
 - [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
@@ -849,6 +852,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
 - [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
 - [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
 - [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
@@ -1345,6 +1349,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 
+### platform
+
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+
 ### hooks
 
 - [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
@@ -1357,19 +1375,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### platform
-
-- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
-- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
 ### naming
 
@@ -1529,6 +1534,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 
+### corpus
+
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+
 ### mcp
 
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
@@ -1626,13 +1639,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [259](259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md) Codex reads flat custom prompts again, and no command set lands in a skill directory
 - [171](171-codex-pretooluse-silent-allow-and-ask-as-block.md) Codex PreToolUse silent allow and ask as block
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
-
-### corpus
-
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### dependencies
 
