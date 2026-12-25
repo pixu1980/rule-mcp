@@ -131,6 +131,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick markdown guardrails phase (`8adff91`)
 - **markdown**: record Prettier/markdownlint split and .md trigger (`8d196b2`)
 - **plans**: tick markdown content phase (`ee8116b`)
 - **markdown**: cover structure, GFM, links and linting (`be95968`)
