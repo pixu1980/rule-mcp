@@ -135,6 +135,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **typescript**: list the new guardrails in the skill (`8ed3819`)
 - **plans**: tick typescript guardrail phase (`e0cec18`)
 - **adr**: record the TypeScript guardrail and ESLint boundary (`4af1ac0`)
 - **plans**: tick typescript content phases (`76b7793`)
