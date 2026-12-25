@@ -28,7 +28,7 @@ export function toolNameForSkill(skillName) {
  */
 export function registerSkillTool(skillName) {
   const displayName = toolNameForSkill(skillName).replace(/^rule_tool_/, "");
-  const isStyleguides = skillName === "rule-styleguide";
+  const isStyleguides = skillName === "rule-styleguide-configuration";
   const modes = isStyleguides ? ["full", "summary", "search", "guardrails", "check", "scaffold", "tldr"] : ["full", "summary", "search", "guardrails", "check", "tldr"];
   const SkillSchema = z.object({
     query: z.string().optional().describe("Search query (mode=search/tldr)"),

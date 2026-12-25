@@ -45,12 +45,14 @@ test("every mode arm of the handler answers", async () => {
   assert.match(text(checked), /Guardrail check: rule-backend-express/, "check renders the report");
 });
 
-test("the scaffold mode answers only on rule-styleguide", async () => {
-  registerSkillTool("rule-styleguide");
+test("the scaffold mode answers on rule-styleguide-configuration", async () => {
+  registerSkillTool("rule-styleguide-configuration");
 
   const { _tools } = await import("../../router/_hooks.js");
-  const tool = _tools.find((t) => t.name === "rule_tool_styleguide");
+  const tool = _tools.find((t) => t.name === "rule_tool_styleguide_configuration");
   const scaffolded = await tool.handler({ mode: "scaffold" });
+  const single = await tool.handler({ mode: "scaffold", file: ".prettierrc" });
 
   assert.match(scaffolded.content[0].text, /Project Scaffolding/, "the scaffold section renders");
+  assert.match(single.content[0].text, /"printWidth"/, "one scaffold file renders");
 });

@@ -51,7 +51,7 @@ check(`T5.1 every tracked manifest passes all three rules${offenders.length > 0 
 //
 // The manifest rule catches a caret that is already written. `save-exact=true`
 // is what keeps `pnpm add` from writing one, so scaffold mode requires the file.
-const npmrc = (code) => checkCode("rule-styleguide", code, { fileName: ".npmrc", mode: "scaffold" });
+const npmrc = (code) => checkCode("rule-styleguide-configuration", code, { fileName: ".npmrc", mode: "scaffold" });
 check(
   "T6 a missing save-exact fails",
   npmrc("registry=https://registry.npmjs.org/\n").failed.some((f) => f.id === "scaffold-npmrc"),
@@ -70,7 +70,7 @@ check(
 );
 check(
   "T6.3 outside scaffold mode it is not checked",
-  checkCode("rule-styleguide", "", { fileName: ".npmrc" }).failed.every((f) => !(f.id === "scaffold-npmrc")),
+  checkCode("rule-styleguide-configuration", "", { fileName: ".npmrc" }).failed.every((f) => !(f.id === "scaffold-npmrc")),
 );
 check("T6.4 this repository has one", readFileSync(".npmrc", "utf8").includes("save-exact=true"));
 
