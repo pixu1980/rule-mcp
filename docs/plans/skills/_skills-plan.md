@@ -359,7 +359,7 @@ file, so a stale row fails rather than misleads.
 | `rule-styleguide-markdown`      | leaf   | done        | 17/17 | 2     |
 | `rule-styleguide-naming`        | leaf   | done        | 16/16 | 2     |
 | `rule-styleguide-typescript`    | leaf   | done        | 16/16 | 2     |
-| `rule-platform-desktop`         | leaf   | in-progress | 2/24  | 3a    |
+| `rule-platform-desktop`         | leaf   | in-progress | 3/24  | 3a    |
 | `rule-platform-auth`            | leaf   | planned     | 0/23  | 3b    |
 | `rule-platform-library`         | leaf   | planned     | 0/28  | 3b    |
 | `rule-platform-mobile`          | leaf   | planned     | 0/16  | 3b    |
