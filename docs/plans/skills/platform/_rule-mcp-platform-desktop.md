@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
 Status: `in-progress`
-Notes: Phase 4 complete: Electron and Tauri runtime skills created, references moved, umbrella and planner index updated. Index row `#38`.
+Notes: Phase 5 complete: router, detector and dispatcher rows updated. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -181,11 +181,11 @@ docs-accuracy test move with it:
 
 ## Phase 5 - Neighbors
 
-- [ ] `rule-platform` router: rows for the two new skills, `expo` tag and the
+- [x] `rule-platform` router: rows for the two new skills, `expo` tag and the
       mobile claim removed until `rule-platform-mobile` exists.
-- [ ] `src/core/detector/_rules.data.js`: `electron` maps to
+- [x] `src/core/detector/_rules.data.js`: `electron` maps to
       `rule-toolchain-electron`, with the umbrella as the fallback.
-- [ ] Dispatcher rows regenerated.
+- [x] Dispatcher rows regenerated.
 
 ## Phase 6 - Verification
 
@@ -239,6 +239,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - Phase 2 complete: all six rules are Tier B advisory and registered in `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no promotion step.
 - Phase 3 complete: the four auxiliary folders moved under `references/`; the body split into nine references (eight guides plus the moved performance playbook); the thin umbrella keeps the framework table, core-rule pointers, process split, security guards and reference pointers; the new references resource lists name/path/size and fetches by relative name; resource count moved from 180 to 189 and docs/tests are green.
 - Phase 4 complete: `rule-toolchain-electron` (with the moved Electron references and performance kit) and `rule-toolchain-tauri` (with moved Tauri config, updater, deep links) exist as real skills; the desktop umbrella links both and keeps Neutralinojs as a roadmap line with no path; the planner README and DEPENDENCIES counts are updated and the toolchain area now has 10 leaves. Phase 1 fixture boxes were still open from the earlier report and are ticked here.
+- Phase 5 complete: `rule-platform` links `rule-toolchain-electron` and `rule-toolchain-tauri` and removes the mobile/Expo claim until a mobile skill exists; the detector maps `electron` to `rule-toolchain-electron` with `rule-platform-desktop` as the fallback; census regenerated the dispatcher/surface rows.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill
