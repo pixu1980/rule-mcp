@@ -50,11 +50,12 @@ test("the scaffold end-to-end produces every promised file with valid minimum co
     assert.equal(result.isError, undefined, `${file} extracts`);
     assert.ok(result.content[0].text.trim().length > 0, `${file} has content`);
     const ruleId = RULE_FOR_FILE[file];
-    if (ruleId) {
-      const rule = SCAFFOLD_GUARDRAILS.find((entry) => entry.id === ruleId);
-      assert.ok(rule, `rule missing: ${ruleId}`);
-      assert.equal(rule.check(result.content[0].text, { mode: "scaffold", fileName: file }).pass, true, `${file} passes ${ruleId}`);
+    if (!ruleId) {
+      continue;
     }
+    const rule = SCAFFOLD_GUARDRAILS.find((entry) => entry.id === ruleId);
+    assert.ok(rule, `rule missing: ${ruleId}`);
+    assert.equal(rule.check(result.content[0].text, { mode: "scaffold", fileName: file }).pass, true, `${file} passes ${ruleId}`);
   }
   const editorconfig = extractSingleScaffoldFile(SECTION, ".editorconfig").content[0].text;
   const markdownRule = SCAFFOLD_GUARDRAILS.find((entry) => entry.id === "scaffold-editorconfig-md");
@@ -67,7 +68,7 @@ test("the scaffold end-to-end produces every promised file with valid minimum co
 });
 
 test("the configuration skill has no tsconfig, eslintrc or corepack documentation section", () => {
-  const prose = SKILL.split("## Project Scaffolding")[0];
+  const prose = SKILL.split("## Project Scaffolding", 1)[0];
 
   assert.doesNotMatch(prose, /^#{2,3}\s+.*(?:tsconfig|eslintrc|corepack)/imu);
   assert.doesNotMatch(prose, /\.eslintrc/iu, "no legacy eslintrc recommendation");
