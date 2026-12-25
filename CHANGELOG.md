@@ -165,6 +165,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the frontend family shape (`f771b51`)
 - **plans**: close the toolchain-tauri plan (`f472373`)
 - **plans**: tick tauri guardrails phase (`2de137e`)
 - **plans**: tick tauri fixture phase (`9e05b40`)
