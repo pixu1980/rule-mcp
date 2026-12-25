@@ -119,6 +119,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record free commit scope and hook ownership (`177b82e`)
 - **plans**: tick git content phase (`2a74fa0`)
 - **git**: cite standards and cover history, signing and integration (`195ccc1`)
 - **plans**: close rule-styleguide-file-tree at 16/16 (`a582a74`)
