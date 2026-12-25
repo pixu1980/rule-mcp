@@ -19,7 +19,7 @@ export const LOCALE_SNAPSHOTS = {
     lang: "de",
     dir: "ltr",
     date: "25. Dezember 2026 um 16:30",
-    currency: "1.234,50\u00a0€",
+    currency: "1.234,50\u00A0€",
     number: "1.234.567,89",
     plurals: {
       0: "other",
@@ -34,7 +34,7 @@ export const LOCALE_SNAPSHOTS = {
     lang: "it",
     dir: "ltr",
     date: "25 dicembre 2026 alle ore 16:30",
-    currency: "1234,50\u00a0€",
+    currency: "1234,50\u00A0€",
     number: "1.234.567,89",
     plurals: {
       0: "other",
@@ -49,7 +49,7 @@ export const LOCALE_SNAPSHOTS = {
     lang: "ar",
     dir: "rtl",
     date: "25 ديسمبر 2026 في 4:30 م",
-    currency: "\u200f1,234.50\u00a0€",
+    currency: "\u200F1,234.50\u00A0€",
     number: "1,234,567.89",
     plurals: {
       0: "zero",
