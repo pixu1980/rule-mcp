@@ -1,7 +1,7 @@
 # rule-toolchain-electron - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#86`.
+Notes: Phase 2 five electron rules registered and green; all Tier B advisory, no promotion. Index row `#86`.
 
 Area: toolchain, leaf. It takes the Electron depth that today lives inside
 `rule-platform-desktop` (808 lines, the largest skill in the catalog) and gives
@@ -66,10 +66,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-toolchain-electron/guardrails/`: five rule files plus
+- [x] `skills/rule-toolchain-electron/guardrails/`: five rule files plus
       `index.js`.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - The skill
 
@@ -114,6 +114,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
   by `bd3011a4` (`rule-toolchain-electron` body 117 lines, twelve served
   references, umbrella links, router/Quick Selection row and detector mapping
   with fallback); they were ticked with that record instead of redone.
+- Phase 2 complete: five Tier B advisory rules (`electron-no-node-integration`,
+  `electron-web-security-on`, `electron-preload-minimal`,
+  `electron-update-signed`, `electron-owner-named`) with `_electron-source.js`
+  helper, `index.js` and matching frontmatter; corpus each 1.00/1.00 (1/1);
+  no promotion step exists for Tier B. Catalog scan: electron tree 0 findings,
+  whole catalog 0 findings; census 272 rules in 55 skill directories.
 - Phase 1 complete: five fixture trees, `toolchain-electron-corpus.mjs` with
   five pairs (ten entries) spread into the scores fixture, and five red suites
   failing with `rule not found`.
