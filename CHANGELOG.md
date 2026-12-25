@@ -152,6 +152,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the library plan (`00a9591`)
 - **platform-library**: point JSDoc at its comments owner (`343e3b0`)
 - **plans**: tick library router phase (`1eb812b`)
 - **platform**: route package shape here and publishing to the release owner (`c614c4b`)
