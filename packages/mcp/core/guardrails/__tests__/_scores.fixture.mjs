@@ -37,6 +37,7 @@ import { JSON_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/jso
 import { MARKDOWN_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/markdown-rules-corpus.mjs";
 import { NAMING_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/naming-rules-corpus.mjs";
 import { TYPESCRIPT_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/typescript-rules-corpus.mjs";
+import { DESKTOP_CORPUS } from "../../../../../scripts/__tests__/fixtures/desktop-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -79,6 +80,7 @@ export const CORPUS = [
   ...MARKDOWN_RULES_CORPUS,
   ...NAMING_RULES_CORPUS,
   ...TYPESCRIPT_RULES_CORPUS,
+  ...DESKTOP_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
