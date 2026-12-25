@@ -114,6 +114,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **platform-library**: narrow semver contradiction matching (`573b2ef`)
 - **platform-auth**: scope documentation rules to the auth skill (`9a74ecd`)
 - **platform-auth**: allow owner links in duplicate-rule checks (`0ca5a9e`)
 - **platform-auth**: read the dated source across a blank line (`5510715`)
