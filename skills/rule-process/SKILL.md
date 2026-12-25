@@ -32,7 +32,7 @@ frameworks: [all]
 | [rule-process-ai](../rule-process-ai/SKILL.md)                       | Intent to incident, plan before code, gates, review, scope and prose discipline | Planning how AI fits the lifecycle, or writing anything a reader will see         |
 | [rule-process-adr](../rule-process-adr/SKILL.md)                     | Architecture Decision Records                                                   | After every scaffold/detect/detect call                                           |
 | [rule-process-code-review](../rule-process-code-review/SKILL.md)     | Code Review Workflow                                                            | Preparing and conducting risk-based PR/MR review                                  |
-| [rule-process-tdd](../rule-process-tdd/SKILL.md)                     | Test-first development                                                          | Red-green-refactor, what to cover, accessibility tests                            |
+| [rule-process-tdd](../rule-process-tdd/SKILL.md)                     | Test-first development                                                          | Red-green-refactor, what to cover, accessibility assertions                       |
 | [rule-process-changelog](../rule-process-changelog/SKILL.md)         | Changelog generated from the commits                                            | Adding a changelog, or fixing one that drifted from the history                   |
 | `rule_tool_compress` / `/rule-compress`                              | Say it in fewer tokens                                                          | Writing answers, commits, reviews, docs without filler                            |
 | `rule_tool_handoff` / `/rule-handoff`                                | LLM Session Handoff                                                             | Closing a session, resuming in new chat                                           |
@@ -44,6 +44,7 @@ frameworks: [all]
 ## Quick Selection Guide
 
 ```
+Need to write a failing test first?    -> rule-process-tdd
 Need to record a decision?              -> rule-process-adr
 Need spec-driven / Spec Kit / OpenSpec / loop methodology? -> rule-method
 Need a changelog from the commits?      -> rule-process-changelog
