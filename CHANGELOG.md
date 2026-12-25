@@ -160,6 +160,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: point meta-remix at the family shape and guardrail records (`c84d54c`)
 - **plans**: close the meta-nuxt plan (`f2e55f6`)
 - **plans**: tick meta-nuxt trim phase (`d3ec176`)
 - **meta-nuxt**: trim and wire the Nuxt leaf (`287f079`)
