@@ -101,6 +101,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **i18n**: escape irregular whitespace in locale snapshots (`85a88ed`)
 - **css**: format guardrail declarations as a block list (`9659922`)
 - **guardrails**: gate frontmatter drift and declare missing rules (`515f8d4`)
 - **scaffold**: satisfy lint in scaffold e2e test (`9b0f5e5`)
