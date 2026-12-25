@@ -1,7 +1,7 @@
 # rule-process-tdd - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 1 content rewrite done; merged block deleted, owners linked, boundary table and Desiderata added. Index row `#42`.
+Notes: Phase 2 router and runner done; node:test admitted, quick-selection entry added, content assertions extended. Index row `#42`.
 
 Area: process. Order: reverse alphabetical, thirtieth skill, and the first of
 the process area.
@@ -262,11 +262,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Router and runner
 
-- [ ] Add the row and the quick-selection entry to `rule-process/SKILL.md`.
-- [ ] Add the router coverage test.
-- [ ] State the `node:test` admission here, and carry the companion edit in
+- [x] Add the row and the quick-selection entry to `rule-process/SKILL.md`.
+- [x] Add the router coverage test (shared `_router-child-coverage.test.mjs` already covers every `rule-process-*` child; content test asserts the table row and quick-selection entry).
+- [x] State the `node:test` admission here, and carry the companion edit in
       `rule-devops-testing`.
-- [ ] Extend the required-content assertion in `_content.test.mjs`.
+- [x] Extend the required-content assertion in `_content.test.mjs`.
 
 ### Phase 3 - Guardrails
 
@@ -315,6 +315,12 @@ pnpm test
   `rule-styleguide-a11y` and names the four catalog templates
   (`a11y-test-basic`, `a11y-test-forms`, `a11y-test-components`,
   `playwright-config`); body 121 lines.
+- Phase 2 complete: row and quick-selection entry link `rule-process-tdd`; the
+  shared `_router-child-coverage.test.mjs` already enforces every
+  `rule-process-*` child link (no duplicate test added); runner rule in the
+  skill and the companion paragraph in `rule-devops-testing` admit `node:test`
+  and keep Jest as the Expo/React Native exception; `_content.test.mjs` asserts
+  the router entry and the tdd load-bearing strings.
 - Path corrections: verification gates use `packages/mcp/core/...`; the plan's
   `docs/15-guardrails.md` is `docs/19-guardrails.md`, and fixtures/corpus live
   under `scripts/__tests__/fixtures/` with `process-tdd-corpus.mjs` spread into
