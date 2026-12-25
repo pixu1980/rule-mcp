@@ -124,6 +124,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-i18n at 17/17 (`93d67a9`)
 - **plans**: tick i18n guardrails phase (`350ebbc`)
 - **adr**: record the i18n UI trigger and Markdown boundary (`633a8be`)
 - **plans**: tick i18n content phase (`8d61e77`)
