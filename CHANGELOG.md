@@ -118,6 +118,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick file-tree guardrails phase (`92956dd`)
 - **adr**: record the file-tree fix boundary (`7e02759`)
 - **plans**: update file-tree progress row (`0b16738`)
 - **plans**: tick file-tree content phase (`75e67de`)
