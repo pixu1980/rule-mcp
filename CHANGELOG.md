@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **platform-mobile**: wire the mobile skill into the router and detector (`539783d`)
 - **platform-mobile**: add the mobile skill and its four rules (`1c7475e`)
 - **platform-library**: add the six library guardrails (`f68480b`)
 - **platform-auth**: add the six auth guardrails (`0f0d238`)
