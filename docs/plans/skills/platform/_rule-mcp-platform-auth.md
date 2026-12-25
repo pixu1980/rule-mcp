@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: six Tier B rules green; reviewed metadata support added. Index row `#39`.
+Notes: Phase 3 complete: seven references split out, body trimmed, reviewed date and dated-claims sources fixed. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -147,10 +147,10 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 3 - Split the body
 
-- [ ] Seven reference files in the table above, moved not rewritten.
-- [ ] Body trimmed to the framing, the comparison, the matrix, the guards and
+- [x] Seven reference files in the table above, moved not rewritten.
+- [x] Body trimmed to the framing, the comparison, the matrix, the guards and
       the pointers.
-- [ ] `auth-dated-claims` and the review date in place; the two unsourced years
+- [x] `auth-dated-claims` and the review date in place; the two unsourced years
       either gain a source or lose the year.
 
 ## Phase 4 - Resolve the boundary
@@ -232,6 +232,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   census skill table; `getSkillMetadata` already returned parser keys unchanged.
   `auth-dated-claims` reads `metadata.reviewed` now that the parser exposes it and
   validates the date when present.
+- Phase 3 complete: seven reference files moved out (sessions, jwt, oauth-oidc,
+  passkeys, providers, csrf, ux-failures) and the body trimmed to 163 lines with
+  the framing, comparison, matrix, guards, quick reference and pointers;
+  `reviewed: 2026-12-25` added; the two unsourced 2026 years lost the year
+  (description and the managed-provider lead). The references resource count
+  moved from 194 to 195.
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
