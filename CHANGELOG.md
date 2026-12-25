@@ -137,6 +137,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **platform-desktop**: split the desktop body into references (`651c69b`)
 - **plans**: tick desktop guardrails phase (`fd09db3`)
 - **plans**: record the desktop shortlist verdict (`6faa849`)
 - **plans**: tick desktop Phase 0 decisions (`a615a8a`)
