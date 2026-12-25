@@ -102,6 +102,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **prettier**: keep .jsonc files without trailing commas (`32deadb`)
 - **guardrails**: stop HTML and file-tree false positives on JS source (`95e2c34`)
 - **eslint**: enable six core semantic rules as errors (`bf3cb12`)
 - **i18n**: use uppercase escape sequences in locale snapshots (`6fd6722`)
