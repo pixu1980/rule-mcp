@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: six Tier B rules live and green; no promotion step (all Tier B). Index row `#37`.
+Notes: Phase 3 complete: contradictions resolved with owner pointers; library rules scan clean. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -115,16 +115,16 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 3 - Resolve the contradictions
 
-- [ ] Delete the Publishing section; one line points at
+- [x] Delete the Publishing section; one line points at
       `rule-process-npm-release`.
-- [ ] Delete the Changelog Format block; one line points at
+- [x] Delete the Changelog Format block; one line points at
       `rule-process-changelog`. The rule keeps the hand-written form from coming
       back.
-- [ ] Delete the File Tree Convention section; one line points at
+- [x] Delete the File Tree Convention section; one line points at
       `rule-styleguide-file-tree`, which already explains the underscore.
-- [ ] Testing section points at `rule-process-tdd`; JSDoc requirements point at
+- [x] Testing section points at `rule-process-tdd`; JSDoc requirements point at
       `rule-styleguide-typescript`.
-- [ ] Core Rules collapse to what this skill actually owns, with the rest named
+- [x] Core Rules collapse to what this skill actually owns, with the rest named
       by owner.
 
 ## Phase 4 - Keep the library-specific core
@@ -210,6 +210,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are
   green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no
   promotion step.
+- Phase 3 complete: the Publishing, Changelog Format and File Tree Convention
+  sections are deleted and replaced by owner pointers; Testing points at
+  `rule-process-tdd`, JSDoc at `rule-styleguide-typescript`, and Core Rules
+  collapses to library-owned rules plus the owner list. The library SKILL scans
+  clean on all six library guardrails.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its
