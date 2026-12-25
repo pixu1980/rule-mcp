@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-js="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Rule MCP fixture - Site</title>
+    <script>
+      document.documentElement.dataset.js = "on";
+    </script>
+    <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/print.css" media="print" />
+    <script src="/js/index.js" type="module"></script>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href="https://example.com/page" />
+    <meta name="description" content="What this page is, in one sentence." />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:url" content="https://example.com/page" />
+    <meta property="og:image" content="https://example.com/og.jpg" />
+  </head>
+  <body>
+    <header><nav><a href="/">Home</a></nav></header>
+    <main>
+      <h1>Fixture content</h1>
+      <section>
+        <h2>List</h2>
+        <ul>
+          <li>One</li>
+          <li>Two</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Media</h2>
+        <figure>
+          <img src="/img/photo-800.jpg" srcset="/img/photo-400.jpg 400w, /img/photo-800.jpg 800w" sizes="(min-width: 60rem) 40rem, 100vw" width="800" height="600" loading="lazy" decoding="async" alt="A sample photo" />
+          <figcaption>A sample photo</figcaption>
+        </figure>
+        <picture>
+          <source type="image/avif" srcset="/img/hero.avif" />
+          <source type="image/webp" srcset="/img/hero.webp" />
+          <img src="/img/hero.jpg" width="1600" height="900" fetchpriority="high" alt="Hero" />
+        </picture>
+        <video controls preload="metadata" width="640" height="360">
+          <source src="/media/demo.webm" type="video/webm" />
+          <track kind="captions" src="/media/demo.vtt" srclang="en" label="English captions" />
+        </video>
+      </section>
+    </main>
+    <footer><p>Footer</p></footer>
+  </body>
+</html>
