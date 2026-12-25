@@ -163,6 +163,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick electron guardrails phase (`6840bc4`)
 - **plans**: tick electron fixture phase (`410fecf`)
 - **plans**: tick electron decisions and existing skill work (`66b2009`)
 - **adr**: record the desktop family boundary and electron ownership (`a02ed75`)
