@@ -1,0 +1,91 @@
+/** Labeled pairs for the five file-tree guardrails added in the styleguide-file-tree plan. */
+
+const TREE = "rule-styleguide-file-tree";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, fileList?: string[], why: string, code: string}>} */
+export const FILE_TREE_CORPUS = [
+  {
+    rule: "file-tree-single-html-entry",
+    skill: TREE,
+    label: "bad",
+    fileName: "src/pages/index.html",
+    fileList: ["src/index.html", "src/pages/index.html", "public/index.html"],
+    why: "two index.html entries under src",
+    code: "<main></main>\n",
+  },
+  {
+    rule: "file-tree-single-html-entry",
+    skill: TREE,
+    label: "good",
+    fileName: "src/index.html",
+    fileList: ["src/index.html", "src/components/TodoItem/index.js"],
+    why: "one index.html under src, public/ is outside src",
+    code: "<main></main>\n",
+  },
+  {
+    rule: "file-tree-test-placement",
+    skill: TREE,
+    label: "bad",
+    fileName: "src/components/TodoItem/_TodoItem.test.js",
+    why: "test file outside __tests__",
+    code: "export const check = 1;\n",
+  },
+  {
+    rule: "file-tree-test-placement",
+    skill: TREE,
+    label: "good",
+    fileName: "src/components/TodoItem/__tests__/_TodoItem.test.js",
+    why: "test file inside __tests__",
+    code: "export const check = 1;\n",
+  },
+  {
+    rule: "file-tree-dist-untouched",
+    skill: TREE,
+    label: "bad",
+    fileName: "dist/index.js",
+    why: "hand edit under dist",
+    code: "export const built = true;\n",
+  },
+  {
+    rule: "file-tree-dist-untouched",
+    skill: TREE,
+    label: "good",
+    fileName: "src/index.js",
+    why: "source file, not build output",
+    code: "export const built = true;\n",
+  },
+  {
+    rule: "file-tree-depth",
+    skill: TREE,
+    label: "bad",
+    fileName: "src/features/todo/components/TodoItem/__tests__/_TodoItem.test.js",
+    why: "folder nested five directories below src",
+    code: "export const check = 1;\n",
+  },
+  {
+    rule: "file-tree-depth",
+    skill: TREE,
+    label: "good",
+    fileName: "src/components/TodoItem/__tests__/_TodoItem.test.js",
+    why: "folder within four directories below src",
+    code: "export const check = 1;\n",
+  },
+  {
+    rule: "file-tree-orphan-stylesheet",
+    skill: TREE,
+    label: "bad",
+    fileName: "src/components/Card/_Card.css",
+    fileList: ["src/components/Card/index.js", "src/components/Card/_Card.css"],
+    why: "component stylesheet with no component beside it",
+    code: '[data-part="card"] { color: black; }\n',
+  },
+  {
+    rule: "file-tree-orphan-stylesheet",
+    skill: TREE,
+    label: "good",
+    fileName: "src/components/Card/_Card.css",
+    fileList: ["src/components/Card/index.js", "src/components/Card/_Card.js", "src/components/Card/_Card.css"],
+    why: "component file beside its stylesheet",
+    code: '[data-part="card"] { color: black; }\n',
+  },
+];

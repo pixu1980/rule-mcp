@@ -29,6 +29,7 @@ import { BASELINE_CORPUS } from "../../../../../scripts/__tests__/fixtures/basel
 import { COMMENTS_CORPUS } from "../../../../../scripts/__tests__/fixtures/comments-corpus.mjs";
 import { SCAFFOLD_CORPUS } from "../../../../../scripts/__tests__/fixtures/scaffold-corpus.mjs";
 import { CSS_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/css-rules-corpus.mjs";
+import { FILE_TREE_CORPUS } from "../../../../../scripts/__tests__/fixtures/file-tree-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -63,6 +64,7 @@ export const CORPUS = [
   ...COMMENTS_CORPUS,
   ...SCAFFOLD_CORPUS,
   ...CSS_RULES_CORPUS,
+  ...FILE_TREE_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */

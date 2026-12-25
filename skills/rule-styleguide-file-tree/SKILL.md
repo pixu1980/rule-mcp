@@ -10,7 +10,17 @@ tags:
   - components
   - convention
 frameworks: [all]
-guardrails: [barrel-exports-match-files, barrel-file-tree, component-export-check, component-file-prefix, component-folder-barrel]
+guardrails:
+  - barrel-exports-match-files
+  - barrel-file-tree
+  - component-export-check
+  - component-file-prefix
+  - component-folder-barrel
+  - file-tree-depth
+  - file-tree-dist-untouched
+  - file-tree-orphan-stylesheet
+  - file-tree-single-html-entry
+  - file-tree-test-placement
 ---
 
 # rule-styleguide-file-tree - One concern per file, one barrel per folder
@@ -119,7 +129,8 @@ to `src/shared/`.
 
 Change the layout when a feature imports another feature's internals, or when a
 folder holds unrelated files. A folder nested deeper than its siblings is the
-same signal. The signal is coupling or a junk drawer, not the file count.
+same signal. A folder more than four directories below `src/` is past the
+agreed depth. The signal is coupling or a junk drawer, not the file count.
 
 ## Special folders
 
