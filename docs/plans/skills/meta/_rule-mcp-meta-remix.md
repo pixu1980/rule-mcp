@@ -1,7 +1,7 @@
 # rule-meta-remix - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#42`.
+Notes: Phase 2 six meta rules registered and green; Tier B, no promotion. Index row `#42`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-nuxt`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher, planned last).
@@ -87,9 +87,9 @@ The See-also block gains the meta dispatcher and the deployment owner.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-remix/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-remix/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Trim and wire
 
@@ -155,6 +155,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/meta-remix-corpus.mjs` (spread into the scores
   fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
   `guardrail-corpus.mjs` (ADR 322).
+- Phase 2 complete: six family rules copied into `skills/rule-meta-remix/guardrails/`
+  with `index.js` and matching frontmatter; suite 19/19, each rule at 1.00
+  precision/recall over 4 bad / 4 good pairs. All Tier B advisory, so no
+  promotion step exists. Catalog scan before trim: meta-remix still has
+  `meta-owner-named` and `meta-router-linked` (Phase 3 fixes); the other three
+  meta leaves are clean.
 - This is the least broken leaf in the meta area and the smallest edit of the
   five plans. Its value is as the model the other three copy: the Core Rules
   pointer is the pattern Astro, Nuxt and Next should end up with.
