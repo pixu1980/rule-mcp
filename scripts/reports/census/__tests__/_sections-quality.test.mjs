@@ -81,21 +81,22 @@ test("a family name with a colon is anchored without it", () => {
   assert.match(out, /\[`rule-mcp:prose`\]\(#rule-mcpprose\)/, "the colon is dropped from the anchor, not from the label");
 });
 
-test("the resource section separates the fixed indexes from the per-skill pair", () => {
+test("the resource section separates the fixed indexes from the per-skill resources", () => {
   const out = joined(
     resourceSection({
       resources: [
         { uri: "rule://skills", name: "All rule-mcp skills index", mimeType: "application/json" },
         { uri: "rule://rule-styleguide-css", name: "css skill", mimeType: "text/markdown" },
         { uri: "rule://rule-styleguide-css/summary", name: "css summary", mimeType: "text/markdown" },
+        { uri: "rule://rule-styleguide-css/references", name: "css references listing", mimeType: "application/json" },
       ],
       skillDirs: ["rule-styleguide-css"],
     }),
   );
 
-  assert.match(out, /## MCP resources \(3\)/);
+  assert.match(out, /## MCP resources \(4\)/);
   assert.match(out, /\| `rule:\/\/skills` +\| All rule-mcp skills index +\| `application\/json` \|/);
-  assert.match(out, /^There are 2 more resources, two for each skill:$/m, "the per-skill pair is counted, not listed");
+  assert.match(out, /^There are 3 more resources: two for each skill plus 1 references index for skills with a `references\/` folder\.$/m);
   assert.doesNotMatch(out, /\| `rulemcp:\/\/rule-styleguide-css` /, "a skill resource is not in the fixed table");
 });
 

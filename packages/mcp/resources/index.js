@@ -11,6 +11,7 @@
  */
 
 import { getSkillNames, isPluginSkill } from "../tools/router/index.js";
+import { listReferences } from "./_references.js";
 
 /**
  * List all available resources with their URIs and metadata.
@@ -51,6 +52,14 @@ export function listResources() {
         mimeType: "text/markdown",
       },
     );
+
+    if (listReferences(name).length > 0) {
+      resources.push({
+        uri: `rule://${name}/references`,
+        name: `${name} references listing`,
+        mimeType: "application/json",
+      });
+    }
   }
 
   return resources;

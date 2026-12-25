@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { getSkillsDirs as getSkillsDirectories } from "../cli/paths/index.js";
 import { readSkill } from "../tools/router/index.js";
 import { projectBody } from "./_read-project.js";
+import { listReferences, readReference, referenceMimeType } from "./_references.js";
 
 /** One JSON body, the shape half of this module's answers share. */
 const json = (uri, value) => ({ contents: [{ uri, mimeType: "application/json", text: JSON.stringify(value, null, 2) }] });
@@ -126,7 +127,7 @@ export async function serveResource(uri) {
   // ── Dynamic: rule://<skill-name> or rule://<skill-name>/<part> ──
   // Both protocol spellings are accepted: `rulemcp://` is the alias a released
   // client may still send.
-  const m = uri?.match(/^(?:rulemcp|rule):\/\/(rule-(?:mcp-)?(?:[a-z0-9]+-)*[a-z0-9]+)(?:\/(\w+))?$/u);
+  const m = uri?.match(/^(?:rulemcp|rule):\/\/(rule-(?:mcp-)?(?:[a-z0-9]+-)*[a-z0-9]+)(?:\/(.+))?$/u);
 
   if (m) {
     const [, skillName, section] = m;
@@ -137,6 +138,21 @@ export async function serveResource(uri) {
         const lines = content.split("\n").slice(0, 30).join("\n");
 
         return { contents: [{ uri, mimeType: "text/markdown", text: `# ${skillName} (summary)\n\n${lines}\n\n...` }] };
+      }
+
+      if (section === "references") {
+        return json(uri, listReferences(skillName));
+      }
+
+      if (section?.startsWith("references/")) {
+        const name = decodeURIComponent(section.slice("references/".length));
+        const body = readReference(skillName, name);
+
+        if (body === null) {
+          return { contents: [{ uri, mimeType: "text/plain", text: "Reference not found" }] };
+        }
+
+        return { contents: [{ uri, mimeType: referenceMimeType(name), text: body }] };
       }
 
       return { contents: [{ uri, mimeType: "text/markdown", text: content }] };

@@ -99,7 +99,7 @@ export function guardrailSection(data) {
   ];
 }
 
-/** The fixed resources, and the pair every skill mints. */
+/** The fixed resources, the pair every skill mints, and the references index. */
 export function resourceSection(data) {
   const kinds = resourceKinds(data.resources, data.skillDirs);
 
@@ -118,10 +118,12 @@ export function resourceSection(data) {
     "",
     "### Per skill",
     "",
-    `There are ${kinds.perSkill} more resources, two for each skill:`,
+    `There are ${kinds.perSkill} more resources: two for each skill plus ${kinds.references} references index${kinds.references === 1 ? "" : "es"} for skills with a \`references/\` folder.`,
     "",
     "- `rule://<skill>` - the whole `SKILL.md`",
     "- `rule://<skill>/summary` - the short form that the router returns",
+    "- `rule://<skill>/references` - the listing (name, path, size) for a skill with references",
+    "- `rule://<skill>/references/<name>` - one reference body fetched by name",
     "",
     "[The skills page](13-skills.md) lists the skills.",
     "",
