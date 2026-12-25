@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **platform-web**: trim the umbrella to its four owned topics (`1eaaedf`)
 - **plans**: tick web scaffold phase (`dfeb54d`)
 - **plans**: tick web guardrails phase (`440ce83`)
 - **plans**: tick web fixture phase (`4f14c7e`)
