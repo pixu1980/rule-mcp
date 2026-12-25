@@ -166,9 +166,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Guardrails
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the tooling choice, since stylelint is a new
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the tooling choice, since stylelint is a new
       dependency.
 
 ### Phase 4 - Verification
@@ -209,3 +209,4 @@ pnpm test
 - stylelint is a new dependency and the plan records it rather than assuming it
   exists.
 - No local article is cited; the specifications are the sources.
+  Phase 3 verified: four CSS rules corpus gate 100% (all precision 1.00 / recall 1.00); Tier A rules `css-no-important` and `css-unit-system` promoted; drift gate green (CSS frontmatter block list); ADR 299 records stylelint + lightningcss tooling.
