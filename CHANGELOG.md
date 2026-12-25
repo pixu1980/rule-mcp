@@ -117,6 +117,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick naming content phase (`49806f4`)
 - **naming**: move the tree and add the six naming conventions (`ed01652`)
 - **plans**: close rule-styleguide-css at 17/17 (`d783705`)
 - **plans**: tick css guardrails phase (`19eabed`)
