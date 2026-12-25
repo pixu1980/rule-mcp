@@ -120,6 +120,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record html validation and lang ownership (`52d282a`)
 - **plans**: tick html content phase (`49afc4f`)
 - **html**: cite standards and cover media, forms and validation (`041a032`)
 - **plans**: close rule-styleguide-git at 17/17 (`29a3860`)
