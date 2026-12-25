@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
-Status: `in-progress`
-Notes: Phase 5 complete: platform router table/quick selection/description and dispatcher rows updated; router-gaps entry already absent. Index row `#39`.
+Status: `done`
+Notes: Phase 6 complete: auth suite, corpora, router coverage, catalog scan, census, lint and node --check green. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -172,10 +172,10 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-auth/guardrails/`
-- [ ] `_corpus`, `_routing-corpus` and `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules: only the documented cases remain.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-auth/guardrails/`
+- [x] `_corpus`, `_routing-corpus` and `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules: only the documented cases remain.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -250,6 +250,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   census regenerated the dispatcher/surface rows; `ROUTER_GAPS` has no
   `"rule-platform": ["rule-platform-auth"]` entry left (already absent before
   this phase, confirmed and left empty).
+- Phase 6 complete: auth guardrails 15/15; corpus/routing/router-child 11/11
+  with routing exact 79/100; catalog scan with the six rules across 89
+  `SKILL.md` files 0 findings after the three documentation rules were scoped to
+  auth documents; census, lint and `node --check` green; no `typecheck` script.
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
