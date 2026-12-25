@@ -46,6 +46,7 @@ import { META_ASTRO_CORPUS } from "../../../../../scripts/__tests__/fixtures/met
 import { META_NEXT_CORPUS } from "../../../../../scripts/__tests__/fixtures/meta-next-corpus.mjs";
 import { META_NUXT_CORPUS } from "../../../../../scripts/__tests__/fixtures/meta-nuxt-corpus.mjs";
 import { META_REMIX_CORPUS } from "../../../../../scripts/__tests__/fixtures/meta-remix-corpus.mjs";
+import { PROCESS_TDD_CORPUS } from "../../../../../scripts/__tests__/fixtures/process-tdd-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -97,6 +98,7 @@ export const CORPUS = [
   ...META_NEXT_CORPUS,
   ...META_NUXT_CORPUS,
   ...META_REMIX_CORPUS,
+  ...PROCESS_TDD_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
