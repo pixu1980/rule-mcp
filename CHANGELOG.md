@@ -95,6 +95,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **scaffold**: use replaceAll in env secret parsing (`b7c71a4`)
 - **comments**: skip license header when project files are unseen (`9eb1f66`)
 - **code-review**: exclude follow-up tables from findings detection (`0094149`)
 - **code-review**: ignore non-trio legacy audit tables (`270864b`)
