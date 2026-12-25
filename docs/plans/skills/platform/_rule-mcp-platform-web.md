@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: six Tier B rules green; catalog scan shows only documented cases; no promotion step. Index row `#36`.
+Notes: Phase 4 complete: project-skeleton templates created and consumed by init; react scaffold block moved; scaffold heading rule clean on catalog. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -150,11 +150,11 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 4 - Give the scaffold block a home
 
-- [ ] A project-skeleton template in `src/core/scaffold/templates/` beside the
+- [x] A project-skeleton template in `src/core/scaffold/templates/` beside the
       component lookup, consumed by the init flow.
-- [ ] `rule-frontend-react` moves its `# Scaffolding:` block the same way, or
+- [x] `rule-frontend-react` moves its `# Scaffolding:` block the same way, or
       the heading rule keeps flagging it.
-- [ ] `platform-scaffold-heading` passes on the catalog.
+- [x] `platform-scaffold-heading` passes on the catalog.
 
 ## Phase 5 - Neighbors
 
@@ -227,6 +227,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   the known red web skill (budget, second chooser, owner, scaffold) plus the
   documented follow-up: duplicate core rules in 13 other frontend/meta/ui skills
   and the scaffold heading in `rule-frontend-react`.
+- Phase 4 complete: `_project-skeleton.data.js` and `_project-skeleton.js`
+  live beside the component lookup with `web` and `react` skeletons; `initProject`
+  reports the matching skeleton in its result and render output; the React `# Scaffolding:` block moved out of `rule-frontend-react` with a pointer to the template; the web scaffold heading became parser-readable (`## Project Scaffolding`) for this intermediate step; `platform-scaffold-heading` scans 0 findings on the catalog.
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
