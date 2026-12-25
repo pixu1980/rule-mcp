@@ -119,6 +119,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick html content phase (`49afc4f`)
 - **html**: cite standards and cover media, forms and validation (`041a032`)
 - **plans**: close rule-styleguide-git at 17/17 (`29a3860`)
 - **plans**: tick git guardrails phase (`71f8eb0`)
