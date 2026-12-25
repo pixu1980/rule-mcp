@@ -9,8 +9,12 @@ export const angularGuardrailIdsReal = {
   label: "Rule ids named in the body exist",
   description: "A checklist that names a rule id no guardrails folder exports describes a check that does not run. Every named id must exist in context.ruleIds.",
   check: (code, context) => {
-    if (!isMarkdown(context?.fileName)) {
+    const fileName = String(context?.fileName ?? "").replaceAll("\\", "/");
+    if (!isMarkdown(fileName)) {
       return { pass: true, note: "Not a Markdown document, skipping" };
+    }
+    if (fileName && !/rule-frontend-angular\//u.test(fileName)) {
+      return { pass: true, note: "Not the Angular leaf, skipping" };
     }
     const ruleIds = context?.ruleIds;
     if (!Array.isArray(ruleIds)) {

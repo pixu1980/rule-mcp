@@ -20,4 +20,5 @@ test("angular-guardrail-ids-real rejects an invented rule id", () => {
 test("angular-guardrail-ids-real accepts exported ids and skips without a rule list", () => {
   assert.equal(check(body("angular-no-ngclass")).pass, true);
   assert.match(rule.check(body("guardrail-no-css-classes"), { fileName: "skills/rule-frontend-angular/SKILL.md" }).note, /rule list/i);
+  assert.match(rule.check(body("guardrail-no-css-classes"), { fileName: "skills/rule-frontend-svelte/SKILL.md", ruleIds: ["angular-no-ngclass"] }).note, /Angular leaf/i);
 });
