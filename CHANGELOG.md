@@ -121,6 +121,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick i18n content phase (`8d61e77`)
 - **i18n**: cite standards and cover formats, context, timezones (`6f9523e`)
 - **plans**: close rule-styleguide-html at 15/15 (`f7ec993`)
 - **adr**: record the HTML-validate fixture version (`c4d0df7`)
