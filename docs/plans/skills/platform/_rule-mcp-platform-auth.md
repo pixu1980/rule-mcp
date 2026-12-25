@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete: ADRs 310 and 311 recorded; implementation continues through the phases. Index row `#39`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -130,12 +130,12 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-auth/`: `clean/`, `unlisted-skill/`,
+- [x] `tests/fixtures/platform-auth/`: `clean/`, `unlisted-skill/`,
       `duplicate-jwt-rules/`, `unsourced-year/`, `matrix-restated/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-auth`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -220,6 +220,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `rule-platform-auth` (strategy and protocols) and `rule-backend-security`
   (lifecycle and enforcement); ADR 311 fixes the six Tier B advisory rules and
   dual section/table plus `fileList` detection.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-auth/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/platform-auth-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 311).
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
