@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete: ADRs 308 and 309 recorded and owner verdict received. Index row `#38`.
+Notes: Phase 2 complete: six Tier B rules live and green; no promotion step for Tier B. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -155,10 +155,10 @@ docs-accuracy test move with it:
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-desktop/guardrails/`: six rule files plus
+- [x] `skills/rule-platform-desktop/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - References and the served surface
 
@@ -236,6 +236,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `references/` folder and the two real toolchain skills; ADR 309 covers the
   six Tier B advisory rules and dual section/fileList detection. The owner
   confirmed the shortlist, adding Capacitor to the watchlist with no skill yet.
+- Phase 2 complete: all six rules are Tier B advisory and registered in `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no promotion step.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill
