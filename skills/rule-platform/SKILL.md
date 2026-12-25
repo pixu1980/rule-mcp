@@ -1,13 +1,12 @@
 ---
 name: rule-platform
 description: >-
-  Use when building platform-specific projects to route to the correct platform skill. Covers desktop, mobile (Expo), library authoring, and web conventions.
+  Use when building platform-specific projects to route to the correct platform skill. Covers desktop, library authoring, and web conventions.
 tags:
   - "platform"
   - "desktop"
   - "electron"
-  - "mobile"
-  - "expo"
+  - "tauri"
   - "library"
   - "web"
   - "index"
@@ -18,17 +17,19 @@ frameworks: [all]
 
 ## Available Skills
 
-| Skill                                                      | Platform           | Best For                                            |
-| ---------------------------------------------------------- | ------------------ | --------------------------------------------------- |
-| [rule-platform-auth](../rule-platform-auth/SKILL.md)       | Web authentication | Sessions vs JWTs, OAuth/OIDC, passkeys, token store |
-| [rule-platform-desktop](../rule-platform-desktop/SKILL.md) | Desktop (Electron) | Cross-platform desktop apps, IPC, native APIs       |
-| [rule-platform-library](../rule-platform-library/SKILL.md) | npm package        | Library authoring, dual CJS/ESM, public API         |
-| [rule-platform-web](../rule-platform-web/SKILL.md)         | Web platform       | PWA, service workers, offline, performance budgets  |
+| Skill                                                          | Platform           | Best For                                                            |
+| -------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------- |
+| [rule-platform-auth](../rule-platform-auth/SKILL.md)           | Web authentication | Sessions vs JWTs, OAuth/OIDC, passkeys, token store                 |
+| [rule-platform-desktop](../rule-platform-desktop/SKILL.md)     | Desktop umbrella   | Choose Electron or Tauri, process split, security                   |
+| [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) | Desktop runtime    | Electron main/preload/IPC, native APIs, packaging, signing, updates |
+| [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)       | Desktop runtime    | Tauri Rust commands, config, updater, deep links                    |
+| [rule-platform-library](../rule-platform-library/SKILL.md)     | npm package        | Library authoring, dual CJS/ESM, public API                         |
+| [rule-platform-web](../rule-platform-web/SKILL.md)             | Web platform       | PWA, service workers, offline, performance budgets                  |
 
 ## Quick Selection Guide
 
 ```
-Need desktop app (Electron)?            -> rule-platform-desktop
+Need desktop app?                       -> rule-platform-desktop (Electron: rule-toolchain-electron; Tauri: rule-toolchain-tauri)
 Need to publish an npm package?         -> rule-platform-library
 Need PWA / offline web app?             -> rule-platform-web
 ```
