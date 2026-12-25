@@ -63,6 +63,8 @@ jobs:
       # has to load the application.
       - name: Census is current
         run: pnpm census:check
+      - name: Pseudo-locale fixture
+        run: node --import ./scripts/alias-hook.mjs --test scripts/__tests__/ci/pseudo-locale-render.test.mjs
 
   secrets:
     name: Secret scan

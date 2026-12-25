@@ -1,0 +1,6 @@
+{
+  "cart": {
+    "checkout": "Checkout",
+    "summary": "You have {count} items in your cart"
+  }
+}
