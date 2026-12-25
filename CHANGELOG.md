@@ -144,6 +144,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick desktop neighbor phase (`180755f`)
 - **platform**: point the platform router at the desktop runtimes (`5955663`)
 - **plans**: tick desktop phase boxes (`61d297d`)
 - **plans**: tick desktop fixture and runtime phases (`becbbdf`)
