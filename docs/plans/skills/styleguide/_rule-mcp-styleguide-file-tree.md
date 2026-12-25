@@ -1,6 +1,6 @@
 # rule-styleguide-file-tree - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-second skill.
@@ -149,12 +149,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Receive the tree and the seven rules from the naming plan.
-- [ ] Make the diagram a rectangular box.
-- [ ] Add the layouts, the special folders, the barrels, the aliases and the
+- [x] Receive the tree and the seven rules from the naming plan.
+- [x] Make the diagram a rectangular box.
+- [x] Add the layouts, the special folders, the barrels, the aliases and the
       monorepo layout.
-- [ ] Document the scan and the fix, including the human boundary.
-- [ ] Cite the standards behind the barrels and the resolution.
+- [x] Document the scan and the fix, including the human boundary.
+- [x] Cite the standards behind the barrels and the resolution.
 
 ### Phase 2 - Guardrails
 
@@ -168,7 +168,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [ ] Run the annotated tree fixture.
 - [ ] Run the fix twice and confirm idempotence.
 - [ ] Run the report completeness test.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -186,8 +186,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/file-tree/__tests__/*.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/file-tree/__tests__/*.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
