@@ -38,13 +38,34 @@ Track a `type-coverage` percentage in CI and ratchet its minimum upward so
 typed coverage cannot regress. Use `// @ts-expect-error` only for tracked,
 temporary exceptions: it reports when the underlying error disappears.
 
-### Version compatibility
+### TypeScript 7 and the 6.x compatibility line
 
+TypeScript 7.0 is the current line; 7.0.2 is released, and 6.0.3 is the last
+JavaScript-based line. See [TypeScript downloads](https://www.typescriptlang.org/download/)
+and [TypeScript releases](https://github.com/microsoft/TypeScript/releases).
 Keep `strict` explicit and verify compiler-version-specific behavior in CI.
-TypeScript 6.x and the TypeScript 7.x release-candidate toolchain change
-defaults and performance characteristics, but they do not remove the need for
-explicit project policy. Treat native compiler adoption and version upgrades as
-separate, measured changes.
+
+**Dual install.** The 7.x native compiler is the fast `tsc` for `tsc --noEmit`,
+editor integration and CI. Programmatic consumers - typescript-eslint, build
+plugins and code generators - may still import the 6.x JavaScript API until
+they support the 7.x API. Install both during the transition: pin 7.x for the
+`tsc` command and keep the 6.x package available to the tools that import the
+compiler API (for example as a separate package alias). Do not leave either
+version floating, and do not point the command and the programmatic import at
+the same unresolved range.
+
+**6.0 breaking changes on the way.** Clean the project on 6.0 first, then switch
+the compiler:
+
+1. `rootDir` is no longer inferred from the input files; set it explicitly in
+   every project that emits.
+2. Deprecated flags become errors; remove or replace them before upgrading
+   (old `target`/`module` modes, `importsNotUsedAsValues`, `preserveValueImports`
+   and similar).
+3. `stableTypeOrdering` affects declaration emit ordering; enable or verify it
+   when declaration files must be byte-stable between builds.
+4. Only after the 6.0 tree is clean, switch `tsc` to 7.0 and move each
+   programmatic consumer when its 7.x support lands.
 
 ## Base tsconfig.json (frontend)
 
