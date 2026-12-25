@@ -91,6 +91,13 @@ export function parseSkillFrontmatter(content) {
       result.exposeTool = yamlBoolean(exposeMatch[1]);
       continue;
     }
+    // reviewed: inline ISO date marking the last review
+    const reviewedMatch = line.match(/^reviewed:\s*(.+)$/);
+
+    if (reviewedMatch) {
+      result.reviewed = reviewedMatch[1].trim().replaceAll(/^["']|["']$/g, "");
+      continue;
+    }
     // frameworks: inline scalar
     const fwMatch = line.match(/^frameworks:\s*(.+)$/);
 
