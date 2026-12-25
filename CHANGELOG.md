@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **i18n**: add the pseudo-locale script (`afe1379`)
 - **html**: add the five HTML guardrails and fixtures (`15daa21`)
 - **git**: enforce the six commit-message guardrails (`e5cf6ff`)
 - **file-tree**: add the five file-tree guardrails and fixtures (`60e8820`)
