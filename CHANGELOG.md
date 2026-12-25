@@ -151,6 +151,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick library guardrails phase (`9ae308e`)
 - **plans**: tick library fixture phase (`8e23837`)
 - **plans**: tick library decisions phase (`fb48e1f`)
 - **adr**: define the library guardrail set and detection (`1a10b34`)
