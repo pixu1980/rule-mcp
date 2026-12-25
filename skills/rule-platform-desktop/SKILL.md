@@ -793,18 +793,18 @@ app.on("open-url", (event, url) => {
 This skill ships a performance review kit alongside the guidance above. Load the
 piece that matches the task instead of re-deriving it:
 
-| File                                                                                               | Use for                                                                 |
-| -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [knowledge/electron-performance-playbook.md](knowledge/electron-performance-playbook.md)           | IPC, window management, main-process responsiveness, startup and memory |
-| [checklists/decision-matrix.md](checklists/decision-matrix.md)                                     | Symptom to likely cause to recommended move                             |
-| [checklists/electron-performance-pr-checklist.md](checklists/electron-performance-pr-checklist.md) | Reviewing a PR that touches Electron internals                          |
-| [prompts/code-review-prompt.md](prompts/code-review-prompt.md)                                     | Driving a performance-focused review pass                               |
-| [prompts/refactor-prompt.md](prompts/refactor-prompt.md)                                           | Refactoring existing Electron code                                      |
-| [prompts/teaching-prompt.md](prompts/teaching-prompt.md)                                           | Explaining a finding to the team                                        |
-| [prompts/portable-system-prompt.md](prompts/portable-system-prompt.md)                             | Running the reviewer outside this MCP server                            |
-| [templates/audit-report-template.md](templates/audit-report-template.md)                           | Writing up an audit                                                     |
-| [templates/pr-comment-template.md](templates/pr-comment-template.md)                               | Leaving an actionable PR comment                                        |
-| [templates/refactor-plan-template.md](templates/refactor-plan-template.md)                         | Planning a staged refactor                                              |
+| File                                                                                                          | Use for                                                                 |
+| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [knowledge/electron-performance-playbook.md](references/knowledge/electron-performance-playbook.md)           | IPC, window management, main-process responsiveness, startup and memory |
+| [checklists/decision-matrix.md](references/checklists/decision-matrix.md)                                     | Symptom to likely cause to recommended move                             |
+| [checklists/electron-performance-pr-checklist.md](references/checklists/electron-performance-pr-checklist.md) | Reviewing a PR that touches Electron internals                          |
+| [prompts/code-review-prompt.md](references/prompts/code-review-prompt.md)                                     | Driving a performance-focused review pass                               |
+| [prompts/refactor-prompt.md](references/prompts/refactor-prompt.md)                                           | Refactoring existing Electron code                                      |
+| [prompts/teaching-prompt.md](references/prompts/teaching-prompt.md)                                           | Explaining a finding to the team                                        |
+| [prompts/portable-system-prompt.md](references/prompts/portable-system-prompt.md)                             | Running the reviewer outside this MCP server                            |
+| [templates/audit-report-template.md](references/templates/audit-report-template.md)                           | Writing up an audit                                                     |
+| [templates/pr-comment-template.md](references/templates/pr-comment-template.md)                               | Leaving an actionable PR comment                                        |
+| [templates/refactor-plan-template.md](references/templates/refactor-plan-template.md)                         | Planning a staged refactor                                              |
 
 ## See also
 
