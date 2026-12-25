@@ -12,6 +12,12 @@ tags:
   - "jsonc"
   - "jsonl"
 frameworks: [all]
+guardrails:
+  - json-date-iso8601
+  - json-no-comments
+  - json-no-trailing-comma
+  - json-schema-present
+  - json-valid
 ---
 
 # JSON Style Guide and Standards

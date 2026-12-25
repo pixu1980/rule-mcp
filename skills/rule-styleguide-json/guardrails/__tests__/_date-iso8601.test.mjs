@@ -19,7 +19,7 @@ test("json-date-iso8601 rejects non-ISO and non-UTC *At values", () => {
     ['{"createdAt":"19/01/2026"}\n', /createdAt|ISO 8601/iu],
     ['{"updatedAt":"2026-01-19 10:15:00"}\n', /updatedAt|ISO 8601/iu],
     ['{"generatedAt":1768816500}\n', /generatedAt|ISO 8601/iu],
-    ['{"events":[{"at":"2026-01-19T10:15:00+02:00"}]}\n', /events.*at|ISO 8601/iu],
+    ['{"events":[{"createdAt":"2026-01-19T10:15:00+02:00"}]}\n', /events.*createdAt|ISO 8601/iu],
   ]) {
     const result = check(code);
     assert.equal(result.pass, false, code);
