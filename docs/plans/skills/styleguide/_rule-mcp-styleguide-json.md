@@ -1,6 +1,6 @@
 # rule-styleguide-json - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, sixteenth skill.
@@ -151,12 +151,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Remove the `package.json` section and link `rule-toolchain-pnpm`.
-- [ ] Add the I-JSON rules.
-- [ ] Add the `$schema` and versioning guidance.
-- [ ] Add the JSONC and JSON Lines sections with their sources.
-- [ ] Name JCS for canonical payloads.
-- [ ] State the Prettier settings.
+- [x] Remove the `package.json` section and link `rule-toolchain-pnpm`.
+- [x] Add the I-JSON rules.
+- [x] Add the `$schema` and versioning guidance.
+- [x] Add the JSONC and JSON Lines sections with their sources.
+- [x] Name JCS for canonical payloads.
+- [x] State the Prettier settings.
 
 ### Phase 2 - Guardrails
 
@@ -170,7 +170,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [ ] Run the corpus gate.
 - [ ] Parse and validate the samples.
 - [ ] Run `prettier --check` on the samples.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -188,7 +188,7 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -196,6 +196,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 1 verified: `package.json` section removed and linked to `rule-toolchain-pnpm`; RFC 8259, ECMA-404, I-JSON RFC 7493, JSON Schema, JSONC (VS Code), JSON Lines and JCS RFC 8785 cited; I-JSON duplicate keys, safe-integer range and top-level object added; `$schema` and versioning added with examples; JSONC, JSON Lines and JCS sections added; Prettier settings (`.prettierrc`, `tabWidth: 2`, `printWidth: 180`) stated.
 - The ISO pages block automated fetch; the standards are cited by name and the
   rest of the sources are verified.
 - The duplicated manifest section is the only content removal; everything else
