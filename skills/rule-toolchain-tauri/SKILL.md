@@ -9,6 +9,11 @@ tags:
   - "toolchain"
   - "runtime"
 frameworks: [tauri, desktop]
+guardrails:
+  - tauri-command-allowlisted
+  - tauri-csp-configured
+  - tauri-update-signed
+  - tauri-owner-named
 ---
 
 # rule-toolchain-tauri - Tauri Desktop Runtime
