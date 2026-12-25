@@ -8,6 +8,7 @@ const check = (code, fileName = "data.json") => jsonNoTrailingComma.check(code, 
 
 test("json-no-trailing-comma passes valid JSON and ignores commas inside strings", () => {
   assert.equal(check('{"items":[1,2],"text":",}"}\n').pass, true);
+  assert.equal(check('{"required":["schemaVersion","id","createdAt","amountMinor","currency"]}\n').pass, true, "the comma before a string is not a trailing comma");
   assert.equal(check('{\n  // config\n  "items": [1, 2]\n}\n', "settings.jsonc").pass, true);
   assert.match(check('{"a":1,}', "README.md").note, /skip/i);
 });

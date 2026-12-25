@@ -81,19 +81,19 @@ export function maskStringsAndComments(code) {
     if (inString) {
       if (escaped) {
         escaped = false;
-        chars[index] = " ";
+        chars[index] = "x";
       } else if (char === "\\") {
         escaped = true;
-        chars[index] = " ";
+        chars[index] = "x";
       } else if (char === '"') {
         inString = false;
-        chars[index] = " ";
+        chars[index] = "x";
       } else if (char !== "\n") {
-        chars[index] = " ";
+        chars[index] = "x";
       }
     } else if (char === '"') {
       inString = true;
-      chars[index] = " ";
+      chars[index] = "x";
     }
   }
 
