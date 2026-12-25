@@ -114,6 +114,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-configuration at 16/16 (`e05480d`)
 - **adr**: record the scaffold ownership move (`2fde32d`)
 - **plans**: tick configuration ownership and content phase (`caf3340`)
 - **configuration**: cite the file standards per section (`9fb2dcb`)
