@@ -1,6 +1,6 @@
 # rule-styleguide-css - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-fourth skill.
@@ -154,15 +154,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fix and gate
 
-- [ ] Declare `css-no-ellipsis` in the frontmatter.
-- [ ] Add the drift gate over every skill.
+- [x] Declare `css-no-ellipsis` in the frontmatter.
+- [x] Add the drift gate over every skill.
 
 ### Phase 2 - Content
 
-- [ ] Cite the specification behind each mechanism.
-- [ ] Verify and add the modern features.
-- [ ] State the five boundaries.
-- [ ] Add the tooling section.
+- [x] Cite the specification behind each mechanism.
+- [x] Verify and add the modern features.
+- [x] State the five boundaries.
+- [x] Add the tooling section.
 
 ### Phase 3 - Guardrails
 
