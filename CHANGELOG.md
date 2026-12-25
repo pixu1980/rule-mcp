@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain-electron**: add the five electron guardrails (`b423d2c`)
 - **process-tdd**: add the four TDD guardrails (`c256053`)
 - **meta-remix**: add the six meta guardrails (`ef08820`)
 - **meta-nuxt**: add the six meta guardrails (`0485df8`)
