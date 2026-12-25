@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#37`.
+Notes: Phase 2 complete: six Tier B rules live and green; no promotion step (all Tier B). Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -108,10 +108,10 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-library/guardrails/`: six rule files plus
+- [x] `skills/rule-platform-library/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Resolve the contradictions
 
@@ -206,6 +206,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/platform-library-corpus.mjs` (spread into the
   scores fixture), not in the plan's stale `tests/fixtures/...` paths or the
   ratcheted `guardrail-corpus.mjs` (ADR 313).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are
+  green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no
+  promotion step.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its
