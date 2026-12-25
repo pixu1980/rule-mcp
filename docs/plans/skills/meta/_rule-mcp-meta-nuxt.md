@@ -1,7 +1,7 @@
 # rule-meta-nuxt - plan
 
 Status: `in-progress`
-Notes: Phase 2 six meta rules registered and green; Tier B, no promotion. Index row `#43`.
+Notes: Phase 3 trim and wiring done; meta rules scan clean on nuxt. Index row `#43`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -97,11 +97,11 @@ and deployment to pointers; land around 130 lines.
 
 ## Phase 3 - Trim and wire
 
-- [ ] File Tree Convention: keep the Nuxt shape, link
+- [x] File Tree Convention: keep the Nuxt shape, link
       `rule-styleguide-file-tree`.
-- [ ] Deployment: one line plus `rule-platform-web`.
-- [ ] See also gains `rule-meta` and `rule-platform-web`.
-- [ ] Quick Reference trimmed to the kept sections.
+- [x] Deployment: one line plus `rule-platform-web`.
+- [x] See also gains `rule-meta` and `rule-platform-web`.
+- [x] Quick Reference trimmed to the kept sections.
 
 ## Phase 4 - Verification
 
@@ -161,6 +161,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   promotion step exists. Catalog scan before trim: meta-nuxt still has
   `meta-owner-named` and `meta-router-linked` (Phase 3 fixes), meta-remix has
   the same two documented gaps, meta-next and meta-astro are clean.
+- Phase 3 complete: File Tree Convention keeps the Nuxt shape and links
+  `rule-styleguide-file-tree`; Deployment is one paragraph naming
+  `rule-platform-web` and `rule-devops`; See also adds `rule-meta` and the
+  owners; Quick Reference lists the kept sections; body 160 lines. Catalog scan:
+  meta-nuxt 0 findings; only `rule-meta-remix` keeps the documented
+  owner-named/router-linked pair.
 - Auto-imports are the section most likely to be copied into another skill
   later, because they look like a general Vue convenience. They are not: they
   are Nuxt's build-time transform. The `meta-owner-named` rule is what keeps
