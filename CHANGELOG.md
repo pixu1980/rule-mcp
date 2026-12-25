@@ -159,6 +159,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **meta-next**: trim and wire the Next leaf (`0c65df8`)
 - **plans**: tick meta-next guardrails phase (`9761706`)
 - **plans**: tick meta-next fixture phase (`409ebfb`)
 - **plans**: tick meta-next decisions phase (`13d031c`)
