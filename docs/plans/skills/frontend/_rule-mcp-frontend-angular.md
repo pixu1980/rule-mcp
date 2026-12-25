@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
 Status: `in-progress`
-Notes: Phase 3 checklist, links, CSS Modules verdict and scaffold heading fixed; angular leaf clean except duplicate core rules (Phase 4). Index row `#55`.
+Notes: Phase 4 split and served references done; angular rule scan clean. Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -156,10 +156,10 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading, performance and forms detail into
+- [x] Move the file tree, CSS loading, performance and forms detail into
       `references/`; move the four folders under `references/` too.
-- [ ] Core Rules keep the two Angular lines and point at the owners for the rest.
-- [ ] Consume the served-references surface from `rule-platform-desktop`.
+- [x] Core Rules keep the two Angular lines and point at the owners for the rest.
+- [x] Consume the served-references surface from `rule-platform-desktop`.
 
 ## Phase 5 - Verification
 
@@ -214,6 +214,14 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   the seven Angular rule ids. Existing state re-measured at 607 lines with ten
   auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
   plan (496) is stale.
+- Phase 4 complete: four auxiliary folders moved under `references/`
+  (`checklists/`, `knowledge/`, `prompts/`, `templates/`); file tree, CSS
+  loading, performance and forms detail moved to
+  `references/{file-tree,css-loading,performance,forms}.md`; Core Rules keep
+  the two Angular lines and point at `rule-styleguide-*` owners; body 238
+  lines; angular rule scan 0 findings; references surface serves the moved
+  files (`rule://rule-frontend-angular/references`). Duplicate-core rule now
+  ignores frontmatter and headings so it only judges body restatements.
 - Phase 3 complete: Angular checklist of eleven invented ids replaced by owner
   links (`rule-styleguide-css`, `-html`, `-a11y`, `-comments`) and the seven
   real Angular rule ids; three `rule-styleguide -> *.md` references removed;
