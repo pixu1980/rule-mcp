@@ -135,6 +135,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: define the desktop guardrail set and detection (`7f6c905`)
 - **adr**: record the desktop skill shape and plugin split (`41167f2`)
 - **plans**: close the typescript plan (`7379f04`)
 - **typescript**: list the new guardrails in the skill (`8ed3819`)
