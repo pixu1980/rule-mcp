@@ -101,6 +101,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **i18n**: use uppercase escape sequences in locale snapshots (`6fd6722`)
 - **i18n**: escape irregular whitespace in locale snapshots (`85a88ed`)
 - **css**: format guardrail declarations as a block list (`9659922`)
 - **guardrails**: gate frontmatter drift and declare missing rules (`515f8d4`)
