@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md)                               | Expo and React Native are the supported mobile stack with Capacitor watched                                          | 2026-12-25 | accepted   | platform, mobile, expo, react-native, capacitor, decision                           |
 | [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | Library guardrails are Tier B advisory with section and fileList detection                                           | 2026-12-25 | accepted   | platform, library, guardrails, corpus, decision                                     |
 | [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md)                   | Library keeps package and API contract while release and changelog move to their owners                              | 2026-12-25 | accepted   | platform, library, npm, release, changelog, boundary, decision                      |
 | [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                             | Auth guardrails are Tier B advisory with section, table and fileList detection                                       | 2026-12-25 | accepted   | platform, auth, guardrails, corpus, decision                                        |
@@ -329,6 +330,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md)                               | `rule-platform-mobile` is created as the platform leaf for **Expo and React.                                                                                                                                                    | `rule-platform` regains its mobile claim only after this skill lands and the.                                                                                                                                                   |
 | [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | `rule-platform-library` owns six guardrails, all Tier B advisory:.                                                                                                                                                              | The library skill adds six owned guardrails and does not change the baseline rule.                                                                                                                                              |
 | [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md)                   | `rule-platform-library` keeps the package surface and the library-specific core:.                                                                                                                                               | Two contradictions with real consequences disappear: no library advice teaches a.                                                                                                                                               |
 | [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                             | `rule-platform-auth` owns six guardrails, all Tier B advisory:.                                                                                                                                                                 | The auth skill adds six owned guardrails and does not change the baseline rule.                                                                                                                                                 |
@@ -879,6 +881,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
 - [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
 - [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
 - [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
@@ -1383,6 +1386,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
 - [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
 
+### platform
+
+- [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+
 ### quality-gate
 
 - [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
@@ -1443,16 +1457,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
 - [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
 - [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
-
-### platform
-
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
-- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
 ### auto-log
 
