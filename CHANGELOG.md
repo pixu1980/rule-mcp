@@ -122,6 +122,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick i18n guardrails phase (`350ebbc`)
 - **adr**: record the i18n UI trigger and Markdown boundary (`633a8be`)
 - **plans**: tick i18n content phase (`8d61e77`)
 - **i18n**: cite standards and cover formats, context, timezones (`6f9523e`)
