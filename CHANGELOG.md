@@ -163,6 +163,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the toolchain-electron plan (`9aa1ae9`)
 - **plans**: tick electron guardrails phase (`6840bc4`)
 - **plans**: tick electron fixture phase (`410fecf`)
 - **plans**: tick electron decisions and existing skill work (`66b2009`)
