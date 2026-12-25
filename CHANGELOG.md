@@ -109,6 +109,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **resources**: restore the readSkill import (`259421f`)
 - **platform-desktop**: restore the skill frontmatter (`8b92d2b`)
 - **typescript**: allow a reasoned const-enum waiver (`32543ce`)
 - **naming**: use UPPER_SNAKE constant in fixture tree (`126ad6b`)
