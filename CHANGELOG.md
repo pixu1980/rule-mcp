@@ -152,6 +152,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **platform-library**: keep the library-specific core (`60fa47b`)
 - **plans**: tick library contradictions phase (`567ed79`)
 - **platform-library**: resolve the library contradictions with owner pointers (`6c5ff00`)
 - **plans**: tick library guardrails phase (`9ae308e`)
