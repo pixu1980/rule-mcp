@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { getSkillsDirs as getSkillsDirectories } from "../cli/paths/index.js";
+import { readSkill } from "../tools/router/index.js";
 import { projectBody } from "./_read-project.js";
 import { serveSkillResource } from "./_skill-resource.js";
 
