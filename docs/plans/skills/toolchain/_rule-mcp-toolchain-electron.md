@@ -1,9 +1,7 @@
 # rule-toolchain-electron - plan
 
-Status: `planned`
-Notes:`planned`
-
-Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#86`, planned.
+Status: `in-progress`
+Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#86`. Phase 0 boundary ADR 323; existing skill work from bd3011a4 satisfies Phase 3 and Phase 4.
 
 Area: toolchain, leaf. It takes the Electron depth that today lives inside
 `rule-platform-desktop` (808 lines, the largest skill in the catalog) and gives
@@ -55,8 +53,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR: the desktop family shape. The umbrella keeps the choice; this leaf
-      owns the Electron runtime contract.
+- [x] ADR: the desktop family shape. The umbrella keeps the choice; this leaf
+      owns the Electron runtime contract (ADR 323).
 
 ### Phase 1 - Fixtures first (red)
 
@@ -75,17 +73,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - The skill
 
-- [ ] `skills/rule-toolchain-electron/SKILL.md`: main/preload/IPC, native APIs,
+- [x] `skills/rule-toolchain-electron/SKILL.md`: main/preload/IPC, native APIs,
       packaging, signing, auto-update, plus the performance material as
-      references.
-- [ ] `rule-platform-desktop` phase 4 drops the moved sections and links here.
+      references (already created in bd3011a4; 117-line body plus twelve references).
+- [x] `rule-platform-desktop` phase 4 drops the moved sections and links here (already done in bd3011a4; 75-line umbrella links the leaf).
 
 ### Phase 4 - Wire it in
 
-- [ ] `rule-toolchain` router row and Quick Selection line.
-- [ ] `src/core/detector/_rules.data.js`: `electron` maps to this skill, with the
-      umbrella as fallback.
-- [ ] `rule-platform-desktop` keeps a row that points at this leaf.
+- [x] `rule-toolchain` router row and Quick Selection line (already present from bd3011a4).
+- [x] `src/core/detector/_rules.data.js`: `electron` maps to this skill, with the
+      umbrella as fallback (already present from bd3011a4 at `packages/mcp/core/detector/_rules.data.js`).
+- [x] `rule-platform-desktop` keeps a row that points at this leaf (already present from bd3011a4).
 
 ### Phase 5 - Verification
 
@@ -110,6 +108,18 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 323 records the desktop family boundary (umbrella owns
+  the framework choice, this leaf owns the Electron runtime contract) and points
+  at ADR 308 for the creation. Phase 3 and Phase 4 boxes were already satisfied
+  by `bd3011a4` (`rule-toolchain-electron` body 117 lines, twelve served
+  references, umbrella links, router/Quick Selection row and detector mapping
+  with fallback); they were ticked with that record instead of redone.
+- Path corrections: fixtures live under
+  `scripts/__tests__/fixtures/toolchain-electron/`, corpus pairs in
+  `toolchain-electron-corpus.mjs` spread into the scores fixture (not the
+  ratcheted `guardrail-corpus.mjs`); detector path is
+  `packages/mcp/core/detector/_rules.data.js`; verification gates use
+  `packages/mcp/core/...`.
 - The move is the point: 808 lines of Electron advice inside a platform umbrella
   is a document, not a skill a router can reach. The four security rules are the
   ones a reviewer can enforce today.
