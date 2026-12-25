@@ -33,7 +33,7 @@ This skill owns the package surface: the public API contract, the `exports` map,
 - **ES modules first** - CJS is provided for compatibility through the build.
 - **Zero runtime dependencies** where possible - if needed, audit carefully.
 
-The rest is owned by rule-styleguide-file-tree, rule-toolchain-pnpm, rule-process-tdd, rule-process-npm-release, rule-process-changelog and rule-styleguide-typescript.
+The rest is owned by rule-styleguide-file-tree, rule-toolchain-pnpm, rule-process-tdd, rule-process-npm-release, rule-process-changelog, rule-styleguide-comments and rule-styleguide-typescript.
 
 ## Public API contract
 
@@ -122,7 +122,8 @@ Workspace configuration is owned by [rule-toolchain-pnpm](../rule-toolchain-pnpm
 - File tree and barrel convention: [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md)
 - Workspaces and pnpm: [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md)
 - Testing: [rule-process-tdd](../rule-process-tdd/SKILL.md)
-- JSDoc and declarations: [rule-styleguide-typescript](../rule-styleguide-typescript/SKILL.md)
+- JSDoc: [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md)
+- Declarations and typing: [rule-styleguide-typescript](../rule-styleguide-typescript/SKILL.md)
 
 ## See also
 
@@ -131,6 +132,7 @@ Workspace configuration is owned by [rule-toolchain-pnpm](../rule-toolchain-pnpm
 - [rule-process-changelog](../rule-process-changelog/SKILL.md) - generated changelog at release tags
 - [rule-process-npm-release](../rule-process-npm-release/SKILL.md) - publishing, trusted publishing and release
 - [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) - folder layout and the one-barrel-per-folder convention
-- [rule-styleguide-typescript](../rule-styleguide-typescript/SKILL.md) - JSDoc and declaration typing
+- [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md) - JSDoc policy and comment rules
+- [rule-styleguide-typescript](../rule-styleguide-typescript/SKILL.md) - declaration typing and compiler configuration
 - [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md) - workspaces and pnpm
 - [rule-process-tdd](../rule-process-tdd/SKILL.md) - testing and coverage
