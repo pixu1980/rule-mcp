@@ -1,7 +1,7 @@
 # rule-meta-next - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: six Tier B rules green; catalog scan leaves only meta-next/nuxt/remix owner+router gaps; no promotion step. Index row `#44`.
+Notes: Phase 3 complete: Next leaf trimmed and wired; meta rules scan clean on next. Index row `#44`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-nuxt`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -99,11 +99,11 @@ around 120 lines.
 
 ## Phase 3 - Trim and wire
 
-- [ ] File Tree Convention: keep `app/`, link `rule-styleguide-file-tree`.
-- [ ] Images: keep the `next/image` API, link `rule-platform-web` for budgets.
-- [ ] Environment: one line naming `rule-styleguide-configuration`.
-- [ ] Deployment: one line plus `rule-platform-web`.
-- [ ] See also gains `rule-meta` and `rule-platform-web`.
+- [x] File Tree Convention: keep `app/`, link `rule-styleguide-file-tree`.
+- [x] Images: keep the `next/image` API, link `rule-platform-web` for budgets.
+- [x] Environment: one line naming `rule-styleguide-configuration`.
+- [x] Deployment: one line plus `rule-platform-web`.
+- [x] See also gains `rule-meta` and `rule-platform-web`.
 
 ## Phase 4 - Verification
 
@@ -172,6 +172,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `meta-owner-named` + `meta-router-linked` on meta-next, meta-nuxt and
   meta-remix; duplicate-core, stale-file-ref and scaffold-termination findings
   are 0.
+- Phase 3 complete: the Next leaf keeps App Router, server/client split, data
+  fetching/caching, API routes, middleware, static export and the `next/image`
+  API; File Tree, Images, Environment and Deployment point at their owners;
+  See also links rule-meta, rule-platform-web and the owner skills; body is 152
+  lines; the six meta rules scan 0 findings on meta-next.
 - The server/client split is the section a reader actually comes for, and it is
   also the one most likely to be copied into `rule-frontend-react`. It stays
   here because it is a property of this framework's compiler, not of React.
