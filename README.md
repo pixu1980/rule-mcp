@@ -7,7 +7,7 @@ rule-mcp is an MCP server. It sends a free-text request to the correct skill. It
 - **Node 24+**
 - **88 skills**
 - **116 tools**
-- **194 resources**
+- **195 resources**
 - **14 prompts**
 - **22 slash commands**
 
