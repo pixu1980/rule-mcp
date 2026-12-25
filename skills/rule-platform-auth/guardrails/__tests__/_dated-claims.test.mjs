@@ -14,6 +14,7 @@ const check = (code) => rule.check(code, { fileName: AUTH });
 test("auth-dated-claims passes sourced years and undated prose", () => {
   assert.equal(check("RFC 9700 (January 2025) sets the session baseline.\n").pass, true);
   assert.equal(check("Source: OWASP cheat sheet\nThe 2026 guidance recommends sessions.\n").pass, true);
+  assert.equal(check("### Current State (2026)\n\n- **NCSC (April 2026)** sets the direction.\n").pass, true);
   assert.equal(check("Sessions are a good default for server-rendered apps.\n").pass, true);
 });
 

@@ -55,7 +55,7 @@ export const authDatedClaims = {
         continue;
       }
 
-      const window = lines.slice(Math.max(0, index - 1), index + 2).join(" ");
+      const window = lines.slice(Math.max(0, index - 2), index + 3).join(" ");
 
       if (!SOURCE.test(window)) {
         detail.push(`year ${year[0]} appears with no source nearby: ${lines[index].trim()}`);
