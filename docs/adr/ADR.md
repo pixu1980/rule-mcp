@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319                                       | 2026-12-25 | accepted   | meta, next, guardrails, family, decision                                            |
 | [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md)       | Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator             | 2026-12-25 | accepted   | meta, astro, guardrails, scaffold, corpus, decision                                 |
 | [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md)                             | Meta leaves share a thin body with served references and named outside owners                                        | 2026-12-25 | accepted   | meta, astro, next, nuxt, remix, family, skills, decision                            |
 | [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                     | Web umbrella guardrails are Tier B advisory with section, table and fileList detection                               | 2026-12-25 | accepted   | platform, web, guardrails, corpus, decision                                         |
@@ -335,6 +336,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | `rule-meta-next` adopts ADR 318 and ADR 319 without restating their decisions.                                                                                                                                                  | No duplicate area ADR is written; the next-node plan points at the existing.                                                                                                                                                    |
 | [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md)       | The meta family owns six guardrails, all Tier B advisory:.                                                                                                                                                                      | `rule-meta-astro` adds six owned guardrails and does not change the baseline.                                                                                                                                                   |
 | [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md)                             | All four meta leaves share one family shape:.                                                                                                                                                                                   | The four meta leaves become navigable thin bodies backed by served references,.                                                                                                                                                 |
 | [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                     | `rule-platform-web` owns six guardrails, all Tier B advisory:.                                                                                                                                                                  | The web umbrella adds six owned guardrails and does not change the baseline rule.                                                                                                                                               |
@@ -718,6 +720,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
 - [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
 - [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
@@ -857,6 +860,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
 - [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 - [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
@@ -1691,6 +1695,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
 - [001](001-thematic-skill-rename.md) Thematic Skill Taxonomy Rename
 
+### meta
+
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+
 ### opencode
 
 - [265](265-let-the-opencode-plugin-own-the-rule-command-names.md) Let the opencode plugin own the rule-* command names
@@ -1831,12 +1842,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
-
-### meta
-
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
 
 ### new
 
