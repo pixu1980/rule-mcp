@@ -25,10 +25,16 @@ export const metaScaffoldTerminated = {
       return { pass: true, note: "Scaffold block is terminated" };
     }
 
+    const laterSection = lines.slice(start + 1).some((line) => /^##\s+/u.test(line));
+
+    if (!laterSection) {
+      return { pass: true, note: "Scaffold block runs to EOF with no later section" };
+    }
+
     return {
       pass: false,
       failCount: 1,
-      detail: ["unterminated scaffold block: `## Project Scaffolding` has no `## Guardrails` terminator after it and runs to EOF"],
+      detail: ["unterminated scaffold block: `## Project Scaffolding` has no `## Guardrails` terminator after it and runs past later sections to EOF"],
       suggestion: "Move `## Project Scaffolding` above `## Guardrails` or add an explicit end marker after the scaffold start so the parser stops at the block.",
     };
   },

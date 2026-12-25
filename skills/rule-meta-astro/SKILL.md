@@ -171,6 +171,16 @@ export { default as TodoItem } from "./_TodoItem.astro";
 
 ---
 
+## Project Scaffolding
+
+All rule-mcp projects include standard config files. See [`rule-styleguide-configuration`](../rule-styleguide-configuration/SKILL.md) -> Project Scaffolding.
+Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
+`.gitignore`, `.gitattributes`, `.env.example`, `eslint.config.mjs`, `tsconfig.json`, `jsconfig.json`.
+
+Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
+
+---
+
 ## Guardrails
 
 Run `rule_tool_meta_astro` mode=check or `rule_tool_check` to validate code against these rules.
@@ -181,16 +191,6 @@ Key rules enforced: **no-css-classes**, **no-inline-styles**, **semantic-html**,
 **jsdoc-required** (every JS/TS file MUST have complete JSDoc - see rule-styleguide -> comments.md),
 **css-comments-required** (every CSS file MUST have file-level + section comments - see rule-styleguide -> css.md),
 **a11y-test-required** (every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` - see rule-styleguide -> a11y.md -> Automated Testing).
-
-## Project Scaffolding
-
-All rule-mcp projects include standard config files. See [`rule-styleguide-configuration`](../rule-styleguide-configuration/SKILL.md) -> Project Scaffolding.
-Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
-`.gitignore`, `.gitattributes`, `.env.example`, `eslint.config.mjs`, `tsconfig.json`, `jsconfig.json`.
-
-Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
-
----
 
 ## Astro Performance & Best Practices
 

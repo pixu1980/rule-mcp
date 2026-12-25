@@ -14,6 +14,7 @@ const check = (code) => rule.check(code, { fileName: ASTRO });
 test("meta-scaffold-terminated passes ordered blocks and bodies without one", () => {
   assert.equal(check("## Project Scaffolding\n\n```astro\n---\n---\n```\n\n## Guardrails\n\n- checks\n").pass, true);
   assert.equal(check("## Islands\n\nHydrate only interactive components.\n").pass, true);
+  assert.equal(check("## Project Scaffolding\n\n### package.json\n\n```json\n{}\n```\n").pass, true, "templates running to EOF with no later section pass");
 });
 
 test("meta-scaffold-terminated rejects a block with no Guardrails after the start", () => {
