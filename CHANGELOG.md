@@ -152,6 +152,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: correct the mobile stack record wording (`1e98372`)
 - **adr**: fix the mobile stack as Expo and React Native (`df64d5c`)
 - **plans**: close the library plan (`00a9591`)
 - **platform-library**: point JSDoc at its comments owner (`343e3b0`)
