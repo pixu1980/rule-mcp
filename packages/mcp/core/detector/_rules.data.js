@@ -7,6 +7,8 @@
 export const FRAMEWORK_RULES = [
   { deps: ["@rule-mcp/rule-mcp-core"], key: "agents" },
   { deps: ["@angular/core"], key: "angular" },
+  { deps: ["expo"], key: "expo" },
+  { deps: ["react-native"], key: "react-native" },
   { deps: ["react", "react-dom"], key: "react" },
   { deps: ["vue"], key: "vue" },
   { deps: ["svelte"], key: "svelte" },
@@ -41,6 +43,8 @@ export const FRAMEWORK_SKILL_MAP = {
   angular: "rule-frontend-angular",
   astro: "rule-meta-astro",
   electron: "rule-toolchain-electron",
+  expo: "rule-platform-mobile",
+  "react-native": "rule-platform-mobile",
   react: "rule-frontend-react",
   solid: "rule-frontend-solidjs",
   svelte: "rule-frontend-svelte",

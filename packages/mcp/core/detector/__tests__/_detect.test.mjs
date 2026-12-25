@@ -18,6 +18,16 @@ const project = (deps = {}, devDeps = {}, extra = {}) => {
   return root;
 };
 
+test("detectProject reads Expo and React Native dependencies", () => {
+  const expoRoot = project({ expo: "^52.0.0", react: "^19.0.0" });
+  const nativeRoot = project({ "react-native": "^0.76.0" });
+
+  assert.equal(detectProject(expoRoot).framework, "expo", "expo dependency selects expo");
+  assert.equal(detectProject(nativeRoot).framework, "react-native", "react-native dependency selects react-native");
+  rmSync(expoRoot, { recursive: true, force: true });
+  rmSync(nativeRoot, { recursive: true, force: true });
+});
+
 test("detectProject reads react, typescript and vite from package.json", () => {
   const root = project({ react: "^19.0.0", vite: "^5.0.0" }, { typescript: "^5.0.0" }, { engines: { node: ">=20" } });
   writeFileSync(join(root, "vite.config.ts"), "");
@@ -82,6 +92,8 @@ test("getFrameworkSuggestion falls back for unknown frameworks", () => {
   assert.equal(getFrameworkSuggestion("mystery").skillName, "rule-frontend", "unknown frameworks fall back to the frontend area");
   assert.equal(getFrameworkSuggestion("electron").skillName, "rule-toolchain-electron", "electron maps to the runtime skill");
   assert.equal(FRAMEWORK_SKILL_FALLBACK_MAP.electron, "rule-platform-desktop", "the desktop umbrella is the fallback");
+  assert.equal(getFrameworkSuggestion("expo").skillName, "rule-platform-mobile", "expo maps to the mobile skill");
+  assert.equal(getFrameworkSuggestion("react-native").skillName, "rule-platform-mobile", "react-native maps to the mobile skill");
 });
 
 test("hasTokensave answers from the graph directory", () => {

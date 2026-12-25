@@ -1,7 +1,7 @@
 ---
 name: rule-platform
 description: >-
-  Use when building platform-specific projects to route to the correct platform skill. Covers desktop, authentication (sessions, JWTs, OAuth/OIDC, passkeys), library authoring, and web conventions.
+  Use when building platform-specific projects to route to the correct platform skill. Covers desktop, mobile (Expo and React Native), authentication (sessions, JWTs, OAuth/OIDC, passkeys), library authoring, and web conventions.
 tags:
   - "platform"
   - "desktop"
@@ -25,12 +25,14 @@ frameworks: [all]
 | [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) | Desktop runtime    | Electron main/preload/IPC, native APIs, packaging, signing, updates |
 | [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)       | Desktop runtime    | Tauri Rust commands, config, updater, deep links                    |
 | [rule-platform-library](../rule-platform-library/SKILL.md)     | npm package        | npm package structure, public API, dual ESM/CJS                     |
+| [rule-platform-mobile](../rule-platform-mobile/SKILL.md)       | Mobile (Expo / RN) | Project shape, navigation, native boundaries, jest-expo, delivery   |
 | [rule-platform-web](../rule-platform-web/SKILL.md)             | Web platform       | PWA, service workers, offline, performance budgets                  |
 
 ## Quick Selection Guide
 
 ```
 Need desktop app?                       -> rule-platform-desktop (Electron: rule-toolchain-electron; Tauri: rule-toolchain-tauri)
+Need a mobile app?                      -> rule-platform-mobile (Expo / React Native)
 Need an auth strategy or passkeys?      -> rule-platform-auth
 Need package shape or public API?       -> rule-platform-library (exports, public API, dual ESM/CJS)
 Need to publish an npm package?         -> rule-process-npm-release

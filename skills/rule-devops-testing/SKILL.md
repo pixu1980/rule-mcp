@@ -31,8 +31,9 @@ Vitest is the runner, and the only one. Jest, Mocha and Jasmine are not
 alternatives to weigh per project; picking a second runner means two configs,
 two mocking dialects and two coverage reports to reconcile.
 
-**One exception: Expo and React Native.** That stack uses `jest` with the
-`jest-expo` preset and `@testing-library/react-native`, because the native
+**One exception: Expo and React Native.** That stack lives in
+[rule-platform-mobile](../rule-platform-mobile/SKILL.md) and uses `jest` with
+the `jest-expo` preset and `@testing-library/react-native`, because the native
 module layer does not run under Vitest. Everything else in this skill still
 applies - the same `*.test.ts(x)` naming, the same package-level `tests/`
 directory, the same thresholds enforced locally and in CI.
