@@ -152,6 +152,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **platform**: route package shape here and publishing to the release owner (`c614c4b`)
 - **plans**: tick library core phase (`80e76f0`)
 - **platform-library**: keep the library-specific core (`60fa47b`)
 - **plans**: tick library contradictions phase (`567ed79`)
