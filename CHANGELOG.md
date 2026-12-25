@@ -130,6 +130,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **markdown**: cover structure, GFM, links and linting (`be95968`)
 - **plans**: close rule-styleguide-json at 17/17 (`bb9ef01`)
 - **plans**: tick json guardrails phase (`ca75e9e`)
 - **adr**: record the JSON and JSONC dialect split (`f40e98d`)
