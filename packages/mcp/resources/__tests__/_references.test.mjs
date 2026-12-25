@@ -17,7 +17,7 @@ async function body(uri) {
 }
 
 test("a skill with references gets one references listing resource", () => {
-  const listings = listResources().filter((entry) => entry.uri === "rule://rule-platform-desktop/references");
+  const listings = listResources().filter((entry) => entry.uri === "rule://rule-toolchain-electron/references");
 
   assert.equal(listings.length, 1);
   assert.equal(listings[0].mimeType, "application/json");
@@ -28,7 +28,7 @@ test("a skill with references gets one references listing resource", () => {
 });
 
 test("the references listing gives name, path and size", async () => {
-  const listing = await body("rule://rule-platform-desktop/references");
+  const listing = await body("rule://rule-toolchain-electron/references");
   const entries = JSON.parse(listing.text);
 
   assert.equal(listing.mimeType, "application/json");
@@ -38,8 +38,8 @@ test("the references listing gives name, path and size", async () => {
 });
 
 test("a reference body is fetched by its relative name", async () => {
-  const top = await body("rule://rule-platform-desktop/references/preload.md");
-  const nested = await body("rule://rule-platform-desktop/references/checklists/decision-matrix.md");
+  const top = await body("rule://rule-toolchain-electron/references/preload.md");
+  const nested = await body("rule://rule-toolchain-electron/references/checklists/decision-matrix.md");
 
   assert.equal(top.mimeType, "text/markdown");
   assert.match(top.text, /Preload/);
@@ -48,7 +48,7 @@ test("a reference body is fetched by its relative name", async () => {
 });
 
 test("a missing or escaping reference is refused", async () => {
-  for (const uri of ["rule://rule-platform-desktop/references/missing.md", "rule://rule-platform-desktop/references/..%2FSKILL.md"]) {
+  for (const uri of ["rule://rule-toolchain-electron/references/missing.md", "rule://rule-toolchain-electron/references/..%2FSKILL.md"]) {
     const result = await body(uri);
 
     assert.equal(result.text, "Reference not found", uri);

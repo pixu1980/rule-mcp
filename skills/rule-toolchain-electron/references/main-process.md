@@ -1,6 +1,6 @@
 # Main process
 
-The following sections cover the **Electron** desktop framework within rule-platform-desktop.
+The following sections cover the **Electron** desktop runtime within rule-toolchain-electron.
 
 ## File Tree Convention (Electron)
 
@@ -124,12 +124,12 @@ session.defaultSession.loadExtension(devTools);
 
 ```
 ┌───────────────────────────────────────────────────────────────────────────┐
-│  rule-platform-desktop - Desktop Application Project Type                 |
+│  rule-toolchain-electron - Electron Toolchain                            │
 │                                                                           │
-│  Framework:  Electron (primary) / Tauri / Neutralinojs                    │
+│  Framework:  Electron                                                     │
 │  UI layer:   Any rule-mcp-* framework skill                               │
 │  Packaging:  electron-builder (community) / Forge (official)              │
-│  Update:     electron-updater / Tauri updater                             │
+│  Update:     electron-updater                                              │
 │  Signing:    macOS notarization + Windows Azure/OV certificate            │
 │  CI/CD:      GitHub Actions matrix (macOS + Windows + Linux)              │
 │  Crash:      Sentry for main + renderer processes                         │
@@ -145,7 +145,7 @@ session.defaultSession.loadExtension(devTools);
 │   main:    ipcMain.handle('channel', handler)                             │
 │                                                                           │
 │  Security: contextIsolation=true, nodeIntegration=false                   │
-│  Styling:  data-part attributes, zero classes                             │
+│  Styling:  rule-styleguide-css and rule-styleguide-html                   │
 │  Build:    electron-builder, asar, multi-platform                         │
 │  Signing chain: sign -> notarize -> silent auto-update (macOS)              │
 │  Distribution: Web, GitHub Releases, App Stores, Homebrew                 │
@@ -153,3 +153,14 @@ session.defaultSession.loadExtension(devTools);
 ```
 
 ---
+
+## Deep links (Electron)
+
+```js
+app.setAsDefaultProtocolClient("myapp");
+
+app.on("open-url", (event, url) => {
+  event.preventDefault();
+  handleDeepLink(url); // e.g., myapp://open/setting/42
+});
+```

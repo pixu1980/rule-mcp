@@ -25,11 +25,11 @@ the runtime.
 
 ## Supported Desktop Frameworks
 
-| Framework        | Toolchain skill             | Platform                   | Runtime               | Status               |
-| ---------------- | --------------------------- | -------------------------- | --------------------- | -------------------- |
-| **Electron**     | `rule-toolchain-electron`   | macOS, Windows, Linux      | Chromium + Node.js    | supported            |
-| **Tauri**        | `rule-toolchain-tauri`      | macOS, Windows, Linux      | System webview + Rust | supported            |
-| **Neutralinojs** | roadmap only, no skill path | macOS, Windows, Linux, Web | Native OS APIs        | planned, not a skill |
+| Framework        | Toolchain skill                                                | Platform                   | Runtime               | Status               |
+| ---------------- | -------------------------------------------------------------- | -------------------------- | --------------------- | -------------------- |
+| **Electron**     | [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) | macOS, Windows, Linux      | Chromium + Node.js    | supported            |
+| **Tauri**        | [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)       | macOS, Windows, Linux      | System webview + Rust | supported            |
+| **Neutralinojs** | roadmap only, no skill path                                    | macOS, Windows, Linux, Web | Native OS APIs        | planned, not a skill |
 
 ## When to use rule-platform-desktop
 
@@ -64,38 +64,12 @@ The inherited markup and CSS rules live in rule-styleguide-html and rule-stylegu
 - Use `worker_threads` for CPU-heavy work and clean up window references on close.
 - Mock IPC for browser dev mode; throttle IPC calls with `requestAnimationFrame`.
 
-## References
-
-| File                                                                                      | Use for                                                                   |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [main-process.md](references/main-process.md)                                             | thin entry point, IPC handler modules, barrel, debugging, quick reference |
-| [preload.md](references/preload.md)                                                       | context bridge rules, renderer mocking                                    |
-| [native-apis.md](references/native-apis.md)                                               | fs, child process, shell, window management, PDF, crash reporting         |
-| [packaging.md](references/packaging.md)                                                   | Forge versus builder, package.json skeleton, targets, CSP                 |
-| [auto-update.md](references/auto-update.md)                                               | dependency chain, electron-updater, Tauri updater                         |
-| [signing.md](references/signing.md)                                                       | macOS signing and notarization, Windows SmartScreen, distribution         |
-| [ci.md](references/ci.md)                                                                 | release workflow and secrets                                              |
-| [tauri.md](references/tauri.md)                                                           | Rust commands, config, deep links                                         |
-| [electron-performance-playbook.md](references/knowledge/electron-performance-playbook.md) | performance review playbook                                               |
-
-## Performance review kit
-
-| File                                                                                               | Use for                                        |
-| -------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| [decision-matrix.md](references/checklists/decision-matrix.md)                                     | symptom to likely cause to recommended move    |
-| [electron-performance-pr-checklist.md](references/checklists/electron-performance-pr-checklist.md) | reviewing a PR that touches Electron internals |
-| [code-review-prompt.md](references/prompts/code-review-prompt.md)                                  | driving a performance-focused review pass      |
-| [refactor-prompt.md](references/prompts/refactor-prompt.md)                                        | refactoring existing Electron code             |
-| [teaching-prompt.md](references/prompts/teaching-prompt.md)                                        | explaining a finding to the team               |
-| [portable-system-prompt.md](references/prompts/portable-system-prompt.md)                          | running the reviewer outside this MCP server   |
-| [audit-report-template.md](references/templates/audit-report-template.md)                          | writing up an audit                            |
-| [pr-comment-template.md](references/templates/pr-comment-template.md)                              | leaving an actionable PR comment               |
-| [refactor-plan-template.md](references/templates/refactor-plan-template.md)                        | planning a staged refactor                     |
-
 ## See also
 
 - [rule](../rule/SKILL.md) - Central skill index and dispatcher
 - [rule-platform](../rule-platform/SKILL.md) - Platform skill index
+- [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) - Electron runtime contract
+- [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md) - Tauri runtime contract
 - [rule-platform-web](../rule-platform-web/SKILL.md) - The renderer is a web app; its rules still apply
 - [rule-frontend-workers](../rule-frontend-workers/SKILL.md) - Off-main-thread work in the renderer
 - [rule-backend-workers](../rule-backend-workers/SKILL.md) - The main process is Node: same event loop, same worker_threads

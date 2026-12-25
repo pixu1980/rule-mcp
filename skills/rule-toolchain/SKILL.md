@@ -1,7 +1,7 @@
 ---
 name: rule-toolchain
 description: >-
-  Use when configuring build tools, linters, or package managers to route to the correct toolchain skill. Covers Vite, Rspack, Parcel, Biome, ESLint, pnpm, Turborepo, and Husky.
+  Use when configuring build tools, linters, or package managers to route to the correct toolchain skill. Covers Vite, Rspack, Parcel, Biome, ESLint, pnpm, Turborepo, Husky, Electron and Tauri.
 tags:
   - "toolchain"
   - "build"
@@ -27,6 +27,13 @@ guardrails: [bundler-no-public-secret, bundler-dev-not-exposed, bundler-target-d
 | [rule-toolchain-vite](../rule-toolchain-vite/SKILL.md)     | Vite   | Modern frontend (default choice, Vite 8 + Rolldown) |
 | [rule-toolchain-rspack](../rule-toolchain-rspack/SKILL.md) | Rspack | Rust-based webpack-compatible bundler, fast HMR     |
 | [rule-toolchain-parcel](../rule-toolchain-parcel/SKILL.md) | Parcel | Zero-config bundler, rapid prototyping              |
+
+## Desktop Runtimes
+
+| Skill                                                          | Runtime  | Best For                                                   |
+| -------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) | Electron | Main/preload/IPC, native APIs, packaging, signing, updates |
+| [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)       | Tauri    | Rust commands, config, updater, deep links                 |
 
 ## Linting & Formatting
 
@@ -56,6 +63,7 @@ Need linting + formatting?              -> rule-toolchain-biome (fast, unified) 
 Need a package manager?                 -> rule-toolchain-pnpm
 Need monorepo orchestration?            -> rule-toolchain-turborepo
 Need Git hooks?                         -> rule-toolchain-husky
+Need a desktop runtime?                 -> rule-toolchain-electron or rule-toolchain-tauri
 ```
 
 ## Choosing a formatter and a linter: Prettier, Biome, ESLint, dprint, oxfmt

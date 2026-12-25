@@ -59,16 +59,4 @@ Where you host releases is set by the `publish` block in your build config:
 
 This means: push a tag -> CI uploads artifacts to GitHub Release -> updater finds them automatically.
 
-### Tauri (built-in updater)
-
-```toml
-# tauri.conf.json > plugins > updater
-{
-  "plugins": {
-    "updater": {
-      "endpoints": ["https://releases.myapp.com/{{target}}/{{current_version}}"],
-      "pubkey": "..."
-    }
-  }
-}
-```
+Tauri's built-in updater is covered by `rule-toolchain-tauri`.

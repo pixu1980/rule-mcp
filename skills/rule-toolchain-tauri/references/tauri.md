@@ -46,23 +46,24 @@ const greeting = await invoke("greet", { name: "World" });
 }
 ```
 
-## Protocol Handling (Deep Links)
+## Updater
 
-### Electron
-
-```js
-app.setAsDefaultProtocolClient("myapp");
-
-app.on("open-url", (event, url) => {
-  event.preventDefault();
-  handleDeepLink(url); // e.g., myapp://open/setting/42
-});
+```json
+// tauri.conf.json > plugins > updater
+{
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://releases.myapp.com/{{target}}/{{current_version}}"],
+      "pubkey": "..."
+    }
+  }
+}
 ```
 
-### Tauri
+## Protocol Handling (Deep Links)
 
-```toml
-# tauri.conf.json
+```json
+// tauri.conf.json
 {
   "plugins": {
     "deep-link": {
