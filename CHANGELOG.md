@@ -95,6 +95,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **guardrails**: gate frontmatter drift and declare missing rules (`515f8d4`)
 - **scaffold**: satisfy lint in scaffold e2e test (`9b0f5e5`)
 - **scaffold**: use replaceAll in env secret parsing (`b7c71a4`)
 - **comments**: skip license header when project files are unseen (`9eb1f66`)
