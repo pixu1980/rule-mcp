@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#55`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 area decisions recorded in ADR 325 (family shape) and ADR 326 (rule design). Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -126,9 +126,9 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape, shared with the other leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, the
-      CSS Modules verdict, and a rule per framework's signature mistake.
+- [x] ADR (area): the frontend family shape, shared with the other leaves (ADR 325).
+- [x] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, the
+      CSS Modules verdict, and a rule per framework's signature mistake (ADR 326).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -187,8 +187,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-angular/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -205,6 +205,21 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 325 fixes the frontend family shape (thin body plus
+  served `references/`, core rules delegated to `rule-styleguide-*` owners,
+  `rule-frontend` owns the framework choice, area verdicts apply to every
+  leaf); ADR 326 fixes the Tier B dual-detection rule design, the rule-id check,
+  the CSS Modules verdict (allowed, matching the external-CSS rule), the
+  scaffold terminator contract, the signature-mistake rule per framework and
+  the seven Angular rule ids. Existing state re-measured at 607 lines with ten
+  auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
+  plan (496) is stale.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-angular/`; shared pairs live in
+  `frontend-angular-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`, and the rule-id/scaffold catalog checks run through
+  the guardrails and skills suites.
 - The copied checklist is the clearest evidence in this series that the
   invented-id defect is not a typo: two skills carry the same eleven names,
   which means it was copied from a template instead of written against the
