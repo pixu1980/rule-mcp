@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: define the meta family shape and served references (`b0f6536`)
 - **plans**: close the web plan (`d7e1eb6`)
 - **platform**: align the remaining web link wording (`46acc64`)
 - **plans**: tick web neighbors phase (`0066888`)
