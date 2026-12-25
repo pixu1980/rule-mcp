@@ -1,7 +1,7 @@
 # rule-meta-remix - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete via pointer ADR 322: ADRs 318 and 319 already cover the family shape and rule set. Index row `#42`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#42`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-nuxt`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher, planned last).
@@ -79,11 +79,11 @@ The See-also block gains the meta dispatcher and the deployment owner.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-remix/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-remix/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-remix`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-meta-remix`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -150,6 +150,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   resource routes/middleware, Remix session API), owners, absence of a scaffold
   block and of auxiliary folders, and the path correction. No area decision is
   duplicated.
+- Phase 1 path correction: fixture trees live under
+  `scripts/__tests__/fixtures/meta-remix/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-remix-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 322).
 - This is the least broken leaf in the meta area and the smallest edit of the
   five plans. Its value is as the model the other three copy: the Core Rules
   pointer is the pattern Astro, Nuxt and Next should end up with.
