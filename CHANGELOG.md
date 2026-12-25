@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick web scaffold phase (`dfeb54d`)
 - **plans**: tick web guardrails phase (`440ce83`)
 - **plans**: tick web fixture phase (`4f14c7e`)
 - **plans**: tick web decisions phase (`d5b9be3`)
