@@ -152,6 +152,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick library router phase (`1eb812b`)
 - **platform**: route package shape here and publishing to the release owner (`c614c4b`)
 - **plans**: tick library core phase (`80e76f0`)
 - **platform-library**: keep the library-specific core (`60fa47b`)
