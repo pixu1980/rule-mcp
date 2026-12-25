@@ -6,6 +6,13 @@ tags:
   - "platform"
   - "desktop"
 frameworks: [electron, desktop]
+guardrails:
+  - desktop-aux-served
+  - desktop-no-duplicate-core-rules
+  - desktop-no-ghost-plugin
+  - desktop-no-stale-skill-id
+  - desktop-owner-named
+  - desktop-platform-matrix
 ---
 
 # rule-platform-desktop - Desktop Applications with rule-mcp Principles
