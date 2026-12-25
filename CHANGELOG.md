@@ -135,6 +135,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: record the desktop shortlist verdict (`6faa849`)
 - **plans**: tick desktop Phase 0 decisions (`a615a8a`)
 - **adr**: define the desktop guardrail set and detection (`7f6c905`)
 - **adr**: record the desktop skill shape and plugin split (`41167f2`)
