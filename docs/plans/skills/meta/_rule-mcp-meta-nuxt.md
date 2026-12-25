@@ -1,7 +1,7 @@
 # rule-meta-nuxt - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#43`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 complete via pointer ADR 321: ADRs 318 and 319 already cover the family shape and rule set. Index row `#43`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -78,8 +78,8 @@ and deployment to pointers; land around 130 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape, shared with the other three leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the meta family shape, shared with the other three leaves (pointer ADR 321).
+- [x] ADR (area): the rule design, Tier B, dual detection (pointer ADR 321).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -128,8 +128,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-nuxt/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -146,6 +146,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADRs 318 and 319 already decide the family shape and the
+  six Tier B dual-detection rules; ADR 321 is the pointer record for this leaf,
+  naming kept sections, owners, scaffold state, path correction and the checked
+  non-defect about arrows in HTML comments. No area decision is duplicated.
 - Auto-imports are the section most likely to be copied into another skill
   later, because they look like a general Vue convenience. They are not: they
   are Nuxt's build-time transform. The `meta-owner-named` rule is what keeps
