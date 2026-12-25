@@ -134,6 +134,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **typescript**: replace duplicated conventions with a summary (`31acc10`)
 - **plans**: close rule-styleguide-naming at 16/16 (`e174c4b`)
 - **plans**: update naming progress row (`a70d483`)
 - **plans**: tick naming guardrails phase (`f451b74`)
