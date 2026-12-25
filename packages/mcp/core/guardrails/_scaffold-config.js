@@ -38,7 +38,7 @@ function secretsIn(code) {
       continue;
     }
 
-    const value = assignment[2].trim().replace(/^["']|["']$/gu, "");
+    const value = assignment[2].trim().replaceAll(/^["']|["']$/gu, "");
 
     if (value !== "" && !PLACEHOLDER.test(value)) {
       hits.push(line);
