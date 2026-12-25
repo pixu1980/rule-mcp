@@ -42,7 +42,7 @@ skill owns the component.
 3. Add the base framework skill: `rule-frontend-react` for Next and Remix,
    `rule-frontend-vue` for Nuxt, `rule-frontend` plus `rule-styleguide` for Astro.
 4. Add `rule-styleguide` for anything that renders markup, always.
-5. Deployment target decided? Add `rule-platform-web`, and `rule-devops-docker`
+5. Deployment target decided? Add `rule-platform-web` for PWA, SEO, browser APIs and budgets, and `rule-devops-docker`
    when it self-hosts.
 
 ## Choosing between them
@@ -76,5 +76,5 @@ skill, and it stays simpler.
 
 - [rule-mcp](../rule/SKILL.md) - the dispatcher for the whole ecosystem
 - [rule-frontend](../rule-frontend/SKILL.md) - the component layer under every meta-framework
-- [rule-platform-web](../rule-platform-web/SKILL.md) - shipping the result
+- [rule-platform-web](../rule-platform-web/SKILL.md) - web platform umbrella (PWA, browser APIs, budgets, SEO)
 - [rule-styleguide](../rule-styleguide/SKILL.md) - zero CSS classes, semantic HTML, external CSS

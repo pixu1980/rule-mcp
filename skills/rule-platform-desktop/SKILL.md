@@ -70,6 +70,6 @@ The inherited markup and CSS rules live in rule-styleguide-html and rule-stylegu
 - [rule-platform](../rule-platform/SKILL.md) - Platform skill index
 - [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) - Electron runtime contract
 - [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md) - Tauri runtime contract
-- [rule-platform-web](../rule-platform-web/SKILL.md) - The renderer is a web app; its rules still apply
+- [rule-platform-web](../rule-platform-web/SKILL.md) - The renderer is a web app; its platform rules still apply
 - [rule-frontend-workers](../rule-frontend-workers/SKILL.md) - Off-main-thread work in the renderer
 - [rule-backend-workers](../rule-backend-workers/SKILL.md) - The main process is Node: same event loop, same worker_threads
