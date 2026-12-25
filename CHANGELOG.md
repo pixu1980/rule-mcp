@@ -102,6 +102,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **json**: keep string placeholders in trailing comma scan (`83d0a00`)
 - **json**: skip JSON Schema documents in date guardrail (`6ca509d`)
 - **prettier**: keep .jsonc files without trailing commas (`32deadb`)
 - **guardrails**: stop HTML and file-tree false positives on JS source (`95e2c34`)
