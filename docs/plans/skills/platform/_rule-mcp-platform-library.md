@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
 Status: `in-progress`
-Notes: Phase 3 complete: contradictions resolved with owner pointers; library rules scan clean. Index row `#37`.
+Notes: Phase 4 complete: library-specific core trimmed to 136 lines; library rules scan clean. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -129,16 +129,16 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 4 - Keep the library-specific core
 
-- [ ] Public API contract: deliberate exports, deprecation policy, breaking
+- [x] Public API contract: deliberate exports, deprecation policy, breaking
       change rules.
-- [ ] Dual ESM/CJS build: the real config, not a sketch.
-- [ ] `exports` map and sub-path exports, with the condition order that makes
+- [x] Dual ESM/CJS build: the real config, not a sketch.
+- [x] `exports` map and sub-path exports, with the condition order that makes
       them work.
-- [ ] Tree-shaking: `sideEffects: false`, the barrel trade-off above ~50
+- [x] Tree-shaking: `sideEffects: false`, the barrel trade-off above ~50
       exports.
-- [ ] Monorepo consumption note, pointing at `rule-toolchain-pnpm` for
+- [x] Monorepo consumption note, pointing at `rule-toolchain-pnpm` for
       workspaces.
-- [ ] Target: ~90 lines of kept content plus pointers.
+- [x] Target: ~90 lines of kept content plus pointers.
 
 ## Phase 5 - Router and reach
 
@@ -215,6 +215,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `rule-process-tdd`, JSDoc at `rule-styleguide-typescript`, and Core Rules
   collapses to library-owned rules plus the owner list. The library SKILL scans
   clean on all six library guardrails.
+- Phase 4 complete: the body keeps the public API contract with deprecation
+  and breaking-change rules, the real dual ESM/CJS `esbuild` build, the `exports`
+  map with `types` before `default` and sub-path exports, tree-shaking with
+  `sideEffects: false` and the barrel trade-off, and the monorepo consumer note;
+  the file is 136 lines including frontmatter and pointers.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its
