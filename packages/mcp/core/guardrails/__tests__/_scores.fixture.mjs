@@ -44,6 +44,7 @@ import { PLATFORM_MOBILE_CORPUS } from "../../../../../scripts/__tests__/fixture
 import { PLATFORM_WEB_CORPUS } from "../../../../../scripts/__tests__/fixtures/platform-web-corpus.mjs";
 import { META_ASTRO_CORPUS } from "../../../../../scripts/__tests__/fixtures/meta-astro-corpus.mjs";
 import { META_NEXT_CORPUS } from "../../../../../scripts/__tests__/fixtures/meta-next-corpus.mjs";
+import { META_NUXT_CORPUS } from "../../../../../scripts/__tests__/fixtures/meta-nuxt-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -93,6 +94,7 @@ export const CORPUS = [
   ...PLATFORM_WEB_CORPUS,
   ...META_ASTRO_CORPUS,
   ...META_NEXT_CORPUS,
+  ...META_NUXT_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
