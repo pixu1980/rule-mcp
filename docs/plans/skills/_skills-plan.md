@@ -357,7 +357,7 @@ file, so a stale row fails rather than misleads.
 | `rule-styleguide-javascript`    | leaf   | in-progress | 4/16  | 2     |
 | `rule-styleguide-json`          | leaf   | in-progress | 4/17  | 2     |
 | `rule-styleguide-markdown`      | leaf   | in-progress | 4/17  | 2     |
-| `rule-styleguide-naming`        | leaf   | in-progress | 4/16  | 2     |
+| `rule-styleguide-naming`        | leaf   | in-progress | 10/16 | 2     |
 | `rule-styleguide-typescript`    | leaf   | in-progress | 4/16  | 2     |
 | `rule-platform-desktop`         | leaf   | planned     | 0/24  | 3a    |
 | `rule-platform-auth`            | leaf   | planned     | 0/23  | 3b    |

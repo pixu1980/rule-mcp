@@ -1,6 +1,6 @@
 # rule-styleguide-naming - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide, confirmed. Naming stays where it is.
@@ -158,12 +158,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Move the tree and the structural rules to `rule-styleguide-file-tree`.
-- [ ] Keep small examples here and link the owner.
-- [ ] Add the six missing conventions with their sources.
-- [ ] Keep the suffix table and add the new-suffix rule.
-- [ ] Confirm the import groups.
-- [ ] Keep the quick reference.
+- [x] Move the tree and the structural rules to `rule-styleguide-file-tree`.
+- [x] Keep small examples here and link the owner.
+- [x] Add the six missing conventions with their sources.
+- [x] Keep the suffix table and add the new-suffix rule.
+- [x] Confirm the import groups.
+- [x] Keep the quick reference.
 
 ### Phase 2 - Guardrails
 
