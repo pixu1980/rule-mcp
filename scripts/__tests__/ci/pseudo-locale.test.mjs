@@ -20,7 +20,7 @@ test("pseudoLocalize accents, wraps and lengthens a string", () => {
   assert.ok(result.length > "Save changes".length, "the string grows");
   assert.match(result, /~/u, "padding marks the expansion");
   assert.equal(pseudoLocalize(""), "");
-  assert.equal(pseudoLocalize("   "), "   ");
+  assert.equal(pseudoLocalize(" ".repeat(3)), " ".repeat(3));
 });
 
 test("pseudoLocalize preserves placeholders, ICU braces, tags and URLs", () => {
@@ -36,8 +36,8 @@ test("pseudoLocalizeMessages walks nested objects and arrays without touching va
   const source = { greeting: "Hello", nested: { title: "Save {name}", count: 3, ok: true }, list: ["One", null] };
   const result = pseudoLocalizeMessages(source);
 
-  assert.equal(result.count, 3);
-  assert.equal(result.ok, true);
+  assert.equal(result.nested.count, 3);
+  assert.equal(result.nested.ok, true);
   assert.equal(result.list[1], null);
   assert.match(result.greeting, /^\[.*\]$/u);
   assert.match(result.nested.title, /\{name\}/u);
