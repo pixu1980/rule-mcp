@@ -145,6 +145,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick auth fixture phase (`23a9079`)
 - **plans**: tick auth decisions phase (`b885623`)
 - **adr**: define the auth guardrail set and detection (`b9c0198`)
 - **adr**: define the auth strategy and lifecycle boundary (`c01bb6f`)
