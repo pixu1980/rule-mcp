@@ -1,7 +1,7 @@
 # rule-process-tdd - best-practice implementation plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `in-progress`
+Notes: Phase 1 content rewrite done; merged block deleted, owners linked, boundary table and Desiderata added. Index row `#42`.
 
 Area: process. Order: reverse alphabetical, thirtieth skill, and the first of
 the process area.
@@ -254,11 +254,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Delete the merged legacy block and restore a single `<h1>`.
-- [ ] Repoint the three dangling references.
-- [ ] Write the boundary table between this skill and its neighbors.
-- [ ] Write the twelve-properties section.
-- [ ] Replace the a11y tooling with the reference and correct the template name.
+- [x] Delete the merged legacy block and restore a single `<h1>`.
+- [x] Repoint the three dangling references.
+- [x] Write the boundary table between this skill and its neighbors.
+- [x] Write the twelve-properties section.
+- [x] Replace the a11y tooling with the reference and correct the template name.
 
 ### Phase 2 - Router and runner
 
@@ -272,7 +272,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 - [ ] Implement the four rules with fixtures and a unit test each.
 - [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 - [ ] Write the ADR if the runner rule or the rule family turns out to be
       structural.
 
@@ -298,10 +298,10 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_content.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/guardrails/__tests__/_false-positives.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/docs/link-integrity.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_content.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_scores.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/link-integrity.test.mjs
 pnpm census
 pnpm lint
 pnpm test
@@ -309,6 +309,16 @@ pnpm test
 
 ## Open notes
 
+- Phase 1 complete: merged legacy block deleted and single `<h1>` restored;
+  dangling references replaced by the `rule-devops-testing` owner link; boundary
+  table and twelve Test Desiderata properties added; a11y section points at
+  `rule-styleguide-a11y` and names the four catalog templates
+  (`a11y-test-basic`, `a11y-test-forms`, `a11y-test-components`,
+  `playwright-config`); body 121 lines.
+- Path corrections: verification gates use `packages/mcp/core/...`; the plan's
+  `docs/15-guardrails.md` is `docs/19-guardrails.md`, and fixtures/corpus live
+  under `scripts/__tests__/fixtures/` with `process-tdd-corpus.mjs` spread into
+  the scores fixture (not the ratcheted `guardrail-corpus.mjs`).
 - The twelve properties have no rank in the source. Beck states the oppositions
   and says some properties support each other, so the table keeps his order and
   names the trade rather than asserting an order he does not.
