@@ -159,6 +159,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta-nuxt decisions phase (`ff2d55b`)
 - **adr**: point meta-nuxt at the family shape and guardrail records (`89ff729`)
 - **plans**: close the meta-next plan (`0e15ddf`)
 - **plans**: tick meta-next trim phase (`d6db970`)
