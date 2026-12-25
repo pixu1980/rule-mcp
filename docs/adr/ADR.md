@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md)                                                      | rule-styleguide-comments owns JSDoc and comment form                                                                 | 2026-12-24 | accepted   | styleguide, comments, jsdoc, guardrails, ownership, decision                        |
 | [296](296-baseline-guardrails-read-markdown-prose.md)                                                                   | Baseline guardrails read Markdown prose as sentences                                                                 | 2026-12-24 | accepted   | baseline, styleguide, guardrails, markdown, decision                                |
 | [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md)                                                      | Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails                                                             | 2026-12-24 | accepted   | a11y, aria, guardrails, data, decision                                              |
 | [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md)                                            | Design-system tokens use two levels and file-scoped guardrails                                                       | 2026-12-24 | accepted   | ui, design-system, tokens, guardrails, decision                                     |
@@ -312,6 +313,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md)                                                      | `rule-styleguide-comments` owns JSDoc form and content together with comment policy.                                                                                                                                            | One skill owns comment form and content: JSDoc, comment history, license headers, pending markers, suppressions and deprecation.                                                                                                |
 | [296](296-baseline-guardrails-read-markdown-prose.md)                                                                   | Treat the Baseline rules as a Markdown-reading guardrail family under `skills/rule-styleguide-baseline/guardrails`. A local `_markdown.js` helper strips frontmatter, fenced code and comments, joins wrapped lines per...      | Markdown documents can be checked sentence by sentence without adding a Markdown parser dependency, and code fences and frontmatter cannot fake a support claim.                                                                |
 | [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md)                                                      | Extend the existing wcag-data updater to fetch the WAI-ARIA 1.2 Recommendation and write `packages/mcp/core/wcag-data/_aria.data.js` beside `_criteria.data.js`. The snapshot records 82 concrete roles, 12 abstract roles,...  | The ARIA guardrails stay deterministic and offline, and refreshing the snapshot is one deliberate `pnpm wcag:update` run that updates both the WCAG and ARIA data files with their generation date.                             |
 | [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md)                                            | Keep tokens in two categories, foundations (primitives plus semantic roles) and components; semantic roles describe purpose and only they change for a theme, and component tokens reference semantic roles.                    | A raw value where a token exists fails the guardrail, and an exception carries a reason in the diff.                                                                                                                            |
@@ -760,6 +762,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
 - [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
 - [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
 - [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
@@ -1080,6 +1083,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
 - [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
 - [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
 - [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
@@ -1258,6 +1262,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
 
+### styleguide
+
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
 ### tokensave
 
 - [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
@@ -1302,17 +1318,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
 - [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 - [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
-
-### styleguide
-
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### adr
 
