@@ -1,6 +1,6 @@
 # rule-styleguide-markdown - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, fifteenth skill.
@@ -169,10 +169,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Run the corpus gate.
-- [ ] Run the link-integrity test over the samples.
-- [ ] Run `prettier --check` on the samples.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Run the corpus gate.
+- [x] Run the link-integrity test over the samples.
+- [x] Run `prettier --check` on the samples.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -199,6 +199,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the Markdown corpus gate reports 100% for all six rules; `scripts/__tests__/fixtures/markdown/{good.md,sibling.md}` pass the six guardrails, their relative links resolve through the extended `link-integrity.test.mjs`, and `prettier --check` passes on both samples; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the Markdown rules.
 - Phase 2 verified: six Markdown guardrails added (`md-single-h1`, `md-heading-order`, `md-fence-language` Tier A; `md-relative-links`, `md-no-trailing-spaces`, `md-final-newline` Tier B), registered in index/frontmatter, with one unit suite each and 12 labeled corpus pairs. Corpus gate: `md-fence-language` bad 1 good 1 precision 1.00 recall 1.00; `md-final-newline` 1/1 1.00/1.00; `md-heading-order` 1/1 1.00/1.00; `md-no-trailing-spaces` 1/1 1.00/1.00; `md-relative-links` 1/1 1.00/1.00; `md-single-h1` 1/1 1.00/1.00. Tier A rules promoted. ADR 305 records the Prettier/markdownlint split and `.md`-only trigger; `.markdownlint.json` commits the selected rule set, with wiring pending.
 - Phase 1 verified: structure rewritten with TOC threshold and docs-site YAML frontmatter; GFM section added with tables, task lists, footnotes, alerts, HTML comment markers and explicit anchors; link section rewritten for relative paths, descriptive text and verified anchors; validation rewritten for Prettier plus markdownlint rule catalog; census markers and generated-doc registry documented; four boundaries link `rule-process-ai`, `rule-process-readme` and `rule-process-adr` (the fingerprint and english skills were merged into `rule-process-ai`).
 - markdownlint is not installed today; the plan adds it deliberately and records
