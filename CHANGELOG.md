@@ -149,6 +149,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick auth doors phase (`b48029c`)
 - **platform**: open the auth doors in the platform router (`9efceec`)
 - **plans**: tick auth boundary phase (`dd5a597`)
 - **auth**: resolve the boundary with backend security (`52ea3a3`)
