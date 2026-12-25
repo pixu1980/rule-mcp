@@ -1,6 +1,6 @@
 # rule-styleguide-html - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, nineteenth skill.
@@ -163,9 +163,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Run the HTML-validate fixture.
-- [ ] Check the boilerplate identity across the examples.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Run the HTML-validate fixture.
+- [x] Check the boilerplate identity across the examples.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -191,6 +191,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: `_fixture.test.mjs` checks three sample pages in `scripts/__tests__/fixtures/html/` for an identical head boilerplate and passes all five HTML rules on them; the pages pass HTML-validate `11.30.0` via `pnpm dlx` with `--rule=void-style:off`; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the HTML rules. The exact HTML-validate dependency, committed config and CI step remain uninstalled.
 - Phase 2 verified: five HTML guardrails added (`html-boilerplate`, `html-valid-nesting`, `html-no-obsolete-elements` Tier A; `html-img-dimensions`, `html-landmarks` Tier B), registered in `guardrails/index.js` and the SKILL frontmatter, with one unit suite each and 10 labeled corpus pairs. Corpus gate: `html-boilerplate` bad 1 good 1 precision 1.00 recall 1.00; `html-img-dimensions` bad 1 good 1 precision 1.00 recall 1.00; `html-landmarks` bad 1 good 1 precision 1.00 recall 1.00; `html-no-obsolete-elements` bad 1 good 1 precision 1.00 recall 1.00; `html-valid-nesting` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. `lang` stays with `a11y-html-lang`; `html-boilerplate` checks doctype, charset, viewport and title only. ADR 302 records the HTML-validate choice and the lang delegation; `html-validate` is not installed yet (Phase 3).
 - The `lang` attribute is deliberately left to `rule-styleguide-a11y`; the
   boilerplate rule names the split so a reader is not surprised.
