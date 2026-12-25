@@ -1,7 +1,7 @@
 # rule-platform-mobile - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete: ADRs 314 and 315 recorded. Index row `#85`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#85`.
 
 Area: platform, fifth leaf. Sibling plans: `rule-platform` (the router that
 promised this platform), `rule-platform-web` (whose web rules still apply),
@@ -95,10 +95,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-mobile/`: `clean/`, `vitest-in-native/`,
+- [x] `tests/fixtures/platform-mobile/`: `clean/`, `vitest-in-native/`,
       `web-only-api/`, `unnamed-owner/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The skill
 
@@ -154,6 +154,11 @@ pnpm lint
   supported stack with Capacitor watched, and turns the testing exception into
   `mobile-test-runner`; ADR 315 fixes the four Tier B advisory rules with
   section parsing plus `fileList` detection.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-mobile/` and the four corpus pairs live
+  in `scripts/__tests__/fixtures/platform-mobile-corpus.mjs` (spread into the
+  scores fixture), not in the plan's stale `tests/fixtures/...` paths or the
+  ratcheted `guardrail-corpus.mjs` (ADR 315).
 - This plan is opened on a promise and two testing exceptions, not on measured
   demand. If the owner wants the demand measured first, the honest version is
   to leave the router without the mobile claim and revisit when a real project
