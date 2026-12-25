@@ -20,7 +20,14 @@ tags:
   - "metadata"
   - "validation"
 frameworks: [all]
-guardrails: [data-part-naming, semantic-html]
+guardrails:
+  - data-part-naming
+  - html-boilerplate
+  - html-img-dimensions
+  - html-landmarks
+  - html-no-obsolete-elements
+  - html-valid-nesting
+  - semantic-html
 ---
 
 # HTML Style Guide and Standards
