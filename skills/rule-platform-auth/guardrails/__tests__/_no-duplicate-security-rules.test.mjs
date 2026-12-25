@@ -15,6 +15,12 @@ const check = (code, fileName = SECURITY) => rule.check(code, { fileName });
 test("auth-no-duplicate-security-rules passes each owner's own rules and links", () => {
   assert.equal(check("Use rule-platform-auth for the protocol choice; this skill owns verification, revocation and logout.\n", SECURITY).pass, true);
   assert.equal(check("Sessions versus JWTs is a strategy choice; set HttpOnly and SameSite, and use double-submit CSRF.\n", AUTH).pass, true);
+  assert.equal(
+    check("See rule-backend-security for verification, revocation, logout, reset and step-up.\n", AUTH).pass,
+    true,
+    "a pointer line may name the owner's lifecycle steps",
+  );
+  assert.equal(check("See rule-platform-auth for sessions vs JWTs and PKCE.\n", SECURITY).pass, true, "a pointer line may name the owner's protocols");
   assert.match(check("Unrelated prose.\n", "docs/notes.md").note, /skip/i);
 });
 

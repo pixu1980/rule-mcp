@@ -39,7 +39,11 @@ export const authNoDuplicateSecurityRules = {
 
     const owned = authDocument ? SECURITY_OWNED : AUTH_OWNED;
     const owner = authDocument ? "rule-backend-security" : "rule-platform-auth";
-    const detail = owned.filter((entry) => entry.pattern.test(String(code))).map((entry) => entry.label);
+    const text = String(code)
+      .split("\n")
+      .filter((line) => !line.includes(owner))
+      .join("\n");
+    const detail = owned.filter((entry) => entry.pattern.test(text)).map((entry) => entry.label);
 
     if (detail.length === 0) {
       return { pass: true, note: "No restated rule from the other owner" };
