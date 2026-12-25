@@ -89,6 +89,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **scaffold**: move scaffold ownership to configuration skill (`b355d42`)
 - **split**: bring the over-cap files under 150 lines (`6a8da09`)
 
 ### Fixed
