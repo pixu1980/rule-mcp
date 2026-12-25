@@ -134,6 +134,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **typescript**: add the six missing type patterns (`32864ad`)
 - **typescript**: update COMPILER for TypeScript 7 and the dual install (`499a4b8`)
 - **typescript**: replace duplicated conventions with a summary (`31acc10`)
 - **plans**: close rule-styleguide-naming at 16/16 (`e174c4b`)
