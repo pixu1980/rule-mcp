@@ -1,7 +1,7 @@
 # rule-platform-mobile - plan
 
-Status: `in-progress`
-Notes: Phase 3 complete: platform router, detector, testing links and catalogs wired. Index row `#85`.
+Status: `done`
+Notes: Phase 6? no; Phase 4 complete: verification green, Expo prompt reaches the mobile skill. Index row `#85`.
 
 Area: platform, fifth leaf. Sibling plans: `rule-platform` (the router that
 promised this platform), `rule-platform-web` (whose web rules still apply),
@@ -120,9 +120,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] Skill suite, `_corpus`, `_routing-corpus`, `_router-child-coverage`.
-- [ ] One prompt for an Expo project reaches this skill without naming it.
-- [ ] `pnpm lint`, typecheck.
+- [x] Skill suite, `_corpus`, `_routing-corpus`, `_router-child-coverage`.
+- [x] One prompt for an Expo project reaches this skill without naming it.
+- [x] `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -170,6 +170,11 @@ pnpm lint
   gain `expo` and `react-native`; `rule-process-tdd` names `mobile-test-runner`
   instead of the missing `expo` rule; `rule-devops-testing` links to
   `rule-platform-mobile`; census, README and plan index counts are current.
+- Phase 4 complete: skill suite, `_corpus`, `_routing-corpus`,
+  `_router-child-coverage` and detector checks pass; an Expo prompt was added to
+  the routing corpus and reaches `rule-platform-mobile` without naming it
+  (routing exact 81/101, top-or-alternative 97/101); lint and `node --check`
+  green; no `typecheck` script.
 - This plan is opened on a promise and two testing exceptions, not on measured
   demand. If the owner wants the demand measured first, the honest version is
   to leave the router without the mobile claim and revisit when a real project
