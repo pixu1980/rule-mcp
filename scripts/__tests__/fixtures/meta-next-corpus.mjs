@@ -1,0 +1,118 @@
+/** Labeled pairs for the six rule-meta-next guardrails. */
+
+const NEXT = "rule-meta-next";
+const NEXT_FILE = "skills/rule-meta-next/SKILL.md";
+const CONFIG_FILE = "skills/rule-styleguide-configuration/SKILL.md";
+const REACT_FILE = "skills/rule-frontend-react/SKILL.md";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, why: string, code: string, fileList?: string[]}>} */
+export const META_NEXT_CORPUS = [
+  {
+    rule: "meta-no-duplicate-core-rules",
+    skill: NEXT,
+    label: "bad",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the leaf restates the inherited markup and CSS rules",
+    code: "1. **Zero CSS classes** - only element selectors.\n2. **Zero inline styles** - external CSS files.\n",
+  },
+  {
+    rule: "meta-no-duplicate-core-rules",
+    skill: NEXT,
+    label: "good",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the core rules collapse to one pointer",
+    code: "The inherited markup and CSS rules live in rule-styleguide-css and rule-styleguide-html.\n",
+  },
+  {
+    rule: "meta-router-linked",
+    skill: NEXT,
+    label: "bad",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the leaf links no rule-meta dispatcher",
+    code: "## See also\n\n- [rule-mcp](../rule/SKILL.md) - dispatcher\n",
+  },
+  {
+    rule: "meta-router-linked",
+    skill: NEXT,
+    label: "good",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the leaf links the rule-meta dispatcher",
+    code: "## See also\n\n- [rule-meta](../rule-meta/SKILL.md) - meta-framework index\n",
+  },
+  {
+    rule: "meta-owner-named",
+    skill: NEXT,
+    label: "bad",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the delegated section names no owner skill",
+    code: "## See also\n\n- [web docs](https://nextjs.org/docs)\n",
+  },
+  {
+    rule: "meta-owner-named",
+    skill: NEXT,
+    label: "good",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the delegated section names the platform owner",
+    code: "## See also\n\n- [rule-platform-web](../rule-platform-web/SKILL.md) - deployment and budgets\n",
+  },
+  {
+    rule: "meta-no-stale-file-ref",
+    skill: NEXT,
+    label: "bad",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "the linked file does not exist in the tree",
+    code: "See [environment](../rule-styleguide/configuration.md) for env handling.\n",
+  },
+  {
+    rule: "meta-no-stale-file-ref",
+    skill: NEXT,
+    label: "good",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE, CONFIG_FILE],
+    why: "the linked file resolves in the tree",
+    code: "See [environment](../rule-styleguide-configuration/SKILL.md) for env handling.\n",
+  },
+  {
+    rule: "meta-no-stale-skill-id",
+    skill: NEXT,
+    label: "bad",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "a skill id names no skill directory",
+    code: "Use rule-frontend-missing for the component model.\n",
+  },
+  {
+    rule: "meta-no-stale-skill-id",
+    skill: NEXT,
+    label: "good",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE, REACT_FILE],
+    why: "every skill id has a matching directory",
+    code: "Use rule-frontend-react for the component model.\n",
+  },
+  {
+    rule: "meta-scaffold-terminated",
+    skill: NEXT,
+    label: "bad",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "a scaffold block with no Guardrails terminator after its start runs to EOF",
+    code: "## Guardrails\n\n- checks\n\n## Project Scaffolding\n\n```jsx\n---\n---\n```\n\n## See also\n\n- [rule-meta](../rule-meta/SKILL.md)\n",
+  },
+  {
+    rule: "meta-scaffold-terminated",
+    skill: NEXT,
+    label: "good",
+    fileName: NEXT_FILE,
+    fileList: [NEXT_FILE],
+    why: "no scaffold block is present",
+    code: "## App Router\n\nServer Components are the default.\n",
+  },
+];
