@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **json**: add the five JSON guardrails and fixtures (`9eebb53`)
 - **i18n**: add the six i18n guardrails and fixtures (`37b9256`)
 - **i18n**: add the pseudo-locale script (`afe1379`)
 - **html**: add the five HTML guardrails and fixtures (`15daa21`)
