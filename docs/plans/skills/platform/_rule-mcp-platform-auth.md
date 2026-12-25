@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#39`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 complete: ADRs 310 and 311 recorded; implementation continues through the phases. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -124,9 +124,9 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the auth boundary. Strategy and protocols here, lifecycle in
+- [x] ADR: the auth boundary. Strategy and protocols here, lifecycle in
       `rule-backend-security`, with the sentence that decides a disputed case.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ## Phase 1 - Fixtures first (red)
 
@@ -197,9 +197,9 @@ Plan default: `T5-bulk` - `minimax-m3.1-flash`. Fallback: `step-5-preview` for a
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-auth/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -216,6 +216,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 310 fixes the boundary between
+  `rule-platform-auth` (strategy and protocols) and `rule-backend-security`
+  (lifecycle and enforcement); ADR 311 fixes the six Tier B advisory rules and
+  dual section/table plus `fileList` detection.
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
