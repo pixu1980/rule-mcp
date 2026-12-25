@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
 Status: `in-progress`
-Notes: Phase 3 complete: scaffold blocks terminated across the audit list; extraction catalog test green. Index row `#45`.
+Notes: Phase 4 complete: 10 aux files and five references served; body 171 lines; dangling refs fixed. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -133,12 +133,12 @@ Around 160 lines.
 
 ## Phase 4 - Split the body and serve the references
 
-- [ ] Move the 10 auxiliary files under `references/` and add the four
+- [x] Move the 10 auxiliary files under `references/` and add the four
       references in the table above.
-- [ ] Body trimmed to the islands model plus pointers; the six copied Core
+- [x] Body trimmed to the islands model plus pointers; the six copied Core
       Rules become the one-sentence pointer the sibling leaves already use.
-- [ ] The three dangling references point at the skills that exist.
-- [ ] Consume the served-references surface planned in `rule-platform-desktop`;
+- [x] The three dangling references point at the skills that exist.
+- [x] Consume the served-references surface planned in `rule-platform-desktop`;
       if that surface is dropped, this phase falls back to declaring the files
       in the body.
 
@@ -215,6 +215,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   with no later section; `_scaffold-catalog.test.mjs` asserts every audited
   block is shorter than its body and contains no See-also link; catalog scan
   `meta-scaffold-terminated` reports 0 findings.
+- Phase 4 complete: the 10 auxiliary files moved under `references/` and
+  `file-tree.md`, `css.md`, `barrel.md`, `performance.md` plus `forms.md` were
+  added; body is 171 lines with the islands model, `.astro` pattern, client
+  rules, store mapping and pointers; the six copied Core Rules are one pointer;
+  the three dangling references point at `rule-styleguide-comments`,
+  `rule-styleguide-css` and `rule-styleguide-a11y`; the meta-astro references
+  resource lists and fetches the files through the served-references surface
+  (resources 197 -> 198); catalog scan leaves 0 Astro findings and only the
+  three sibling meta leaves for owner-named/router-linked.
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix
