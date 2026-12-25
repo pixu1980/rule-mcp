@@ -6,6 +6,13 @@ tags:
   - "frontend"
   - "astro"
 frameworks: [astro]
+guardrails:
+  - meta-no-duplicate-core-rules
+  - meta-no-stale-file-ref
+  - meta-no-stale-skill-id
+  - meta-owner-named
+  - meta-router-linked
+  - meta-scaffold-terminated
 ---
 
 # rule-meta-astro - Astro with rule-mcp Principles
