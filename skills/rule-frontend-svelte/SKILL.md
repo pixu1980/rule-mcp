@@ -176,7 +176,7 @@ Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc
 
 ---
 
-## Guardrails (Testable Assertions)
+## Guardrails
 
 - [ ] **guardrail-no-css-classes**: CSS uses element + [data-part="..."] + [data-*] selectors only. Zero .class selectors.
 - [ ] **guardrail-no-inline-styles**: Templates have zero style="..." attributes. Use `<style>` tag in `.svelte` or external CSS imports.
