@@ -113,6 +113,6 @@ inside a skill plan records the status at registration.
 | 84  | `rule-ai`                       | ai         | `docs/plans/skills/ai/_rule-mcp-ai.md`                               | planned     | planned    |
 | 85  | `rule-platform-mobile`          | platform   | `docs/plans/skills/platform/_rule-mcp-platform-mobile.md`            | planned     | has        |
 | 86  | `rule-toolchain-electron`       | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-electron.md`        | done        | planned    |
-| 87  | `rule-toolchain-tauri`          | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-tauri.md`           | planned     | planned    |
+| 87  | `rule-toolchain-tauri`          | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-tauri.md`           | in-progress | planned    |
 | 88  | `rule-process-cargo-release`    | process    | `docs/plans/skills/process/_rule-mcp-process-cargo-release.md`       | planned     | has        |
 | 89  | `rule-process-uv-release`       | process    | `docs/plans/skills/process/_rule-mcp-process-uv-release.md`          | planned     | has        |

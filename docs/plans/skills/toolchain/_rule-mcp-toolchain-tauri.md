@@ -1,9 +1,7 @@
 # rule-toolchain-tauri - plan
 
-Status: `planned`
-Notes:`planned`
-
-Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#87`, planned.
+Status: `in-progress`
+Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#87`. Phase 0 pointer ADR 324 adopts ADR 323; existing skill work from bd3011a4 satisfies Phase 3 and two Phase 4 boxes; detector entry remains open.
 
 Area: toolchain, leaf. It takes the Tauri material that today sits inside
 `rule-platform-desktop` as a second framework under an Electron-shaped umbrella.
@@ -48,8 +46,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR: the desktop family shape, shared with `rule-toolchain-electron`: one
-      leaf per runtime, the umbrella keeps the choice.
+- [x] ADR: the desktop family shape, shared with `rule-toolchain-electron`: one
+      leaf per runtime, the umbrella keeps the choice (pointer ADR 324 adopts ADR 323).
 
 ### Phase 1 - Fixtures first (red)
 
@@ -66,15 +64,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - The skill
 
-- [ ] `skills/rule-toolchain-tauri/SKILL.md`: Rust commands, config, updater,
-      deep links, plus the migration note from Electron.
-- [ ] `rule-platform-desktop` phase 4 drops the moved sections and links here.
+- [x] `skills/rule-toolchain-tauri/SKILL.md`: Rust commands, config, updater,
+      deep links, plus the migration note from Electron (already created in bd3011a4; 68-line body plus `references/tauri.md`).
+- [x] `rule-platform-desktop` phase 4 drops the moved sections and links here (already done in bd3011a4; 75-line umbrella links the leaf).
 
 ### Phase 4 - Wire it in
 
-- [ ] `rule-toolchain` router row.
+- [x] `rule-toolchain` router row (already present from bd3011a4, with Quick Selection line).
 - [ ] `src/core/detector/_rules.data.js`: `tauri` maps here.
-- [ ] `rule-platform-desktop` roadmap line for Neutralinojs keeps no path.
+- [x] `rule-platform-desktop` roadmap line for Neutralinojs keeps no path (already present from bd3011a4).
 
 ### Phase 5 - Verification
 
@@ -99,6 +97,18 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 324 adopts ADR 323 (desktop family boundary) and records
+  only Tauri specifics. Phase 3 boxes and the router/roadmap Phase 4 boxes were
+  already satisfied by `bd3011a4` (68-line body plus `references/tauri.md`,
+  umbrella links, router row and Quick Selection, roadmap line without path) and
+  are ticked with that record. The `tauri` detector entry is still absent from
+  `packages/mcp/core/detector/_rules.data.js` and remains open for Phase 4.
+- Path corrections: fixtures live under
+  `scripts/__tests__/fixtures/toolchain-tauri/`, corpus pairs in
+  `toolchain-tauri-corpus.mjs` spread into the scores fixture (not the
+  ratcheted `guardrail-corpus.mjs`); detector path is
+  `packages/mcp/core/detector/_rules.data.js`; verification gates use
+  `packages/mcp/core/...`.
 - Tauri has one measured mention in the whole catalog today, all of it inside
   `rule-platform-desktop`. That is the honest demand signal: this leaf exists so
   the umbrella can stop pretending to be two runtimes at once.

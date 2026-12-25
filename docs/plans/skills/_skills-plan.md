@@ -370,7 +370,7 @@ file, so a stale row fails rather than misleads.
 | `rule-meta-remix`               | leaf   | done        | 17/17 | 4     |
 | `rule-process-tdd`              | leaf   | done        | 19/19 | 4     |
 | `rule-toolchain-electron`       | leaf   | done        | 15/15 | 4     |
-| `rule-toolchain-tauri`          | leaf   | planned     | 0/15  | 4     |
+| `rule-toolchain-tauri`          | leaf   | in-progress | 5/15  | 4     |
 | `rule-frontend-angular`         | leaf   | planned     | 0/19  | 5     |
 | `rule-frontend-react`           | leaf   | planned     | 0/19  | 5     |
 | `rule-frontend-solidjs`         | leaf   | planned     | 0/18  | 5     |
