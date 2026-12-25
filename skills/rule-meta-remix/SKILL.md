@@ -7,6 +7,13 @@ tags:
   - "meta"
   - "remix"
 frameworks: [remix, react]
+guardrails:
+  - meta-no-duplicate-core-rules
+  - meta-no-stale-file-ref
+  - meta-no-stale-skill-id
+  - meta-owner-named
+  - meta-router-linked
+  - meta-scaffold-terminated
 ---
 
 # rule-meta-remix - Remix / React Router Apps with rule-mcp Principles
