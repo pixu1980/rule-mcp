@@ -552,7 +552,7 @@ rewrite them. Options, in order of preference:
 
 ## See also
 
-- [rule-platform-web](../rule-platform-web/SKILL.md) - Web platform umbrella and performance budgets
+- [rule-platform-web](../rule-platform-web/SKILL.md) - Web platform umbrella: browser APIs and performance budgets
 - [rule-frontend](../rule-frontend/SKILL.md) - Frontend framework index
 - [rule-styleguide-javascript](../rule-styleguide-javascript/SKILL.md) - JavaScript conventions used in the examples
 - [rule-toolchain-vite](../rule-toolchain-vite/SKILL.md) - Worker bundling in Vite

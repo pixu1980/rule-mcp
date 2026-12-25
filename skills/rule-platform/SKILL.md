@@ -26,7 +26,7 @@ frameworks: [all]
 | [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)       | Desktop runtime    | Tauri Rust commands, config, updater, deep links                    |
 | [rule-platform-library](../rule-platform-library/SKILL.md)     | npm package        | npm package structure, public API, dual ESM/CJS                     |
 | [rule-platform-mobile](../rule-platform-mobile/SKILL.md)       | Mobile (Expo / RN) | Project shape, navigation, native boundaries, jest-expo, delivery   |
-| [rule-platform-web](../rule-platform-web/SKILL.md)             | Web platform       | PWA, service workers, offline, performance budgets                  |
+| [rule-platform-web](../rule-platform-web/SKILL.md)             | Web platform       | PWA/offline, browser APIs, performance budgets, SEO                 |
 
 ## Quick Selection Guide
 
@@ -36,7 +36,7 @@ Need a mobile app?                      -> rule-platform-mobile (Expo / React Na
 Need an auth strategy or passkeys?      -> rule-platform-auth
 Need package shape or public API?       -> rule-platform-library (exports, public API, dual ESM/CJS)
 Need to publish an npm package?         -> rule-process-npm-release
-Need PWA / offline web app?             -> rule-platform-web
+Need PWA, offline, browser APIs or web budgets? -> rule-platform-web
 ```
 
 ## See also

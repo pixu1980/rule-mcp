@@ -17,6 +17,8 @@ frameworks: [all]
 
 # rule-frontend - Frontend Framework Skills Index
 
+This skill owns the framework choice for web UIs: pick one framework skill below, pair it with the meta-framework skill when needed, and use [rule-platform-web](../rule-platform-web/SKILL.md) for PWA, offline, browser APIs, performance budgets and SEO.
+
 ## UI Frameworks
 
 | Skill                                                      | Framework                | Reactive Model | State Mgmt      |

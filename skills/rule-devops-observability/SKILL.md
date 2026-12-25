@@ -208,4 +208,4 @@ answered each call recorded so a hit rate is explainable rather than merely repo
 
 - [rule-devops](../rule-devops/SKILL.md) - DevOps skill index
 - [rule-backend-security](../rule-backend-security/SKILL.md) - Safe secrets, input, and transport handling
-- [rule-platform-web](../rule-platform-web/SKILL.md) - Web performance budgets and client error handling
+- [rule-platform-web](../rule-platform-web/SKILL.md) - Web performance budgets and browser-API catalog
