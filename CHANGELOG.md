@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **platform**: point framework choice at frontend and align web links (`111e963`)
 - **plans**: tick web trim phase (`6e43741`)
 - **platform-web**: trim the umbrella to its four owned topics (`1eaaedf`)
 - **plans**: tick web scaffold phase (`dfeb54d`)
