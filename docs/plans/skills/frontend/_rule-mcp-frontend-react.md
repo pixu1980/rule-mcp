@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#53`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions already covered by ADR 325 (family shape) and ADR 326 (rule design, CSS Modules verdict); no new area decision recorded. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -130,12 +130,13 @@ its own templates.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape, shared with the other leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, and
+- [x] ADR (area): the frontend family shape, shared with the other leaves (already covered by ADR 325, no new ADR).
+- [x] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, and
       **the CSS Modules verdict**: forbid them in the engine too, or allow them
       in the body. The plan recommends allowing them, because the engine
       already does and because a CSS module is an external `.css` file, which is
-      what the house rule actually protects.
+      what the house rule actually protects (already decided by ADR 326: allowed;
+      no new ADR).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -195,8 +196,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-react/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -213,6 +214,19 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new ADR: ADR 325 already fixes the frontend family
+  shape (thin body plus served references, delegated core rules, one owner per
+  fact), and ADR 326 already fixes the Tier B dual-detection rule design, the
+  rule-id check and the CSS Modules verdict (allowed, matching the engine's
+  external-CSS rule). React adds no new area decision; its review material move
+  and the seven rule ids are applications of ADR 325/326.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-react/`; shared pairs live in
+  `frontend-react-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs`; verification gates use `packages/mcp/core/...`.
+  Re-measured state: body 644 lines (plan says 701), ten auxiliary files plus
+  ten `examples/performance/` files (plan says 1,147 companion lines), two
+  existing guardrails.
 - The CSS Modules contradiction is the most consequential finding here: a
   framework leaf that tells a reader one thing and its checker another. Every
   other defect in this series is a missing reference or a stale name; this one

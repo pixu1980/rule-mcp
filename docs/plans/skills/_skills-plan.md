@@ -372,7 +372,7 @@ file, so a stale row fails rather than misleads.
 | `rule-toolchain-electron`       | leaf   | done        | 15/15 | 4     |
 | `rule-toolchain-tauri`          | leaf   | done        | 15/15 | 4     |
 | `rule-frontend-angular`         | leaf   | done        | 19/19 | 5     |
-| `rule-frontend-react`           | leaf   | planned     | 0/19  | 5     |
+| `rule-frontend-react`           | leaf   | in-progress | 2/19  | 5     |
 | `rule-frontend-solidjs`         | leaf   | planned     | 0/18  | 5     |
 | `rule-frontend-svelte`          | leaf   | planned     | 0/19  | 5     |
 | `rule-frontend-vue`             | leaf   | planned     | 0/18  | 5     |
