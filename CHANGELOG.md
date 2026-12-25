@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **detector**: map electron to the runtime skill with an umbrella fallback (`255b433`)
 - **toolchain**: add the Electron and Tauri runtime skills (`bd3011a`)
 - **resources**: list and fetch skill references (`29b6bb1`)
 - **platform-desktop**: add the six desktop guardrails (`a12de43`)
