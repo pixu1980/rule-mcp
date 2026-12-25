@@ -117,6 +117,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-css at 17/17 (`d783705`)
 - **plans**: tick css guardrails phase (`19eabed`)
 - **adr**: record stylelint and lightningcss as the CSS tooling (`7acf183`)
 - **plans**: tick css drift gate and content phases (`ee750a5`)
