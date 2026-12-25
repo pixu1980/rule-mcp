@@ -154,6 +154,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the mobile plan (`9098423`)
 - **plans**: tick mobile wiring phase (`2bbac99`)
 - **plans**: index the mobile skill (`f0c0343`)
 - **plans**: tick mobile skill phase (`436ee4b`)
