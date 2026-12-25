@@ -9,7 +9,17 @@ tags:
   - dead-code
   - history
 frameworks: [all]
-guardrails: [no-commented-out-code, no-future-use-code, js-comment-no-history, jsdoc-required]
+guardrails:
+  [
+    comment-license-header,
+    comment-no-bare-marker,
+    comment-suppression-reason,
+    comment-deprecated-successor,
+    no-commented-out-code,
+    no-future-use-code,
+    js-comment-no-history,
+    jsdoc-required,
+  ]
 ---
 
 # rule-styleguide-comments - A comment states a constraint the code cannot
