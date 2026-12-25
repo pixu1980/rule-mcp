@@ -17,6 +17,15 @@ test("auth-dated-claims passes sourced years and undated prose", () => {
   assert.equal(check("Sessions are a good default for server-rendered apps.\n").pass, true);
 });
 
+test("auth-dated-claims validates the reviewed date when the parser exposes it", () => {
+  const bad = rule.check("Sessions are a good default.\n", { fileName: AUTH, metadata: { reviewed: "2026-13-99" } });
+  const good = rule.check("Sessions are a good default.\n", { fileName: AUTH, metadata: { reviewed: "2025-01-15" } });
+
+  assert.equal(bad.pass, false);
+  assert.match(bad.detail.join(" "), /reviewed|date/iu);
+  assert.equal(good.pass, true);
+});
+
 test("auth-dated-claims rejects a year-stamped claim without a nearby source", () => {
   for (const code of ["The most defensible 2026 default is a managed provider.\n", "Choose the right strategy in 2025.\n"]) {
     const result = check(code);

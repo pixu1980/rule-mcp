@@ -7,6 +7,13 @@ tags:
   - "auth"
   - "security"
 frameworks: [auth, sessions, jwt, oauth, passkeys]
+guardrails:
+  - auth-dated-claims
+  - auth-matrix-single-source
+  - auth-no-duplicate-security-rules
+  - auth-no-stale-skill-id
+  - auth-owner-named
+  - auth-reachable
 ---
 
 # rule-platform-auth - Authentication Strategy for Web Apps
