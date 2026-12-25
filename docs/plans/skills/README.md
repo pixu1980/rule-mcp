@@ -8,11 +8,11 @@ Run order and the four real dependencies: [`DEPENDENCIES.md`](DEPENDENCIES.md).
 Live ordering authority, stages, gates and per-plan progress:
 [`_skills-plan.md`](_skills-plan.md).
 
-Total: 88 skills in the catalog, each with a plan. `skills/` holds 89 directories
-because of the root skill `rule`, which has no plan. One planned skill does not
-exist yet: `rule-platform-mobile` (85). `rule-toolchain-electron` (86),
+Total: 89 skills in the catalog, each with a plan. `skills/` holds 90 directories
+because of the root skill `rule`, which has no plan. All planned skills exist
+today: `rule-platform-mobile` (85), `rule-toolchain-electron` (86),
 `rule-toolchain-tauri` (87), `rule-process-cargo-release` (88) and
-`rule-process-uv-release` (89) exist today. Numbers 40, 49 and 54 are
+`rule-process-uv-release` (89). Numbers 40, 49 and 54 are
 retired: those skills were removed from the catalog and their plans are gone.
 New rows append and existing numbers stay put, so the `#NN` references in the
 plans keep pointing at the same skill.
@@ -111,7 +111,7 @@ inside a skill plan records the status at registration.
 | 82  | `rule-ai-context-engineering`   | ai         | `docs/plans/skills/ai/_rule-mcp-ai-context-engineering.md`           | planned     | planned    |
 | 83  | `rule-ai-agent-architecture`    | ai         | `docs/plans/skills/ai/_rule-mcp-ai-agent-architecture.md`            | planned     | planned    |
 | 84  | `rule-ai`                       | ai         | `docs/plans/skills/ai/_rule-mcp-ai.md`                               | planned     | planned    |
-| 85  | `rule-platform-mobile`          | platform   | `docs/plans/skills/platform/_rule-mcp-platform-mobile.md`            | planned     | not built  |
+| 85  | `rule-platform-mobile`          | platform   | `docs/plans/skills/platform/_rule-mcp-platform-mobile.md`            | planned     | has        |
 | 86  | `rule-toolchain-electron`       | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-electron.md`        | planned     | planned    |
 | 87  | `rule-toolchain-tauri`          | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-tauri.md`           | planned     | planned    |
 | 88  | `rule-process-cargo-release`    | process    | `docs/plans/skills/process/_rule-mcp-process-cargo-release.md`       | planned     | has        |

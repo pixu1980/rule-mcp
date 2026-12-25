@@ -14,7 +14,7 @@ A plan starts when the plans it points at are done. Nothing else gates it: the p
 rule-process-ai                    <- first: every other plan writes prose, scope and gates by its rules
   |
   +--> the 81 skill plans         <- reverse alphabetical, area by area
-  |                                  (80 built skills plus 1 not built yet)
+  |                                  (81 built skills, 0 not built yet)
           |
           +--> the area router of that area   (rule-styleguide, rule-process, ...)
           |       |
@@ -35,7 +35,7 @@ rule-process-ai                    <- first: every other plan writes prose, scop
 ## Execution order
 
 1. **`rule-process-ai`** - merged, renamed and applied. Everything after it inherits its rules.
-2. **The 81 skill plans** (80 built, 1 planned), area by area in this order:
+2. **The 81 skill plans** (81 built, 0 planned), area by area in this order:
    ui, toolchain, styleguide, process, method, platform, meta, frontend, devops, data,
    backend, ai. Inside an area, reverse alphabetical, which is the order the
    index already carries.
