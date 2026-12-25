@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md)                    | Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract                             | 2026-12-25 | accepted   | desktop, electron, tauri, toolchain, skills, family, decision                       |
 | [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                           | Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319                                      | 2026-12-25 | accepted   | meta, remix, guardrails, family, decision                                           |
 | [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319                                       | 2026-12-25 | accepted   | meta, nuxt, guardrails, family, decision                                            |
 | [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319                                       | 2026-12-25 | accepted   | meta, next, guardrails, family, decision                                            |
@@ -338,6 +339,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md)                    | The desktop family has one boundary: `rule-platform-desktop` owns the framework.                                                                                                                                                | One home per fact: choice in the umbrella, Electron runtime in the leaf, both.                                                                                                                                                  |
 | [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                           | `rule-meta-remix` adopts ADR 318 and ADR 319 without restating them.                                                                                                                                                            | No duplicate area ADR is written; the plan points at the existing family.                                                                                                                                                       |
 | [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | `rule-meta-nuxt` adopts ADR 318 and ADR 319 without restating them.                                                                                                                                                             | No duplicate area ADR is written; the plan points at the existing family.                                                                                                                                                       |
 | [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | `rule-meta-next` adopts ADR 318 and ADR 319 without restating their decisions.                                                                                                                                                  | No duplicate area ADR is written; the next-node plan points at the existing.                                                                                                                                                    |
@@ -824,6 +826,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
 - [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
@@ -909,6 +912,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
 - [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 - [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
@@ -1112,6 +1116,29 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### toolchain
+
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
+
 ### commands
 
 - [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
@@ -1155,28 +1182,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
 - [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-
-### toolchain
-
-- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
-- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
-- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
-- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
 
 ### ci
 
@@ -1572,6 +1577,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 
+### family
+
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### mcp
 
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
@@ -1690,13 +1703,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
 - [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-
-### family
-
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### file-tree
 
@@ -1824,6 +1830,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
 - [009](009-database-skills.md) Database Skills
 
+### desktop
+
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+
 ### determinism
 
 - [086](086-rename-the-compression-subsystem-and-apply-it-to-every-model-facing-surface.md) Rename the compression subsystem and apply it to every model-facing surface
@@ -1835,6 +1847,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [094](094-reinstall-is-one-shell-script-behind-three-entry-points.md) Reinstall is one shell script behind three entry points
 - [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
 - [062](062-installer-mode-step-replaces-the-agent-picker-instead-of-stacking-under-it.md) Installer mode step replaces the agent picker instead of stacking under it
+
+### electron
+
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
 
 ### legal
 
