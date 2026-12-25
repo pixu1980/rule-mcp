@@ -166,6 +166,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick angular fix phase (`d65c3cd`)
 - **frontend-svelte**: use the exact Guardrails heading for the scaffold block (`d89a866`)
 - **frontend-react**: align the CSS Modules rule with the area verdict (`6dfd0dd`)
 - **frontend-angular**: replace the invented checklist with owner links (`909909e`)
