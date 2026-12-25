@@ -22,7 +22,7 @@ to **React 18+ functional components with hooks**.
 3. **Flex first** - `display: grid` only for named areas, subgrid, explicit placement, or auto-fit tracks; anything a flex row or column can do is flex.
 4. **Semantic HTML is mandatory** - never `<div>` where `<section>`, `<article>`, `<header>`, `<footer>`, `<nav>`, `<main>`, `<aside>`, `<form>`, `<ul>`, `<ol>`, `<li>`, `<search>` exists
 5. **Barrel pattern** - every component folder has `index.js` re-export, files are `_PascalCase.ext`
-6. **No CSS-in-JS, no CSS Modules, no Tailwind** - external `.css` files only
+6. **No CSS-in-JS, no Tailwind** - external `.css` files or CSS Modules only
 
 ## File Tree Convention
 
