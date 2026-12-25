@@ -42,7 +42,7 @@ const workingLauncher = (dir) => {
 function run({ launcherDir }) {
   const message = join(launcherDir, "msg.txt");
 
-  writeFileSync(message, "feat(hooks): a subject\n");
+  writeFileSync(message, "feat(hooks): a subject\n\nSigned-off-by: Test User <test@example.org>\n");
 
   return spawnSync("sh", [join(repo, ".githooks", "commit-msg"), message], {
     cwd: repo,

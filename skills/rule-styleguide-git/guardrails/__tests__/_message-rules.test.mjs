@@ -67,8 +67,8 @@ test("commit-dco-trailer requires a well-formed Signed-off-by trailer in the bod
 
 test("commit-subject-length accepts up to 72 characters and rejects 73", () => {
   assert.equal(check(commitSubjectLength, "feat(git): add the message guardrails").pass, true);
-  assert.equal(check(commitSubjectLength, `feat(git): ${"a".repeat(61)}`).pass, false);
-  assert.equal(check(commitSubjectLength, `feat(git): ${"a".repeat(62)}`).pass, false);
+  assert.equal(check(commitSubjectLength, `feat(git): ${"a".repeat(61)}`).pass, true, "72 characters is allowed");
+  assert.equal(check(commitSubjectLength, `feat(git): ${"a".repeat(62)}`).pass, false, "73 characters is rejected");
 });
 
 test("commit-body-wrap rejects a body line over 72 columns and ignores the subject and comments", () => {

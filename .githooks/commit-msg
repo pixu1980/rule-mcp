@@ -1,9 +1,9 @@
 #!/bin/sh
-# rule-mcp: enforce type(scope): subject.
+# rule-mcp: enforce type(scope): subject and the message guardrails.
 #
 # One gate, two implementations: the installed binary when it is on PATH, the
-# repository validator otherwise. The rule lives in src/core/commit, so the
-# hook, pre-push and CI cannot drift apart.
+# repository validator otherwise. The base rule lives in core/commit and the
+# message guardrails live in rule-styleguide-git, so hook, CLI and CI agree.
 #
 #   format:   type(scope): subject
 #   example:  feat(skills): add rule-mcp naming

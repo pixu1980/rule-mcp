@@ -30,6 +30,7 @@ import { COMMENTS_CORPUS } from "../../../../../scripts/__tests__/fixtures/comme
 import { SCAFFOLD_CORPUS } from "../../../../../scripts/__tests__/fixtures/scaffold-corpus.mjs";
 import { CSS_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/css-rules-corpus.mjs";
 import { FILE_TREE_CORPUS } from "../../../../../scripts/__tests__/fixtures/file-tree-corpus.mjs";
+import { GIT_MESSAGE_CORPUS } from "../../../../../scripts/__tests__/fixtures/git-message-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -65,6 +66,7 @@ export const CORPUS = [
   ...SCAFFOLD_CORPUS,
   ...CSS_RULES_CORPUS,
   ...FILE_TREE_CORPUS,
+  ...GIT_MESSAGE_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
@@ -104,6 +106,8 @@ function fired(entry) {
     // The scaffold rules load only for the styleguide skill in scaffold mode,
     // so an entry that targets one says so.
     mode: entry.mode,
+    // The commit-message rules ask which branch the commit is on.
+    branch: entry.branch,
   });
 
   return report.failed.some((failure) => failure.id === entry.rule);

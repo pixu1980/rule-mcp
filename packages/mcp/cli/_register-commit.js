@@ -30,7 +30,7 @@ export function registerCommitLintCommand(program) {
         }
       }
 
-      process.exitCode = commitLintCommand(
+      process.exitCode = await commitLintCommand(
         {
           msgFile: options.msgFile,
           range: options.range,

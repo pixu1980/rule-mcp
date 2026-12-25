@@ -14,6 +14,13 @@ tags:
   - "signing"
   - "history"
 frameworks: [all]
+guardrails:
+  - commit-body-wrap
+  - commit-dco-trailer
+  - commit-no-wip
+  - commit-scope-required
+  - commit-subject-length
+  - commit-subject-pattern
 ---
 
 # rule-styleguide-git - Atomic Conventional Commits (scope mandatory)
