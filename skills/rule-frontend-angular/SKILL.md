@@ -216,19 +216,20 @@ Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc
 
 ---
 
-## Guardrails (Testable Assertions)
+## Guardrails
 
-- [ ] **guardrail-no-css-classes**: CSS uses element + [data-part="..."] + [data-*] selectors only. Zero .class selectors.
-- [ ] **guardrail-no-inline-styles**: Templates have zero style="..." attributes. External CSS via `styleUrl` in @Component.
-- [ ] **guardrail-semantic-html**: No <div> where <header>/<section>/<article>/<footer>/<nav>/<main>/<aside>/<form>/<ul>/<ol>/<li> exists.
-- [ ] **guardrail-external-css**: CSS loaded as external file via Angular `styleUrl`. No fetch/adoptedStyleSheets needed.
-- [ ] **guardrail-barrel-file**: Component folder has index.ts barrel. Files: _PascalCase.ext.
-- [ ] **guardrail-data-part**: Child elements use data-part="role" instead of class names.
-- [ ] **guardrail-no-framework-css**: No CSS-in-JS, no CSS Modules, no Tailwind. Pure external CSS only.
-- [ ] **guardrail-angular-specific**: Follows Angular rule-frontend-angular conventions. Use `styleUrl`, standalone components without NgModules, signals for state management.
-- [ ] **guardrail-jsdoc-required**: Every JS/TS file MUST have complete JSDoc on all exported symbols (see rule-styleguide -> comments.md).
-- [ ] **guardrail-css-comments-required**: Every CSS file MUST have file-level + section comments (see rule-styleguide -> css.md).
-- [ ] **guardrail-a11y-test-required**: Every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` (see rule-styleguide -> a11y.md -> Automated Testing).
+Markup, CSS, accessibility and comment rules are owned by
+[rule-styleguide-css](../rule-styleguide-css/SKILL.md),
+[rule-styleguide-html](../rule-styleguide-html/SKILL.md),
+[rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) and
+[rule-styleguide-comments](../rule-styleguide-comments/SKILL.md). CSS Modules are
+allowed beside Angular `styleUrl` and external component CSS, matching the
+external-CSS owner rule.
+
+Angular owns these rules: `angular-no-ngclass`, `angular-no-ngmodule`,
+`angular-guardrail-ids-real`, `angular-css-modules-consistent`,
+`angular-scaffold-terminated`, `angular-aux-served` and
+`angular-no-duplicate-core-rules`.
 
 ## Angular Performance & Best Practices
 
