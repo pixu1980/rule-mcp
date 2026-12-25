@@ -10,7 +10,8 @@ tags:
   - "responsive"
   - "design"
 frameworks: [all]
-guardrails: [css-comments-required, css-flex-first, css-no-ellipsis, external-css, no-css-classes, no-inline-styles]
+guardrails:
+  [css-comments-required, css-flex-first, css-layer-order, css-nesting-depth, css-no-ellipsis, css-no-important, css-unit-system, external-css, no-css-classes, no-inline-styles]
 ---
 
 # CSS Style Guide and Standards
