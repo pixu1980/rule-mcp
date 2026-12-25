@@ -1,7 +1,7 @@
 # rule-meta-remix - plan
 
 Status: `in-progress`
-Notes: Phase 2 six meta rules registered and green; Tier B, no promotion. Index row `#42`.
+Notes: Phase 3 trim and wiring done; meta rules scan clean on remix. Index row `#42`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-nuxt`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher, planned last).
@@ -93,13 +93,13 @@ The See-also block gains the meta dispatcher and the deployment owner.
 
 ## Phase 3 - Trim and wire
 
-- [ ] File Tree Convention: keep the `app/routes` shape, link
+- [x] File Tree Convention: keep the `app/routes` shape, link
       `rule-styleguide-file-tree` for the rules.
-- [ ] Sessions: keep the Remix API, link `rule-backend-security` for the
+- [x] Sessions: keep the Remix API, link `rule-backend-security` for the
       semantics.
-- [ ] Deployment: one line plus the link to `rule-platform-web`.
-- [ ] See also gains `rule-meta` and `rule-platform-web`.
-- [ ] Quick Reference trimmed to what the body still owns.
+- [x] Deployment: one line plus the link to `rule-platform-web`.
+- [x] See also gains `rule-meta` and `rule-platform-web`.
+- [x] Quick Reference trimmed to what the body still owns.
 
 ## Phase 4 - Verification
 
@@ -161,6 +161,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   promotion step exists. Catalog scan before trim: meta-remix still has
   `meta-owner-named` and `meta-router-linked` (Phase 3 fixes); the other three
   meta leaves are clean.
+- Phase 3 complete: File Tree Convention keeps the `app/routes` shape and links
+  `rule-styleguide-file-tree`; Sessions keeps the Remix API and links
+  `rule-backend-security`; Deployment is one line naming `rule-platform-web`
+  and `rule-devops`; See also adds `rule-meta` and the owners; Quick Reference
+  lists only what the body owns; body 212 lines. Catalog scan: meta-remix 0
+  findings; all four meta leaves clean.
 - This is the least broken leaf in the meta area and the smallest edit of the
   five plans. Its value is as the model the other three copy: the Core Rules
   pointer is the pattern Astro, Nuxt and Next should end up with.
