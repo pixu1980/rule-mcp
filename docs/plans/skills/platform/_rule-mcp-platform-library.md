@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete: ADRs 312 and 313 recorded. Index row `#37`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -99,12 +99,12 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-library/`: `clean/`, `local-publish/`,
+- [x] `tests/fixtures/platform-library/`: `clean/`, `local-publish/`,
       `hand-written-changelog/`, `unnamed-owner/`, `duplicate-file-tree/`, each
       with a one-line `README.md` stating what it proves.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-library`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -201,6 +201,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   tree-shaking, monorepo consumer note) and the release/changelog/file-tree/
   pnpm/testing/typing owners; ADR 313 fixes the six Tier B advisory rules with
   section parsing plus `fileList` detection.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-library/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/platform-library-corpus.mjs` (spread into the
+  scores fixture), not in the plan's stale `tests/fixtures/...` paths or the
+  ratcheted `guardrail-corpus.mjs` (ADR 313).
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its
