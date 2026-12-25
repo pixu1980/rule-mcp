@@ -153,6 +153,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick mobile skill phase (`436ee4b`)
 - **plans**: tick mobile fixture phase (`6ff031d`)
 - **plans**: tick mobile decisions phase (`edd37f6`)
 - **adr**: define the mobile guardrail set and detection (`0668e9b`)
