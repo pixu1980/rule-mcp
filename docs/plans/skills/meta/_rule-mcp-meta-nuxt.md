@@ -1,7 +1,7 @@
 # rule-meta-nuxt - plan
 
-Status: `in-progress`
-Notes: Phase 3 trim and wiring done; meta rules scan clean on nuxt. Index row `#43`.
+Status: `done`
+Notes: Phase 4 verification green; meta-nuxt tree 0 findings on all six rules. Index row `#43`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -105,10 +105,10 @@ and deployment to pointers; land around 130 lines.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-nuxt/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-nuxt/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -167,6 +167,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   owners; Quick Reference lists the kept sections; body 160 lines. Catalog scan:
   meta-nuxt 0 findings; only `rule-meta-remix` keeps the documented
   owner-named/router-linked pair.
+- Phase 4 complete: meta-nuxt suite 14/14; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); catalog scan leaves only meta-remix
+  owner-named and router-linked; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Auto-imports are the section most likely to be copied into another skill
   later, because they look like a general Vue convenience. They are not: they
   are Nuxt's build-time transform. The `meta-owner-named` rule is what keeps
