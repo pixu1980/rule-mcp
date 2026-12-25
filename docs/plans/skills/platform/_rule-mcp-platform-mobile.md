@@ -1,7 +1,7 @@
 # rule-platform-mobile - plan
 
 Status: `in-progress`
-Notes: Phase 2 complete: mobile skill and four Tier B rules green; no promotion step. Index row `#85`.
+Notes: Phase 3 complete: platform router, detector, testing links and catalogs wired. Index row `#85`.
 
 Area: platform, fifth leaf. Sibling plans: `rule-platform` (the router that
 promised this platform), `rule-platform-web` (whose web rules still apply),
@@ -108,15 +108,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Wire it in
 
-- [ ] `rule-platform` router: row and Quick Selection line; the description
+- [x] `rule-platform` router: row and Quick Selection line; the description
       regains the mobile claim and the tags come back only if the routing
       corpus asks for them.
-- [ ] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native`.
-- [ ] `rule-process-tdd:85` names `mobile-test-runner` instead of the missing
+- [x] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native`.
+- [x] `rule-process-tdd:85` names `mobile-test-runner` instead of the missing
       `expo` rule.
-- [ ] `rule-devops-testing` links here instead of explaining the exception
+- [x] `rule-devops-testing` links here instead of explaining the exception
       alone.
-- [ ] `pnpm census && pnpm census:check`, README counts move together.
+- [x] `pnpm census && pnpm census:check`, README counts move together.
 
 ### Phase 4 - Verification
 
@@ -164,6 +164,12 @@ pnpm lint
   delivery, shared web rules); four Tier B advisory rules in `guardrails/` with
   `index.js` and matching frontmatter; suites and corpus green (1.00/1.00 on all
   four); all Tier B so no promotion step.
+- Phase 3 complete: `rule-platform` row, Quick Selection and description name
+  the mobile leaf; `rule-platform` tags were not re-added because the routing
+  corpus asks for no mobile tag; `FRAMEWORK_SKILL_MAP` and framework detection
+  gain `expo` and `react-native`; `rule-process-tdd` names `mobile-test-runner`
+  instead of the missing `expo` rule; `rule-devops-testing` links to
+  `rule-platform-mobile`; census, README and plan index counts are current.
 - This plan is opened on a promise and two testing exceptions, not on measured
   demand. If the owner wants the demand measured first, the honest version is
   to leave the router without the mobile claim and revisit when a real project
