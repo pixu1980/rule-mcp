@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md)                     | Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract                | 2026-12-25 | accepted   | frontend, angular, react, vue, svelte, solidjs, guardrails, corpus, decision        |
 | [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md)                                   | Frontend family shape: thin leaves with served references and one router                                             | 2026-12-25 | accepted   | frontend, angular, react, vue, svelte, solidjs, skills, family, decision            |
 | [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md)                          | Toolchain-tauri adopts the desktop family boundary with its own runtime contract                                     | 2026-12-25 | accepted   | desktop, tauri, rust, toolchain, skills, family, decision                           |
 | [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md)                    | Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract                             | 2026-12-25 | accepted   | desktop, electron, tauri, toolchain, skills, family, decision                       |
@@ -341,6 +342,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md)                     | Frontend leaves adopt one rule design, all Tier B advisory with dual detection:.                                                                                                                                                | Invented rule ids fail the catalog check instead of surviving as checklist.                                                                                                                                                     |
 | [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md)                                   | The frontend family shares one shape across the five framework leaves:.                                                                                                                                                         | Every frontend leaf becomes navigable with a bounded body and served references.                                                                                                                                                |
 | [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md)                          | `rule-toolchain-tauri` adopts ADR 323 and points at it for the family boundary:.                                                                                                                                                | One home per fact: runtime choice in the umbrella, Tauri runtime details in the.                                                                                                                                                |
 | [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md)                    | The desktop family has one boundary: `rule-platform-desktop` owns the framework.                                                                                                                                                | One home per fact: choice in the umbrella, Electron runtime in the leaf, both.                                                                                                                                                  |
@@ -730,6 +732,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
 - [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
@@ -784,6 +787,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
 - [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
 - [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
 - [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
@@ -1410,6 +1414,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
 
+### frontend
+
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
+
 ### naming
 
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
@@ -1433,17 +1449,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
-
-### frontend
-
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
-- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
-- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
 ### handoff
 
@@ -1476,6 +1481,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [187](187-number-pending-adrs-when-they-land-on-the-trunk.md) Number pending ADRs when they land on the trunk
 - [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 - [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
+
+### corpus
+
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### coverage
 
@@ -1535,15 +1550,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### corpus
-
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### meta
 
