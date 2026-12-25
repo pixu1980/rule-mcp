@@ -1,6 +1,6 @@
 # rule-styleguide-git - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twentieth skill.
@@ -151,12 +151,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Remove the merge artifact.
-- [ ] Cite the standard behind each section.
-- [ ] Correct the commitlint example to a free but required scope.
-- [ ] Add signing, `fixup!` and autosquash, worktree, bisect, MR templates and
+- [x] Remove the merge artifact.
+- [x] Cite the standard behind each section.
+- [x] Correct the commitlint example to a free but required scope.
+- [x] Add signing, `fixup!` and autosquash, worktree, bisect, MR templates and
       CODEOWNERS.
-- [ ] State the branch strategy and the merge queue behavior.
+- [x] State the branch strategy and the merge queue behavior.
 
 ### Phase 2 - Guardrails
 
@@ -171,7 +171,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - [ ] Run the message fixtures.
 - [ ] Run the hook against the temporary repository.
 - [ ] Compare the documented rule with `_rule.js`.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -189,8 +189,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
-pnpm test tests/docs/commit-gates.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/commit-gates.test.mjs
 pnpm lint
 pnpm census
 pnpm test
