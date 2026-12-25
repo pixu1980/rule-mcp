@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
-Status: `in-progress`
-Notes: Phase 5 complete: platform router row and Quick Selection route package shape vs publishing; dispatcher rows current. Index row `#37`.
+Status: `done`
+Notes: Phase 6 complete: library suite, corpora, catalog scan, owner coherence, census, lint and node --check green. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -152,11 +152,11 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-library/guardrails/`
-- [ ] `_corpus` and `_routing-corpus` suites.
-- [ ] Catalog scan with the six rules: only the documented duplication remains.
-- [ ] Owner coherence: every owner named here says the thing it is cited for.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-library/guardrails/`
+- [x] `_corpus` and `_routing-corpus` suites.
+- [x] Catalog scan with the six rules: only the documented duplication remains.
+- [x] Owner coherence: every owner named here says the thing it is cited for.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -226,6 +226,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   library description names the package-shape surface, and census regenerated
   dispatcher rows; `rule-process-npm-release` keeps its See also line and the
   library has the reverse link.
+- Phase 6 complete: library guardrails 14/14; corpus/routing 9/9 with routing
+  exact 80/100; catalog scan with the six rules leaves only the documented
+  `library-no-local-publish` hits in `rule-process-npm-release` (3 lines, plan
+  says fixing them is outside this scope); owner coherence fixed by pointing
+  JSDoc at `rule-styleguide-comments` and declarations at
+  `rule-styleguide-typescript`; census, lint and `node --check` green; no
+  `typecheck` script.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its
