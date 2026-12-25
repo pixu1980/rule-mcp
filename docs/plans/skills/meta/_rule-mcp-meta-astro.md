@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete: area ADRs 318 and 319 recorded. Index row `#45`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -109,12 +109,12 @@ Around 160 lines.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-astro/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-astro/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`,
       `unterminated-scaffold/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-astro`, including a snippet whose
+- [x] Six `CORPUS` pairs bound to `rule-meta-astro`, including a snippet whose
       scaffold block runs to EOF.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -198,6 +198,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   served `references/`, named outside owners, router reachability, one family
   rule set); ADR 319 fixes the six Tier B family rules, dual section/table plus
   `fileList` detection, and the scaffold terminator contract.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/meta-astro/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-astro-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 319).
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix
