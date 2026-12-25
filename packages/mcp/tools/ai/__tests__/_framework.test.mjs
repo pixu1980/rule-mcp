@@ -59,7 +59,7 @@ test("a meta-framework is frontend, so the router still applies its bias", () =>
 test("a skill with no routing domain resolves to null rather than a wrong one", () => {
   const resolved = detectFrameworkSkill({ framework: "electron" });
 
-  assert.equal(resolved.detectedSkillName, "rule-platform-desktop");
+  assert.equal(resolved.detectedSkillName, "rule-toolchain-electron");
   assert.equal(resolved.detectedDomain, null, "platform is not one of the routing domains");
 });
 

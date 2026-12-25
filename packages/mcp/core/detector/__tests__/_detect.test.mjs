@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { detectProject, detectProjectGraph, getFrameworkSuggestion, hasTokensave } from "../index.js";
+import { FRAMEWORK_SKILL_FALLBACK_MAP } from "../_rules.data.js";
 
 const dir = mkdtempSync(join(tmpdir(), "rule-mcp-detect-"));
 
@@ -79,6 +80,8 @@ test("detectProjectGraph falls back to the direct read when the client fails", (
 test("getFrameworkSuggestion falls back for unknown frameworks", () => {
   assert.equal(getFrameworkSuggestion("react").skillName, "rule-frontend-react", "known frameworks map");
   assert.equal(getFrameworkSuggestion("mystery").skillName, "rule-frontend", "unknown frameworks fall back to the frontend area");
+  assert.equal(getFrameworkSuggestion("electron").skillName, "rule-toolchain-electron", "electron maps to the runtime skill");
+  assert.equal(FRAMEWORK_SKILL_FALLBACK_MAP.electron, "rule-platform-desktop", "the desktop umbrella is the fallback");
 });
 
 test("hasTokensave answers from the graph directory", () => {

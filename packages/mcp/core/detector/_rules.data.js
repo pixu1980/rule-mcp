@@ -40,9 +40,18 @@ export const FRAMEWORK_SKILL_MAP = {
   agents: "rule-ai",
   angular: "rule-frontend-angular",
   astro: "rule-meta-astro",
-  electron: "rule-platform-desktop",
+  electron: "rule-toolchain-electron",
   react: "rule-frontend-react",
   solid: "rule-frontend-solidjs",
   svelte: "rule-frontend-svelte",
   vue: "rule-frontend-vue",
+};
+
+/**
+ * Framework key -> umbrella skill used when the primary skill is unavailable.
+ * The desktop umbrella still routes Electron projects if the runtime leaf is
+ * removed from the catalog.
+ */
+export const FRAMEWORK_SKILL_FALLBACK_MAP = {
+  electron: "rule-platform-desktop",
 };
