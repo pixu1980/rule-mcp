@@ -77,6 +77,7 @@ export function initProject(options = {}) {
   } catch {
     /* keep the default web skeleton */
   }
+
   const skeleton = getProjectSkeleton(framework === "react" ? "react" : "web");
 
   return { projectDir, dir, created, tokensave, governance, rules, release: detectReleaseTooling(projectDir), dependencies: { unpinned }, skeleton };
