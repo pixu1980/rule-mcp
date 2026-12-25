@@ -1,6 +1,6 @@
 # rule-styleguide-file-tree - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-second skill.
@@ -165,10 +165,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Run the annotated tree fixture.
-- [ ] Run the fix twice and confirm idempotence.
-- [ ] Run the report completeness test.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Run the annotated tree fixture.
+- [x] Run the fix twice and confirm idempotence.
+- [x] Run the report completeness test.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -195,6 +195,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the annotated fixture scans clean and satisfies the five new rules; the fix is idempotent on a drifted tree across a second run; the report names all five drift kinds; `pnpm census` reports the census current with `docs/19-guardrails.md` regenerated.
 - Phase 2 verified: five file-tree guardrails added (Tier A: `file-tree-single-html-entry`, `file-tree-test-placement`, `file-tree-dist-untouched`; Tier B: `file-tree-depth`, `file-tree-orphan-stylesheet`) with one unit suite each and labeled corpus pairs. Corpus gate reports 100% precision and 100% recall for all five (`file-tree-depth`, `file-tree-dist-untouched`, `file-tree-orphan-stylesheet`, `file-tree-single-html-entry`, `file-tree-test-placement`: bad 1, good 1, precision 1.00, recall 1.00). Tier A rules promoted; frontmatter drift gate green; ADR 300 records the fix boundary.
 - The tree move depends on the naming plan; this plan performs the reception.
 - The box must stay rectangular, because `fp-box-rectangular` runs on every tool
