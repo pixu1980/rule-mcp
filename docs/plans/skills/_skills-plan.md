@@ -366,7 +366,7 @@ file, so a stale row fails rather than misleads.
 | `rule-platform-web`             | leaf   | done        | 24/24 | 3b    |
 | `rule-meta-astro`               | leaf   | done        | 19/19 | 4     |
 | `rule-meta-next`                | leaf   | done        | 17/17 | 4     |
-| `rule-meta-nuxt`                | leaf   | in-progress | 5/16  | 4     |
+| `rule-meta-nuxt`                | leaf   | in-progress | 8/16  | 4     |
 | `rule-meta-remix`               | leaf   | planned     | 0/17  | 4     |
 | `rule-process-tdd`              | leaf   | in-progress | 4/19  | 4     |
 | `rule-toolchain-electron`       | leaf   | planned     | 0/15  | 4     |

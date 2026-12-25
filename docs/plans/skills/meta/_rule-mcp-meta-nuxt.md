@@ -1,7 +1,7 @@
 # rule-meta-nuxt - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#43`.
+Notes: Phase 2 six meta rules registered and green; Tier B, no promotion. Index row `#43`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -91,9 +91,9 @@ and deployment to pointers; land around 130 lines.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-nuxt/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-nuxt/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Trim and wire
 
@@ -155,6 +155,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/meta-nuxt-corpus.mjs` (spread into the scores
   fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
   `guardrail-corpus.mjs` (ADR 321).
+- Phase 2 complete: six family rules copied into `skills/rule-meta-nuxt/guardrails/`
+  with `index.js` and matching frontmatter; suite 19/19, each rule at 1.00
+  precision/recall over 3 bad / 3 good pairs. All Tier B advisory, so no
+  promotion step exists. Catalog scan before trim: meta-nuxt still has
+  `meta-owner-named` and `meta-router-linked` (Phase 3 fixes), meta-remix has
+  the same two documented gaps, meta-next and meta-astro are clean.
 - Auto-imports are the section most likely to be copied into another skill
   later, because they look like a general Vue convenience. They are not: they
   are Nuxt's build-time transform. The `meta-owner-named` rule is what keeps
