@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
 Status: `in-progress`
-Notes: Phase 2 six new angular rules registered and green; pre-Phase-3 catalog findings reported. Index row `#55`.
+Notes: Phase 3 checklist, links, CSS Modules verdict and scaffold heading fixed; angular leaf clean except duplicate core rules (Phase 4). Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -148,11 +148,11 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 3 - Fix the checklist and the contradiction
 
-- [ ] The eleven `guardrail-*` ids become real ids, or the checklist goes and
+- [x] The eleven `guardrail-*` ids become real ids, or the checklist goes and
       the section points at `rule-styleguide-css`, `-html`, `-a11y`, `-comments`.
-- [ ] The three `rule-styleguide -> *.md` references become links to the skills.
-- [ ] Apply the CSS Modules verdict from the area ADR here and in the React leaf.
-- [ ] Fix the scaffold block with the other six affected skills.
+- [x] The three `rule-styleguide -> *.md` references become links to the skills.
+- [x] Apply the CSS Modules verdict from the area ADR here and in the React leaf.
+- [x] Fix the scaffold block with the other six affected skills.
 
 ## Phase 4 - Split and serve
 
@@ -214,6 +214,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   the seven Angular rule ids. Existing state re-measured at 607 lines with ten
   auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
   plan (496) is stale.
+- Phase 3 complete: Angular checklist of eleven invented ids replaced by owner
+  links (`rule-styleguide-css`, `-html`, `-a11y`, `-comments`) and the seven
+  real Angular rule ids; three `rule-styleguide -> *.md` references removed;
+  CSS Modules verdict applied in Angular and React; decorated Guardrails
+  headings renamed to exact `## Guardrails` in Angular and Svelte (other five
+  scaffold-bearing skills already used exact headings). Angular rule scan after
+  the edit: 1 finding left (`angular-no-duplicate-core-rules`, 5 lines) for
+  Phase 4; scaffold findings 0; guardrail id findings 0; CSS Modules findings
+  remain only on Svelte and rspack (outside this leaf's phase).
 - Phase 2 complete: six new Tier B advisory rules beside `angular-no-ngclass`
   (`angular-no-ngmodule`, `angular-guardrail-ids-real`,
   `angular-css-modules-consistent`, `angular-scaffold-terminated`,
