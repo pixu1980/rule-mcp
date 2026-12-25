@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#55`.
+Notes: Phase 2 six new angular rules registered and green; pre-Phase-3 catalog findings reported. Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -142,9 +142,9 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 2 - The rules
 
-- [ ] Add the six new rules beside `_angular-no-ngclass.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the six new rules beside `_angular-no-ngclass.js`.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the checklist and the contradiction
 
@@ -214,6 +214,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   the seven Angular rule ids. Existing state re-measured at 607 lines with ten
   auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
   plan (496) is stale.
+- Phase 2 complete: six new Tier B advisory rules beside `angular-no-ngclass`
+  (`angular-no-ngmodule`, `angular-guardrail-ids-real`,
+  `angular-css-modules-consistent`, `angular-scaffold-terminated`,
+  `angular-aux-served`, `angular-no-duplicate-core-rules`) with helper
+  `_angular-source.js`, `index.js` and matching frontmatter; corpus all seven
+  at 1.00/1.00; no promotion step exists. Catalog scan before Phase 3/4:
+  angular leaf 4 findings (11 invented ids, 1 CSS Modules ban, 1 scaffold
+  terminator, 5 restated core rules); catalog-wide counts: aux-served 13,
+  css-modules-consistent 4, guardrail-ids-real 2, no-duplicate-core-rules 18,
+  scaffold-terminated 2; no-ngmodule and no-ngclass clean. Census 282 rules in
+  56 skill directories.
 - Phase 1 complete: six fixture trees, `frontend-angular-corpus.mjs` with six
   new rule pairs (twelve entries; `angular-no-ngclass` already has its pair in
   `guardrail-corpus.mjs`, no duplicate added), and six red suites failing with
