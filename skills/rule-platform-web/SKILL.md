@@ -246,7 +246,7 @@ that require their own class names or inline styling.
 
 ---
 
-# Scaffolding: Frontend Project Structure
+## Project Scaffolding
 
 ## Project type
 

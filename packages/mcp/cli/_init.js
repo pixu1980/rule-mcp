@@ -27,7 +27,9 @@ import { refreshProjectRulesSafely } from "./_init-rules.js";
 import { initTokensave } from "./_init-tokensave.js";
 import { mkdirSync } from "node:fs";
 import { installGitGovernance } from "../core/commit/index.js";
+import { detectProject } from "../core/detector/index.js";
 import { detectReleaseTooling, renderInitExtras, unpinnedDependencies } from "../core/release/index.js";
+import { getProjectSkeleton } from "../core/scaffold/templates/index.js";
 import { hostLevels } from "./install/_manifest.js";
 
 import { findProjectRoot, getProjectPaths } from "./paths/index.js";
@@ -69,8 +71,15 @@ export function initProject(options = {}) {
   const rules = options.rules === false ? undefined : refreshProjectRulesSafely(projectDir, options);
 
   const unpinned = unpinnedDependencies(projectDir);
+  let framework = "vanilla";
+  try {
+    framework = detectProject(projectDir).framework;
+  } catch {
+    /* keep the default web skeleton */
+  }
+  const skeleton = getProjectSkeleton(framework === "react" ? "react" : "web");
 
-  return { projectDir, dir, created, tokensave, governance, rules, release: detectReleaseTooling(projectDir), dependencies: { unpinned } };
+  return { projectDir, dir, created, tokensave, governance, rules, release: detectReleaseTooling(projectDir), dependencies: { unpinned }, skeleton };
 }
 
 /**
@@ -90,6 +99,10 @@ export function renderInit(result) {
 
   if (result.tokensave) {
     lines.push(`tokensave:    ${result.tokensave}`);
+  }
+
+  if (result.skeleton) {
+    lines.push(`Skeleton:     ${result.skeleton.name} project template (${result.skeleton.files.length} files)`);
   }
 
   if (result.governance) {

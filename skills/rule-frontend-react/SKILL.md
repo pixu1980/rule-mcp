@@ -238,6 +238,8 @@ Key rules enforced: **no-css-classes**, **no-inline-styles**, **semantic-html**,
 All rule-mcp projects include standard config files. See [`rule-styleguide-configuration`](../rule-styleguide-configuration/SKILL.md) -> Project Scaffolding.
 Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
 `.gitignore`, `.gitattributes`, `.env.example`, `eslint.config.mjs`, `tsconfig.json`, `jsconfig.json`.
+The React project skeleton (required libraries, folder structure, bootstrap steps and quality gates) lives in the
+project-skeleton templates reported by `rule-mcp init`.
 
 Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
 
@@ -538,65 +540,6 @@ All materials from the companion performance skill are integrated into the rule-
 | Performance playbook   | `knowledge/react-performance-playbook.md`      |
 
 ---
-
-# Scaffolding: React Project Setup
-
-## Required libraries
-
-- `react`, `react-dom`
-- `react-router-dom` or `@tanstack/react-router`
-- `zod` for validation
-- `typescript`, `vitest`, `@testing-library/react`, `@testing-library/jest-dom`
-
-## Mandatory folder structure for React projects
-
-```
-src/
-├── main.tsx                    # App entry point
-├── App.tsx                     # Root component
-├── routes/
-│   └── index.tsx               # Route definitions
-├── pages/
-│   ├── Home.tsx
-│   └── NotFound.tsx
-├── components/
-│   └── Layout.tsx              # Shared layout wrapper
-├── hooks/
-│   └── useHealth.ts            # Custom hooks
-├── services/
-│   └── api.ts                  # Typed API layer
-├── types/
-│   └── api.ts                  # API contracts
-└── utils/
-    └── env.ts                  # Environment helpers
-```
-
-## Step-by-step
-
-### Step 1 - App bootstrap
-
-- `src/main.tsx` mounts app with `BrowserRouter`
-- `src/routes/index.tsx` defines base route table
-- Include at least `Home` and `NotFound` pages
-
-### Step 2 - Typed API layer
-
-- `src/services/api.ts` exposes typed API helpers
-- `src/types/api.ts` defines API contracts
-- Validate critical payloads with `zod`
-
-### Step 3 - UI composition
-
-- `src/components/Layout.tsx` wraps page-level layout
-- `src/pages/Home.tsx` demonstrates service usage
-- `src/pages/NotFound.tsx` handles unknown routes
-
-## Quality gates
-
-- TypeScript strict mode enabled
-- Error boundary at root level
-- Separation: routes/pages/components/services/types
-- Never empty files or TODO placeholders
 
 ## Forms (React Hook Form)
 
