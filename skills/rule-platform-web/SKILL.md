@@ -6,6 +6,13 @@ tags:
   - "platform"
   - "web"
 frameworks: [all]
+guardrails:
+  - platform-budget-single-source
+  - platform-no-duplicate-core-rules
+  - platform-no-second-chooser
+  - platform-no-stale-skill-id
+  - platform-owner-named
+  - platform-scaffold-heading
 ---
 
 # rule-platform-web - Web Applications with rule-mcp Principles
