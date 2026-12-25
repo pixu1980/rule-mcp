@@ -162,6 +162,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the process-tdd plan (`4fb1b3c`)
 - **process-tdd**: correct the repository test command example (`501ce1f`)
 - **plans**: tick process-tdd guardrails phase (`8dba735`)
 - **plans**: tick process-tdd router and runner phase (`a3dcb5c`)
