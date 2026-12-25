@@ -136,6 +136,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick desktop guardrails phase (`fd09db3`)
 - **plans**: record the desktop shortlist verdict (`6faa849`)
 - **plans**: tick desktop Phase 0 decisions (`a615a8a`)
 - **adr**: define the desktop guardrail set and detection (`7f6c905`)
