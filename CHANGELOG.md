@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **skills**: support the reviewed frontmatter date (`3137a04`)
 - **detector**: map electron to the runtime skill with an umbrella fallback (`255b433`)
 - **toolchain**: add the Electron and Tauri runtime skills (`bd3011a`)
 - **resources**: list and fetch skill references (`29b6bb1`)
