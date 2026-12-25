@@ -114,6 +114,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the scaffold ownership move (`2fde32d`)
 - **plans**: tick configuration ownership and content phase (`caf3340`)
 - **configuration**: cite the file standards per section (`9fb2dcb`)
 - **configuration**: add gitattributes, env template and health files (`0dae796`)
