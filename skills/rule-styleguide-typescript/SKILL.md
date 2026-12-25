@@ -17,7 +17,15 @@ tags:
   - tsconfig
   - compiler
 frameworks: [all]
-guardrails: [ts-catch-unknown, ts-no-double-assertion, ts-no-explicit-any, ts-union-over-enum]
+guardrails:
+  - ts-catch-unknown
+  - ts-no-double-assertion
+  - ts-no-explicit-any
+  - ts-no-inline-type-gymnastics
+  - ts-no-non-null-assertion
+  - ts-no-record-string-unknown
+  - ts-no-unchecked-suppression
+  - ts-union-over-enum
 ---
 
 # rule-styleguide-typescript - Types that hold up in review
@@ -429,12 +437,16 @@ Enforced by `rule_tool_check` on any file ending `.ts`, `.tsx`, `.mts` or `.cts`
 whichever skill is checking. String and comment contents are stripped first, so
 prose never trips a rule.
 
-| Guardrail                | Fails on                                                                                |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `ts-no-explicit-any`     | `: any`, `as any`, `<any>`, `any[]`, `Array<any>`                                       |
-| `ts-catch-unknown`       | `catch (error: any)`                                                                    |
-| `ts-no-double-assertion` | `as unknown as`                                                                         |
-| `ts-union-over-enum`     | `enum X {`, including `const enum` unless a reasoned `rule-mcp-allow` waiver is present |
+| Guardrail                      | Fails on                                                                                |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| `ts-no-explicit-any`           | `: any`, `as any`, `<any>`, `any[]`, `Array<any>`                                       |
+| `ts-catch-unknown`             | `catch (error: any)`                                                                    |
+| `ts-no-double-assertion`       | `as unknown as`                                                                         |
+| `ts-no-non-null-assertion`     | a postfix `!` non-null assertion                                                        |
+| `ts-no-unchecked-suppression`  | `@ts-ignore` or `@ts-nocheck`                                                           |
+| `ts-no-record-string-unknown`  | `Record<string, unknown>` as a default shape                                            |
+| `ts-no-inline-type-gymnastics` | nested conditional or mapped types in application code                                  |
+| `ts-union-over-enum`           | `enum X {`, including `const enum` unless a reasoned `rule-mcp-allow` waiver is present |
 
 ## Summary
 
