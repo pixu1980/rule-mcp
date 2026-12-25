@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta-astro decisions phase (`0507533`)
 - **adr**: define the meta guardrail set and scaffold contract (`0c71672`)
 - **adr**: define the meta family shape and served references (`b0f6536`)
 - **plans**: close the web plan (`d7e1eb6`)
