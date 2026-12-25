@@ -158,6 +158,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta-next decisions phase (`13d031c`)
 - **adr**: point meta-next at the family shape and guardrail records (`c477f49`)
 - **plans**: close the meta-astro plan (`0304ab5`)
 - **plans**: tick meta-astro references phase (`f4f3074`)
