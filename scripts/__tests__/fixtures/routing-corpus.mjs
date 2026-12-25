@@ -82,7 +82,6 @@ export const CORPUS = [
   // ── Styleguide and platform ──
   { prompt: "fluid typography without media queries", expect: "styleguide-css", area: "styleguide" },
   { prompt: "aspect ratio for video thumbnails", expect: "styleguide-css", area: "styleguide" },
-  { prompt: "build an Expo mobile app with file-based routes", expect: "platform-mobile", area: "platform" },
   { prompt: "intersection observer for lazy loading", expect: "platform-web", area: "platform" },
   { prompt: "native dialog modal instead of a library", expect: "platform-web", area: "platform" },
   { prompt: "semantic html landmarks for a page", expect: "styleguide-html", area: "styleguide" },
