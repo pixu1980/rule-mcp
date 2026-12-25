@@ -1,7 +1,7 @@
 # rule-toolchain-tauri - plan
 
 Status: `in-progress`
-Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#87`. Phase 0 pointer ADR 324 adopts ADR 323; existing skill work from bd3011a4 satisfies Phase 3 and two Phase 4 boxes; detector entry remains open.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#87`.
 
 Area: toolchain, leaf. It takes the Tauri material that today sits inside
 `rule-platform-desktop` as a second framework under an Electron-shaped umbrella.
@@ -51,10 +51,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/toolchain-tauri/`: `clean/`, `open-command/`,
+- [x] `tests/fixtures/toolchain-tauri/`: `clean/`, `open-command/`,
       `no-csp/`, `unsigned-update/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-toolchain-tauri`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs bound to `rule-toolchain-tauri`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -103,6 +103,9 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
   umbrella links, router row and Quick Selection, roadmap line without path) and
   are ticked with that record. The `tauri` detector entry is still absent from
   `packages/mcp/core/detector/_rules.data.js` and remains open for Phase 4.
+- Phase 1 complete: four fixture trees, `toolchain-tauri-corpus.mjs` with four
+  pairs (eight entries) spread into the scores fixture, and four red suites
+  failing with `rule not found`.
 - Path corrections: fixtures live under
   `scripts/__tests__/fixtures/toolchain-tauri/`, corpus pairs in
   `toolchain-tauri-corpus.mjs` spread into the scores fixture (not the
