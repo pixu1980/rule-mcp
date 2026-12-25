@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#39`.
+Notes: Phase 2 complete: six Tier B rules green; reviewed metadata support added. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -139,11 +139,11 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-auth/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] `reviewed:` frontmatter support: the parser key, the metadata exposure,
+- [x] `skills/rule-platform-auth/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] `reviewed:` frontmatter support: the parser key, the metadata exposure,
       the census field if reported. Three files, one test each.
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Split the body
 
@@ -225,6 +225,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/platform-auth-corpus.mjs` (spread into the scores
   fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
   `guardrail-corpus.mjs` (ADR 311).
+- Phase 2 complete: the six Tier B advisory rules are registered with their index
+  and frontmatter block list; the Phase 1 suites and corpus are green (1.00/1.00
+  on all six). `reviewed:` support adds the parser key in `_frontmatter.js`, the
+  check-context `metadata` exposure in `_check.js`, and a Reviewed column in the
+  census skill table; `getSkillMetadata` already returned parser keys unchanged.
+  `auth-dated-claims` reads `metadata.reviewed` now that the parser exposes it and
+  validates the date when present.
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
