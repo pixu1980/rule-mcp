@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **naming**: add the four naming guardrails and fixtures (`f17761b`)
 - **markdown**: add the six Markdown guardrails and fixtures (`c373944`)
 - **json**: add the five JSON guardrails and fixtures (`9eebb53`)
 - **i18n**: add the six i18n guardrails and fixtures (`37b9256`)
