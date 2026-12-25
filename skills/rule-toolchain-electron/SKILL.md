@@ -8,6 +8,12 @@ tags:
   - "toolchain"
   - "runtime"
 frameworks: [electron, desktop]
+guardrails:
+  - electron-no-node-integration
+  - electron-web-security-on
+  - electron-preload-minimal
+  - electron-update-signed
+  - electron-owner-named
 ---
 
 # rule-toolchain-electron - Electron Desktop Runtime
