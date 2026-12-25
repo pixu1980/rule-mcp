@@ -125,6 +125,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-javascript at 16/16 (`8b06318`)
 - **plans**: tick javascript content phases (`f79f0d2`)
 - **javascript**: dedupe owners and expand runtime guidance (`a9ff642`)
 - **plans**: close rule-styleguide-i18n at 17/17 (`93d67a9`)
