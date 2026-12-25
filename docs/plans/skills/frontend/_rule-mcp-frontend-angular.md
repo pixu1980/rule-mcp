@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
 Status: `in-progress`
-Notes: Phase 0 area decisions recorded in ADR 325 (family shape) and ADR 326 (rule design). Index row `#55`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -132,13 +132,13 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-angular/`: `clean/`, `ngmodule/`,
+- [x] `tests/fixtures/frontend-angular/`: `clean/`, `ngmodule/`,
       `invented-rule-ids/`, `css-modules-contradiction/`,
       `unterminated-scaffold/`, `unserved-aux/`, each with a one-line
       `README.md`.
-- [ ] Seven `CORPUS` pairs bound to `rule-frontend-angular`, including the
+- [x] Seven `CORPUS` pairs bound to `rule-frontend-angular`, including the
       existing `angular-no-ngclass` pair if it is missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -214,6 +214,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   the seven Angular rule ids. Existing state re-measured at 607 lines with ten
   auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
   plan (496) is stale.
+- Phase 1 complete: six fixture trees, `frontend-angular-corpus.mjs` with six
+  new rule pairs (twelve entries; `angular-no-ngclass` already has its pair in
+  `guardrail-corpus.mjs`, no duplicate added), and six red suites failing with
+  `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/frontend-angular/`; shared pairs live in
   `frontend-angular-corpus.mjs` spread into the scores fixture, not the
