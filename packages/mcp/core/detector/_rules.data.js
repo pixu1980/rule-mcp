@@ -9,6 +9,7 @@ export const FRAMEWORK_RULES = [
   { deps: ["@angular/core"], key: "angular" },
   { deps: ["expo"], key: "expo" },
   { deps: ["react-native"], key: "react-native" },
+  { deps: ["@tauri-apps/api"], key: "tauri" },
   { deps: ["react", "react-dom"], key: "react" },
   { deps: ["vue"], key: "vue" },
   { deps: ["svelte"], key: "svelte" },
@@ -45,6 +46,7 @@ export const FRAMEWORK_SKILL_MAP = {
   electron: "rule-toolchain-electron",
   expo: "rule-platform-mobile",
   "react-native": "rule-platform-mobile",
+  tauri: "rule-toolchain-tauri",
   react: "rule-frontend-react",
   solid: "rule-frontend-solidjs",
   svelte: "rule-frontend-svelte",
@@ -58,4 +60,5 @@ export const FRAMEWORK_SKILL_MAP = {
  */
 export const FRAMEWORK_SKILL_FALLBACK_MAP = {
   electron: "rule-platform-desktop",
+  tauri: "rule-platform-desktop",
 };

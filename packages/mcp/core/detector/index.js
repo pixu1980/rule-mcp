@@ -3,7 +3,7 @@
  *
  * Project framework auto-detector.
  * Reads package.json and detects:
- * - Framework: react, vue, svelte, angular, solid, astro, electron, vanilla
+ * - Framework: react, vue, svelte, angular, solid, astro, electron, tauri, vanilla
  * - TypeScript vs JavaScript
  * - Build tool: vite, webpack, esbuild, tsc, etc.
  *
