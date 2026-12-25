@@ -1,7 +1,7 @@
 ---
 name: rule-platform-auth
 description: >-
-  Choose the right authentication strategy for a web app. Covers server-side sessions vs JWTs, OAuth 2.0/2.1 + OIDC, passkeys/WebAuthn, managed providers, CSRF/XSS hardening, token storage, revocation, and a decision matrix by app archetype.
+  Choose the right authentication strategy for a web app. Covers server-side sessions vs JWTs, OAuth 2.0/2.1 + OIDC, passkeys/WebAuthn, managed providers, CSRF/XSS hardening, token storage, and a decision matrix by app archetype; links rule-backend-security for the credential lifecycle.
 tags:
   - "platform"
   - "auth"
@@ -40,16 +40,20 @@ This skill helps you choose the **right authentication strategy** for your app's
 
 ## Sessions vs JWTs: The Comparison
 
-| Criterion              | Server-side sessions              | JWT / self-contained tokens                    |
-| ---------------------- | --------------------------------- | ---------------------------------------------- |
-| Where state lives      | Server (store)                    | Client (signed token)                          |
-| Revocation             | **Immediate** - delete the record | **Hard** - short TTL + rotation, or deny-list  |
-| Scaling                | Needs shared store (e.g. Redis)   | Stateless; no per-request lookup               |
-| Credential size        | ~32-byte opaque ID                | Often 800+ bytes of claims per request         |
-| Primary attack surface | **CSRF** (cookies auto-sent)      | **XSS** (token theft from JS-readable storage) |
-| Best fit               | Server-rendered monolith          | API-first, SPA, mobile, microservices          |
+| Criterion              | Server-side sessions            | JWT / self-contained tokens                    |
+| ---------------------- | ------------------------------- | ---------------------------------------------- |
+| Where state lives      | Server (store)                  | Client (signed token)                          |
+| Credential lifecycle   | Owned by rule-backend-security  | Owned by rule-backend-security                 |
+| Scaling                | Needs shared store (e.g. Redis) | Stateless; no per-request lookup               |
+| Credential size        | ~32-byte opaque ID              | Often 800+ bytes of claims per request         |
+| Primary attack surface | **CSRF** (cookies auto-sent)    | **XSS** (token theft from JS-readable storage) |
+| Best fit               | Server-rendered monolith        | API-first, SPA, mobile, microservices          |
 
-> The size contrast in one line: a session cookie carries ~32 bytes and requires a lookup; a JWT carries claims inline (often 800+ bytes on every request) and skips the lookup. You're trading bandwidth and revocation latency for a store.
+> The size contrast in one line: a session cookie carries ~32 bytes and requires a lookup; a JWT carries claims inline (often 800+ bytes on every request) and skips the lookup. You're trading bandwidth and lifecycle behaviour for a store.
+
+---
+
+> **Boundary:** this skill owns strategy, protocols, passkeys and credential storage. `rule-backend-security` owns verification, revocation, logout, password reset, remembered devices and step-up.
 
 ---
 
@@ -135,7 +139,7 @@ This skill helps you choose the **right authentication strategy** for your app's
 │   ❌ JWTs without a stateless-scaling reason                          │
 │   ❌ OAuth for MVP with first-party login only                        │
 │   ❌ Passkeys without a password fallback                             │
-│   ❌ "none" algorithm in JWT verification                             │
+│   ❌ "none" algorithm in JWT checks                                    │
 └───────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -144,7 +148,7 @@ This skill helps you choose the **right authentication strategy** for your app's
 ## Reference files
 
 - [sessions.md](references/sessions.md) - session implementation pattern, session ID rules, trade-offs, Argon2
-- [jwt.md](references/jwt.md) - token revocation, implementation pattern, token storage rules
+- [jwt.md](references/jwt.md) - token implementation pattern, refresh rotation, token storage rules
 - [oauth-oidc.md](references/oauth-oidc.md) - the standard, when OAuth is overkill, authorization code + PKCE
 - [passkeys.md](references/passkeys.md) - why passkeys, current support, enrollment, authentication, recovery
 - [providers.md](references/providers.md) - build versus buy, the common hybrid architecture
@@ -154,7 +158,7 @@ This skill helps you choose the **right authentication strategy** for your app's
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
-- [rule-backend-security](../rule-backend-security/SKILL.md) - Security skill
+- [rule-backend-security](../rule-backend-security/SKILL.md) - credential lifecycle owner (verification, revocation, logout, password reset, step-up, remembered devices)
 - [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 - [OWASP CSRF Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 - [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)

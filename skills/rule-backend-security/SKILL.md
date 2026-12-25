@@ -1,7 +1,7 @@
 ---
 name: rule-backend-security
 description: >-
-  Use when securing a backend or reviewing authentication. Covers environment variables, Docker images, dependency audits, security headers, rate limiting, CORS, secrets, input validation, and the authentication lifecycle: JWT verification, session revocation, logout, password reset, remembered devices, step-up auth, and CSRF.
+  Use when securing a backend or reviewing credential lifecycle. Covers environment variables, Docker images, dependency audits, security headers, rate limiting, CORS, secrets, input validation, and the credential lifecycle: JWT verification, session revocation, logout, password reset, remembered devices, and step-up auth; see rule-platform-auth for choosing the authentication strategy and protocols.
 tags:
   - "backend"
   - "security"
@@ -273,14 +273,12 @@ operation and to a short window; one for billing does not authorize security
 changes for the rest of the day. Selectively: reauthenticating every click
 teaches people to work around it.
 
-### HttpOnly cookies are secure because scripts cannot read them
+### Cookie flags do not make a session safe by themselves
 
-`HttpOnly` stops `document.cookie`. It does not stop the browser attaching the
-cookie to a request another site triggered, and the attacker never needs to read
-it. Set `SameSite` deliberately, `Secure` always, scope domain and path tightly,
-and add CSRF tokens or origin validation where the request pattern needs them.
-XSS also survives `HttpOnly`: code running in your origin can send authenticated
-requests without ever seeing the token.
+Storage flags are a credential-storage choice owned by `rule-platform-auth`; this
+skill verifies the session after the browser attaches it. XSS also survives
+cookie flags: code running in your origin can send authenticated requests without
+ever seeing the token.
 
 ### A successful login means the account is safe
 
@@ -289,26 +287,12 @@ after activity elsewhere, a dormant account waking up, a recovery email change
 followed immediately by a password and MFA change - each is a successful
 authentication and a reason to look closer.
 
-## Choosing a credential: OAuth 2.0 flows, and where an API key is still right
+## Choosing a credential and API keys
 
-The flow follows from who is present, and there are only two answers worth
-using.
-
-| Caller                               | Flow                         | Why                                                                                          |
-| ------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| A user, in a browser or a mobile app | Authorization Code with PKCE | The code is exchanged server-side, and PKCE binds the exchange to the client that started it |
-| One service calling another, no user | Client Credentials           | There is nobody to redirect, and no consent to collect                                       |
-
-PKCE is not optional on a public client any more, and it costs nothing on a
-confidential one, so apply it everywhere. The implicit and password grants are
-retired: implicit returns the token through the URL, and the password grant asks
-the client to handle the credential the whole protocol exists to keep it away
-from. If either appears in a design, the design predates the answer.
-
-Scopes are the part teams skip and then cannot retrofit. Define them narrowly at
-the same time as the endpoint (`orders:read`, not `api`), and issue the smallest
-set the caller needs. A scope added later is a permission every existing token
-already had.
+Choosing a credential, protocol or managed provider belongs to
+`rule-platform-auth`. Use this skill for the credential lifecycle once that
+choice is made: verification, revocation, logout, password reset, remembered
+devices and step-up.
 
 **An API key is a different thing and still has a use.** It identifies a system,
 not a person, carries no consent and expresses no delegation, so it fits
@@ -420,3 +404,4 @@ RateLimit-Reset: 60
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
+- [rule-platform-auth](../rule-platform-auth/SKILL.md) - choose the session, JWT, OAuth/OIDC or passkey strategy and the protocols
