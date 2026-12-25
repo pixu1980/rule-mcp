@@ -143,6 +143,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick desktop phase boxes (`61d297d`)
 - **plans**: tick desktop fixture and runtime phases (`becbbdf`)
 - **plans**: index the desktop runtime skills (`9048091`)
 - **plans**: tick desktop references phase (`90a8bec`)
