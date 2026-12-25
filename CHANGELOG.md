@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **comments**: add the four comment guardrails and fixtures (`e85a499`)
 - **baseline**: add the three baseline guardrails (`f72c48b`)
 - **a11y**: add the six ARIA guardrails and fixtures (`a558297`)
 - **a11y**: point a11y-test-required at the automated gate (`71f8169`)
