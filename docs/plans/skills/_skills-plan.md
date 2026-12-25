@@ -362,7 +362,7 @@ file, so a stale row fails rather than misleads.
 | `rule-platform-desktop`         | leaf   | done        | 24/24 | 3a    |
 | `rule-platform-auth`            | leaf   | done        | 23/23 | 3b    |
 | `rule-platform-library`         | leaf   | done        | 28/28 | 3b    |
-| `rule-platform-mobile`          | leaf   | in-progress | 5/16  | 3b    |
+| `rule-platform-mobile`          | leaf   | in-progress | 8/16  | 3b    |
 | `rule-platform-web`             | leaf   | planned     | 0/24  | 3b    |
 | `rule-meta-astro`               | leaf   | planned     | 0/19  | 4     |
 | `rule-meta-next`                | leaf   | planned     | 0/17  | 4     |

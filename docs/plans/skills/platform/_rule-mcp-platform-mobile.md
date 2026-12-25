@@ -1,7 +1,7 @@
 # rule-platform-mobile - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#85`.
+Notes: Phase 2 complete: mobile skill and four Tier B rules green; no promotion step. Index row `#85`.
 
 Area: platform, fifth leaf. Sibling plans: `rule-platform` (the router that
 promised this platform), `rule-platform-web` (whose web rules still apply),
@@ -102,9 +102,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The skill
 
-- [ ] `skills/rule-platform-mobile/SKILL.md` with the six owned topics above.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-platform-mobile/SKILL.md` with the six owned topics above.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Wire it in
 
@@ -159,6 +159,11 @@ pnpm lint
   in `scripts/__tests__/fixtures/platform-mobile-corpus.mjs` (spread into the
   scores fixture), not in the plan's stale `tests/fixtures/...` paths or the
   ratcheted `guardrail-corpus.mjs` (ADR 315).
+- Phase 2 complete: `skills/rule-platform-mobile/SKILL.md` created with the six
+  owned topics (project shape, navigation, native boundaries, testing, store
+  delivery, shared web rules); four Tier B advisory rules in `guardrails/` with
+  `index.js` and matching frontmatter; suites and corpus green (1.00/1.00 on all
+  four); all Tier B so no promotion step.
 - This plan is opened on a promise and two testing exceptions, not on measured
   demand. If the owner wants the demand measured first, the honest version is
   to leave the router without the mobile claim and revisit when a real project
