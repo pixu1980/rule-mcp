@@ -1,6 +1,6 @@
 # rule-styleguide-i18n - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, eighteenth skill.
@@ -171,9 +171,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Run the locale fixture snapshots.
-- [ ] Run the pseudo-locale script in CI.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Run the locale fixture snapshots.
+- [x] Run the pseudo-locale script in CI.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -200,6 +200,7 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: `_locale-fixture.test.mjs` checks `en`, `de`, `it` and `ar` snapshots for dates, currencies, numbers and plural categories plus the shared logical-property stylesheet for RTL; `pseudo-locale-render.test.mjs` runs the script over the pseudo fixture and CI fails on a hardcoded string or a truncation (CI lint step and `pnpm verify` step); `pnpm census` reports the census current and `docs/19-guardrails.md` lists the i18n rules.
 - Phase 2 verified: six i18n guardrails added (`i18n-no-string-concat`, `i18n-use-intl-date`, `i18n-use-intl-number`, `i18n-rtl-logical-properties` Tier A; `i18n-no-hardcoded-strings`, `i18n-key-convention` Tier B), registered in the index and SKILL frontmatter, with one unit suite each and 12 labeled corpus pairs. Corpus gate: `i18n-key-convention` bad 1 good 1 precision 1.00 recall 1.00; `i18n-no-hardcoded-strings` 1/1 1.00/1.00; `i18n-no-string-concat` 1/1 1.00/1.00; `i18n-rtl-logical-properties` 1/1 1.00/1.00; `i18n-use-intl-date` 1/1 1.00/1.00; `i18n-use-intl-number` 1/1 1.00/1.00. Tier A rules promoted. ADR 303 records the UI-file trigger and the `.md` boundary.
 - The hardcoded-string rule is noisy by nature and stays Tier B; the pseudo
   locale is the stronger check for the same defect.
