@@ -1,7 +1,7 @@
 # rule-styleguide-typescript - best-practice implementation plan
 
 Status: `in-progress`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: plan implemented through Phase 3; Phase 4 verification waits for the next instruction. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twelfth skill.
 
@@ -164,9 +164,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Guardrails
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the guardrail-versus-ESLint split, since it decides
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the guardrail-versus-ESLint split, since it decides
       where a future TypeScript rule goes.
 
 ### Phase 4 - Verification
@@ -200,7 +200,7 @@ pnpm test
 
 ## Open notes
 
-- Phases 1-2 verified: enum rule is single with a reasoned `rule-mcp-allow: ts-union-over-enum -- <reason>` waiver on the declaration line or above (guardrail updated with unit test); the final duplicate conventions section is a plain Summary; COMPILER.md covers TypeScript 7.0, the dual install (7.x native tsc plus 6.x API package) and 6.0 breaking changes (`rootDir`, deprecated flags, `stableTypeOrdering`); Result, template literal types, domain/transport split, utility types, non-null assertions, `@ts-expect-error` discipline, adoption path and the ESLint boundary were added with `rule-toolchain-eslint` link.
+- Phases 1-3 verified: Phase 3 adds the four guardrails with unit suites and corpus pairs (ts-no-non-null-assertion and ts-no-unchecked-suppression Tier A at 1.00/1.00; ts-no-record-string-unknown and ts-no-inline-type-gymnastics Tier B), and ADR 307 records the guardrail-versus-ESLint boundary. Earlier enum rule is single with a reasoned `rule-mcp-allow: ts-union-over-enum -- <reason>` waiver on the declaration line or above (guardrail updated with unit test); the final duplicate conventions section is a plain Summary; COMPILER.md covers TypeScript 7.0, the dual install (7.x native tsc plus 6.x API package) and 6.0 breaking changes (`rootDir`, deprecated flags, `stableTypeOrdering`); Result, template literal types, domain/transport split, utility types, non-null assertions, `@ts-expect-error` discipline, adoption path and the ESLint boundary were added with `rule-toolchain-eslint` link.
 - The waiver marker is a deliberate exception path; the corpus needs one good
   snippet without it and one bad declaration with it.
 - The TypeScript 7 dual-install detail belongs in `COMPILER.md`, not in the
