@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **meta-remix**: add the six meta guardrails (`ef08820`)
 - **meta-nuxt**: add the six meta guardrails (`0485df8`)
 - **meta-next**: add the six meta guardrails (`6c96f7b`)
 - **meta-astro**: add the six meta guardrails (`5420473`)
