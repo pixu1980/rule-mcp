@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#45`.
+Notes: Phase 2 complete: six Tier B rules green; catalog scan reports the documented family gaps; no promotion step. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -118,9 +118,9 @@ Around 160 lines.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-astro/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-astro/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the scaffold contract
 
@@ -203,6 +203,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `scripts/__tests__/fixtures/meta-astro-corpus.mjs` (spread into the scores
   fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
   `guardrail-corpus.mjs` (ADR 319).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; suites and corpus green
+  (1.00/1.00 on all six); all Tier B so no promotion step. Catalog scan: Astro
+  shows duplicate core rules and stale file refs; owner-named and router-linked
+  flag all four meta leaves; scaffold-terminated flags Astro, the five frontend
+  leaves and rule-styleguide-configuration for the Phase 3 scaffold audit.
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix
