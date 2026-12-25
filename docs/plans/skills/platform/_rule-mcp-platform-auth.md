@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
 Status: `in-progress`
-Notes: Phase 4 complete: auth/backend-security boundary resolved and rule-clean. Index row `#39`.
+Notes: Phase 5 complete: platform router table/quick selection/description and dispatcher rows updated; router-gaps entry already absent. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -164,10 +164,10 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 5 - Open the doors
 
-- [ ] `rule-platform` router: a table row and a Quick Selection line.
-- [ ] `rule-platform` description: name auth among the platforms.
-- [ ] Dispatcher row (regenerated if the `rule-process` plan lands first).
-- [ ] Delete `"rule-platform": ["rule-platform-auth"]` from
+- [x] `rule-platform` router: a table row and a Quick Selection line.
+- [x] `rule-platform` description: name auth among the platforms.
+- [x] Dispatcher row (regenerated if the `rule-process` plan lands first).
+- [x] Delete `"rule-platform": ["rule-platform-auth"]` from
       `scripts/data/router-gaps.data.mjs`.
 
 ## Phase 6 - Verification
@@ -245,6 +245,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   whole of auth in its description, and drops the duplicated cookie/OAuth
   sections; the owner-link exception was added to `auth-no-duplicate-security-rules`
   and both SKILL.md files scan clean.
+- Phase 5 complete: `rule-platform` already had the auth table row and now gets
+  the Quick Selection line, the auth-naming description and the auth tag;
+  census regenerated the dispatcher/surface rows; `ROUTER_GAPS` has no
+  `"rule-platform": ["rule-platform-auth"]` entry left (already absent before
+  this phase, confirmed and left empty).
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,
