@@ -106,11 +106,24 @@ type Status = (typeof STATUSES)[number]; // when values must be iterated
 ```
 
 An `enum` emits an IIFE-wrapped object into the bundle, and a numeric enum
-reverse-maps, so `Status[0]` and `Status.Active` both resolve.
+reverse-maps, so `Status[0]` and `Status.Active` both resolve. Prefer a string
+union, plus an `as const` array and `(typeof ARR)[number]` when the values must
+be iterated.
+
 `const enum` is not the escape hatch it looks like - it breaks under
-`isolatedModules`, which every modern bundler sets. The guardrail fails on both
-forms, so keeping one is a waiver written down in the pull request, not a
-judgment call made silently.
+`isolatedModules`, which every modern bundler sets. A `const enum` is allowed
+only when a written waiver names the reason on its declaration line or the line
+above:
+
+```ts
+// rule-mcp-allow: ts-union-over-enum -- legacy isolatedModules build
+const enum LegacyFlags {
+  Read = 1,
+}
+```
+
+The waiver marker is visible in the diff instead of a silent exception. A
+regular `enum` never passes, even with the marker.
 
 ## satisfies checks the value without widening the type
 
@@ -282,12 +295,12 @@ Enforced by `rule_tool_check` on any file ending `.ts`, `.tsx`, `.mts` or `.cts`
 whichever skill is checking. String and comment contents are stripped first, so
 prose never trips a rule.
 
-| Guardrail                | Fails on                                          |
-| ------------------------ | ------------------------------------------------- |
-| `ts-no-explicit-any`     | `: any`, `as any`, `<any>`, `any[]`, `Array<any>` |
-| `ts-catch-unknown`       | `catch (error: any)`                              |
-| `ts-no-double-assertion` | `as unknown as`                                   |
-| `ts-union-over-enum`     | `enum X {`, including `const enum`                |
+| Guardrail                | Fails on                                                                                |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `ts-no-explicit-any`     | `: any`, `as any`, `<any>`, `any[]`, `Array<any>`                                       |
+| `ts-catch-unknown`       | `catch (error: any)`                                                                    |
+| `ts-no-double-assertion` | `as unknown as`                                                                         |
+| `ts-union-over-enum`     | `enum X {`, including `const enum` unless a reasoned `rule-mcp-allow` waiver is present |
 
 ## Conventions (rules -> skills merge)
 

@@ -414,12 +414,12 @@ anywhere it is allowed to; worktree isolation is the answer to that, not the che
 
 ### rule-styleguide-typescript
 
-| Rule                     | Label                         | What it rejects                                                                                                                           | Also in |
-| ------------------------ | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `ts-catch-unknown`       | Catch clauses use unknown     | JavaScript can throw anything - a string, null, an object that is not an Error. any lets the handler assume otherwise and crash.          | -       |
-| `ts-no-double-assertion` | No as-unknown-as escape hatch | A double assertion silences the compiler twice over: it defeats both the original type and the check that would have caught the mismatch. | -       |
-| `ts-no-explicit-any`     | No explicit any               | any turns off checking exactly where a value is least understood. Use unknown and narrow it.                                              | -       |
-| `ts-union-over-enum`     | Union types over enum         | An enum emits runtime code and numeric enums reverse-map. A string union compiles to nothing and autocompletes the same.                  | -       |
+| Rule                     | Label                         | What it rejects                                                                                                                                                                                                                    | Also in |
+| ------------------------ | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `ts-catch-unknown`       | Catch clauses use unknown     | JavaScript can throw anything - a string, null, an object that is not an Error. any lets the handler assume otherwise and crash.                                                                                                   | -       |
+| `ts-no-double-assertion` | No as-unknown-as escape hatch | A double assertion silences the compiler twice over: it defeats both the original type and the check that would have caught the mismatch.                                                                                          | -       |
+| `ts-no-explicit-any`     | No explicit any               | any turns off checking exactly where a value is least understood. Use unknown and narrow it.                                                                                                                                       | -       |
+| `ts-union-over-enum`     | Union types over enum         | An enum emits runtime code and numeric enums reverse-map. A string union compiles to nothing and autocompletes the same; a const enum passes only with a reasoned rule-mcp-allow waiver on its declaration line or the line above. | -       |
 
 ### rule-toolchain
 
