@@ -40,7 +40,11 @@ export const commentLicenseHeader = {
       return { pass: true, note: "Per-file SPDX header present" };
     }
 
-    if (hasCentralTerms(context?.fileList)) {
+    if (!Array.isArray(context?.fileList)) {
+      return { pass: true, note: "No repository file list, skipping" };
+    }
+
+    if (hasCentralTerms(context.fileList)) {
       return { pass: true, note: "Central LICENSE and REUSE.toml terms present" };
     }
 

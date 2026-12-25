@@ -21,11 +21,15 @@ test("comment-license-header accepts a per-file header or the central LICENSE + 
 test("comment-license-header rejects a source file with neither header nor central metadata", () => {
   for (const [code, extra] of [
     ["export const a = 1;\n", { fileList: ["src/widget.js"] }],
-    ["// SPDX-FileCopyrightText: 2025-2026 pixu1980\nexport const a = 1;\n", {}],
-    ["// SPDX-License-Identifier: MIT\nexport const a = 1;\n", {}],
+    ["// SPDX-FileCopyrightText: 2025-2026 pixu1980\nexport const a = 1;\n", { fileList: ["src/widget.js"] }],
+    ["// SPDX-License-Identifier: MIT\nexport const a = 1;\n", { fileList: ["src/widget.js"] }],
   ]) {
     const report = check(code, "src/widget.js", extra);
     assert.equal(report.pass, false, code);
     assert.match(report.detail.join(" "), /SPDX|license|header/u);
   }
+});
+
+test("comment-license-header skips when no file list can prove central metadata", () => {
+  assert.match(check("export const a = 1;\n", "src/widget.js").note, /file list/i);
 });
