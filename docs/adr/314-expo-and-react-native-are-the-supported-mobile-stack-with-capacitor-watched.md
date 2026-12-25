@@ -8,7 +8,7 @@
 ## Context
 
 `rule-platform` advertised mobile (Expo) and carried `mobile` and `expo` tags
-with no Puff skill serving mobile; that claim was removed until a mobile skill
+with no skill serving mobile; that claim was removed until a mobile skill
 exists. Two testing skills already carry an exception for it: `rule-devops-testing`
 says Expo and React Native use `jest` with the `jest-expo` preset and
 `@testing-library/react-native` because the native module layer does not run
