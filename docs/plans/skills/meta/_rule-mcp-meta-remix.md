@@ -1,7 +1,7 @@
 # rule-meta-remix - plan
 
-Status: `in-progress`
-Notes: Phase 3 trim and wiring done; meta rules scan clean on remix. Index row `#42`.
+Status: `done`
+Notes: Phase 4 verification green; meta-remix tree 0 findings and all four meta leaves clean. Index row `#42`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-nuxt`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher, planned last).
@@ -103,10 +103,10 @@ The See-also block gains the meta dispatcher and the deployment owner.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-remix/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-remix/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -167,6 +167,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   and `rule-devops`; See also adds `rule-meta` and the owners; Quick Reference
   lists only what the body owns; body 212 lines. Catalog scan: meta-remix 0
   findings; all four meta leaves clean.
+- Phase 4 complete: meta-remix suite 14/14; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); catalog scan 0 findings across all four
+  meta leaves and the whole catalog; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - This is the least broken leaf in the meta area and the smallest edit of the
   five plans. Its value is as the model the other three copy: the Core Rules
   pointer is the pattern Astro, Nuxt and Next should end up with.
