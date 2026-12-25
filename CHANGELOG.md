@@ -111,6 +111,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **platform-desktop**: ignore non-skill rule tokens in stale ids (`809c751`)
 - **resources**: keep the skill resource comment free of markup (`00597ae`)
 - **resources**: restore the readSkill import (`259421f`)
 - **platform-desktop**: restore the skill frontmatter (`8b92d2b`)
