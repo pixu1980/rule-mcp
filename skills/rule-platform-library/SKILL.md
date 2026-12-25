@@ -1,7 +1,7 @@
 ---
 name: rule-platform-library
 description: >-
-  Use when developing reusable npm packages. Covers pnpm structure, public API design, TypeScript exports, dual CJS/ESM, and semantic versioning.
+  Use when shaping an npm package: public API contract, exports map, dual ESM/CJS build, tree-shaking and semantic versioning.
 tags:
   - "platform"
   - "library"
