@@ -40,6 +40,7 @@ import { TYPESCRIPT_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtur
 import { DESKTOP_CORPUS } from "../../../../../scripts/__tests__/fixtures/desktop-corpus.mjs";
 import { PLATFORM_AUTH_CORPUS } from "../../../../../scripts/__tests__/fixtures/platform-auth-corpus.mjs";
 import { PLATFORM_LIBRARY_CORPUS } from "../../../../../scripts/__tests__/fixtures/platform-library-corpus.mjs";
+import { PLATFORM_MOBILE_CORPUS } from "../../../../../scripts/__tests__/fixtures/platform-mobile-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -85,6 +86,7 @@ export const CORPUS = [
   ...DESKTOP_CORPUS,
   ...PLATFORM_AUTH_CORPUS,
   ...PLATFORM_LIBRARY_CORPUS,
+  ...PLATFORM_MOBILE_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
