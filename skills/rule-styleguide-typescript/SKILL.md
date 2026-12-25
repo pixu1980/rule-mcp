@@ -302,21 +302,11 @@ prose never trips a rule.
 | `ts-no-double-assertion` | `as unknown as`                                                                         |
 | `ts-union-over-enum`     | `enum X {`, including `const enum` unless a reasoned `rule-mcp-allow` waiver is present |
 
-## Conventions (rules -> skills merge)
+## Summary
 
-# TypeScript Rules
+**Enums.** Prefer a string union and an `as const` array; a `const enum` needs the reasoned `rule-mcp-allow: ts-union-over-enum` waiver.
 
-## Enums
-
-- Prefer `as const` objects over TypeScript enums
-- If an enum is unavoidable, use `const enum`
-
-## Type safety patterns
-
-- Never use `any`. Use `unknown` and narrow with type guards
-- Prefer `readonly` arrays and properties where mutation is not needed
-- Use `satisfies` operator for type validation without widening
-- Use discriminated unions over optional properties when modeling variants
+**Type safety.** `unknown` over `any`; catch clauses take `unknown`; narrow instead of asserting; no double or non-null assertions; `satisfies` to check without widening; `readonly` for shared data; discriminated unions over optional flags; branded types for domain identifiers; types beside their domain.
 
 ## See also
 
