@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
-Status: `in-progress`
-Notes: Phase 5 complete: router, detector and dispatcher rows updated. Index row `#38`.
+Status: `done`
+Notes: Phase 6 complete: desktop suite, corpus/routing/detector gates, catalog scan, census, lint and node --check all green. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -189,10 +189,10 @@ docs-accuracy test move with it:
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-desktop/guardrails/`
-- [ ] `_corpus` and `_routing-corpus` suites; the electron detector test.
-- [ ] Catalog scan with the six rules: only the documented cases remain.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-desktop/guardrails/`
+- [x] `_corpus` and `_routing-corpus` suites; the electron detector test.
+- [x] Catalog scan with the six rules: only the documented cases remain.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -214,10 +214,12 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-desktop/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/detector/__tests__/_detect.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
+node --check packages/mcp/core/detector/index.js
 ```
 
 ## Dependency graph
@@ -240,6 +242,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 - Phase 3 complete: the four auxiliary folders moved under `references/`; the body split into nine references (eight guides plus the moved performance playbook); the thin umbrella keeps the framework table, core-rule pointers, process split, security guards and reference pointers; the new references resource lists name/path/size and fetches by relative name; resource count moved from 180 to 189 and docs/tests are green.
 - Phase 4 complete: `rule-toolchain-electron` (with the moved Electron references and performance kit) and `rule-toolchain-tauri` (with moved Tauri config, updater, deep links) exist as real skills; the desktop umbrella links both and keeps Neutralinojs as a roadmap line with no path; the planner README and DEPENDENCIES counts are updated and the toolchain area now has 10 leaves. Phase 1 fixture boxes were still open from the earlier report and are ticked here.
 - Phase 5 complete: `rule-platform` links `rule-toolchain-electron` and `rule-toolchain-tauri` and removes the mobile/Expo claim until a mobile skill exists; the detector maps `electron` to `rule-toolchain-electron` with `rule-platform-desktop` as the fallback; census regenerated the dispatcher/surface rows.
+- Phase 6 complete: desktop guardrails 14/14; corpus/routing/detector suites 30/30; catalog scan desktop-tree 0 findings with only documented catalog-wide Tier B cases in other skills; census, lint and `node --check` green; no `typecheck` script exists.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill
