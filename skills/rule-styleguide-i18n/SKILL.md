@@ -17,6 +17,13 @@ tags:
   - date-format
   - styleguide
 frameworks: [all]
+guardrails:
+  - i18n-key-convention
+  - i18n-no-hardcoded-strings
+  - i18n-no-string-concat
+  - i18n-rtl-logical-properties
+  - i18n-use-intl-date
+  - i18n-use-intl-number
 ---
 
 # rule-styleguide-i18n - Text that survives a second language

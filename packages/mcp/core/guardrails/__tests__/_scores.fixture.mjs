@@ -32,6 +32,7 @@ import { CSS_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/css-
 import { FILE_TREE_CORPUS } from "../../../../../scripts/__tests__/fixtures/file-tree-corpus.mjs";
 import { GIT_MESSAGE_CORPUS } from "../../../../../scripts/__tests__/fixtures/git-message-corpus.mjs";
 import { HTML_RULES_CORPUS } from "../../../../../scripts/__tests__/fixtures/html-rules-corpus.mjs";
+import { I18N_CORPUS } from "../../../../../scripts/__tests__/fixtures/i18n-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -69,6 +70,7 @@ export const CORPUS = [
   ...FILE_TREE_CORPUS,
   ...GIT_MESSAGE_CORPUS,
   ...HTML_RULES_CORPUS,
+  ...I18N_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
