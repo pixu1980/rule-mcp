@@ -11,6 +11,11 @@ tags:
   - a11y
   - quality
 frameworks: [all]
+guardrails:
+  - tdd-no-focused-test
+  - tdd-no-assertionless-test
+  - tdd-no-tautological-assert
+  - tdd-no-mocked-subject
 ---
 
 # Test-Driven Development and Test Writing
