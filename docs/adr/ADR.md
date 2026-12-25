@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                             | Auth guardrails are Tier B advisory with section, table and fileList detection                                       | 2026-12-25 | accepted   | platform, auth, guardrails, corpus, decision                                        |
 | [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md)             | Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security                        | 2026-12-25 | accepted   | platform, auth, security, boundary, skills, decision                                |
 | [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | Desktop guardrails are Tier B advisory with section and fileList detection                                           | 2026-12-25 | accepted   | platform, desktop, guardrails, corpus, decision                                     |
 | [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md)                      | Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills                                 | 2026-12-25 | accepted   | platform, desktop, electron, tauri, skills, references, decision                    |
@@ -326,6 +327,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                             | `rule-platform-auth` owns six guardrails, all Tier B advisory:.                                                                                                                                                                 | The auth skill adds six owned guardrails and does not change the baseline rule.                                                                                                                                                 |
 | [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md)             | `rule-platform-auth` owns **strategy and protocols**. It decides which.                                                                                                                                                         | The two skills lose duplicated paragraphs and gain a link, and the owner of a.                                                                                                                                                  |
 | [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | `rule-platform-desktop` owns six guardrails, all Tier B advisory:.                                                                                                                                                              | The desktop skill adds six owned guardrails and does not change the baseline.                                                                                                                                                   |
 | [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md)                      | `rule-platform-desktop` becomes a thin navigable umbrella.                                                                                                                                                                      | The desktop skill becomes readable as an entry point instead of a monolith, and.                                                                                                                                                |
@@ -700,6 +702,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 - [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
@@ -937,6 +940,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
 - [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
@@ -1509,6 +1513,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [176](176-lifecycle-wiring-ships-only-where-a-measurement-moves.md) Lifecycle wiring ships only where a measurement moves
 - [066](066-the-cli-entry-point-loads-no-command-handler-it-has-not-been-asked-for.md) The CLI entry point loads no command handler it has not been asked for
 
+### platform
+
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+
 ### ratchet
 
 - [223](223-split-the-files-the-size-ratchet-named-and-baseline-the-eight-that-were-never-re.md) Split the files the size ratchet named, and baseline the eight that were never recorded
@@ -1646,13 +1658,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [276](276-distribution-channels-are-the-homebrew-formula-the-linux-tarball-and-the-windows-manifests.md) Distribution channels are the Homebrew formula, the Linux tarball and the Windows manifests
 - [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
 - [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-
-### platform
-
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
-- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
 ### pnpm
 
