@@ -1,7 +1,7 @@
 ---
 name: rule-devops-testing
 description: >-
-  Use when writing unit or integration tests with Vitest. Covers test configuration, mocking, endpoint testing, component testing, and debugging failures.
+  Use when writing unit or integration tests with Vitest or node:test. Covers test configuration, mocking, endpoint testing, component testing, and debugging failures.
 tags:
   - "devops"
   - "testing"
@@ -25,13 +25,15 @@ a minimum safety net, not evidence that tests exercise meaningful behavior.
 - Use Playwright or an equivalent browser runner for critical E2E and
   accessibility journeys; keep those tests independent and deterministic.
 
-## Step 1 - Configure Vitest
+## Step 1 - Configure the runner
 
-Vitest is the runner, and the only one. Jest, Mocha and Jasmine are not
-alternatives to weigh per project; picking a second runner means two configs,
-two mocking dialects and two coverage reports to reconcile.
+Vitest is the default for Vite and frontend projects, and the only runner a new
+project should adopt. `node:test` is admitted when the project already runs on
+the Node test runner - libraries, CLIs and Node services - with the same naming,
+the same package-level `tests/` directory and the same thresholds, run with
+`node --test`; this repository is the live example.
 
-**One exception: Expo and React Native.** That stack lives in
+**Jest stays the Expo and React Native exception.** That stack lives in
 [rule-platform-mobile](../rule-platform-mobile/SKILL.md) and uses `jest` with
 the `jest-expo` preset and `@testing-library/react-native`, because the native
 module layer does not run under Vitest. Everything else in this skill still

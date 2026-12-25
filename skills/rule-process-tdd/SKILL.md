@@ -73,6 +73,21 @@ Templates use the catalog names `a11y-test-basic`, `a11y-test-forms`,
 - Finish by proposing a conventional commit with a mandatory scope, e.g.
   `test(<scope>): add ...`.
 
+## Runner rule
+
+- **Vitest is the default** for Vite and frontend projects, and the only runner
+  a new project should adopt.
+- **`node:test` is admitted** when the project already runs on the Node test
+  runner: libraries, CLIs and Node services. The same naming, the same
+  package-level `tests/` directory and the same thresholds apply, run with
+  `node --test`.
+- **Jest stays the Expo and React Native exception**, because the native module
+  layer does not run under Vitest.
+
+This repository runs `pnpm test` through `node --test` and `scripts/alias-hook.mjs`,
+a citable case of the admitted runner. Runner configuration, mocking and
+coverage gates are owned by [rule-devops-testing](../rule-devops-testing/SKILL.md).
+
 ## Boundaries
 
 | Question                                           | Owner                                     |
