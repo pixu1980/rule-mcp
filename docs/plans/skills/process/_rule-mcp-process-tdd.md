@@ -1,7 +1,7 @@
 # rule-process-tdd - best-practice implementation plan
 
-Status: `in-progress`
-Notes: Phase 3 four TDD guardrails added; corpus 100% per rule, Tier A rules promoted; census regenerated; no ADR needed. Index row `#42`.
+Status: `done`
+Notes: Phase 4 verification green; links and commands checked (`pnpm test` example corrected). Index row `#42`.
 
 Area: process. Order: reverse alphabetical, thirtieth skill, and the first of
 the process area.
@@ -278,8 +278,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] Run the gates below.
-- [ ] Check every relative link and every command in the skill.
+- [x] Run the gates below.
+- [x] Check every relative link and every command in the skill.
 
 ## Model assignment
 
@@ -331,6 +331,11 @@ pnpm test
 rules owned by 54 of the 90 skill directories`). ADR not written: the runner
   rule and the four file-scoped test-file guardrails are not structural
   decisions.
+- Phase 4 complete: gates green (four rule suites, skills corpus/content,
+  guardrail accuracy/coverage, link-integrity); every relative link resolves
+  and the only command example was corrected from `pnpm test` to
+  `node --import ./scripts/alias-hook.mjs --test`; census current and lint
+  clean; no `typecheck` script, used `node --check`.
 - Path corrections: verification gates use `packages/mcp/core/...`; the plan's
   `docs/15-guardrails.md` is `docs/19-guardrails.md`, and fixtures/corpus live
   under `scripts/__tests__/fixtures/` with `process-tdd-corpus.mjs` spread into
