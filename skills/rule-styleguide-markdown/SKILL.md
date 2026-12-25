@@ -193,8 +193,9 @@ const example = true;
   `pnpm exec prettier --write <file.md>`.
 - markdownlint covers the rules Prettier does not: heading order (`MD001`),
   duplicate headings (`MD024`), fence language (`MD040`), empty links (`MD042`),
-  trailing spaces (`MD009`) and final newline (`MD047`). Commit its configuration
-  with the rules that matter; the [markdownlint rule catalog](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md)
+  trailing spaces (`MD009`) and final newline (`MD047`). The repository
+  configuration is [`.markdownlint.json`](../../.markdownlint.json); the
+  [markdownlint rule catalog](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md)
   is the citation source. Prettier and markdownlint are complementary, not two
   formatters.
 - Check rendered output in the target platform (GitHub, docs site) when adding

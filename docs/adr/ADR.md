@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md)                     | Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only                              | 2026-12-25 | accepted   | styleguide, markdown, guardrails, trigger, prettier, markdownlint, decision         |
 | [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The JSON rules split .json and .jsonc with comments scoped to .json                                                  | 2026-12-25 | accepted   | styleguide, json, jsonc, guardrails, trigger, decision                              |
 | [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md)                                                 | The i18n guardrails trigger on UI files and skip Markdown                                                            | 2026-12-25 | accepted   | styleguide, i18n, guardrails, trigger, markdown, decision                           |
 | [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md)                                                 | HTML-validate is the HTML linter and lang stays with a11y                                                            | 2026-12-25 | accepted   | styleguide, html, validation, a11y, guardrails, decision                            |
@@ -320,6 +321,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md)                     | Prettier is the Markdown formatter and keeps the repository `.prettierrc` settings. markdownlint is the rule linter for the rules Prettier does not cover; `.markdownlint.json` commits the selected rule set (`MD001`,...      | Formatters and rule linters do not fight: Prettier writes bytes and markdownlint reports semantic rule failures.                                                                                                                |
 | [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The five JSON guardrails trigger only on `.json` and `.jsonc`; every other extension skips with a note.                                                                                                                         | A configuration file with comments is accepted only under `.jsonc`; a `.json` file with comments fails both `json-no-comments` and `json-valid`. The validity rule never contradicts the comment rule because each dialect...   |
 | [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md)                                                 | The i18n guardrails trigger only when `context.fileName` carries one of the UI extensions `.js`, `.jsx`, `.ts`, `.tsx`, `.vue`, `.svelte`, `.html` or `.css`. They skip every other file, and `.md`/`.mdx` are always...        | Plans, READMEs and audits can quote broken i18n code without a finding.                                                                                                                                                         |
 | [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md)                                                 | HTML-validate is the static HTML linter.                                                                                                                                                                                        | A page with missing `lang` gets one finding from the a11y family, not two from two skills.                                                                                                                                      |
@@ -732,6 +734,49 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [031](031-fix-vscode-extension-and-derivatives-install-uninstall.md) Fix VS Code extension and derivatives install/uninstall
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
 
+### guardrails
+
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+- [237](237-retire-area-guardrail-plans-after-assigning-every-retained-rule.md) Retire area guardrail plans after assigning every retained rule
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
+- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
+- [114](114-the-fix-tool-and-command-apply-the-deterministic-guardrails-not-the-file-tree.md) The fix tool and command apply the deterministic guardrails, not the file tree
+- [108](108-fold-check-slash-siblings-into-parent-via-keyword-intent.md) Fold check slash siblings into the parent via keyword intent
+- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+- [098](098-check-runs-per-area-and-the-general-check-auto-detects-it.md) Check runs per area, and the general check auto-detects it
+- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [050](050-one-file-per-rule-with-underscore-barrel-folders-and-a-size-ratchet.md) One file per rule with underscore-barrel folders and a size ratchet
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
 ### closeout
 
 - [285](285-close-out-plan-oss.md) Close out plan oss
@@ -773,48 +818,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
 - [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
-
-### guardrails
-
-- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
-- [237](237-retire-area-guardrail-plans-after-assigning-every-retained-rule.md) Retire area guardrail plans after assigning every retained rule
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
-- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
-- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
-- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
-- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-- [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-- [114](114-the-fix-tool-and-command-apply-the-deterministic-guardrails-not-the-file-tree.md) The fix tool and command apply the deterministic guardrails, not the file tree
-- [108](108-fold-check-slash-siblings-into-parent-via-keyword-intent.md) Fold check slash siblings into the parent via keyword intent
-- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
-- [098](098-check-runs-per-area-and-the-general-check-auto-detects-it.md) Check runs per area, and the general check auto-detects it
-- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
-- [050](050-one-file-per-rule-with-underscore-barrel-folders-and-a-size-ratchet.md) One file per rule with underscore-barrel folders and a size ratchet
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### skills
 
@@ -917,6 +920,32 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
+### decision
+
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+
 ### governance
 
 - [241](241-turn-off-the-asterisk-prefix-documentation-rule.md) Turn off the asterisk-prefix documentation rule
@@ -967,31 +996,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [053](053-one-global-shim-and-hermetic-pnpm-home-in-script-tests.md) One global shim, and hermetic PNPM_HOME in script tests
 - [038](038-installer-self-heals-global-shim-surfaces-failures-gates-tui-rendering.md) Installer self-heals its global shim, surfaces failures, and gates TUI rendering
 - [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
-
-### decision
-
-- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
-- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
-- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
-- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
-- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### release
 
@@ -1106,6 +1110,26 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 - [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
+### styleguide
+
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
 ### breaking
 
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
@@ -1124,25 +1148,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-
-### styleguide
-
-- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
-- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### git
 
@@ -1718,6 +1723,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [175](175-the-install-manifest-records-a-level-per-host.md) The install manifest records a level per host
 - [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
 
+### markdown
+
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+
 ### merge
 
 - [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
@@ -1783,6 +1794,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
 - [086](086-rename-the-compression-subsystem-and-apply-it-to-every-model-facing-surface.md) Rename the compression subsystem and apply it to every model-facing surface
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
+
+### trigger
+
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
 
 ### typescript
 
