@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The JSON rules split .json and .jsonc with comments scoped to .json                                                  | 2026-12-25 | accepted   | styleguide, json, jsonc, guardrails, trigger, decision                              |
 | [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md)                                                 | The i18n guardrails trigger on UI files and skip Markdown                                                            | 2026-12-25 | accepted   | styleguide, i18n, guardrails, trigger, markdown, decision                           |
 | [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md)                                                 | HTML-validate is the HTML linter and lang stays with a11y                                                            | 2026-12-25 | accepted   | styleguide, html, validation, a11y, guardrails, decision                            |
 | [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md)                                           | Free commit scope and message guardrails owned by the git skill                                                      | 2026-12-25 | accepted   | styleguide, git, guardrails, commit-msg, hook, decision                             |
@@ -319,6 +320,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The five JSON guardrails trigger only on `.json` and `.jsonc`; every other extension skips with a note.                                                                                                                         | A configuration file with comments is accepted only under `.jsonc`; a `.json` file with comments fails both `json-no-comments` and `json-valid`. The validity rule never contradicts the comment rule because each dialect...   |
 | [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md)                                                 | The i18n guardrails trigger only when `context.fileName` carries one of the UI extensions `.js`, `.jsx`, `.ts`, `.tsx`, `.vue`, `.svelte`, `.html` or `.css`. They skip every other file, and `.md`/`.mdx` are always...        | Plans, READMEs and audits can quote broken i18n code without a finding.                                                                                                                                                         |
 | [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md)                                                 | HTML-validate is the static HTML linter.                                                                                                                                                                                        | A page with missing `lang` gets one finding from the a11y family, not two from two skills.                                                                                                                                      |
 | [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md)                                           | The scope is mandatory and free-form: `scope-empty: never`, with no closed `scope-enum`. A scope uses lowercase letters, digits, dots, underscores, or hyphens, and the eleven types stay in the shared core rule.              | Commit scopes stay free, so a new module or area needs no enum edit.                                                                                                                                                            |
@@ -774,6 +776,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
 - [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
 - [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
 - [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
@@ -965,6 +968,31 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [038](038-installer-self-heals-global-shim-surfaces-failures-gates-tui-rendering.md) Installer self-heals its global shim, surfaces failures, and gates TUI rendering
 - [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
 
+### decision
+
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+
 ### release
 
 - [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
@@ -989,30 +1017,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
-
-### decision
-
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
-- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
-- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
-- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
-- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
-- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
-- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
-- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### routing
 
@@ -1121,6 +1125,25 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
 
+### styleguide
+
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
 ### git
 
 - [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
@@ -1138,24 +1161,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-
-### styleguide
-
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
-- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### security
 
