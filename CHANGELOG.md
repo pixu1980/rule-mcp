@@ -168,6 +168,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the frontend-angular plan (`ebc2aff`)
 - **frontend-angular**: update the resource count for the new references surface (`f0e6abf`)
 - **plans**: tick angular split phase (`22723bb`)
 - **frontend-angular**: split long sections into served references (`5366dd6`)
