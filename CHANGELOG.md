@@ -120,6 +120,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the HTML-validate fixture version (`c4d0df7`)
 - **plans**: tick html guardrails phase (`7917d57`)
 - **adr**: record html validation and lang ownership (`52d282a`)
 - **plans**: tick html content phase (`49afc4f`)
