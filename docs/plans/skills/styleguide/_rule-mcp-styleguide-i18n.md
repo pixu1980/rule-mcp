@@ -1,6 +1,6 @@
 # rule-styleguide-i18n - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, eighteenth skill.
@@ -154,13 +154,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Remove the merge artifact.
-- [ ] Cite the standard behind each section.
-- [ ] Add the extra `Intl` APIs.
-- [ ] Add the translation file formats, translator context and text expansion.
-- [ ] Add `lang` and font coverage with the a11y link.
-- [ ] State the timezone strategy.
-- [ ] Turn pseudo-localization into a script.
+- [x] Remove the merge artifact.
+- [x] Cite the standard behind each section.
+- [x] Add the extra `Intl` APIs.
+- [x] Add the translation file formats, translator context and text expansion.
+- [x] Add `lang` and font coverage with the a11y link.
+- [x] State the timezone strategy.
+- [x] Turn pseudo-localization into a script.
 
 ### Phase 2 - Guardrails
 
@@ -173,7 +173,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 - [ ] Run the locale fixture snapshots.
 - [ ] Run the pseudo-locale script in CI.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -191,7 +191,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/ci/pseudo-locale.test.mjs
 pnpm lint
 pnpm census
 pnpm test
