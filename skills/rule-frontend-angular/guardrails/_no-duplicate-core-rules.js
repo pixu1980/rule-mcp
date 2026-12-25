@@ -12,8 +12,12 @@ export const angularNoDuplicateCoreRules = {
     if (!isMarkdown(context?.fileName)) {
       return { pass: true, note: "Not a Markdown document, skipping" };
     }
-    const text = String(code);
-    const hits = RESTATED.filter((pattern) => pattern.test(text)).map((pattern) => pattern.source);
+    const body = String(code)
+      .replace(/^---\n[\s\S]*?\n---\n/u, "")
+      .split("\n")
+      .filter((line) => !/^\s*#/u.test(line))
+      .join("\n");
+    const hits = RESTATED.filter((pattern) => pattern.test(body)).map((pattern) => pattern.source);
     return {
       pass: hits.length === 0,
       failCount: hits.length,
