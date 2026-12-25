@@ -117,6 +117,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: update file-tree progress row (`0b16738`)
 - **plans**: tick file-tree content phase (`75e67de`)
 - **file-tree**: document layouts, special folders and tools (`9aa85f6`)
 - **plans**: tick naming content phase (`49806f4`)
