@@ -34,7 +34,7 @@ export const NAMING_TREE = [
   {
     path: "src/components/TodoItem/__tests__/_TodoItem.test.js",
     role: "component test",
-    code: "export const check = true;\n",
+    code: "export const CHECK = true;\n",
   },
   {
     path: "src/helpers/index.js",
@@ -49,6 +49,6 @@ export const NAMING_TREE = [
   {
     path: "src/helpers/__tests__/_formatDate.test.js",
     role: "helper test",
-    code: "export const check = true;\n",
+    code: "export const CHECK = true;\n",
   },
 ];
