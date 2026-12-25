@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
 Status: `in-progress`
-Notes: Phase 0 complete: ADRs 316 and 317 recorded. Index row `#36`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -123,12 +123,12 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-web/`: `clean/`, `second-chooser/`,
+- [x] `tests/fixtures/platform-web/`: `clean/`, `second-chooser/`,
       `bad-scaffold-heading/`, `stale-skill-id/`, `unnamed-owner/`, each with a
       one-line `README.md` stating what it proves.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-web`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -216,6 +216,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   to the template catalog); ADR 317 fixes the six Tier B advisory rules with
   section/table plus `fileList` detection and the documented duplicate-core-rule
   legacy handling.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-web/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/platform-web-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 317).
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
