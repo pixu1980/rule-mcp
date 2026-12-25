@@ -3,35 +3,35 @@
   "globalDependencies": ["tsconfig.json"],
   "globalEnv": ["NODE_ENV"],
   "remoteCache": {
-    "signature": true,
+    "signature": true
   },
   "futureFlags": {
-    "pruneIncludesGlobalFiles": true,
+    "pruneIncludesGlobalFiles": true
   },
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "!README.md"],
       "outputs": ["dist/**"],
-      "env": ["PUBLIC_API_*"],
+      "env": ["PUBLIC_API_*"]
     },
     "test": {
       "dependsOn": ["build"],
-      "outputs": ["coverage/**"],
+      "outputs": ["coverage/**"]
     },
     "lint": {
-      "outputs": [],
+      "outputs": []
     },
     "typecheck": {
       "dependsOn": ["^build"],
-      "outputs": [],
+      "outputs": []
     },
     "dev": {
       "cache": false,
-      "persistent": true,
+      "persistent": true
     },
     "deploy": {
-      "cache": false,
-    },
-  },
+      "cache": false
+    }
+  }
 }

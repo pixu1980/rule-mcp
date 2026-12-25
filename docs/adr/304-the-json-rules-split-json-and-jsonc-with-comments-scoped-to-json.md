@@ -13,6 +13,8 @@ The JSON skill covers strict JSON interchange and the configuration files this r
 
 The five JSON guardrails trigger only on `.json` and `.jsonc`; every other extension skips with a note. `.json` parses with strict `JSON.parse` and rejects comments and trailing commas. `.jsonc` uses a JSONC-aware parse (comments and trailing commas removed before `JSON.parse`), while the comment rule fires on `.json` only and the trailing-comma rule fires on both dialects as repository policy. The schema and `*At` timestamp rules parse with the dialect-aware parser and skip invalid syntax so `json-valid` owns that finding. JSON Lines (`.jsonl`) stays outside this trigger and has its own format guidance.
 
+**Amendment 2026-12-25 (Prettier):** `.prettierrc` carries a `*.jsonc` override with `trailingComma: "none"`, so Prettier does not reintroduce the trailing comma the JSON guardrail rejects. The Turbo template `turbo.jsonc` follows the same shape.
+
 ## Consequences
 
 A configuration file with comments is accepted only under `.jsonc`; a `.json` file with comments fails both `json-no-comments` and `json-valid`. The validity rule never contradicts the comment rule because each dialect has one parser path. New JSON dialects need an explicit extension and a parser choice in this record, not a widened trigger. Files in other languages and Markdown stay unaffected.

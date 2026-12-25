@@ -189,8 +189,9 @@ and does not replace validation.
 - One property per line.
 - Keep lines reasonably short for diffs.
 - Prettier owns formatting with the repository
-  [`.prettierrc`](../../.prettierrc) settings: `tabWidth: 2` and
-  `printWidth: 180`. Run `pnpm format` or
+  [`.prettierrc`](../../.prettierrc) settings: `tabWidth: 2`, `printWidth: 180`,
+  and a `*.jsonc` override with `trailingComma: "none"` so JSONC keeps the
+  no-trailing-comma shape. Run `pnpm format` or
   `pnpm exec prettier --write <file.json>` instead of formatting by hand.
 
 ## Ordering guideline for object keys
