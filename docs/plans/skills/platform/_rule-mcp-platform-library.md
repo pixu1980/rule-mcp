@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
 Status: `in-progress`
-Notes: Phase 4 complete: library-specific core trimmed to 136 lines; library rules scan clean. Index row `#37`.
+Notes: Phase 5 complete: platform router row and Quick Selection route package shape vs publishing; dispatcher rows current. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -142,12 +142,12 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 5 - Router and reach
 
-- [ ] `rule-platform` row becomes "npm package structure, public API, dual
+- [x] `rule-platform` row becomes "npm package structure, public API, dual
       ESM/CJS".
-- [ ] `rule-platform` Quick Selection: publishing routes to
+- [x] `rule-platform` Quick Selection: publishing routes to
       `rule-process-npm-release`, package shape routes here.
-- [ ] Dispatcher row regenerated from the new description.
-- [ ] `rule-process-npm-release` See also keeps its line and gains the reverse
+- [x] Dispatcher row regenerated from the new description.
+- [x] `rule-process-npm-release` See also keeps its line and gains the reverse
       link here.
 
 ## Phase 6 - Verification
@@ -220,6 +220,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   map with `types` before `default` and sub-path exports, tree-shaking with
   `sideEffects: false` and the barrel trade-off, and the monorepo consumer note;
   the file is 136 lines including frontmatter and pointers.
+- Phase 5 complete: `rule-platform` row says "npm package structure, public
+  API, dual ESM/CJS", Quick Selection routes package shape to
+  `rule-platform-library` and publishing to `rule-process-npm-release`, the
+  library description names the package-shape surface, and census regenerated
+  dispatcher rows; `rule-process-npm-release` keeps its See also line and the
+  library has the reverse link.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its

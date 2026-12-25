@@ -361,7 +361,7 @@ file, so a stale row fails rather than misleads.
 | `rule-styleguide-typescript`    | leaf   | done        | 16/16 | 2     |
 | `rule-platform-desktop`         | leaf   | done        | 24/24 | 3a    |
 | `rule-platform-auth`            | leaf   | done        | 23/23 | 3b    |
-| `rule-platform-library`         | leaf   | in-progress | 19/28 | 3b    |
+| `rule-platform-library`         | leaf   | in-progress | 23/28 | 3b    |
 | `rule-platform-mobile`          | leaf   | planned     | 0/16  | 3b    |
 | `rule-platform-web`             | leaf   | planned     | 0/24  | 3b    |
 | `rule-meta-astro`               | leaf   | planned     | 0/19  | 4     |
