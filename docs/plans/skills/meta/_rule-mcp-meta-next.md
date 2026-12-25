@@ -1,7 +1,7 @@
 # rule-meta-next - plan
 
-Status: `in-progress`
-Notes: Phase 3 complete: Next leaf trimmed and wired; meta rules scan clean on next. Index row `#44`.
+Status: `done`
+Notes: Phase 4 complete: verification green; meta-next tree 0 findings on all six rules. Index row `#44`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-nuxt`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -107,10 +107,10 @@ around 120 lines.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-next/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-next/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -177,6 +177,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   API; File Tree, Images, Environment and Deployment point at their owners;
   See also links rule-meta, rule-platform-web and the owner skills; body is 152
   lines; the six meta rules scan 0 findings on meta-next.
+- Phase 4 complete: meta-next guardrail suite 14/14; corpus/routing/
+  router-child 11/11; catalog scan leaves only meta-nuxt and meta-remix
+  owner-named/router-linked; census, lint and `node --check` green; no
+  `typecheck` script.
 - The server/client split is the section a reader actually comes for, and it is
   also the one most likely to be copied into `rule-frontend-react`. It stays
   here because it is a property of this framework's compiler, not of React.
