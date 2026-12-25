@@ -1,7 +1,7 @@
 # rule-process-tdd - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 2 router and runner done; node:test admitted, quick-selection entry added, content assertions extended. Index row `#42`.
+Notes: Phase 3 four TDD guardrails added; corpus 100% per rule, Tier A rules promoted; census regenerated; no ADR needed. Index row `#42`.
 
 Area: process. Order: reverse alphabetical, thirtieth skill, and the first of
 the process area.
@@ -270,11 +270,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Guardrails
 
-- [ ] Implement the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
-- [ ] Write the ADR if the runner rule or the rule family turns out to be
-      structural.
+- [x] Implement the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Write the ADR if the runner rule or the rule family turns out to be
+      structural (not structural; recorded in Open notes).
 
 ### Phase 4 - Verification
 
@@ -321,6 +321,16 @@ pnpm test
   skill and the companion paragraph in `rule-devops-testing` admit `node:test`
   and keep Jest as the Expo/React Native exception; `_content.test.mjs` asserts
   the router entry and the tdd load-bearing strings.
+- Phase 3 complete: four rules under `skills/rule-process-tdd/guardrails/`
+  (`tdd-no-focused-test`, `tdd-no-assertionless-test`,
+  `tdd-no-tautological-assert`, `tdd-no-mocked-subject`) with `_test-source.js`
+  helper, `index.js` and matching frontmatter. Corpus gate before promotion:
+  each rule `bad 1 good 1 precision 1.00 recall 1.00`; Tier A rules
+  `tdd-no-focused-test` and `tdd-no-assertionless-test` promoted, Tier B rules
+  stay advisory. `docs/19-guardrails.md` and census regenerated (`267 guardrail
+rules owned by 54 of the 90 skill directories`). ADR not written: the runner
+  rule and the four file-scoped test-file guardrails are not structural
+  decisions.
 - Path corrections: verification gates use `packages/mcp/core/...`; the plan's
   `docs/15-guardrails.md` is `docs/19-guardrails.md`, and fixtures/corpus live
   under `scripts/__tests__/fixtures/` with `process-tdd-corpus.mjs` spread into
