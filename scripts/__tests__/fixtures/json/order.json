@@ -1,0 +1,16 @@
+{
+  "$schema": "./order.schema.json",
+  "schemaVersion": 1,
+  "id": "ord_123",
+  "isEnabled": true,
+  "timeoutMs": 350,
+  "amountMinor": 1299,
+  "currency": "EUR",
+  "createdAt": "2026-01-19T10:15:00Z",
+  "items": [
+    {
+      "id": "sku_1",
+      "quantity": 2
+    }
+  ]
+}

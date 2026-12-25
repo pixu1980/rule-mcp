@@ -1,0 +1,8 @@
+{
+  // Configuration files may carry comments in .jsonc.
+  "strict": true,
+  "target": "ES2026",
+  "paths": {
+    "@/*": ["./src/*"]
+  }
+}
