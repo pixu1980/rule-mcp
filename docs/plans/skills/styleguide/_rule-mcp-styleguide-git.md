@@ -1,6 +1,6 @@
 # rule-styleguide-git - best-practice implementation plan
 
-Status: `in-progress`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twentieth skill.
@@ -168,10 +168,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Verification
 
-- [ ] Run the message fixtures.
-- [ ] Run the hook against the temporary repository.
-- [ ] Compare the documented rule with `_rule.js`.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Run the message fixtures.
+- [x] Run the hook against the temporary repository.
+- [x] Compare the documented rule with `_rule.js`.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -198,7 +198,8 @@ pnpm test
 
 ## Open notes
 
-- Phase 2 verified: six message guardrails added (`commit-subject-pattern`, `commit-scope-required`, `commit-dco-trailer` Tier A; `commit-subject-length`, `commit-body-wrap`, `commit-no-wip` Tier B), registered in the skill index and frontmatter, with a unit suite, corpus pairs and a temporary-repository hook test. Corpus gate: `commit-body-wrap` bad 1 good 1 precision 1.00 recall 1.00; `commit-dco-trailer` bad 1 good 1 precision 1.00 recall 1.00; `commit-no-wip` bad 1 good 1 precision 1.00 recall 1.00; `commit-scope-required` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-length` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-pattern` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. ADR 301 records free scope and message-guardrail ownership; ADR 164 is superseded and the DCO trailer is now enforced.
+- Phase 3 verified: the 12-pair message corpus runs green (`_accuracy` 4/4, `_coverage` 5/5, all six rules precision 1.00 recall 1.00); the temporary-repository hook test passes with `commit-msg-rules.test.mjs`; the documented types, commitlint enum, subject shape and free scope match `packages/mcp/core/commit/_rule.js` via `_document.test.mjs`; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the git rules.
+- Phase 2 verified: six message guardrails added (`commit-subject-pattern`, `commit-scope-required`, `commit-dco-trailer` Tier A; `commit-subject-length`, `commit-body-wrap`, `commit-no-wip` Tier B), registered in the skill index and frontmatter, with a unit suite, corpus pairs and a temporary-repository hook test. Corpus gate: `commit-body-wrap` bad 1 good 1 precision 1.00 recall 1.00; `commit-dco-trailer` bad 1 good 1 precision 1.00 recall 1.00; `commit-no-wip` bad 1 good 1 precision 1.00 recall 1.00; `commit-scope-required` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-length` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-pattern` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. ADR 301 records free scope and message-guardrail ownership; ADR 164 is superseded by ADR 301 and the DCO trailer is now enforced.
 - The commit guardrails are a new kind of rule: they judge a message, not a
   source file. If the engine cannot carry them, the hook keeps them and the
   corpus gains message fixtures anyway.
