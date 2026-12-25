@@ -120,6 +120,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close rule-styleguide-html at 15/15 (`f7ec993`)
 - **adr**: record the HTML-validate fixture version (`c4d0df7`)
 - **plans**: tick html guardrails phase (`7917d57`)
 - **adr**: record html validation and lang ownership (`52d282a`)
