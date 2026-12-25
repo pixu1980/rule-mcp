@@ -158,6 +158,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **meta-astro**: split the body and serve the references (`5a2a3fa`)
 - **plans**: tick meta-astro scaffold phase (`cbf2484`)
 - **plans**: tick meta-astro guardrails phase (`eb7856c`)
 - **plans**: tick meta-astro fixture phase (`da4025d`)
