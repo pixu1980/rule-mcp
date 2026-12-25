@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
-Status: `in-progress`
-Notes: Phase 5 complete: framework choice owned by frontend; linking sentences and platform router updated. Index row `#36`.
+Status: `done`
+Notes: Phase 6 complete: verification green; web tree 0 findings, documented duplication only in other skills. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -167,10 +167,10 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-web/guardrails/`
-- [ ] `_corpus` and `_routing-corpus` suites.
-- [ ] Catalog scan with the six rules: only the documented duplication remains.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-web/guardrails/`
+- [x] `_corpus` and `_routing-corpus` suites.
+- [x] Catalog scan with the six rules: only the documented duplication remains.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -241,6 +241,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `rule-devops-observability`, `rule-frontend-workers`, `rule-platform-desktop`
   and the other inbound links keep valid targets and describe the shorter
   identity; the router row names PWA/offline, browser APIs, budgets and SEO.
+- Phase 6 complete: web guardrail suite 14/14; corpus/routing 9/9;
+  catalog scan web tree 0 findings with only the 13 documented duplicate-core
+  skills remaining; census, lint and `node --check` green; no `typecheck`
+  script. Routing at 79/101 exact (78%) and 98/101 top-or-alternative (97%).
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the
