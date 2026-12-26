@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **backend-graphql**: add the nine GraphQL guardrails (`0f5f772`)
 - **backend-fastify**: add the five Fastify guardrails (`261fa89`)
 - **backend-express**: add the six Express guardrails (`fc72d57`)
 - **data-validation**: add the two advisory validation guardrails (`ab1c61b`)
