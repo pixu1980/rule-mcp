@@ -6,6 +6,13 @@ tags:
   - "frontend"
   - "solidjs"
 frameworks: [solidjs]
+guardrails:
+  - solidjs-no-props-destructuring
+  - solidjs-guardrail-ids-real
+  - solidjs-scaffold-terminated
+  - solidjs-aux-served
+  - solidjs-no-stale-file-ref
+  - solidjs-no-duplicate-core-rules
 ---
 
 # rule-frontend-solidjs - SolidJS with rule-mcp Principles
