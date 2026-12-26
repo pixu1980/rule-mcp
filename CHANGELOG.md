@@ -192,6 +192,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-indexed-db decisions phase (`abf10a2`)
 - **adr**: record the IndexedDB client persistence boundary (`349b86c`)
 - **plans**: close the data-duckdb plan (`c33a46f`)
 - **plans**: tick data-duckdb shape phase (`cd693c6`)
