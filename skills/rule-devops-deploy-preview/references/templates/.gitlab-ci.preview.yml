@@ -1,4 +1,5 @@
 # Merge request preview environments on DigitalOcean App Platform.
+# TODO adapt: align the branch filter with the team convention in both jobs.
 # Merge these three jobs into the existing .gitlab-ci.yml: the only top-level keys
 # that collide are `stages` and `variables`.
 
