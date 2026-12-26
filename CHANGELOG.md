@@ -190,6 +190,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **devops-testing**: state the CI suite that runs the examples (`a5e7eae`)
 - **devops-testing**: keep coverage thresholds in one source (`01c8d38`)
 - **devops-testing**: link the Expo exception to mobile-test-runner (`aaf3b24`)
 - **plans**: tick testing guardrails phase (`ef55844`)
