@@ -123,6 +123,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **frontend-svelte**: move auxiliary folders under references (`20e0911`)
 - **frontend-solidjs**: move auxiliary folders under references (`f5900ae`)
 - **frontend-react**: move examples and auxiliary folders under references (`a3e4bd0`)
 - **resources**: split the skill resource arm (`5dfadb0`)
