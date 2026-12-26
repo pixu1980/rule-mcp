@@ -1,7 +1,7 @@
 # rule-ai-agent-architecture - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#83`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 records ADR 344 (AI family shape: `rule-ai` routes, `rule-ai-agent-architecture` owns eleven rules; six Tier A + five Tier B, all advisory until 100% corpus gate; TF-rule additions; ADR 137/130 reference corrected). Paths corrected to `scripts/__tests__/fixtures/ai-agent-architecture/` and `ai-agent-architecture-corpus.mjs`. Index row `#83`.
 
 Area: ai, leaf and the area's architectural center. **205 lines**, one file, no
 `guardrails/`, **no dispatcher row**, no `inherits:` (it had one until this
@@ -72,14 +72,14 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-ai` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] Implement ADR 129 here: eight `ai-*` rules in
+- [x] Implement ADR 129 here: eight `ai-*` rules in
       `skills/rule-ai-agent-architecture/guardrails`, advisory first, each citing
       OWASP / MCP / OpenTelemetry where the ADR says so.
-- [ ] ADR: the AI family shape, amending 137's placement (rules in the leaf, not
+- [x] ADR: the AI family shape, amending 137's placement (rules in the leaf, not
       in the router) and superseding its proposed status.
 
 ### Phase 1 - Fixtures first (red)
@@ -129,6 +129,23 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 344 supersedes ADR 130's rules-in-`rule-ai` placement
+  per ADR 166 P10 — `rule-ai` stays the router, `rule-ai-agent-architecture`
+  owns the eleven-rule family: six Tier A (`ai-tool-schema`,
+  `ai-call-timeout`, `ai-max-tokens`, `ai-output-validated`,
+  `ai-no-secrets-in-prompt`, `ai-trace-span`), five Tier B (`ai-eval-presence`,
+  `ai-mcp-token-validation`, `agent-loop-has-exit`,
+  `agent-loop-before-graph`, `agent-owner-named`). ADR 129's eight rules cite
+  OWASP Top 10 for LLM Applications, MCP Security Best Practices, NIST AI RMF
+  and OpenTelemetry GenAI; all eleven ship advisory first, Tier A promotes only
+  after the corpus gate reports 100% precision and recall, report before any
+  promotion and stop if below 100. The plan's reference to ADR 137/proposed is
+  stale: ADR 137 is the README move; the placement authority is ADR 130 as
+  amended by ADR 166 P10 and ADR 130 is accepted. Phase 3 adds dispatcher row,
+  points browser-agent at `rule-platform-web`, and links
+  `rule-devops-observability` in the telemetry assumption. Fixture paths
+  corrected to `scripts/__tests__/fixtures/ai-agent-architecture/` and corpus
+  `ai-agent-architecture-corpus.mjs`; suites under `packages/mcp/core`.
 - "The harness is the product" is the single most useful sentence in the AI area,
   and the eight rules ADR 129 proposes are its operational form. Nothing here
   needs rewriting; it needs a floor.
