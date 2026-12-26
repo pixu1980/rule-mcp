@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
 Status: `in-progress`
-Notes: Phase 2 five new react rules registered and green; catalog scan reported. Index row `#53`.
+Notes: Phase 3 CSS Modules verdict stated, near-miss ids fixed, styleguide references linked. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -155,10 +155,10 @@ its own templates.
 
 ## Phase 3 - Settle the contradiction
 
-- [ ] Apply the ADR verdict in the body, in the Guardrails section and, if the
+- [x] Apply the ADR verdict in the body, in the Guardrails section and, if the
       verdict is "forbid", in `rule-styleguide-css` too.
-- [ ] Fix `barrel-file` and `data-part` to the real ids.
-- [ ] The three `rule-styleguide -> *.md` references become links to
+- [x] Fix `barrel-file` and `data-part` to the real ids.
+- [x] The three `rule-styleguide -> *.md` references become links to
       `rule-styleguide-comments`, `-css` and `-a11y`.
 
 ## Phase 4 - Move the review material out
@@ -220,6 +220,14 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   rule-id check and the CSS Modules verdict (allowed, matching the engine's
   external-CSS rule). React adds no new area decision; its review material move
   and the seven rule ids are applications of ADR 325/326.
+- Phase 3 complete: Guardrails section states the ADR 326 verdict explicitly
+  (external CSS, CSS Modules or adoptedStyleSheets; no edit to rule-styleguide-css);
+  body already allowed CSS Modules since 6dfd0dda; `barrel-file` and `data-part`
+  fixed to `barrel-file-tree` and `data-part-naming`; the three
+  `rule-styleguide -> *.md` references link `rule-styleguide-comments`, `-css`
+  and `-a11y`. React leaf scan after edit: 2 findings left for Phase 4
+  (`react-aux-served` 10 files, `react-no-duplicate-core-rules` 6 lines);
+  guardrail-id, CSS Modules and scaffold findings 0.
 - Phase 2 complete: five new Tier B advisory rules beside `react-hooks-rules`
   and `react-no-classname` (`react-guardrail-ids-real`,
   `react-css-modules-consistent`, `react-scaffold-terminated`,
