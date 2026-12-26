@@ -1,7 +1,7 @@
 # rule-devops-deploy-preview - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row, templates moved under references served (resource 205), both templates parsed in suite with labelled TODO markers; area row already present/ROUTER_GAPS empty. Index row `#60`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 16/16 (ten rules incl backlog). Index row `#60`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-docker` (same series) and `rule-devops`
@@ -108,10 +108,10 @@ replace. Otherwise the template silently rots into something that almost works.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-deploy-preview/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Template parse and TODO coverage.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-deploy-preview/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Template parse and TODO coverage.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -174,6 +174,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `devops-deploy-preview-corpus.mjs` spread into the scores fixture, not the
   ratcheted `guardrail-corpus.mjs`; verification gates use
   `packages/mcp/core/...`.
+- Phase 4 complete: preview guardrail suite 21/21 (ten rules + template suite);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); template
+  parse and labelled TODO coverage pass; preview leaf 0, catalog 0, templates
+  0; census current, lint exit 0 and `node --check` ok; no `typecheck` script.
 - Phase 3 complete: verified `rule-devops` table row already present and
   `ROUTER_GAPS` empty (no edit needed); added `rule-devops-deploy-preview` dispatcher row to `skills/rule/SKILL.md`; moved
   `assets/templates/` to `references/templates/` and updated body links;
