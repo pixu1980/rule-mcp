@@ -1,7 +1,7 @@
 # rule-backend-node - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#73`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335/336 with ADR 340 (scaffolding runbook must produce code framework leaf accepts; nine Tier B rules incl four backlog `outbound-timeout`, `bounded-concurrency`, `no-sync-blocking`, `graceful-shutdown`; boundaries vs express-graceful-shutdown/no-sync-fs-in-handler planned); paths corrected to `scripts/__tests__/fixtures/backend-node/` and `backend-node-corpus.mjs`. Index row `#73`.
 
 Area: backend, leaf and the area's scaffolding runbook. **395 lines**, three
 files: the body plus `assets/templates/scripts/create-tool.ts` and
@@ -63,19 +63,19 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape, including the rule that a scaffolding
+- [x] ADR (area): the backend family shape, including the rule that a scaffolding
       runbook must produce code the framework leaf accepts.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
 - [ ] `tests/fixtures/backend-node/`: `clean/`, `scaffold-breaks-framework-rule/`,
       `unserved-assets/`, `env-at-use-site/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-node`.
+- [ ] Nine `CORPUS` pairs bound to `rule-backend-node` (five core + four backlog ids).
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -123,6 +123,23 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 340 adopts ADR 335/336 and records the
+  scaffolding-runbook contract — a runbook in this catalog must generate code
+  the owning framework leaf accepts; the Node runbook's Express bootstrap obeys
+  `rule-backend-express` (wrapped async handlers, four-arg error handler last,
+  graceful shutdown before exit, no sync fs in handlers) and Phase 3 proves it
+  with a temp-directory dry run running the Express rules over the generated
+  app. `rule-backend` keeps umbrella + HTTP hardening; `inherits:
+[rule-backend]` stays no copies. Nine Tier B advisory rules, no promotion:
+  five core (`node-scaffold-matches-framework-rules`, `node-assets-served`,
+  `node-assets-run`, `node-env-validated-at-boot`, `node-owner-named`) plus
+  four retained backlog ids (`outbound-timeout`, `bounded-concurrency`,
+  `no-sync-blocking`, `graceful-shutdown`) with fixtures, corpus pairs, suites
+  and frontmatter; boundary comments planned for `graceful-shutdown` vs
+  `express-graceful-shutdown` and `no-sync-blocking` vs
+  `express-no-sync-fs-in-handler`. Fixture paths corrected to
+  `scripts/__tests__/fixtures/backend-node/` and corpus
+  `backend-node-corpus.mjs`; Phase 1 corpus count corrected to nine.
 - This is the leaf where a scaffolding runbook and a framework leaf can silently
   disagree. A generated app is the one artifact a reader runs unseen, so the
   agreement has to be a test, not a paragraph.
