@@ -188,6 +188,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record observability ownership, AI boundary and guardrail set (`e1100bf`)
 - **plans**: close the devops-docker plan (`7bcea88`)
 - **plans**: tick docker validation ownership phase (`1d96366`)
 - **devops-docker**: name validation owners and link the base image rule (`eb960ef`)
