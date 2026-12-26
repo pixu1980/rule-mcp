@@ -184,17 +184,17 @@ Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc
 
 ## Guardrails
 
-- [ ] **guardrail-no-css-classes**: CSS uses element + [data-part="..."] + [data-*] selectors only. Zero .class selectors.
-- [ ] **guardrail-no-inline-styles**: Templates have zero style="..." attributes. Use `<style>` tag in `.svelte` or external CSS imports.
-- [ ] **guardrail-semantic-html**: No <div> where <header>/<section>/<article>/<footer>/<nav>/<main>/<aside>/<form>/<ul>/<ol>/<li> exists.
-- [ ] **guardrail-external-css**: CSS in `<style>` tag (scoped by Svelte) or imported global CSS file. No inline styles.
-- [ ] **guardrail-barrel-file**: Component folder has index.js barrel. Files: _PascalCase.ext.
-- [ ] **guardrail-data-part**: Child elements use data-part="role" instead of class names.
-- [ ] **guardrail-no-framework-css**: No CSS-in-JS, no CSS Modules, no Tailwind. Pure external CSS only.
-- [ ] **guardrail-svelte-specific**: Follows Svelte 5 rule-frontend-svelte conventions. Use `<style>` tag, runes API, `$props()`, `$state()`, `$derived()`, `$effect()`.
-- [ ] **guardrail-jsdoc-required**: Every JS/TS file MUST have complete JSDoc on all exported symbols (see rule-styleguide -> comments.md).
-- [ ] **guardrail-css-comments-required**: Every CSS file MUST have file-level + section comments (see rule-styleguide -> css.md).
-- [ ] **guardrail-a11y-test-required**: Every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` (see rule-styleguide -> a11y.md -> Automated Testing).
+Markup, CSS, accessibility and comment rules are owned by
+[rule-styleguide-css](../rule-styleguide-css/SKILL.md),
+[rule-styleguide-html](../rule-styleguide-html/SKILL.md),
+[rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) and
+[rule-styleguide-comments](../rule-styleguide-comments/SKILL.md). The Svelte
+compiler-scoped `<style>` tag is the documented CSS exception, and CSS Modules
+are allowed beside external `.css` files.
+
+Svelte owns these rules: `svelte-no-class-directive`, `svelte-guardrail-ids-real`,
+`svelte-scaffold-terminated`, `svelte-aux-served`, `svelte-no-stale-file-ref`
+and `svelte-no-duplicate-core-rules`.
 
 ## Svelte 5 Performance & Best Practices
 
