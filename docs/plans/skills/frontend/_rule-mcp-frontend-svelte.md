@@ -1,7 +1,7 @@
 # rule-frontend-svelte - plan
 
 Status: `in-progress`
-Notes: Phase 2 five new svelte rules registered and green; pre-Phase-3 catalog findings reported. Index row `#51`.
+Notes: Phase 3 invented checklist replaced with owner links; stale-ref/id/CSS-Modules findings cleared. Index row `#51`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` (same shape,
 same series), `rule-frontend-workers`, the remaining framework leaves, and
@@ -142,9 +142,9 @@ playbook, and the four folders moved as-is.
 
 ## Phase 3 - Fix the Guardrails section
 
-- [ ] Replace the 11 invented ids with the real ones, or delete the checklist
+- [x] Replace the 11 invented ids with the real ones, or delete the checklist
       and point at `rule-styleguide-css`, `-html`, `-a11y` and `-comments`.
-- [ ] The three dangling `rule-styleguide -> *.md` references become links to
+- [x] The three dangling `rule-styleguide -> *.md` references become links to
       the skills that own them.
 - [x] Fix the scaffold block, together with the six other affected skills (already satisfied: catalog scaffold findings are 0 since d89a8661; the Svelte exact heading was fixed in d89a8661).
 
@@ -210,6 +210,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `d89a8661` gave Svelte the exact `## Guardrails` heading and brought catalog
   scaffold findings to 0. The invented `guardrail-*` ids and the CSS Modules
   finding stay for Phase 3.
+- Phase 3 complete: eleven invented `guardrail-*` ids and three dangling
+  references replaced by `## Guardrails` pointing at `rule-styleguide-css`,
+  `-html`, `-a11y`, `-comments` and listing the six real Svelte rule ids;
+  comments/CSS Modules note records the `<style>` exception and allowed CSS
+  Modules. Svelte leaf scan after edit: 1 finding left for Phase 4
+  (`svelte-no-duplicate-core-rules`, 5 restated lines); stale-ref, guardrail-id
+  and CSS Modules findings 0.
 - Phase 2 complete: five new Tier B advisory rules beside
   `svelte-no-class-directive` (`svelte-guardrail-ids-real`,
   `svelte-scaffold-terminated`, `svelte-aux-served`,
