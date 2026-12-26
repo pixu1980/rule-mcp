@@ -383,7 +383,7 @@ file, so a stale row fails rather than misleads.
 | `rule-devops-testing`           | leaf   | done        | 15/15 | 6     |
 | `rule-data-duckdb`              | leaf   | done        | 14/14 | 7     |
 | `rule-data-indexed-db`          | leaf   | done        | 14/14 | 7     |
-| `rule-data-mongodb`             | leaf   | in-progress | 11/14 | 7     |
+| `rule-data-mongodb`             | leaf   | done        | 14/14 | 7     |
 | `rule-data-mysql`               | leaf   | planned     | 0/14  | 7     |
 | `rule-data-postgresql`          | leaf   | planned     | 0/14  | 7     |
 | `rule-data-sql`                 | leaf   | done        | 14/14 | 7     |
