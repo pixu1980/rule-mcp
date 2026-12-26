@@ -1,7 +1,7 @@
 # rule-data-sqlite - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#63`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 329/330 with ADR 334 (per-connection pragmas, single-writer transactions, rebuild migrations; six Tier B rules incl backlog `sqlite-wal`; version finding `3.x` and missing dispatcher noted for Phase 3); paths corrected to `scripts/__tests__/fixtures/data-sqlite/` and `data-sqlite-corpus.mjs`. Index row `#63`.
 
 Area: data, leaf. **243 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -55,9 +55,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape; area rules in the router, dialect rules
+- [x] ADR (area): the data family shape; area rules in the router, dialect rules
       in the leaf.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -110,14 +110,31 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-sqlite/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: ADR 334 adopts ADR 329/330 and amends the family reading
+  for the embedded single-writer engine — `connection-pool` becomes
+  per-connection pragma setup (`foreign_keys = ON`, `busy_timeout`, WAL) on
+  every opened/reused connection; `transaction-safety` becomes short
+  `BEGIN IMMEDIATE` write transactions with busy timeout; `migration-safety`
+  becomes the table-rebuild pattern for unsupported column drops/renames;
+  `parameterized-queries` applies directly. Six Tier B advisory rules, no
+  promotion: `sqlite-foreign-keys-on`, `sqlite-busy-timeout`,
+  `sqlite-wal-mode`, `sqlite-version-single-source`, `sqlite-owner-named`, plus
+  retained backlog `sqlite-wal` as an extra rule with fixtures, corpus pair,
+  suite and frontmatter; boundary comments between `sqlite-wal-mode` and
+  `sqlite-wal` planned for Phase 2. Fixture paths corrected to
+  `scripts/__tests__/fixtures/data-sqlite/` and corpus
+  `data-sqlite-corpus.mjs`; suites under `packages/mcp/core`. Deferred
+  `sql-version-single-source` finding on title `SQLite 3.x` (router version
+  already stripped) and missing `rule-mcp` dispatcher row are Phase 3 targets.
 - 243 lines is the healthiest size in the data area, and the three pragma rules
   are the highest-value rules in it: each one is a runtime behavior the schema
   cannot express.
