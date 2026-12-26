@@ -73,6 +73,7 @@ import { BACKEND_GRAPHQL_CORPUS } from "../../../../../scripts/__tests__/fixture
 import { BACKEND_HONO_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-hono-corpus.mjs";
 import { BACKEND_NESTJS_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-nestjs-corpus.mjs";
 import { BACKEND_NODE_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-node-corpus.mjs";
+import { BACKEND_SECURITY_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-security-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -151,6 +152,7 @@ export const CORPUS = [
   ...BACKEND_HONO_CORPUS,
   ...BACKEND_NESTJS_CORPUS,
   ...BACKEND_NODE_CORPUS,
+  ...BACKEND_SECURITY_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
