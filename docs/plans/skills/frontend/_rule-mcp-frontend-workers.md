@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
-Status: `in-progress`
-Notes: owner decision implemented worker-no-dom/worker-transferable (backlog) plus dispatcher row; workers rules and dispatcher findings 0; Phase 5 done. Index row `#47`.
+Status: `done`
+Notes: Phase 6 verification green; plan closed 21/21 including the two backlog rules (worker-no-dom, worker-transferable). Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -156,10 +156,10 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-workers/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Example checks: lint and guardrails over `skills/**/examples/**`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-workers/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Example checks: lint and guardrails over `skills/**/examples/**`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -213,6 +213,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
+- Phase 6 complete: workers guardrail suite 20/20 (eight rules incl backlog);
+  corpus/routing/router-child 11/11 (routing 79/101 and 98/101); example-lint
+  12 example files pass; example guardrail test 1/1; workers leaf 0 findings,
+  catalog 0, examples extra 0 of 12; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Owner decision + backlog: after Phase 4 the owner decided to implement the
   retained area guardrail backlog before closing: `worker-no-dom` and
   `worker-transferable` added as two extra Tier B rules with fixtures
