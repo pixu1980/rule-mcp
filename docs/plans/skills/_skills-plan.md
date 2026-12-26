@@ -395,7 +395,7 @@ file, so a stale row fails rather than misleads.
 | `rule-backend-hono`             | leaf   | done        | 12/12 | 8     |
 | `rule-backend-nestjs`           | leaf   | done        | 12/12 | 8     |
 | `rule-backend-node`             | leaf   | done        | 15/15 | 8     |
-| `rule-backend-security`         | leaf   | in-progress | 11/14 | 8     |
+| `rule-backend-security`         | leaf   | done        | 14/14 | 8     |
 | `rule-backend-workers`          | leaf   | planned     | 0/14  | 8     |
 | `rule-ai-agent-architecture`    | leaf   | planned     | 0/14  | 9     |
 | `rule-ai-context-engineering`   | leaf   | planned     | 0/14  | 9     |

@@ -1,7 +1,7 @@
 # rule-backend-security - plan
 
-Status: `in-progress`
-Notes: Phase 3 description names lifecycle and rule-platform-auth strategy; headers/rate-limit/CORS/validation point at inherited ids; five attacker assumptions gain rule ids; owner-named cleared (leaf 0 findings). Index row `#72`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (sixteen security rules; leaf 0 findings, catalog 0). Index row `#72`.
 
 Area: backend, leaf and the area's security owner. **425 lines**, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -96,9 +96,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-security/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-security/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -124,6 +124,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Backend security guardrail suite 32/32; corpus/routing/
+  router-child 11/11 (routing 80/101 and 98/101); Backend security leaf 0
+  findings and catalog 0 for the sixteen rules; census current, lint exit 0
+  and `node --check` ok; no `typecheck` script exists.
 - Phase 3 complete: description says hardening + credential lifecycle and
   points at `rule-platform-auth` for strategy; HTTP headers point at inherited
   `helmet-headers`, rate limiting at `rate-limiting` + `security-rate-limit-auth`,
