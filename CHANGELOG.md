@@ -174,6 +174,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick vue decisions with ADR pointers (`2d24732`)
 - **plans**: close the frontend-svelte plan (`418b8fd`)
 - **plans**: tick svelte split phase (`e3a7615`)
 - **frontend-svelte**: split long sections into served references (`2938b09`)
