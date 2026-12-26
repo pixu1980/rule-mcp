@@ -1,7 +1,7 @@
 # rule-backend-graphql - plan
 
-Status: `in-progress`
-Notes: Phase 3 checklist gains all nine rule ids; section 2 names `rule-backend-security` + `graphql-authz-at-boundary`/`gql-authz-edges-nodes` (owner-named cleared); leaf 122 lines (was 119; no trim); leaf 0 findings catalog 0. Index row `#76`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 13/13 (nine GraphQL rules; leaf 0 findings, catalog 0). Index row `#76`.
 
 Area: backend, leaf. **113 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -70,9 +70,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-graphql/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-graphql/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -98,6 +98,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: GraphQL guardrail suite 18/18; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); GraphQL leaf 0 findings and catalog 0 for
+  the nine rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: Checklist carries all nine guardrail ids
   (`graphql-authz-at-boundary`, `gql-authz-edges-nodes`,
   `graphql-no-n-plus-one`, `gql-batching-limit`, `gql-pagination`,
