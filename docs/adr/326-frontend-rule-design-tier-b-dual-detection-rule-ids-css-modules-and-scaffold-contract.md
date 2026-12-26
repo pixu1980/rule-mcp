@@ -52,6 +52,17 @@ Frontend leaves adopt one rule design, all Tier B advisory with dual detection:
   ratcheted `guardrail-corpus.mjs` (the plan's `tests/fixtures/...` paths are
   stale).
 
+## Amendment 2026-12-25: the example-code rule
+
+`rule-frontend-workers` introduces one Tier B rule whose subject is shipped
+example code, not a skill body: `workers-examples-pass-guardrails` checks that
+the skill's runnable examples pass the catalog's own guardrails. This stays
+Tier B advisory and uses the same dual detection: example code plus the
+injected `fileList` and the catalog rule set. Because no gate previously saw
+skill-local examples, its plan also wires example lint, fixes the three failing
+example files and brings the `skills` suite into `all`; those are gates owned
+by the workers plan, not a new blocking tier.
+
 ## Consequences
 
 Invented rule ids fail the catalog check instead of surviving as checklist
