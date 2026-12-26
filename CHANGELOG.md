@@ -194,6 +194,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-mongodb trim phase (`f736120`)
 - **data-mongodb**: serve CRUD and aggregation references and trim the leaf (`a03492d`)
 - **plans**: tick data-mongodb guardrails phase (`b0bb1db`)
 - **plans**: tick data-mongodb fixtures phase (`bc2125f`)
