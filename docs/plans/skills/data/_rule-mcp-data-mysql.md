@@ -1,7 +1,7 @@
 # rule-data-mysql - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 329/330 unchanged (InnoDB relational engine; four area rules apply directly, no amendment needed); five Tier B rules; paths corrected to `scripts/__tests__/fixtures/data-mysql/` and `data-mysql-corpus.mjs`; MariaDB title question deferred to Phase 3 note. Index row `#66`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-mysql/` (six trees) and `data-mysql-corpus.mjs` (five pairs) — all five suites fail 'rule not found'. Index row `#66`.
 
 Area: data, leaf. **633 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mongodb`, `rule-data-sqlite`,
@@ -58,10 +58,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-mysql/`: `clean/`, `myisam/`, `utf8-column/`,
+- [x] `tests/fixtures/data-mysql/`: `clean/`, `myisam/`, `utf8-column/`,
       `unindexed-fk/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-data-mysql`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-data-mysql`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -109,6 +109,14 @@ pnpm lint
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `myisam/`, `utf8-column/`,
+  `unindexed-fk/`, `unnamed-owner/`, `stale-skill-id/` under
+  `scripts/__tests__/fixtures/data-mysql/` with one-line READMEs; five `CORPUS`
+  pairs in `scripts/__tests__/fixtures/data-mysql-corpus.mjs` for
+  `mysql-innodb-only`, `mysql-utf8mb4`, `mysql-index-foreign-key`,
+  `mysql-owner-named`, `mysql-no-stale-skill-id` spread into
+  `_scores.fixture.mjs`; five red suites fail `rule not found` (tests 5, fail 5) and `_accuracy` reports the five ids invented/missed until Phase 2;
+  inherited area rules get no duplicate fixtures.
 - Phase 0 complete: adopts ADR 329 and ADR 330 with pointers only; no MySQL
   amendment is needed because InnoDB is a relational ACID engine and the four
   area rules apply directly (`inherits: [rule-data]` stays, no area copy):
