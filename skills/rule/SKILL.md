@@ -56,6 +56,7 @@ Responses are compressed automatically by the server: keep them factual and free
 
 - [rule-backend-graphql](../rule-backend-graphql/SKILL.md)
 - [rule-data-duckdb](../rule-data-duckdb/SKILL.md) - Embedded OLAP analytics over Parquet and CSV
+- [rule-data-indexed-db](../rule-data-indexed-db/SKILL.md) - Browser IndexedDB persistence, File System Access and client storage
 - [rule-devops-observability](../rule-devops-observability/SKILL.md)
 - [rule-devops-deploy-preview](../rule-devops-deploy-preview/SKILL.md) - Ephemeral per-MR preview environments on DigitalOcean App Platform
 - [rule-frontend-workers](../rule-frontend-workers/SKILL.md) - Off-main-thread workers, worker pools and measurement
