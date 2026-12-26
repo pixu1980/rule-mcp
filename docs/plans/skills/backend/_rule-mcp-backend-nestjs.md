@@ -1,7 +1,7 @@
 # rule-backend-nestjs - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-nestjs/` (six trees) and `backend-nestjs-corpus.mjs` (five pairs) — all five suites fail 'rule not found'; backlog `nestjs-validation-pipe` included. Index row `#74`.
+Notes: Phase 2 five NestJS rules registered and green (boundary comment dto-validation vs validation-pipe); inherited area rules untouched; catalog scan reports owner-named on one section for Phase 3. Index row `#74`.
 
 Area: backend, leaf. **93 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -53,9 +53,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-nestjs/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-nestjs/guardrails/`: four rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Shape
 
@@ -92,6 +92,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: five Tier B rules in
+  `skills/rule-backend-nestjs/guardrails/` (four core + retained backlog
+  `nestjs-validation-pipe`) with `_backend-nestjs-source.js`, `index.js` and
+  frontmatter listing five while keeping `inherits: [rule-backend]`; boundary
+  comments separate `nestjs-dto-validation` (body typed as validated DTO class)
+  from `nestjs-validation-pipe` (ValidationPipe registered to enforce it);
+  inherited area rules not restated; corpus all five 1.00/1.00; no promotion
+  step. Catalog scan: NestJS leaf 1 section `nestjs-owner-named` (`NestJS
+Testing`); all other skills 0 findings. Owner finding is a Phase 3 target.
 - Phase 1 complete: fixture trees `clean/`, `authz-in-controller/`,
   `body-without-dto/`, `fat-controller/`, `unnamed-owner/`,
   `missing-validation-pipe/` under
