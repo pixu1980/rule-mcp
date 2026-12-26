@@ -184,6 +184,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: correct workers closeout row and verification note (`7674ea2`)
 - **plans**: close the frontend-workers plan (`41b576b`)
 - **plans**: tick workers dispatcher phase and backlog decision (`55c6bd8`)
 - **rule**: list frontend-workers in the dispatcher (`fae321a`)
