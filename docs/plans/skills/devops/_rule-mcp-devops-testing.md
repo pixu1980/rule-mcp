@@ -1,7 +1,7 @@
 # rule-devops-testing - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded for ten rules (six core plus four backlog). Index row `#57`.
+Notes: Phase 2 ten testing rules registered and green (six core + four backlog); overlaps commented; catalog scan reports 2 legitimate pre-Phase-3 leaf findings. Index row `#57`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-observability`,
 `rule-devops-docker`, `rule-devops-deploy-preview` (same series) and `rule-devops`
@@ -90,9 +90,9 @@ class of mistake as a rule with no fixture: a claim with nothing behind it.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-devops-testing/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-devops-testing/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the claims
 
@@ -172,6 +172,19 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `guardrails/` or `references/`. The `skills` suite joined `all` earlier in
   `d86af117` (workers Phase 3), so Phase 3's "verified in CI" claim may already
   be true; check when Phase 3 is reached.
+- Phase 2 complete: ten Tier B advisory rules under
+  `skills/rule-devops-testing/guardrails/` (core:
+  `testing-single-runner`, `testing-expo-exception-linked`,
+  `testing-coverage-thresholds`, `testing-thresholds-single-source`,
+  `testing-owner-named`, `testing-no-stale-skill-id` catalog-wide; backlog:
+  `test-coverage-thresholds`, `test-no-focused`, `test-no-fixed-sleep`,
+  `test-setup-required`) with `_testing-source.js` helper, `index.js` and
+  matching frontmatter; the two overlaps are named in rule comments
+  (`test-coverage-thresholds` → `testing-coverage-thresholds`;
+  `test-no-focused` → `tdd-no-focused-test`); corpus all ten 1.00/1.00; no
+  promotion step. Catalog scan: testing leaf 2 findings
+  (`testing-expo-exception-linked`, `testing-thresholds-single-source`), both
+  Phase 3 fixes; all other rules 0. Census 347 rules in 61 skill directories.
 - Phase 1 complete: eleven fixture trees under
   `scripts/__tests__/fixtures/devops-testing/` (`clean`, `second-runner`,
   `unlinked-exception`, `no-thresholds`, `restated-numbers`, `unnamed-owner`,
