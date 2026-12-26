@@ -174,6 +174,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick svelte split phase (`e3a7615`)
 - **frontend-svelte**: split long sections into served references (`2938b09`)
 - **plans**: tick svelte fix phase (`b536521`)
 - **frontend-svelte**: replace the invented checklist with owner links (`aefc40f`)
