@@ -16,6 +16,14 @@ tags:
   - "replication"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - postgresql-index-foreign-key
+  - postgresql-no-serial
+  - postgresql-jsonb-not-relational
+  - postgresql-partition-key-first
+  - postgresql-owner-named
+  - postgresql-no-stale-skill-id
+  - index-on-fk
 ---
 
 # rule-data-postgresql - PostgreSQL 16+ Best Practices & Scripts
