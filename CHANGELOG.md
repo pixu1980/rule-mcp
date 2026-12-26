@@ -206,6 +206,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-workers fixtures phase (`e1df0ef`)
 - **plans**: tick backend-workers decisions phase (`078f348`)
 - **adr**: record the server and browser worker leaf boundary (`aaef8ca`)
 - **plans**: close the backend-security plan (`7bfd061`)
