@@ -190,6 +190,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-sql decisions with ADR pointers (`0bd5235`)
 - **adr**: record the SQL leaf guardrail design (`cecb968`)
 - **adr**: record the data family shape and inheritance boundary (`c8669ee`)
 - **plans**: close the devops-testing plan (`eae2f17`)
