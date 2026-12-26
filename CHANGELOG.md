@@ -206,6 +206,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the server and browser worker leaf boundary (`aaef8ca`)
 - **plans**: close the backend-security plan (`7bfd061`)
 - **plans**: tick backend-security boundary phase (`3de563c`)
 - **backend-security**: apply the auth boundary and name rule owners (`bc9018c`)
