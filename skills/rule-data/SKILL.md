@@ -20,7 +20,7 @@ guardrails: [connection-pool, migration-safety, parameterized-queries, transacti
 | -------------------------------------------------------- | ------------------------------ | ------------------------ | --------------------------------------------------------------------------------- |
 | [rule-data-sql](../rule-data-sql/SKILL.md)               | SQL General                    | Relational               | Query patterns, DDL, indexing theory, transactions                                |
 | [rule-data-postgresql](../rule-data-postgresql/SKILL.md) | PostgreSQL 16+                 | Relational (ACID)        | Complex queries, JSONB, partitioning, replication                                 |
-| [rule-data-mysql](../rule-data-mysql/SKILL.md)           | MySQL 8+ / MariaDB 11+         | Relational (InnoDB)      | Web apps, LAMP stack, high read throughput                                        |
+| [rule-data-mysql](../rule-data-mysql/SKILL.md)           | MySQL 8+                       | Relational (InnoDB)      | Web apps, LAMP stack, high read throughput                                        |
 | [rule-data-mongodb](../rule-data-mongodb/SKILL.md)       | MongoDB 7+                     | Document (NoSQL)         | Flexible schemas, rapid prototyping, time-series                                  |
 | [rule-data-sqlite](../rule-data-sqlite/SKILL.md)         | SQLite                         | Relational (embedded)    | Single-file storage, desktop and edge apps, tests                                 |
 | [rule-data-duckdb](../rule-data-duckdb/SKILL.md)         | DuckDB                         | Analytical (columnar)    | Local OLAP, Parquet/CSV analysis, embedded analytics                              |
