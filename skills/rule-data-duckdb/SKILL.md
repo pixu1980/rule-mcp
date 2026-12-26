@@ -15,6 +15,11 @@ tags:
   - "reporting"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - duckdb-analytical-only
+  - duckdb-pragma-at-connect
+  - duckdb-version-single-source
+  - duckdb-owner-named
 ---
 
 # rule-data-duckdb - DuckDB 1.x Best Practices & Scripts
