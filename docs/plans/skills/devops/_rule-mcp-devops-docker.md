@@ -1,7 +1,7 @@
 # rule-devops-docker - plan
 
-Status: `in-progress`
-Notes: Phase 3 validation ownership settled (human + CI build gate; repo CI has no Docker build, deploy-preview template build_review_image named) and base image policy links docker-pinned-base-image. Index row `#59`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (eight rules incl three backlog). Index row `#59`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-deploy-preview` (same series) and
@@ -98,10 +98,10 @@ boot are neither.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-docker/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the five rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-docker/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the five rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -158,6 +158,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `compose-hardening` tracked for this node's later phases. No promotion.
 - Re-measured state: body 166 lines (plan says 169), two existing guardrails
   (`docker-healthcheck`, `docker-non-root`) and no references/ folder yet.
+- Phase 4 complete: docker guardrail suite 12/12 (six new rule suites);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); catalog scan
+  with all eight rules 0 findings (leaf 0, catalog 0); census current, lint
+  exit 0 and `node --check` ok; no `typecheck` script exists.
 - Phase 3 complete: Validation section states both owners — human runs the four
   local commands before a PR; CI gate is the deploy-preview GitLab pipeline
   `build_review_image` build (`docker build --pull`), explicitly noting this
