@@ -390,7 +390,7 @@ file, so a stale row fails rather than misleads.
 | `rule-data-sqlite`              | leaf   | done        | 14/14 | 7     |
 | `rule-data-validation`          | leaf   | done        | 15/15 | 7     |
 | `rule-backend-express`          | leaf   | done        | 13/13 | 8     |
-| `rule-backend-fastify`          | leaf   | in-progress | 5/13  | 8     |
+| `rule-backend-fastify`          | leaf   | in-progress | 8/13  | 8     |
 | `rule-backend-graphql`          | leaf   | planned     | 0/13  | 8     |
 | `rule-backend-hono`             | leaf   | planned     | 0/12  | 8     |
 | `rule-backend-nestjs`           | leaf   | planned     | 0/12  | 8     |

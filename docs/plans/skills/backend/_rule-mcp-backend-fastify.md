@@ -1,7 +1,7 @@
 # rule-backend-fastify - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-fastify/` (six trees) and `backend-fastify-corpus.mjs` (five pairs) — all five suites fail 'rule not found'; backlog `fastify-route-schema` included. Index row `#77`.
+Notes: Phase 2 five Fastify rules registered and green (boundary comments between fastify-schema-every-route and fastify-route-schema); inherited area rules untouched; catalog scan reports wrong heading (NestJS) and owner-named on two sections for Phase 3. Index row `#77`.
 
 Area: backend, leaf. **81 lines**, the smallest skill in the area, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -71,9 +71,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-fastify/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-fastify/guardrails/`: four rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Fix the heading
 
@@ -111,6 +111,17 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: five Tier B rules in
+  `skills/rule-backend-fastify/guardrails/` (four core + backlog
+  `fastify-route-schema`) with `_backend-fastify-source.js`, `index.js` and
+  frontmatter listing five while keeping `inherits: [rule-backend]`; boundary
+  comments separate `fastify-schema-every-route` (inline shorthand routes) from
+  `fastify-route-schema` (`.route({ ... })` objects); inherited area rules not
+  restated; corpus all five 1.00/1.00; no promotion step. Catalog scan: Fastify
+  leaf 2 rules — `fastify-heading-names-framework` 1 (`## NestJS Testing`
+  heading, intentionally left for Phase 3) and `fastify-owner-named` 2 sections
+  (`Fastify Schema Validation & Serialization`, `Fastify Performance Tuning`);
+  all other skills 0 findings. Both are Phase 3 targets.
 - Phase 1 complete: fixture trees `clean/`, `schema-less-route/`,
   `unwrapped-plugin/`, `wrong-heading/`, `unnamed-owner/`,
   `missing-route-schema/` under
