@@ -14,6 +14,12 @@ tags:
   - "backup"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - mysql-innodb-only
+  - mysql-utf8mb4
+  - mysql-index-foreign-key
+  - mysql-owner-named
+  - mysql-no-stale-skill-id
 ---
 
 # rule-data-mysql - MySQL 8+ / MariaDB 11+ Best Practices & Scripts
