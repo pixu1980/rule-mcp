@@ -196,6 +196,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-sqlite fixtures phase (`9011c43`)
 - **plans**: tick data-sqlite decisions phase (`e6afc60`)
 - **adr**: record the SQLite single-writer and pragma reading (`61fbe16`)
 - **plans**: close the data-postgresql plan (`cbe787c`)
