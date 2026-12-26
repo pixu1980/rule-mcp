@@ -197,6 +197,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-sqlite shape phase (`0c7285d`)
 - **data-sqlite**: point generic SQL sections at inherited owners (`41f3c26`)
 - **data-sqlite**: state one exact SQLite version in the title (`9f29bf2`)
 - **rule**: list data-sqlite in the dispatcher (`b016df2`)
