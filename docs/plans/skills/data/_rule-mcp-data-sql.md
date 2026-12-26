@@ -1,7 +1,7 @@
 # rule-data-sql - plan
 
-Status: `in-progress`
-Notes: Phase 3 SQL migration/transaction sections point at inherited rules (leaf scan owner-named cleared); router table defers SQLite/DuckDB versions to leaf titles; DDL template ownership recorded; SQLite/DuckDB title findings left for their plans. Index row `#64`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (six SQL rules; SQLite/DuckDB version findings deferred to their plans). Index row `#64`.
 
 Area: data, leaf. It is the dialect-neutral member of the area and the largest
 file in it (**821 lines**). Siblings: `rule-data-postgresql`, `rule-data-mysql`,
@@ -87,9 +87,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-sql/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-sql/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -129,6 +129,11 @@ pnpm lint
   `references/`; `inherits: [rule-data]` already delivers four area rules;
   version duplication observed (router SQLite 3.45+/DuckDB 1+ vs leaf titles
   3.x/1.x).
+- Phase 4 complete: SQL guardrail suite 12/12 (six rule suites);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); SQL leaf 0
+  findings; catalog 2 `sql-version-single-source` findings on SQLite/DuckDB
+  titles deferred to their plans; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 3 complete: Transaction Management, Migration Patterns and Migration
   Verification now point at inherited `transaction-safety`/`migration-safety`
   rule ids (SQL leaf `sql-owner-named` cleared; leaf scan 0 findings); SQL leaf
