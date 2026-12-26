@@ -1,7 +1,7 @@
 # rule-devops-observability - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded for ten rules (six core plus four backlog). Index row `#58`.
+Notes: Phase 2 ten observability rules registered and green (six core + four backlog); overlap split in comments; catalog/leaf scan 0. Index row `#58`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`, `rule-devops-docker`,
 `rule-devops-deploy-preview` (same series) and `rule-devops` (the router).
@@ -88,10 +88,10 @@ keeps it stated.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-devops-observability/guardrails/`: six rule files plus
+- [x] `skills/rule-devops-observability/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Keep the contradiction section and cite it
 
@@ -164,6 +164,18 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   backlog obs-no-pii-in-logs rejects literal PII fields in log payloads.
 - Re-measured state: body 211 lines (plan says 214), one file only, no
   `guardrails/` or `references/`; the owned contradiction section exists.
+- Phase 2 complete: ten Tier B advisory rules under
+  `skills/rule-devops-observability/guardrails/` (core:
+  `observability-redaction-at-emission`, `observability-behavior-versions`,
+  `observability-no-pii-logged`, `observability-slo-defined`,
+  `observability-owner-named`, `observability-no-stale-skill-id`;
+  backlog: `obs-health-endpoint`, `obs-structured-logs`, `obs-no-pii-in-logs`,
+  `obs-span-versioning`) with `_observability-source.js` helper, `index.js`
+  and matching frontmatter; overlap split named in comments (whole-object
+  no-pii-logged vs literal-field obs-no-pii-in-logs); no stale id
+  catalog-wide 0 findings; YAML alerts parsed via `parseYaml`; corpus all ten
+  1.00/1.00; no promotion step. Catalog scan: 0 across whole catalog and
+  observability leaf; census 337 rules in 60 skill directories.
 - Phase 1 complete: eleven fixture trees under
   `scripts/__tests__/fixtures/devops-observability/` (`clean`,
   `unredacted-payload`, `trace-without-versions`, `alert-without-slo`,
