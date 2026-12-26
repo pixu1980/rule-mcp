@@ -1,7 +1,7 @@
 # rule-backend-express - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#78`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335 (backend family shape: router owns HTTP hardening, leaves inherit six area rules, Express owns middleware contract) and ADR 336 (six Tier B advisory rules incl backlog `express-error-handler`; boundary comments planned); paths corrected to `scripts/__tests__/fixtures/backend-express/` and `backend-express-corpus.mjs`. Index row `#78`.
 
 Area: backend, leaf. **153 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -51,13 +51,13 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape; the Express leaf owns the middleware
+- [x] ADR (area): the backend family shape; the Express leaf owns the middleware
       contract, the router owns the HTTP hardening.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -108,6 +108,21 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 335 records the backend family shape — `rule-backend`
+  is the umbrella/router and owns the six area guardrails (`cors-explicit`,
+  `error-exposure`, `helmet-headers`, `input-validation`, `rate-limiting`,
+  `sql-injection`); every leaf keeps `inherits: [rule-backend]` and never
+  copies them; one leaf per framework/runtime; `rule-backend-express` owns the
+  Express middleware contract and points at the router's layout section.
+  ADR 336 records six Tier B advisory rules with dual detection and no
+  promotion: `express-async-errors-forwarded`, `express-error-middleware-last`,
+  `express-graceful-shutdown`, `express-no-sync-fs-in-handler`,
+  `express-owner-named`, plus retained backlog `express-error-handler` as an
+  extra rule with fixtures, corpus pair, suite and frontmatter; boundary
+  comments planned between `express-error-middleware-last` and
+  `express-error-handler`. Fixture paths corrected to
+  `scripts/__tests__/fixtures/backend-express/` and corpus
+  `backend-express-corpus.mjs`; suites under `packages/mcp/core`.
 - `express-async-errors-forwarded` pays for the plan on its own: it is the
   difference between an error that reaches the handler and an unhandled
   rejection that takes the process down in Express 4.
