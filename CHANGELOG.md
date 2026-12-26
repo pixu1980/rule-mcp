@@ -207,6 +207,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **rule**: list backend-workers in the dispatcher (`bdf4274`)
 - **plans**: tick backend-workers guardrails phase (`a98adc8`)
 - **plans**: tick backend-workers fixtures phase (`e1df0ef`)
 - **plans**: tick backend-workers decisions phase (`078f348`)
