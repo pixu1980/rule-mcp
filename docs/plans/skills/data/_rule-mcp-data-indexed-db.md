@@ -1,7 +1,7 @@
 # rule-data-indexed-db - plan
 
 Status: `in-progress`
-Notes: Phase 2 six IndexedDB rules registered and green; inherited area rules untouched; catalog scan reports owner-named on one section (Offline Sync Patterns) and stale ids clean. Index row `#68`.
+Notes: Phase 3 dispatcher row; title and router name IndexedDB + File System Access; worker section points at rule-frontend-workers; IndexedDB leaf 0 findings. Index row `#68`.
 
 Area: data, leaf. **323 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -80,9 +80,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Doors and title
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] The title says what the skill covers; the router row agrees with it.
-- [ ] The worker section points at `rule-frontend-workers` instead of restating
+- [x] `rule-mcp` dispatcher row.
+- [x] The title says what the skill covers; the router row agrees with it.
+- [x] The worker section points at `rule-frontend-workers` instead of restating
       it.
 
 ### Phase 4 - Verification
@@ -118,6 +118,13 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: dispatcher row in `skills/rule/SKILL.md`; title and
+  frontmatter description name IndexedDB + File System Access, `rule-data`
+  router row agrees; Offline Sync Patterns names persisted policy owner plus
+  inherited `transaction-safety` and adds a Worker Usage pointer to
+  [rule-frontend-workers](../rule-frontend-workers/SKILL.md); IndexedDB leaf
+  scan 0 findings (`idb-owner-named` cleared); catalog 0 for the six rules and
+  stale ids clean catalog-wide.
 - Phase 2 complete: six Tier B rules in
   `skills/rule-data-indexed-db/guardrails/` (`idb-versioned-schema`,
   `idb-no-await-in-transaction`, `idb-quota-handled`, `idb-compound-index`,
