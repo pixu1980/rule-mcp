@@ -196,6 +196,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-postgresql guardrails phase (`3bd7d0a`)
 - **plans**: tick data-postgresql fixtures phase (`786a326`)
 - **plans**: tick data-postgresql decisions phase (`d4c9d4b`)
 - **plans**: close the data-mysql plan (`3085410`)
