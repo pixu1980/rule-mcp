@@ -1,7 +1,7 @@
 # rule-data-postgresql - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#65`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 329/330 unchanged (PostgreSQL 16+ relational ACID; four area rules apply directly, no amendment needed); seven Tier B rules include backlog `index-on-fk`; paths corrected to `scripts/__tests__/fixtures/data-postgresql/` and `data-postgresql-corpus.mjs`. Index row `#65`.
 
 Area: data, leaf. **736 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql` (dialect-neutral rules), `rule-data-mysql`, `rule-data-mongodb`,
@@ -56,9 +56,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape; area rules in the router, dialect rules
+- [x] ADR (area): the data family shape; area rules in the router, dialect rules
       in the leaf.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -112,14 +112,30 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-postgresql/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: adopts ADR 329/330 with pointers only; PostgreSQL 16+ is
+  relational ACID and `inherits: [rule-data]` applies the four area rules
+  directly with no copies (`connection-pool`, `transaction-safety`,
+  `parameterized-queries`, `migration-safety`). Seven Tier B advisory rules
+  with dual detection, no promotion: six core (`postgresql-index-foreign-key`,
+  `postgresql-no-serial`, `postgresql-jsonb-not-relational`,
+  `postgresql-partition-key-first`, `postgresql-owner-named`,
+  `postgresql-no-stale-skill-id`) plus retained backlog `index-on-fk`
+  implemented as an extra rule with fixtures, corpus pair, suite and
+  frontmatter. Fixture paths corrected to
+  `scripts/__tests__/fixtures/data-postgresql/` and corpus
+  `data-postgresql-corpus.mjs`; suites under `packages/mcp/core`. Phase 3 keeps
+  indexing strategy, JSONB discipline, partitioning and replication, targets
+  ~350 body lines and points generic DDL/transactions at `rule-data-sql` and
+  inherited ids.
 - The unreachable-statement pattern is the same as everywhere in this series: a
   rule the author believed in, written in bold, with no mechanism behind it. Two
   lines of regex catch the FK one.
