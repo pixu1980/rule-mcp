@@ -6,7 +6,13 @@ tags:
   - "frontend"
   - "svelte"
 frameworks: [svelte]
-guardrails: [svelte-no-class-directive]
+guardrails:
+  - svelte-no-class-directive
+  - svelte-guardrail-ids-real
+  - svelte-scaffold-terminated
+  - svelte-aux-served
+  - svelte-no-stale-file-ref
+  - svelte-no-duplicate-core-rules
 ---
 
 # rule-frontend-svelte - Svelte 5 with rule-mcp Principles
