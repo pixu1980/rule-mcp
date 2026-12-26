@@ -207,6 +207,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the backend-workers plan (`cf3b7c0`)
 - **plans**: tick backend-workers shape phase (`3e15717`)
 - **backend-workers**: name observability and browser worker owners (`8673365`)
 - **rule**: list backend-workers in the dispatcher (`bdf4274`)
