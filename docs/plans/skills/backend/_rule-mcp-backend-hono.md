@@ -1,7 +1,7 @@
 # rule-backend-hono - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-hono/` (six trees) and `backend-hono-corpus.mjs` (five pairs) — all five suites fail 'rule not found'; backlog `hono-secure-headers` included. Index row `#75`.
+Notes: Phase 2 five Hono rules registered and green (boundary comment hono-secure-headers vs inherited helmet-headers); inherited area rules untouched; catalog scan reports owner-named on one section for Phase 3. Index row `#75`.
 
 Area: backend, leaf. **89 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -62,9 +62,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-hono/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-hono/guardrails/`: four rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Shape
 
@@ -101,6 +101,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: five Tier B rules in
+  `skills/rule-backend-hono/guardrails/` (four core + retained backlog
+  `hono-secure-headers`) with `_backend-hono-source.js`, `index.js` and
+  frontmatter listing five while keeping `inherits: [rule-backend]`; boundary
+  comment separates `hono-secure-headers` (Hono secureHeaders middleware
+  wiring) from inherited `helmet-headers` (header policy); inherited area rules
+  not restated (translated per ADR 338); corpus all five 1.00/1.00; no promotion
+  step. Catalog scan: Hono leaf 1 section `hono-owner-named` (`Hono Request
+Validation`); all other skills 0 findings. Owner finding is a Phase 3 target.
 - Phase 1 complete: fixture trees `clean/`, `untyped-bindings/`,
   `wrong-middleware-order/`, `node-only-api/`, `unnamed-owner/`,
   `missing-secure-headers/` under
