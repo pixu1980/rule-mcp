@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **frontend-workers**: add the six workers guardrails (`8452f10`)
 - **frontend-vue**: add the five new vue guardrails (`95131cc`)
 - **frontend-svelte**: add the five new svelte guardrails (`bf58123`)
 - **frontend-solidjs**: add the six solidjs guardrails (`4844f10`)
