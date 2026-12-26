@@ -276,6 +276,16 @@ async function saveToDisk(blob, filename) {
 
 ## 9. Offline Sync Patterns
 
+Persistence policy is owned by this leaf and the inherited `transaction-safety`
+rule; background worker execution belongs to
+[rule-frontend-workers](../rule-frontend-workers/SKILL.md).
+
+### Worker Usage
+
+Run bulk IndexedDB reads, writes and migrations in a worker; the worker
+contract and messaging rules are owned by
+[rule-frontend-workers](../rule-frontend-workers/SKILL.md), not restated here.
+
 ### Write-ahead queue
 
 ```javascript
