@@ -1,7 +1,7 @@
 # rule-backend-workers - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row added; both worker leaves cross-link; Main Thread names rule-devops-observability/rule-frontend-workers (owner-named cleared); leaf 434 lines incl guardrails frontmatter, no trim; leaf 0 findings catalog 0. Index row `#71`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (six worker rules; leaf 0 findings, catalog 0). Index row `#71`.
 
 Area: backend, leaf and the server-side counterpart of `rule-frontend-workers`.
 **424 lines**, one file, no `guardrails/`. It inherits the router's six rules
@@ -87,9 +87,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-workers/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-workers/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -115,6 +115,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Backend workers guardrail suite 12/12; corpus/routing/
+  router-child 11/11 (routing 80/101 and 98/101); Backend workers leaf 0
+  findings and catalog 0 for the six rules; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 3 complete: `rule-mcp` dispatcher row added; counterpart cross-links
   verified both ways (`rule-backend-workers` ↔ `rule-frontend-workers`); Main
   Thread section names `rule-devops-observability` and `rule-frontend-workers`
