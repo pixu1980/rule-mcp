@@ -1,7 +1,7 @@
 # rule-backend-hono - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335/336 with ADR 338 (multi-runtime edge translation of the six inherited area rules; five Tier B rules incl backlog `hono-secure-headers`; boundary comment vs inherited helmet-headers planned); paths corrected to `scripts/__tests__/fixtures/backend-hono/` and `backend-hono-corpus.mjs`. Index row `#75`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-hono/` (six trees) and `backend-hono-corpus.mjs` (five pairs) — all five suites fail 'rule not found'; backlog `hono-secure-headers` included. Index row `#75`.
 
 Area: backend, leaf. **89 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -55,10 +55,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-hono/`: `clean/`, `untyped-bindings/`,
+- [x] `tests/fixtures/backend-hono/`: `clean/`, `untyped-bindings/`,
       `wrong-middleware-order/`, `node-only-api/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-hono` (four core + backlog `hono-secure-headers`).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-backend-hono` (four core + backlog `hono-secure-headers`).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -101,6 +101,14 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `untyped-bindings/`,
+  `wrong-middleware-order/`, `node-only-api/`, `unnamed-owner/`,
+  `missing-secure-headers/` under
+  `scripts/__tests__/fixtures/backend-hono/` with one-line READMEs; five
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-hono-corpus.mjs` for
+  four core ids and backlog `hono-secure-headers`, spread into
+  `_scores.fixture.mjs`; five red suites fail `rule not found` (tests 5, fail 5) and `_accuracy` reports the five ids invented/missed until Phase 2;
+  inherited area rules get no duplicate fixtures.
 - Phase 0 complete: ADR 338 adopts ADR 335/336 and amends the family reading
   for the multi-runtime edge leaf — `inherits: [rule-backend]` keeps the six
   area rules one owner; Hono translates enforcement without copying:

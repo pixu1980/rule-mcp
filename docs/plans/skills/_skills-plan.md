@@ -392,7 +392,7 @@ file, so a stale row fails rather than misleads.
 | `rule-backend-express`          | leaf   | done        | 13/13 | 8     |
 | `rule-backend-fastify`          | leaf   | done        | 13/13 | 8     |
 | `rule-backend-graphql`          | leaf   | done        | 13/13 | 8     |
-| `rule-backend-hono`             | leaf   | in-progress | 2/12  | 8     |
+| `rule-backend-hono`             | leaf   | in-progress | 5/12  | 8     |
 | `rule-backend-nestjs`           | leaf   | planned     | 0/12  | 8     |
 | `rule-backend-node`             | leaf   | planned     | 0/15  | 8     |
 | `rule-backend-security`         | leaf   | planned     | 0/14  | 8     |
