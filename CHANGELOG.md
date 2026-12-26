@@ -201,6 +201,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-graphql guardrails phase (`493bb27`)
 - **plans**: tick backend-graphql fixtures phase (`5dc8f3d`)
 - **plans**: tick backend-graphql decisions phase (`c4bfd5b`)
 - **adr**: record the GraphQL query contract and boundary authorization (`64075fa`)
