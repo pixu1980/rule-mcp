@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ci**: lint skill examples and wire the skills suite into all (`d86af11`)
 - **frontend-workers**: add the six workers guardrails (`8452f10`)
 - **frontend-vue**: add the five new vue guardrails (`95131cc`)
 - **frontend-svelte**: add the five new svelte guardrails (`bf58123`)
