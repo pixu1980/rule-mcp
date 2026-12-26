@@ -1,7 +1,7 @@
 # rule-data-mongodb - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#67`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 329/330 with ADR 333 (area-rule reading for a document store, operator-injection gap, eight rules incl backlog `mongo-projection`/`mongo-esr-index`, Phase 3 target with references); paths corrected to `scripts/__tests__/fixtures/data-mongodb/` and `data-mongodb-corpus.mjs`. Index row `#67`.
 
 Area: data, leaf. **735 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-sqlite`,
@@ -58,9 +58,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape, plus the paragraph on how the four area
+- [x] ADR (area): the data family shape, plus the paragraph on how the four area
       rules translate to a document store.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -115,14 +115,28 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-mongodb/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: ADR 333 adopts ADR 329/330 and amends the family reading
+  for MongoDB — `connection-pool` applies to driver pools; `transaction-safety`
+  to opt-in multi-document transactions; `migration-safety` to backward-
+  compatible document-shape changes when schema lives in application code;
+  `parameterized-queries` protects filters and `mongodb-operator-injection`
+  supplements it for object-shaped syntax. Eight Tier B advisory rules, no
+  promotion: six core plus backlog `mongo-projection` and `mongo-esr-index`
+  implemented in this plan with fixtures, corpus pairs, suites and frontmatter.
+  Kept body: schema design patterns and the embed-vs-reference matrix; generic
+  CRUD and aggregation tour become served references in Phase 3 (target ~350
+  body lines). Fixture paths corrected to
+  `scripts/__tests__/fixtures/data-mongodb/` and corpus
+  `data-mongodb-corpus.mjs`; suites under `packages/mcp/core`.
 - `mongodb-operator-injection` is the same defense as `parameterized-queries`
   with a different syntax, and the area rule set does not cover it. That gap is
   worth naming in the ADR: the area's four rules are SQL-shaped.
