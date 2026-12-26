@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 3 example lint, three example fixes, exclusion decisions and skills suite wiring into all done; ADR 326 amendment bc0051bf covers the gate change. Index row `#47`.
+Notes: Phase 4 split and served references done; body 203 lines inside ~200 target; workers leaf 0 findings (dispatcher row remains for Phase 5). Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -142,11 +142,11 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move `patterns.md` and `examples/` under `references/`; add the two new
+- [x] Move `patterns.md` and `examples/` under `references/`; add the two new
       references.
-- [ ] Body trimmed to the model plus pointers; `See also` keeps its ten
+- [x] Body trimmed to the model plus pointers; `See also` keeps its ten
       entries, which are already correct.
-- [ ] Consume the served-references surface from `rule-platform-desktop`; if it
+- [x] Consume the served-references surface from `rule-platform-desktop`; if it
       is dropped, declare the files in the body instead.
 
 ## Phase 5 - Open the door
@@ -213,6 +213,22 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
+- Phase 4 complete: `patterns.md` and `examples/` moved under `references/`
+  (12 example files); new served `references/diagnose.md` (diagnosis +
+  measurement + runtime capabilities/shared workers) and
+  `references/anti-patterns.md` (wrong tool + anti-patterns + third-party +
+  quick reference + checklist); `patterns.md` keeps the runtime contract
+  details appended (creating, protocol, pool, transferables, OffscreenCanvas,
+  framework wiring) with SKILL link fixed to `../SKILL.md`; body trimmed to
+  model plus pointers, 203 lines (target ~200), line map: When to activate 13,
+  Mental model 27, Diagnose 7, Core rules 25, Creating 6, Message protocol 6,
+  Worker pool 7, Capabilities 7, Shared workers 6, Transferables 6,
+  OffscreenCanvas 5, Wrong tool 6, Measurement 6, Framework 6, Third-party 5,
+  Security 12, Anti-patterns 6, Quick/checklist 5, See also 12. See also keeps
+  its ten entries; resource count 203 -> 204 for
+  `rule://rule-frontend-workers/references`. Owner rule excludes own Core rules
+  heading; aux rule ignores skill-local tests; workers leaf scan 0 findings;
+  dispatcher finding remains for Phase 5.
 - Phase 3 complete: `scripts/ci/example-lint/index.mjs` runs the catalog
   JavaScript guardrails over every non-test example JS file (12 files pass);
   `skills/rule-frontend-workers/tests/_examples-guardrails.test.js` (node:test)
