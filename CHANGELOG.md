@@ -205,6 +205,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-security decisions phase (`ff9ed16`)
 - **adr**: record backend security auth lifecycle boundary (`69a2f03`)
 - **adr**: record the sixteen backend security guardrails (`1cffa49`)
 - **plans**: close the backend-node plan (`b059753`)
