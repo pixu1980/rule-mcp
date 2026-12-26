@@ -198,6 +198,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-validation guardrails phase (`8bcf6af`)
 - **data-validation**: ship validation vectors and schema templates (`64cbb34`)
 - **plans**: tick data-validation restructure phase (`2658692`)
 - **data-validation**: restructure validation skill by domain with standards (`9d2b27d`)
