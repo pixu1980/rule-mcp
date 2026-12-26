@@ -1,7 +1,7 @@
 # rule-backend-graphql - plan
 
 Status: `in-progress`
-Notes: Phase 2 nine GraphQL rules registered and green (boundary comments for depth vs complexity, batching vs N+1, authz-edges-nodes vs boundary); inherited area rules untouched; catalog scan reports owner-named on one section for Phase 3. Index row `#76`.
+Notes: Phase 3 checklist gains all nine rule ids; section 2 names `rule-backend-security` + `graphql-authz-at-boundary`/`gql-authz-edges-nodes` (owner-named cleared); leaf 122 lines (was 119; no trim); leaf 0 findings catalog 0. Index row `#76`.
 
 Area: backend, leaf. **113 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -65,8 +65,8 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Shape
 
-- [ ] The checklist gains the rule ids, so a reader can run what it names.
-- [ ] No trim: 113 lines is the target size for a leaf.
+- [x] The checklist gains the rule ids, so a reader can run what it names.
+- [x] No trim: 113 lines is the target size for a leaf.
 
 ### Phase 4 - Verification
 
@@ -98,6 +98,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: Checklist carries all nine guardrail ids
+  (`graphql-authz-at-boundary`, `gql-authz-edges-nodes`,
+  `graphql-no-n-plus-one`, `gql-batching-limit`, `gql-pagination`,
+  `gql-depth-limit`, `graphql-query-complexity-limit`,
+  `gql-introspection-prod`, `graphql-owner-named`); section 2 names
+  `rule-backend-security` and the boundary/edges-nodes rule ids
+  (`graphql-owner-named` cleared); GraphQL leaf 0 findings and catalog 0. Leaf
+  measured 122 lines (body 112 vs 113 target; total grew from 119 due to the
+  frontmatter/two checklist-line ids; no trim performed).
 - Phase 2 complete: nine Tier B rules in
   `skills/rule-backend-graphql/guardrails/` (four core + five retained backlog
   ids) with `_backend-graphql-source.js`, `index.js` and frontmatter listing
