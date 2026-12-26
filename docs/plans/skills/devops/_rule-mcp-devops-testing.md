@@ -1,7 +1,7 @@
 # rule-devops-testing - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#57`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 pointers to ADR 327 (already names testing runner/coverage ownership) and ADR 328 (Tier B dual detection); owner decision implements all four backlog ids incl overlaps; track ten rules. Index row `#57`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-observability`,
 `rule-devops-docker`, `rule-devops-deploy-preview` (same series) and `rule-devops`
@@ -72,11 +72,13 @@ class of mistake as a rule with no fixture: a claim with nothing behind it.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape. Testing owns the runner and coverage;
+- [x] ADR (area): the devops family shape. Testing owns the runner and coverage;
       observability owns SLOs and telemetry; docker owns the image contract;
       deploy-preview owns the preview pipeline; the router owns the two secret
-      rules it already carries.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+      rules it already carries (already covered by ADR 327: it names
+      `rule-devops-testing` owns runners, mocking and coverage gates; no
+      amendment needed).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328; no amendment needed).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -133,8 +135,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-testing/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -151,6 +153,29 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new ADR: ADR 327 already names
+  `rule-devops-testing` as owner of runners, mocking and coverage gates (and
+  the family shape for observability/docker/deploy-preview/router secret rules);
+  ADR 328 already fixes the Tier B dual-detection rule design. This leaf adds
+  no new area decision.
+- Owner decision on the retained backlog: implement all four backlog ids as
+  named Tier B rules (`test-coverage-thresholds`, `test-no-focused`,
+  `test-no-fixed-sleep`, `test-setup-required`) accepting that two restate
+  behaviour owned elsewhere — `test-coverage-thresholds` overlaps core
+  `testing-coverage-thresholds`, and `test-no-focused` overlaps
+  `rule-process-tdd`'s shipped `tdd-no-focused-test`. Overlaps recorded here;
+  no silent deduplication. Total ten rules: six core
+  (`testing-single-runner`, `testing-expo-exception-linked`,
+  `testing-coverage-thresholds`, `testing-thresholds-single-source`,
+  `testing-owner-named`, `testing-no-stale-skill-id`) plus four backlog.
+- Re-measured state: body 365 lines (plan says 366), one file, no
+  `guardrails/` or `references/`. The `skills` suite joined `all` earlier in
+  `d86af117` (workers Phase 3), so Phase 3's "verified in CI" claim may already
+  be true; check when Phase 3 is reached.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-testing/`; shared pairs live in
+  `devops-testing-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs`; verification gates use `packages/mcp/core/...`.
 - The gap between citation and enforcement is the widest in the catalog here:
   five plans defer to this skill, and none of its five claims is checked. That
   is the same shape as `rule-platform-auth` having no door, mirrored.
