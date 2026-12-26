@@ -10,6 +10,16 @@ tags:
   - performance
 frameworks: [node, api, graphql]
 inherits: [rule-backend]
+guardrails:
+  - graphql-no-n-plus-one
+  - graphql-authz-at-boundary
+  - graphql-query-complexity-limit
+  - graphql-owner-named
+  - gql-depth-limit
+  - gql-introspection-prod
+  - gql-batching-limit
+  - gql-pagination
+  - gql-authz-edges-nodes
 ---
 
 # GraphQL API Engineering
