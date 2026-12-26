@@ -206,6 +206,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-security guardrails phase (`6da1a40`)
 - **plans**: tick backend-security fixtures phase (`9fcac19`)
 - **plans**: tick backend-security decisions phase (`ff9ed16`)
 - **adr**: record backend security auth lifecycle boundary (`69a2f03`)
