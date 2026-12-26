@@ -191,6 +191,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **data-sql**: point migration and transaction sections at inherited rules (`351ce5a`)
 - **plans**: tick data-sql guardrails phase (`8eb2bd8`)
 - **plans**: tick data-sql fixture phase (`19cdb60`)
 - **plans**: tick data-sql decisions with ADR pointers (`0bd5235`)
