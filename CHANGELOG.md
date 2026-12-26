@@ -200,6 +200,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-graphql decisions phase (`c4bfd5b`)
 - **adr**: record the GraphQL query contract and boundary authorization (`64075fa`)
 - **plans**: close the backend-fastify plan (`ad3a7e5`)
 - **plans**: tick backend-fastify shape phase (`a9a5548`)
