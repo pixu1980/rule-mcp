@@ -1,7 +1,7 @@
 # rule-backend-security - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#72`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335 with ADR 341 (lifecycle here, strategy rule-platform-auth, six hardening rules inherited) and ADR 342 (sixteen Tier B rules: five core + eleven backlog; boundary comments planned); paths corrected to `scripts/__tests__/fixtures/backend-security/` and `backend-security-corpus.mjs`. Index row `#72`.
 
 Area: backend, leaf and the area's security owner. **425 lines**, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -63,20 +63,20 @@ Depends on: `rule-process-ai` (HARD), `rule-platform-auth` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape, and the auth boundary applied: this
+- [x] ADR (area): the backend family shape, and the auth boundary applied: this
       leaf keeps the lifecycle, `rule-platform-auth` keeps the strategy.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
 - [ ] `tests/fixtures/backend-security/`: `clean/`, `parse-without-verify/`,
       `authn-without-authz/`, `logout-cookie-only/`, each with a one-line
       `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-security`.
+- [ ] Sixteen `CORPUS` pairs bound to `rule-backend-security` (five core + eleven backlog ids).
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -124,6 +124,30 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 341 adopts ADR 335 and applies the auth boundary —
+  `rule-backend-security` owns the request-boundary lifecycle (verify tokens,
+  per-route authz, session revocation, auth rate limiting, auth log redaction,
+  cookie/CSRF hardening, security env validation, body/pagination/SSRF/proto/
+  dynamic-code guards); `rule-platform-auth` owns authentication strategy and
+  protocols; `rule-backend` keeps the six inherited HTTP hardening rules
+  (`cors-explicit`, `error-exposure`, `helmet-headers`, `input-validation`,
+  `rate-limiting`, `sql-injection`) and `inherits: [rule-backend]` stays with no
+  copies; Phase 3 aligns description and points sections at inherited rule ids.
+  ADR 342 records sixteen Tier B advisory rules with dual detection and no
+  promotion: five core (`security-verify-not-parse`, `security-authz-per-route`,
+  `security-session-revoked`, `security-rate-limit-auth`,
+  `security-owner-named`) plus eleven retained backlog ids
+  (`jwt-verify-not-decode`, `jwt-alg-none-banned`, `cookie-security-flags`,
+  `csrf-state-change`, `auth-log-redaction`, `no-dynamic-code-execution`,
+  `prototype-pollution-guard`, `ssrf-allowlist`, `body-size-limit`,
+  `pagination-max-limit`, `env-validation-at-boot`) with fixtures, corpus pairs,
+  suites and frontmatter; boundary comments planned for
+  `security-verify-not-parse` vs `jwt-verify-not-decode`,
+  `security-rate-limit-auth` vs inherited `rate-limiting`, and
+  `env-validation-at-boot` vs `rule-backend-node`'s
+  `node-env-validated-at-boot`. Fixture paths corrected to
+  `scripts/__tests__/fixtures/backend-security/` and corpus
+  `backend-security-corpus.mjs`; Phase 1 corpus count corrected to sixteen.
 - The attacker-assumptions section is the model for how a security skill should
   read: the wrong belief first, the correction second, the rule third. Today the
   third step is missing on all five.
