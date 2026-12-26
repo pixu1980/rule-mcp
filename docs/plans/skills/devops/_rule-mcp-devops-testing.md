@@ -1,7 +1,7 @@
 # rule-devops-testing - plan
 
 Status: `in-progress`
-Notes: Phase 2 ten testing rules registered and green (six core + four backlog); overlaps commented; catalog scan reports 2 legitimate pre-Phase-3 leaf findings. Index row `#57`.
+Notes: Phase 3 Expo exception links mobile-test-runner here and in rule-process-tdd; thresholds live once; CI claim states actual suite wiring; testing rules scan 0. Index row `#57`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-observability`,
 `rule-devops-docker`, `rule-devops-deploy-preview` (same series) and `rule-devops`
@@ -96,10 +96,10 @@ class of mistake as a rule with no fixture: a claim with nothing behind it.
 
 ## Phase 3 - Fix the claims
 
-- [ ] The Expo exception names `mobile-test-runner`, the rule `rule-process-tdd`
+- [x] The Expo exception names `mobile-test-runner`, the rule `rule-process-tdd`
       should also have cited.
-- [ ] The threshold numbers live once; the second block points at the first.
-- [ ] The "verified in CI" sentence either becomes true (the `skills` suite joins
+- [x] The threshold numbers live once; the second block points at the first.
+- [x] The "verified in CI" sentence either becomes true (the `skills` suite joins
       `all`, per the workers plan) or stops claiming it.
 
 ## Phase 4 - Verification
@@ -172,6 +172,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `guardrails/` or `references/`. The `skills` suite joined `all` earlier in
   `d86af117` (workers Phase 3), so Phase 3's "verified in CI" claim may already
   be true; check when Phase 3 is reached.
+- Phase 3 complete: `rule-devops-testing` Expo exception names
+  `mobile-test-runner` (also added to `rule-process-tdd` runner rule); Frontend
+  config, threshold table and Step 1 now point at the Backend / AI Agent
+  thresholds as single source; "verified in CI" sentence states the real wiring
+  (`skills` suite in `all`, `.github/workflows/ci.yml`). Testing leaf scan 0
+  findings, catalog 0.
 - Phase 2 complete: ten Tier B advisory rules under
   `skills/rule-devops-testing/guardrails/` (core:
   `testing-single-runner`, `testing-expo-exception-linked`,
