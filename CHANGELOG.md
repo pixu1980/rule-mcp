@@ -176,6 +176,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick workers decisions with ADR pointers (`e52c8b7`)
 - **adr**: record the workers example-code rule in the frontend rule design (`bc0051b`)
 - **adr**: record cross-framework frontend leaves in the family shape (`8a11ec3`)
 - **plans**: close the frontend-vue plan (`02911e7`)
