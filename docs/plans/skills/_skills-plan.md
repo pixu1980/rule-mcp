@@ -397,7 +397,7 @@ file, so a stale row fails rather than misleads.
 | `rule-backend-node`             | leaf   | done        | 15/15 | 8     |
 | `rule-backend-security`         | leaf   | done        | 14/14 | 8     |
 | `rule-backend-workers`          | leaf   | done        | 14/14 | 8     |
-| `rule-ai-agent-architecture`    | leaf   | in-progress | 2/14  | 9     |
+| `rule-ai-agent-architecture`    | leaf   | in-progress | 5/14  | 9     |
 | `rule-ai-context-engineering`   | leaf   | planned     | 0/14  | 9     |
 | `rule-ai-evals`                 | leaf   | planned     | 0/14  | 9     |
 | `rule-ai-prompting`             | leaf   | planned     | 0/15  | 9     |

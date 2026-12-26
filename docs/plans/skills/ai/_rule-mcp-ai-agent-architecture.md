@@ -1,7 +1,7 @@
 # rule-ai-agent-architecture - plan
 
 Status: `in-progress`
-Notes: Phase 0 records ADR 344 (AI family shape: `rule-ai` routes, `rule-ai-agent-architecture` owns eleven rules; six Tier A + five Tier B, all advisory until 100% corpus gate; TF-rule additions; ADR 137/130 reference corrected). Paths corrected to `scripts/__tests__/fixtures/ai-agent-architecture/` and `ai-agent-architecture-corpus.mjs`. Index row `#83`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/ai-agent-architecture/` (twelve trees) and `ai-agent-architecture-corpus.mjs` (eleven pairs) — all eleven suites fail 'rule not found'. Index row `#83`.
 
 Area: ai, leaf and the area's architectural center. **205 lines**, one file, no
 `guardrails/`, **no dispatcher row**, no `inherits:` (it had one until this
@@ -84,13 +84,13 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/ai-agent-architecture/`: `clean/`, `tool-without-schema/`,
+- [x] `tests/fixtures/ai-agent-architecture/`: `clean/`, `tool-without-schema/`,
       `unbounded-generation/`, `unvalidated-output/`, `secret-in-prompt/`,
       `unbounded-loop/`, `graph-without-measurement/`, `unnamed-owner/`, each with
       a one-line `README.md`.
-- [ ] Eleven `CORPUS` pairs bound to `rule-ai-agent-architecture`, eight of them
+- [x] Eleven `CORPUS` pairs bound to `rule-ai-agent-architecture`, eight of them
       for ADR 129's rules.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -129,6 +129,17 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `tool-without-schema/`,
+  `missing-call-timeout/`, `unbounded-generation/`, `unvalidated-output/`,
+  `secret-in-prompt/`, `missing-trace-span/`, `missing-eval/`,
+  `mcp-token-unvalidated/`, `unbounded-loop/`, `graph-without-measurement/`,
+  `unnamed-owner/` under `scripts/__tests__/fixtures/ai-agent-architecture/`
+  with one-line READMEs; eleven `CORPUS` pairs in
+  `scripts/__tests__/fixtures/ai-agent-architecture-corpus.mjs` for six Tier A
+  and five Tier B ids, spread into `_scores.fixture.mjs`; eleven red suites
+  fail `rule not found` (tests 11, fail 11) and `_accuracy` reports the eleven
+  ids invented/missed until Phase 2. Inherited area rules: leaf has no
+  `inherits` per ADR 344 (no duplicate fixtures).
 - Phase 0 complete: ADR 344 supersedes ADR 130's rules-in-`rule-ai` placement
   per ADR 166 P10 — `rule-ai` stays the router, `rule-ai-agent-architecture`
   owns the eleven-rule family: six Tier A (`ai-tool-schema`,
