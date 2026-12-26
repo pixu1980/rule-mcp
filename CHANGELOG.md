@@ -172,6 +172,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the frontend-solidjs plan (`5925692`)
 - **plans**: tick solidjs split phase (`c3f2cc9`)
 - **frontend-solidjs**: split long sections into served references (`7632d9c`)
 - **plans**: tick solidjs fix phase (`1907107`)
