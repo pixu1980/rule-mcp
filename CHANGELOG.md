@@ -190,6 +190,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **devops-testing**: link the Expo exception to mobile-test-runner (`aaf3b24`)
 - **plans**: tick testing guardrails phase (`ef55844`)
 - **plans**: tick testing fixture phase (`2b92c9a`)
 - **plans**: tick testing decisions and backlog overlaps (`caffe54`)
