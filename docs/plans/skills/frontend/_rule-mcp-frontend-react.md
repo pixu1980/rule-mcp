@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
 Status: `in-progress`
-Notes: Phase 3 CSS Modules verdict stated, near-miss ids fixed, styleguide references linked. Index row `#53`.
+Notes: Phase 4 review material and assets moved under references; Core Rules pointer; react rules scan clean. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -163,11 +163,11 @@ its own templates.
 
 ## Phase 4 - Move the review material out
 
-- [ ] The 210-line worked review and the PR review style move to
+- [x] The 210-line worked review and the PR review style move to
       `references/review.md`.
-- [ ] `examples/performance/` and the four folders move under `references/`.
-- [ ] Fix the scaffold block with the other six affected skills.
-- [ ] Core Rules collapse to one pointer line.
+- [x] `examples/performance/` and the four folders move under `references/`.
+- [x] Fix the scaffold block with the other six affected skills.
+- [x] Core Rules collapse to one pointer line.
 
 ## Phase 5 - Verification
 
@@ -220,6 +220,14 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   rule-id check and the CSS Modules verdict (allowed, matching the engine's
   external-CSS rule). React adds no new area decision; its review material move
   and the seven rule ids are applications of ADR 325/326.
+- Phase 4 complete: PR review style and worked review moved to
+  `references/review.md`; auxiliary folders (`checklists/`, `knowledge/`,
+  `prompts/`, `templates/`) and `examples/performance/` moved under
+  `references/`; Core Rules collapsed to one pointer at `rule-styleguide-*`
+  (clears `react-no-duplicate-core-rules`); scaffold block already terminated
+  after `d89a8661` exact headings (catalog scaffold findings 0, nothing to fix);
+  body 595 lines; react leaf scan 0 findings; resource count 200 for the new
+  `rule://rule-frontend-react/references` surface.
 - Phase 3 complete: Guardrails section states the ADR 326 verdict explicitly
   (external CSS, CSS Modules or adoptedStyleSheets; no edit to rule-styleguide-css);
   body already allowed CSS Modules since 6dfd0dda; `barrel-file` and `data-part`
