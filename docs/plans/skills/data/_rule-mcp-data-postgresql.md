@@ -1,7 +1,7 @@
 # rule-data-postgresql - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 329/330 unchanged (PostgreSQL 16+ relational ACID; four area rules apply directly, no amendment needed); seven Tier B rules include backlog `index-on-fk`; paths corrected to `scripts/__tests__/fixtures/data-postgresql/` and `data-postgresql-corpus.mjs`. Index row `#65`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-postgresql/` (eight trees) and `data-postgresql-corpus.mjs` (seven pairs) — all seven suites fail 'rule not found'; backlog `index-on-fk` included. Index row `#65`.
 
 Area: data, leaf. **736 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql` (dialect-neutral rules), `rule-data-mysql`, `rule-data-mongodb`,
@@ -62,10 +62,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-postgresql/`: `clean/`, `unindexed-fk/`,
+- [x] `tests/fixtures/data-postgresql/`: `clean/`, `unindexed-fk/`,
       `serial-ids/`, `jsonb-as-tables/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-data-postgresql`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-data-postgresql`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -121,6 +121,15 @@ pnpm lint
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `unindexed-fk/`, `serial-ids/`,
+  `jsonb-as-tables/`, `partition-key-first/`, `unnamed-owner/`,
+  `stale-skill-id/`, `index-on-fk/` under
+  `scripts/__tests__/fixtures/data-postgresql/` with one-line READMEs; seven
+  `CORPUS` pairs in `scripts/__tests__/fixtures/data-postgresql-corpus.mjs` for
+  the six core ids and backlog `index-on-fk`, spread into `_scores.fixture.mjs`;
+  seven red suites fail `rule not found` (tests 7, fail 7) and `_accuracy`
+  reports the seven ids invented/missed until Phase 2; inherited area rules get
+  no duplicate fixtures.
 - Phase 0 complete: adopts ADR 329/330 with pointers only; PostgreSQL 16+ is
   relational ACID and `inherits: [rule-data]` applies the four area rules
   directly with no copies (`connection-pool`, `transaction-safety`,
