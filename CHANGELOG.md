@@ -188,6 +188,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick observability fixture phase (`8360d06`)
 - **plans**: tick observability decisions and backlog tracking (`1e6d8a1`)
 - **adr**: record observability ownership, AI boundary and guardrail set (`e1100bf`)
 - **plans**: close the devops-docker plan (`7bcea88`)
