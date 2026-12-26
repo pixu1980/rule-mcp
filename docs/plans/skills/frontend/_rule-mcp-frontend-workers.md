@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#47`.
+Notes: Phase 2 six workers rules registered and green; catalog scan findings reported (dispatcher row stays for Phase 5; three example files fail for Phase 3). Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -121,10 +121,10 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-frontend-workers/guardrails/`: six rule files plus
+- [x] `skills/rule-frontend-workers/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Check the examples
 
@@ -213,6 +213,19 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
+- Phase 2 complete: six Tier B advisory rules under
+  `skills/rule-frontend-workers/guardrails/`
+  (`workers-examples-pass-guardrails`, `workers-aux-served`,
+  `workers-listed-in-dispatcher`, `workers-no-duplicate-budget-numbers`,
+  `workers-owner-named`, `workers-no-stale-skill-id`) with `_workers-source.js`
+  helper, `index.js` and matching frontmatter; id check catalog-wide, dispatcher
+  check flags `skills/rule/SKILL.md` until Phase 5, owner check leaf-scoped;
+  corpus all six 1.00/1.00; no promotion step exists. Catalog scan: workers
+  leaf 2 findings (7 unserved aux/examples, 1 unnamed Core rules section);
+  catalog-wide: aux-served 12, dispatcher-unlisted 1 (`rule/SKILL.md`),
+  owner-named 1 (workers only), budget-numbers 0, stale-skill-id 0; examples
+  scan: 12 example JS files, 3 failing with the catalog rules (`_pool-internal`,
+  `_worker-pool`, `_task-envelope`) for Phase 3. Census 309 rules in 58 dirs.
 - Phase 1 complete: five fixture trees, `frontend-workers-corpus.mjs` with six
   CORPUS pairs (twelve entries) spread into the scores fixture, and six red
   suites failing with `rule not found`.
