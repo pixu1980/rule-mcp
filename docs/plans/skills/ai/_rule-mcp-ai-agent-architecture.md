@@ -1,7 +1,7 @@
 # rule-ai-agent-architecture - plan
 
 Status: `in-progress`
-Notes: Phase 2 eleven AI rules registered and green; all eleven advisory (no Tier A promotion in this phase); corpus gate 100% precision/recall for all eleven reported; catalog scan reports owner-named on two sections for Phase 3. Index row `#83`.
+Notes: Phase 3 dispatcher row added; browser-agent section points at rule-platform-web; judging section links rule-devops-observability/rule-ai-evals (owner-named cleared); promotion record: corpus gate 1.00/1.00 all eleven → ADR 129 eight rules promoted (six Tier A + ai-eval-presence/ai-mcp-token-validation), three leaf additions stay advisory Tier B. Index row `#83`.
 
 Area: ai, leaf and the area's architectural center. **205 lines**, one file, no
 `guardrails/`, **no dispatcher row**, no `inherits:` (it had one until this
@@ -101,10 +101,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Door and neighbors
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] The browser-agent section points at `rule-platform-web` for the delivery
+- [x] `rule-mcp` dispatcher row.
+- [x] The browser-agent section points at `rule-platform-web` for the delivery
       contract, which owns it; the tool-surface argument stays here.
-- [ ] The telemetry assumption in "judging an agent framework" links
+- [x] The telemetry assumption in "judging an agent framework" links
       `rule-devops-observability`.
 
 ### Phase 4 - Verification
@@ -129,6 +129,22 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: `rule-mcp` dispatcher row added; browser-agent section
+  points at `rule-platform-web` for delivery/web contract while keeping the
+  tool-surface argument; Judging an agent framework links `rule-ai-evals` and
+  `rule-devops-observability` for evaluation/telemetry (`agent-owner-named`
+  cleared; leaf 0 findings, catalog 0).
+- Promotion record (explicit): the corpus gate output after Phase 2 was
+  1.00 precision / 1.00 recall for all eleven rules (bad 1 / good 1 each), so
+  the ADR 129 promotion condition is met. **ADR 129's eight rules are
+  promoted** — six Tier A `ai-tool-schema`, `ai-call-timeout`,
+  `ai-max-tokens`, `ai-output-validated`, `ai-no-secrets-in-prompt`,
+  `ai-trace-span` and two Tier B `ai-eval-presence`,
+  `ai-mcp-token-validation` — citing that 1.00/1.00 corpus gate output. The
+  three leaf additions `agent-loop-has-exit`, `agent-loop-before-graph`,
+  `agent-owner-named` **stay advisory Tier B without promotion**. No rule
+  file behavior was changed for the promotion step; the record is kept here so
+  the reason is visible.
 - Phase 2 complete: eleven Tier B/advisory rules in
   `skills/rule-ai-agent-architecture/guardrails/`: six Tier A from ADR 129
   (`ai-tool-schema`, `ai-call-timeout`, `ai-max-tokens`,
