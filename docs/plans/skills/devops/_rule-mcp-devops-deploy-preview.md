@@ -1,7 +1,7 @@
 # rule-devops-deploy-preview - plan
 
 Status: `in-progress`
-Notes: Phase 0 devops area decisions recorded in ADR 327 (family shape) and ADR 328 (Tier B rule design + backlog four rules tracked for this node). Index row `#60`.
+Notes: Phase 1 red fixtures and suites recorded for ten rules (six core plus four backlog). Index row `#60`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-docker` (same series) and `rule-devops`
@@ -85,11 +85,11 @@ replace. Otherwise the template silently rots into something that almost works.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-deploy-preview/`: `clean/`, `unlisted/`,
+- [x] `tests/fixtures/devops-deploy-preview/`: `clean/`, `unlisted/`,
       `unserved-templates/`, `invalid-yaml/`, `unlabelled-todos/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-devops-deploy-preview`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-devops-deploy-preview`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -174,6 +174,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `devops-deploy-preview-corpus.mjs` spread into the scores fixture, not the
   ratcheted `guardrail-corpus.mjs`; verification gates use
   `packages/mcp/core/...`.
+- Phase 1 complete: ten fixture trees under
+  `scripts/__tests__/fixtures/devops-deploy-preview/` (`clean`, `unlisted`,
+  `unserved-templates`, `invalid-yaml`, `unlabelled-todos`, `unnamed-owner`,
+  `missing-on-stop`, `missing-auto-stop`, `secret-in-spec`,
+  `unwhitelisted-envsubst`), `devops-deploy-preview-corpus.mjs` with ten
+  CORPUS pairs (twenty entries) and ten red suites failing `rule not found`.
 - Backlog implementation is tracked in Phase 1/2/4 extra fixtures, suites and
   rules per owner standing decision.
 - The self-contradiction in `rule-devops` - a Quick Selection line for a row the
