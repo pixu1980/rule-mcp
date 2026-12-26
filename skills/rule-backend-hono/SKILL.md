@@ -18,6 +18,12 @@ tags:
   - "serverless"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - hono-bindings-typed
+  - hono-middleware-order
+  - hono-runtime-portability
+  - hono-owner-named
+  - hono-secure-headers
 ---
 
 # rule-backend-hono - Hono Best Practices
