@@ -176,6 +176,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick vue split phase (`83df7c5`)
 - **frontend-vue**: split long sections into served references (`a46f2ee`)
 - **plans**: tick vue scaffold contract phase (`711a11f`)
 - **plans**: tick vue guardrails phase (`ccf0cf6`)
