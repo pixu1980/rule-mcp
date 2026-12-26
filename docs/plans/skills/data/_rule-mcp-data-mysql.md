@@ -1,7 +1,7 @@
 # rule-data-mysql - plan
 
 Status: `in-progress`
-Notes: Phase 2 five MySQL rules registered and green; inherited area rules untouched; catalog scan reports owner-named on two sections (Query Optimization, Migration Scripts) and stale ids clean. Index row `#66`.
+Notes: Phase 3 body trimmed 639→286 lines; generic DDL/transactions point at rule-data-sql; my.cnf kept with workload-vs-policy sentence; MariaDB dropped from title/description/tag/router; owner findings cleared (leaf 0). Index row `#66`.
 
 Area: data, leaf. **633 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mongodb`, `rule-data-sqlite`,
@@ -71,10 +71,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Trim
 
-- [ ] Generic DDL and transaction prose becomes a pointer to `rule-data-sql`.
-- [ ] The `my.cnf` block stays, with one sentence saying which values depend on
+- [x] Generic DDL and transaction prose becomes a pointer to `rule-data-sql`.
+- [x] The `my.cnf` block stays, with one sentence saying which values depend on
       the server it runs on and which are policy.
-- [ ] Target ~300 lines.
+- [x] Target ~300 lines.
 
 ### Phase 4 - Verification
 
@@ -109,6 +109,20 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: body measured 286 lines (was 639): header/title/TOC 44,
+  DDL 61, InnoDB tuning 52, indexing 23, query optimization 18, replication
+  24, backup 16, monitoring 8, maintenance 8, migration 12, security 14, see
+  also 6; target ~300. Generic DDL/transaction/optimization prose now points
+  at [rule-data-sql](../rule-data-sql/SKILL.md); the my.cnf block stays with
+  one sentence separating workload-dependent values (`innodb_buffer_pool_size`,
+  `innodb_buffer_pool_instances`, `max_connections`, temp-table sizes) from
+  policy (`innodb_flush_log_at_trx_commit=1`, `innodb_file_per_table`,
+  `binlog_format=ROW`, slow-query logging, `utf8mb4`). MariaDB decision:
+  dropped from title, frontmatter description/tag and the `rule-data` router
+  row because no rule covers its version differences; leaf is MySQL 8+.
+  Sections 4 (Query Optimization) and 9 (Migration Scripts) name
+  rule-data-sql/inherited `parameterized-queries`, `connection-pool` and
+  `migration-safety`; leaf 0 findings, catalog 0.
 - Phase 2 complete: five Tier B rules in `skills/rule-data-mysql/guardrails/`
   (`mysql-innodb-only`, `mysql-utf8mb4`, `mysql-index-foreign-key`,
   `mysql-owner-named`, `mysql-no-stale-skill-id`) with `_data-mysql-source.js`,
