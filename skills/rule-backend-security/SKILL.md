@@ -1,7 +1,7 @@
 ---
 name: rule-backend-security
 description: >-
-  Use when securing a backend or reviewing credential lifecycle. Covers environment variables, Docker images, dependency audits, security headers, rate limiting, CORS, secrets, input validation, and the credential lifecycle: JWT verification, session revocation, logout, password reset, remembered devices, and step-up auth; see rule-platform-auth for choosing the authentication strategy and protocols.
+  Use when hardening a backend or reviewing the credential lifecycle. Covers environment variables, Docker images, dependency audits, security headers, rate limiting, CORS, secrets, input validation, and the credential lifecycle: JWT verification, session revocation, logout, password reset, remembered devices, and step-up auth; see rule-platform-auth for choosing the authentication strategy and protocols.
 tags:
   - "backend"
   - "security"
@@ -110,9 +110,9 @@ Full Dockerfile patterns live in the **docker** skill
 
 ### 4 - HTTP security headers
 
-`helmet` (or `@fastify/helmet`) must be registered early, with the policy you
-actually intend - the defaults alone are better than nothing but not a
-statement of intent:
+Header policy and the minimum header set are owned by inherited
+`helmet-headers` (`rule-backend`); register the middleware early with the policy
+you actually intend:
 
 ```ts
 import helmet from "helmet";
@@ -131,7 +131,9 @@ await app.register(helmet, {
 
 ### 5 - Rate limiting
 
-Protect the API with a per-client limit that a normal user never hits:
+Generic API rate limiting is owned by inherited `rate-limiting` (`rule-backend`);
+authentication endpoints are checked by `security-rate-limit-auth`. Register a
+per-client limit a normal user never hits:
 
 ```ts
 await app.register(rateLimit, {
@@ -146,7 +148,8 @@ many source addresses.
 
 ### 6 - CORS
 
-Never default to open. Enumerate the origins the client actually uses:
+CORS policy is owned by inherited `cors-explicit` (`rule-backend`); enumerate
+the origins the client actually uses instead of defaulting to open:
 
 ```ts
 import cors from "cors";
@@ -170,8 +173,11 @@ await app.register(cors, {
 
 ### 8 - Input validation
 
-Every external input - bodies, query strings, headers - passes through a schema
-before it reaches logic. Client-side validation informs, it does not secure:
+Generic request validation is owned by inherited `input-validation`
+(`rule-backend`) and value formats by `rule-data-validation`; errors follow
+`error-exposure`. Every external input - bodies, query strings, headers -
+passes through a schema before it reaches logic. Client-side validation
+informs, it does not secure:
 
 ```ts
 import { z } from "zod";
@@ -219,7 +225,8 @@ attacker submits exactly what the backend expects without touching your code.
 Weigh the attempt, not only the comparison: known-compromised credential,
 failure history, whether the behavior matches the account. MFA raises the bar,
 but a code delivered over a weak recovery channel or a push prompt with no
-number matching can be worn down by repetition.
+number matching can be worn down by repetition. Check `security-rate-limit-auth`
+on the login and recovery endpoints.
 
 ### Rate limiting one IP address stops credential attacks
 
@@ -229,7 +236,9 @@ hundreds of legitimate users behind one address, so a strict IP limit blocks
 them and not the attack. Decide on several dimensions - account, device, network,
 failure history - and make sure the limit cannot be used to lock someone else out
 on purpose. Keep responses uniform: distinct messages for "no such account" and
-"wrong password" hand over a list of valid accounts, and so can timing.
+"wrong password" hand over a list of valid accounts, and so can timing. Check
+`security-rate-limit-auth` for auth endpoints and inherited `rate-limiting` for
+the generic API limit.
 
 ### A JWT is trustworthy because it decoded: verify, do not just parse
 
@@ -239,7 +248,8 @@ token header announces - then check issuer, audience, expiry and not-before.
 
 A validly signed token still goes stale: it can carry an admin role that was
 revoked, or belong to a suspended account. Short lifetimes narrow the window;
-they do not replace a revocation strategy where fast withdrawal matters.
+they do not replace a revocation strategy where fast withdrawal matters. Check
+`security-verify-not-parse`, `jwt-verify-not-decode` and `jwt-alg-none-banned`.
 
 ### Logout ends the session everywhere
 
@@ -248,6 +258,7 @@ and a copy taken from another device, an extension or a log file never saw your
 logout. Decide explicitly what logout means: this browser, this device, or the
 account. Rotate refresh tokens so a replayed old one is detectable, keep
 server-side session records if users need to see and revoke their devices.
+Check `security-session-revoked`.
 
 ### A password change invalidates stolen sessions
 
@@ -288,7 +299,7 @@ hardware credential - for password changes, recovery updates, payments,
 privilege changes, secret creation and deletion. Scope the step-up to the
 operation and to a short window; one for billing does not authorize security
 changes for the rest of the day. Selectively: reauthenticating every click
-teaches people to work around it.
+teaches people to work around it. Check `security-authz-per-route`.
 
 ### Cookie flags do not make a session safe by themselves
 
@@ -364,6 +375,10 @@ cost of retrofitting shows up exactly where nobody budgets for it.
 
 ### Authentication and authorization
 
+Strategy and protocol choice (OAuth flows, grant types) is owned by
+`rule-platform-auth`; this leaf's `security-authz-per-route` checks the
+per-route decision.
+
 - User-facing clients (web and mobile) authenticate with the **OAuth 2.0
   authorization code flow**; machine-to-machine calls use the **client
   credentials flow**. No other grant is accepted.
@@ -371,6 +386,10 @@ cost of retrofitting shows up exactly where nobody budgets for it.
   set allows. Least privilege is the default, not the goal.
 
 ### JWTs
+
+Token verification and algorithm pinning are owned by
+`security-verify-not-parse`, `jwt-verify-not-decode` and
+`jwt-alg-none-banned`; strategy choice stays with `rule-platform-auth`.
 
 - Signed with `HS256` or `RS256`, optionally encrypted, and short-lived (well
   under 15 minutes) backed by securely handled refresh tokens.
