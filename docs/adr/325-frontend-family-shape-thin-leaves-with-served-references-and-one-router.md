@@ -37,6 +37,18 @@ The frontend family shares one shape across the five framework leaves:
 - **Reach.** The `rule-frontend` area router lists every leaf; the leaf does not
   re-list the area.
 
+## Amendment 2026-12-25: cross-framework frontend leaves
+
+The frontend area also carries cross-framework leaves beside the five framework
+leaves. Framework leaves own the component model and framework-specific
+patterns; cross-framework concerns such as Web Workers, custom elements and
+template engines own their subject and nothing else. Budget numbers stay with
+`rule-platform-web`. `rule-frontend-workers` is such a cross-framework leaf:
+its body keeps the worker mental model, protocol, pools, transferables,
+OffscreenCanvas, measurement and diagnosis; `patterns.md` and the runnable
+examples move under `references/` and are served, and no framework leaf
+restates the worker subject.
+
 ## Amendment 2026-12-25: the Svelte `<style>` exception
 
 The Svelte 5 leaf is the one documented exception to the external-CSS house
