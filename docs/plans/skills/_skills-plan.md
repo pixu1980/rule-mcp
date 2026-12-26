@@ -374,7 +374,7 @@ file, so a stale row fails rather than misleads.
 | `rule-frontend-angular`         | leaf   | done        | 19/19 | 5     |
 | `rule-frontend-react`           | leaf   | done        | 19/19 | 5     |
 | `rule-frontend-solidjs`         | leaf   | done        | 18/18 | 5     |
-| `rule-frontend-svelte`          | leaf   | planned     | 0/19  | 5     |
+| `rule-frontend-svelte`          | leaf   | in-progress | 3/19  | 5     |
 | `rule-frontend-vue`             | leaf   | planned     | 0/18  | 5     |
 | `rule-frontend-workers`         | leaf   | planned     | 0/21  | 5     |
 | `rule-devops-deploy-preview`    | leaf   | planned     | 0/16  | 6     |
