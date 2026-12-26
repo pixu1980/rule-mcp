@@ -1,7 +1,7 @@
 # rule-backend-fastify - plan
 
-Status: `in-progress`
-Notes: Phase 3 `NestJS Testing`→`Fastify Testing`; unsourced `2-3x faster than Express` replaced by benchmark-your-routes guidance; Schema Validation and Performance Tuning name owners; leaf 0 findings, catalog 0. Index row `#77`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 13/13 (five Fastify rules; leaf 0 findings, catalog 0). Index row `#77`.
 
 Area: backend, leaf. **81 lines**, the smallest skill in the area, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -83,9 +83,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-fastify/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-fastify/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -111,6 +111,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Fastify guardrail suite 10/10; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); Fastify leaf 0 findings and catalog 0 for
+  the five rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: heading `NestJS Testing` becomes `Fastify Testing`
   (`fastify-heading-names-framework` cleared); unsupported `Fastest Node.js
 HTTP framework - 2-3x faster than Express` claim replaced with schema
