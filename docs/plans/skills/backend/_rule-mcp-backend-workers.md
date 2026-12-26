@@ -1,7 +1,7 @@
 # rule-backend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-workers/` (seven trees) and `backend-workers-corpus.mjs` (six pairs) — all six suites fail 'rule not found'; backlog `worker-pool-per-request` included. Index row `#71`.
+Notes: Phase 2 six worker rules registered and green (boundary comment pool-sized vs worker-pool-per-request); inherited/browser rules untouched; catalog scan reports owner-named on one section (Main Thread) for Phase 3. Index row `#71`.
 
 Area: backend, leaf and the server-side counterpart of `rule-frontend-workers`.
 **424 lines**, one file, no `guardrails/`. It inherits the router's six rules
@@ -73,9 +73,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-workers/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-workers/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Door and shape
 
@@ -115,6 +115,16 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: six Tier B rules in
+  `skills/rule-backend-workers/guardrails/` (five core + retained backlog
+  `worker-pool-per-request`) with `_backend-workers-source.js`, `index.js` and
+  frontmatter listing six while keeping `inherits: [rule-backend]`; boundary
+  comments separate `node-workers-pool-sized` (configured Piscina maxThreads)
+  from `worker-pool-per-request` (per-request worker construction); inherited
+  area rules and browser-worker rules (ADR 343) not restated; corpus all six
+  1.00/1.00; no promotion step. Catalog scan: Backend workers leaf 1 section
+  `node-workers-owner-named` (`Main Thread`); all other skills 0 findings.
+  Owner finding is a Phase 3 target.
 - Phase 1 complete: fixture trees `clean/`, `cpu-in-handler/`,
   `worker-per-request/`, `read-after-transfer/`, `handrolled-pool/`,
   `unnamed-owner/`, `worker-pool-per-request/` under
