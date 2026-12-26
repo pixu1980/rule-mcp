@@ -1,7 +1,7 @@
 # rule-frontend-svelte - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions covered by ADR 325 (amended for the Svelte `<style>` exception) and ADR 326; Phase 3 scaffold box already satisfied (catalog scaffold findings 0 since d89a8661). Index row `#51`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#51`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` (same shape,
 same series), `rule-frontend-workers`, the remaining framework leaves, and
@@ -127,12 +127,12 @@ playbook, and the four folders moved as-is.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-svelte/`: `clean/`, `invented-rule-ids/`,
+- [x] `tests/fixtures/frontend-svelte/`: `clean/`, `invented-rule-ids/`,
       `unterminated-scaffold/`, `unserved-aux/`, `stale-file-ref/`,
       `core-rules-restated/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-svelte`, including the existing
+- [x] Six `CORPUS` pairs bound to `rule-frontend-svelte`, including the existing
       class-directive pair if it is missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -210,6 +210,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `d89a8661` gave Svelte the exact `## Guardrails` heading and brought catalog
   scaffold findings to 0. The invented `guardrail-*` ids and the CSS Modules
   finding stay for Phase 3.
+- Phase 1 complete: six fixture trees, `frontend-svelte-corpus.mjs` with five
+  new-rule pairs (ten entries; `svelte-no-class-directive` already has its pair
+  in `guardrail-corpus.mjs`, no duplicate added), and five red suites failing
+  with `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/frontend-svelte/`; shared pairs live in
   `frontend-svelte-corpus.mjs` spread into the scores fixture, not the
