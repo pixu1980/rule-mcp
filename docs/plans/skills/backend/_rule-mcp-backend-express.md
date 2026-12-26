@@ -1,7 +1,7 @@
 # rule-backend-express - plan
 
 Status: `in-progress`
-Notes: Phase 2 six Express rules registered and green (boundary comments between express-error-middleware-last and express-error-handler); inherited area rules untouched; catalog scan reports owner-named on four sections for Phase 3. Index row `#78`.
+Notes: Phase 3 layered section points at rule-backend layout owner; Express 4 vs 5 difference stated once next to express-async-errors-forwarded; owner-named cleared (leaf 0 findings). Index row `#78`.
 
 Area: backend, leaf. **153 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -74,9 +74,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Shape
 
-- [ ] The layered-architecture section becomes a pointer at the router's
+- [x] The layered-architecture section becomes a pointer at the router's
       structuring section, keeping only what Express changes.
-- [ ] The Express 4 versus 5 difference is stated once, next to the rule id.
+- [x] The Express 4 versus 5 difference is stated once, next to the rule id.
 
 ### Phase 4 - Verification
 
@@ -108,6 +108,14 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: Layered Architecture section becomes a pointer at
+  `rule-backend`'s layout section keeping only Express wiring (Router modules,
+  handlers -> services, final error middleware); Express 4 vs 5 difference
+  stated once beside `express-async-errors-forwarded`; Application Structure,
+  Performance Tuning, Request Validation name their owners (`rule-backend`,
+  `rule-data`/`connection-pool`, `rule-backend-security`,
+  `rule-data-validation`); Express leaf scan 0 findings and catalog 0 for the
+  six rules.
 - Phase 2 complete: six Tier B rules in
   `skills/rule-backend-express/guardrails/` (five core + backlog
   `express-error-handler`) with `_backend-express-source.js`, `index.js` and
