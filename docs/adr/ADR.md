@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md)                               | DuckDB adopts the data family shape with analytical-engine area rule limits                                          | 2026-12-26 | accepted   | data, duckdb, analytics, skills, guardrails, family, decision                       |
 | [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md)                                               | Data SQL guardrails are Tier B advisory with dual detection                                                          | 2026-12-25 | accepted   | data, sql, guardrails, corpus, decision                                             |
 | [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md)                          | Data family shape: area rules live in rule-data and leaves own engine differences                                    | 2026-12-25 | accepted   | data, sql, family, skills, guardrails, decision                                     |
 | [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog                           | 2026-12-25 | accepted   | devops, deploy-preview, guardrails, corpus, decision                                |
@@ -346,6 +347,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md)                               | `rule-data-duckdb` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The second data leaf inherits the four area rules untouched and gains four.                                                                                                                                                     |
 | [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md)                                               | `rule-data-sql` owns six Tier B advisory guardrails with dual detection.                                                                                                                                                        | The dialect-neutral leaf gains six deterministic checks around its existing.                                                                                                                                                    |
 | [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md)                          | The data family has one shape:.                                                                                                                                                                                                 | Four area rules reach nine data leaves from one owner with zero copies.                                                                                                                                                         |
 | [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | The preview leaf owns ten Tier B advisory guardrails, all with dual detection.                                                                                                                                                  | The preview leaf gains a deterministic guardrail family covering its doors,.                                                                                                                                                    |
@@ -684,6 +686,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
 - [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
 - [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
 - [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
@@ -798,6 +801,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
 - [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
 - [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
 - [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
@@ -895,6 +899,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
 - [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
 - [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
 - [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
@@ -1418,6 +1423,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
+### family
+
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### hooks
 
 - [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
@@ -1442,18 +1460,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
 - [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
-
-### family
-
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### frontend
 
@@ -1572,6 +1578,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### data
+
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+
 ### meta
 
 - [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
@@ -1623,14 +1638,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [070](070-compress-agent-command-files-at-write-time.md) Compress agent command files at write time
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
-
-### data
-
-- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 
 ### mcp
 
