@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md)                                               | Data SQL guardrails are Tier B advisory with dual detection                                                          | 2026-12-25 | accepted   | data, sql, guardrails, corpus, decision                                             |
 | [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md)                          | Data family shape: area rules live in rule-data and leaves own engine differences                                    | 2026-12-25 | accepted   | data, sql, family, skills, guardrails, decision                                     |
 | [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog                           | 2026-12-25 | accepted   | devops, deploy-preview, guardrails, corpus, decision                                |
 | [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md)                         | DevOps family shape: the preview pipeline is its own leaf with served parsed templates                               | 2026-12-25 | accepted   | devops, deploy-preview, gitlab, digitalocean, skills, family, decision              |
@@ -345,6 +346,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md)                                               | `rule-data-sql` owns six Tier B advisory guardrails with dual detection.                                                                                                                                                        | The dialect-neutral leaf gains six deterministic checks around its existing.                                                                                                                                                    |
 | [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md)                          | The data family has one shape:.                                                                                                                                                                                                 | Four area rules reach nine data leaves from one owner with zero copies.                                                                                                                                                         |
 | [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | The preview leaf owns ten Tier B advisory guardrails, all with dual detection.                                                                                                                                                  | The preview leaf gains a deterministic guardrail family covering its doors,.                                                                                                                                                    |
 | [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md)                         | The devops family has one shape across its leaves:.                                                                                                                                                                             | The preview runbook remains a compact procedural leaf while its two templates.                                                                                                                                                  |
@@ -682,6 +684,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
 - [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
 - [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
 - [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
@@ -795,6 +798,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
 - [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
 - [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
 - [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
@@ -1427,6 +1431,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
 
+### corpus
+
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+
 ### family
 
 - [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
@@ -1474,17 +1490,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
-
-### corpus
-
-- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
-- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### handoff
 
@@ -1619,6 +1624,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 
+### data
+
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+
 ### mcp
 
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
@@ -1717,13 +1730,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [171](171-codex-pretooluse-silent-allow-and-ask-as-block.md) Codex PreToolUse silent allow and ask as block
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 
-### data
-
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
-
 ### dependencies
 
 - [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
@@ -1814,6 +1820,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+
+### sql
+
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
+- [009](009-database-skills.md) Database Skills
 
 ### tooling
 
@@ -1950,12 +1963,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
 - [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
 - [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
-
-### sql
-
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
-- [009](009-database-skills.md) Database Skills
 
 ### structure
 
