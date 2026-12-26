@@ -56,4 +56,5 @@ Responses are compressed automatically by the server: keep them factual and free
 
 - [rule-backend-graphql](../rule-backend-graphql/SKILL.md)
 - [rule-devops-observability](../rule-devops-observability/SKILL.md)
+- [rule-frontend-workers](../rule-frontend-workers/SKILL.md) - Off-main-thread workers, worker pools and measurement
 - [rule-process-code-review](../rule-process-code-review/SKILL.md)
