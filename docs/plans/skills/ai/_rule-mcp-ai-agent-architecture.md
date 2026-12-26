@@ -1,7 +1,7 @@
 # rule-ai-agent-architecture - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row added; browser-agent section points at rule-platform-web; judging section links rule-devops-observability/rule-ai-evals (owner-named cleared); promotion record: corpus gate 1.00/1.00 all eleven → ADR 129 eight rules promoted (six Tier A + ai-eval-presence/ai-mcp-token-validation), three leaf additions stay advisory Tier B. Index row `#83`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (eleven AI rules; leaf 0 findings, catalog 0; promotion record in Phase 3 note). Index row `#83`.
 
 Area: ai, leaf and the area's architectural center. **205 lines**, one file, no
 `guardrails/`, **no dispatcher row**, no `inherits:` (it had one until this
@@ -109,9 +109,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-agent-architecture/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-agent-architecture/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -129,6 +129,11 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: AI agent architecture guardrail suite 22/22;
+  corpus/routing/router-child 11/11 (routing exact 79/101 / 78%, top-or-
+  alternative 98/101 / 97%); AI leaf 0 findings and catalog 0 for the eleven
+  rules; census current, lint exit 0 and `node --check` ok; no `typecheck`
+  script exists.
 - Phase 3 complete: `rule-mcp` dispatcher row added; browser-agent section
   points at `rule-platform-web` for delivery/web contract while keeping the
   tool-surface argument; Judging an agent framework links `rule-ai-evals` and
