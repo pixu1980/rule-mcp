@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **frontend-svelte**: add the five new svelte guardrails (`bf58123`)
 - **frontend-solidjs**: add the six solidjs guardrails (`4844f10`)
 - **frontend-react**: add the five new react guardrails (`3e0c768`)
 - **frontend-angular**: add the six new angular guardrails (`34b2562`)
