@@ -11,7 +11,15 @@ tags:
   - "base-image"
 frameworks: [all]
 inherits: [rule-devops]
-guardrails: [docker-healthcheck, docker-non-root]
+guardrails:
+  - docker-healthcheck
+  - docker-non-root
+  - docker-pinned-base-image
+  - docker-multistage-runtime
+  - docker-owner-named
+  - dockerignore-hardening
+  - docker-no-build-secrets
+  - compose-hardening
 ---
 
 # Docker
