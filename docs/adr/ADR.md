@@ -8,6 +8,8 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | Backend security guardrails are Tier B advisory with sixteen rules                                                   | 2026-12-26 | accepted   | backend, security, guardrails, corpus, decision                                     |
+| [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md)                                | Backend security owns the auth lifecycle while platform-auth owns strategy                                           | 2026-12-26 | accepted   | backend, security, authentication, lifecycle, family, skills, guardrails, decision  |
 | [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | A scaffolding runbook must produce code the framework leaf accepts                                                   | 2026-12-26 | accepted   | backend, node, express, scaffolding, family, skills, guardrails, decision           |
 | [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md)                              | NestJS owns the layering contract and delegates HTTP hardening to the router                                         | 2026-12-26 | accepted   | backend, nestjs, layering, validation, family, skills, guardrails, decision         |
 | [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | Hono translates the six backend area rules for multi-runtime edge deployment                                         | 2026-12-26 | accepted   | backend, hono, edge, workers, family, skills, guardrails, decision                  |
@@ -356,6 +358,8 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | `rule-backend-security` owns sixteen Tier B advisory rules with dual detection.                                                                                                                                                 | The security leaf gains sixteen deterministic checks around its six inherited.                                                                                                                                                  |
+| [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md)                                | `rule-backend-security` adopts ADR 335 and applies the auth boundary:.                                                                                                                                                          | One home per fact: lifecycle invariants here, strategy choice in.                                                                                                                                                               |
 | [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | `rule-backend-node` adopts ADR 335 and ADR 336 and amends the family shape with.                                                                                                                                                | The runbook and the framework leaf can no longer drift silently: their.                                                                                                                                                         |
 | [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md)                              | `rule-backend-nestjs` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                 | The NestJS leaf keeps its strongest framework contract under one owner while the.                                                                                                                                               |
 | [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | `rule-backend-hono` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                   | The multi-runtime leaf inherits the same six area rules with the edge.                                                                                                                                                          |
@@ -704,6 +708,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
 - [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
@@ -772,6 +778,8 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
 - [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
@@ -889,6 +897,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
 - [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
@@ -1241,6 +1250,28 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
 
+### family
+
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### styleguide
 
 - [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
@@ -1262,27 +1293,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
 - [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-
-### family
-
-- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
-- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
-- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### ci
 
@@ -1323,6 +1333,25 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
 
+### security
+
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
 ### git
 
 - [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
@@ -1341,22 +1370,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 
-### security
+### backend
 
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [211](211-backend-framework-skills.md) backend framework skills
 - [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [005](005-backend-framework-skills.md) Backend Framework Skills
 
 ### decision-models
 
@@ -1447,6 +1474,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 
+### corpus
+
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+
 ### observability
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1488,32 +1529,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
-
-### backend
-
-- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
-- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
-- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [211](211-backend-framework-skills.md) backend framework skills
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [005](005-backend-framework-skills.md) Backend Framework Skills
-
-### corpus
-
-- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
-- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
-- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
-- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### hooks
 
