@@ -1,7 +1,7 @@
 # rule-data-duckdb - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row added; title exact `1.1`; Parquet/CSV and browser/WASM kept, generic SQL sections point at rule-data-sql/owner rules; DuckDB leaf 0 findings. Index row `#69`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (four DuckDB rules; DuckDB leaf 0 findings). Index row `#69`.
 
 Area: data, leaf. **235 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -82,9 +82,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-duckdb/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-duckdb/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -113,6 +113,10 @@ pnpm lint
 
 ## Open notes
 
+- Phase 4 complete: DuckDB guardrail suite 8/8; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); DuckDB leaf 0 findings and catalog 0 for
+  the four rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: dispatcher row in `skills/rule/SKILL.md`; title
   `DuckDB 1.1` exact (single version claim); Parquet/CSV/JSON and browser/WASM
   sections kept (WASM section states the IndexedDB boundary; the
