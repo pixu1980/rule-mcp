@@ -1,7 +1,7 @@
 # rule-data-sql - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#64`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 data area decisions recorded in ADR 329 (family shape + inheritance boundary) and ADR 330 (six Tier B rules incl version single source and owner named). Index row `#64`.
 
 Area: data, leaf. It is the dialect-neutral member of the area and the largest
 file in it (**821 lines**). Siblings: `rule-data-postgresql`, `rule-data-mysql`,
@@ -57,10 +57,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape. **Area rules live in `rule-data` and are
+- [x] ADR (area): the data family shape. **Area rules live in `rule-data` and are
       inherited**; a leaf owns only what its engine does differently. This is
-      the pattern the frontend leaves should have used instead of copying.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+      the pattern the frontend leaves should have used instead of copying
+      (ADR 329, naming the dialect-leaf split and per-leaf version ownership).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 330, six rules).
 
 ### Phase 1 - Fixtures first (red)
 
@@ -108,14 +109,30 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-sql/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: ADR 329 records the data family shape — area rules live in
+  `rule-data` and are inherited (`inherits: [rule-data]`), one leaf per engine
+  plus `rule-data-sql` dialect-neutral fundamentals and `rule-data-validation`;
+  each dialect leaf owns its version claim and shared DDL stays here only when
+  dialect-neutral. ADR 330 records six Tier B advisory rules (no
+  `SELECT *`, reversible migrations, indexed foreign key, version single source,
+  owner named, no stale skill id) with dual detection and no promotion. No
+  retained backlog section exists in this plan.
+- Re-measured state: body 821 lines, one file, no `guardrails/` or
+  `references/`; `inherits: [rule-data]` already delivers four area rules;
+  version duplication observed (router SQLite 3.45+/DuckDB 1+ vs leaf titles
+  3.x/1.x).
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/data-sql/`; shared pairs live in
+  `data-sql-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs`; verification gates use `packages/mcp/core/...`.
 - 821 lines with a table of contents is a book. The trim target is the SQL
   fundamentals plus pointers, and the dialect scripts move to the dialect leaves
   that own them.
