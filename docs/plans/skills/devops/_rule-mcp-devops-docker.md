@@ -1,7 +1,7 @@
 # rule-devops-docker - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded via ADR 327 amendment (Docker owns image contract) and ADR 328 amendment (eight Tier B rules incl three backlog). Index row `#59`.
+Notes: Phase 1 red fixtures and suites recorded for six new rules (two existing pairs kept in guardrail-corpus, add backlog fixtures/corpus). Index row `#59`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-deploy-preview` (same series) and
@@ -76,11 +76,11 @@ boot are neither.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-docker/`: `clean/`, `latest-tag/`, `single-stage/`,
+- [x] `tests/fixtures/devops-docker/`: `clean/`, `latest-tag/`, `single-stage/`,
       `root-user/`, `no-healthcheck/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-devops-docker`, including the two
+- [x] Five `CORPUS` pairs bound to `rule-devops-docker`, including the two
       existing rules if their pairs are missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -158,6 +158,14 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `compose-hardening` tracked for this node's later phases. No promotion.
 - Re-measured state: body 166 lines (plan says 169), two existing guardrails
   (`docker-healthcheck`, `docker-non-root`) and no references/ folder yet.
+- Phase 1 complete: nine fixture trees under
+  `scripts/__tests__/fixtures/devops-docker/` (`clean`, `latest-tag`,
+  `single-stage`, `root-user`, `no-healthcheck`, `unnamed-owner`,
+  `weak-dockerignore`, `build-secret`, `weak-compose`),
+  `devops-docker-corpus.mjs` with six new-rule pairs (twelve entries); existing
+  `docker-healthcheck` and `docker-non-root` pairs stay in
+  `guardrail-corpus.mjs` (no duplicates); six red suites failing `rule not
+found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/devops-docker/`; shared pairs live in
   `devops-docker-corpus.mjs` spread into the scores fixture, not the ratcheted
