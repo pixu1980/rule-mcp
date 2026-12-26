@@ -11,3 +11,7 @@ export function isExampleFile(fileName) {
 export function isDispatcher(fileName) {
   return /(?:^|\/)skills\/rule\/SKILL\.md$/u.test(String(fileName ?? "").replaceAll("\\", "/"));
 }
+
+export function isJsFile(fileName) {
+  return /\.[cm]?js$/iu.test(String(fileName ?? ""));
+}

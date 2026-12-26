@@ -18,6 +18,8 @@ guardrails:
   - workers-no-duplicate-budget-numbers
   - workers-owner-named
   - workers-no-stale-skill-id
+  - worker-no-dom
+  - worker-transferable
 ---
 
 # rule-frontend-workers - Off-Main-Thread JavaScript
