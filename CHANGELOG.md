@@ -170,6 +170,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **frontend-react**: move workflow, forms and file tree to references (`6c22fdc`)
 - **plans**: tick react split phase (`41601b0`)
 - **frontend-react**: split the review material into served references (`187d2d7`)
 - **plans**: tick react fix phase (`cf75162`)
