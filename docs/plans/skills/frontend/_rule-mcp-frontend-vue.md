@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#48`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions already covered by ADR 325 and ADR 326; no new ADR. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -113,11 +113,11 @@ playbook, and the four folders moved as-is.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape. One framework leaf per framework,
+- [x] ADR (area): the frontend family shape. One framework leaf per framework,
       each owning its component model and its patterns; shared markup, CSS and
-      a11y rules stay in `rule-styleguide-*`.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the shared
-      scaffold-termination item.
+      a11y rules stay in `rule-styleguide-*` (already covered by ADR 325; no new ADR).
+- [x] ADR (area): the rule design, Tier B, dual detection, and the shared
+      scaffold-termination item (already covered by ADR 326; exact `## Guardrails` terminator contract).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -179,8 +179,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-vue/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -197,6 +197,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new ADR: ADR 325 fixes the frontend family shape
+  (one leaf per framework, leaf owns its component model and patterns, shared
+  markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
+  dual-detection rule design plus the scaffold-termination contract. Vue
+  differs on no area decision; the six-rule set applies ADR 325/326.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-vue/`; shared pairs live in
+  `frontend-vue-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs`; verification gates use `packages/mcp/core/...`.
+  Re-measured state: body 508 lines, one existing guardrail
+  (`vue-no-class-binding`), ten auxiliary files.
 - This is the first leaf in the series that already owns a guardrail, so the
   plan extends a set instead of creating one. The existing rule is good: it
   targets a Vue-only mistake (`:class`), which is exactly what a framework leaf
