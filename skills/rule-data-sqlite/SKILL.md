@@ -25,7 +25,7 @@ guardrails:
   - sqlite-wal
 ---
 
-# rule-data-sqlite - SQLite 3.x Best Practices & Scripts
+# rule-data-sqlite - SQLite 3.45+ Best Practices & Scripts
 
 ## Table of Contents
 
