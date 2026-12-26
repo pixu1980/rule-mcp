@@ -207,6 +207,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **backend-workers**: name observability and browser worker owners (`8673365`)
 - **rule**: list backend-workers in the dispatcher (`bdf4274`)
 - **plans**: tick backend-workers guardrails phase (`a98adc8`)
 - **plans**: tick backend-workers fixtures phase (`e1df0ef`)
