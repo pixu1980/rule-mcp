@@ -60,6 +60,7 @@ import { DEVOPS_DOCKER_CORPUS } from "../../../../../scripts/__tests__/fixtures/
 import { DEVOPS_OBSERVABILITY_CORPUS } from "../../../../../scripts/__tests__/fixtures/devops-observability-corpus.mjs";
 import { DEVOPS_TESTING_CORPUS } from "../../../../../scripts/__tests__/fixtures/devops-testing-corpus.mjs";
 import { DATA_SQL_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-sql-corpus.mjs";
+import { DATA_DUCKDB_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-duckdb-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -125,6 +126,7 @@ export const CORPUS = [
   ...DEVOPS_OBSERVABILITY_CORPUS,
   ...DEVOPS_TESTING_CORPUS,
   ...DATA_SQL_CORPUS,
+  ...DATA_DUCKDB_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
