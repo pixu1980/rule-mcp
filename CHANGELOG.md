@@ -207,6 +207,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-agent-architecture decisions phase (`8da6dfa`)
 - **adr**: record the AI agent architecture guardrail family (`39bf875`)
 - **plans**: close the backend-workers plan (`cf3b7c0`)
 - **plans**: tick backend-workers shape phase (`3e15717`)
