@@ -186,6 +186,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **rule**: list devops-deploy-preview in the dispatcher (`9906507`)
 - **plans**: tick deploy-preview guardrails phase (`d5c7327`)
 - **plans**: tick deploy-preview fixture phase (`7be7293`)
 - **plans**: tick deploy-preview decisions with ADR pointers (`630e542`)
