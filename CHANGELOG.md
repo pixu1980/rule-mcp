@@ -175,6 +175,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick vue scaffold contract phase (`711a11f`)
 - **plans**: tick vue guardrails phase (`ccf0cf6`)
 - **plans**: tick vue fixture phase (`99ee8ae`)
 - **plans**: tick vue decisions with ADR pointers (`2d24732`)
