@@ -206,6 +206,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-security boundary phase (`3de563c`)
 - **backend-security**: apply the auth boundary and name rule owners (`bc9018c`)
 - **plans**: tick backend-security guardrails phase (`6da1a40`)
 - **plans**: tick backend-security fixtures phase (`9fcac19`)
