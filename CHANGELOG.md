@@ -192,6 +192,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-duckdb guardrails phase (`95e30f8`)
 - **plans**: tick data-duckdb fixtures phase (`b7c2fff`)
 - **plans**: tick data-duckdb decisions phase (`13fa988`)
 - **adr**: record the DuckDB analytical area-rule limits (`e8895aa`)
