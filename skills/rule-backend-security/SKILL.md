@@ -17,6 +17,23 @@ tags:
   - "step-up"
 frameworks: [node, api]
 inherits: [rule-backend]
+guardrails:
+  - security-verify-not-parse
+  - security-authz-per-route
+  - security-session-revoked
+  - security-rate-limit-auth
+  - security-owner-named
+  - jwt-verify-not-decode
+  - jwt-alg-none-banned
+  - cookie-security-flags
+  - csrf-state-change
+  - auth-log-redaction
+  - no-dynamic-code-execution
+  - prototype-pollution-guard
+  - ssrf-allowlist
+  - body-size-limit
+  - pagination-max-limit
+  - env-validation-at-boot
 ---
 
 # Security Basics
