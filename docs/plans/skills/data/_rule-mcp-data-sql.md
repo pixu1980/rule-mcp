@@ -1,7 +1,7 @@
 # rule-data-sql - plan
 
 Status: `in-progress`
-Notes: Phase 2 six SQL rules registered and green; inherited area rules untouched; catalog scan reports owner-named and SQLite/DuckDB version drift for Phase 3. Index row `#64`.
+Notes: Phase 3 SQL migration/transaction sections point at inherited rules (leaf scan owner-named cleared); router table defers SQLite/DuckDB versions to leaf titles; DDL template ownership recorded; SQLite/DuckDB title findings left for their plans. Index row `#64`.
 
 Area: data, leaf. It is the dialect-neutral member of the area and the largest
 file in it (**821 lines**). Siblings: `rule-data-postgresql`, `rule-data-mysql`,
@@ -79,10 +79,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Trim
 
-- [ ] The migration and transaction prose that restates an inherited rule
+- [x] The migration and transaction prose that restates an inherited rule
       becomes a pointer to the rule id.
-- [ ] The version claims move to one place; the other references it.
-- [ ] DDL templates that exist identically in four dialect leaves stay here
+- [x] The version claims move to one place; the other references it.
+- [x] DDL templates that exist identically in four dialect leaves stay here
       only if they are dialect-neutral, and the dialect leaves link them.
 
 ### Phase 4 - Verification
@@ -129,6 +129,18 @@ pnpm lint
   `references/`; `inherits: [rule-data]` already delivers four area rules;
   version duplication observed (router SQLite 3.45+/DuckDB 1+ vs leaf titles
   3.x/1.x).
+- Phase 3 complete: Transaction Management, Migration Patterns and Migration
+  Verification now point at inherited `transaction-safety`/`migration-safety`
+  rule ids (SQL leaf `sql-owner-named` cleared; leaf scan 0 findings); SQL leaf
+  has no numeric version claim, router table rows for SQLite/DuckDB no longer
+  restate `3.45+`/`1+` (dialect leaves own their version claims); remaining
+  catalog findings `sql-version-single-source` on SQLite 3.x and DuckDB 1.x
+  leaf titles recorded for their own plans, not edited here. DDL templates
+  staying dialect-neutral in this leaf: CREATE TABLE Standard/Junction/
+  Hierarchical, ALTER TABLE Common Operations, DROP TABLE Safe Patterns;
+  PostgreSQL, MySQL, SQLite and DuckDB leaves owe links to those templates when
+  reusing them (re-measure found no byte-identical DDL block copies now; no
+  dialect leaf edited in this phase).
 - Phase 2 complete: six Tier B rules under `skills/rule-data-sql/guardrails/`
   (`sql-no-select-star`, `sql-migration-reversible`,
   `sql-index-foreign-key`, `sql-version-single-source`, `sql-owner-named`,
