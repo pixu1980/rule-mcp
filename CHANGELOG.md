@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **backend-node**: add the nine Node guardrails (`874ce6b`)
 - **backend-nestjs**: add the five NestJS guardrails (`767bf01`)
 - **backend-hono**: add the five Hono guardrails (`8b1d8f5`)
 - **backend-graphql**: add the nine GraphQL guardrails (`0f5f772`)
