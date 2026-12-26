@@ -176,6 +176,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick workers fixture phase (`098ba70`)
 - **plans**: mark workers plan in-progress in the index (`103578f`)
 - **plans**: tick workers decisions with ADR pointers (`e52c8b7`)
 - **adr**: record the workers example-code rule in the frontend rule design (`bc0051b`)
