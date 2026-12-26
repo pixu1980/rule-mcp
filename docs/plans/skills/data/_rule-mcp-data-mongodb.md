@@ -1,7 +1,7 @@
 # rule-data-mongodb - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 329/330 with ADR 333 (area-rule reading for a document store, operator-injection gap, eight rules incl backlog `mongo-projection`/`mongo-esr-index`, Phase 3 target with references); paths corrected to `scripts/__tests__/fixtures/data-mongodb/` and `data-mongodb-corpus.mjs`. Index row `#67`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-mongodb/` (nine trees) and `data-mongodb-corpus.mjs` (eight pairs) — all eight suites fail 'rule not found'; backlog ids included. Index row `#67`.
 
 Area: data, leaf. **735 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-sqlite`,
@@ -64,11 +64,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-mongodb/`: `clean/`, `unbounded-array/`,
+- [x] `tests/fixtures/data-mongodb/`: `clean/`, `unbounded-array/`,
       `unindexed-query/`, `operator-injection/`, each with a one-line
       `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-data-mongodb`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-data-mongodb`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -124,6 +124,15 @@ pnpm lint
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `unbounded-array/`,
+  `unindexed-query/`, `embed-vs-reference/`, `operator-injection/`,
+  `unnamed-owner/`, `stale-skill-id/`, `missing-projection/`,
+  `bad-esr-index/` under `scripts/__tests__/fixtures/data-mongodb/` with
+  one-line READMEs; eight `CORPUS` pairs in
+  `scripts/__tests__/fixtures/data-mongodb-corpus.mjs` for the six core ids and
+  backlog `mongo-projection`/`mongo-esr-index`, spread into
+  `_scores.fixture.mjs`; eight red suites fail `rule not found` (tests 8, fail 8) and `_accuracy` reports the eight ids invented/missed until Phase 2;
+  inherited area rules get no duplicate fixtures.
 - Phase 0 complete: ADR 333 adopts ADR 329/330 and amends the family reading
   for MongoDB — `connection-pool` applies to driver pools; `transaction-safety`
   to opt-in multi-document transactions; `migration-safety` to backward-
