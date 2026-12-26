@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | A scaffolding runbook must produce code the framework leaf accepts                                                   | 2026-12-26 | accepted   | backend, node, express, scaffolding, family, skills, guardrails, decision           |
 | [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md)                              | NestJS owns the layering contract and delegates HTTP hardening to the router                                         | 2026-12-26 | accepted   | backend, nestjs, layering, validation, family, skills, guardrails, decision         |
 | [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | Hono translates the six backend area rules for multi-runtime edge deployment                                         | 2026-12-26 | accepted   | backend, hono, edge, workers, family, skills, guardrails, decision                  |
 | [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | GraphQL leaf owns the query contract and boundary authorization                                                      | 2026-12-26 | accepted   | backend, graphql, authorization, family, skills, guardrails, decision               |
@@ -355,6 +356,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | `rule-backend-node` adopts ADR 335 and ADR 336 and amends the family shape with.                                                                                                                                                | The runbook and the framework leaf can no longer drift silently: their.                                                                                                                                                         |
 | [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md)                              | `rule-backend-nestjs` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                 | The NestJS leaf keeps its strongest framework contract under one owner while the.                                                                                                                                               |
 | [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | `rule-backend-hono` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                   | The multi-runtime leaf inherits the same six area rules with the edge.                                                                                                                                                          |
 | [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | `rule-backend-graphql` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                | The GraphQL leaf gains nine deterministic checks around its six inherited area.                                                                                                                                                 |
@@ -702,6 +704,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
 - [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
@@ -769,6 +772,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
 - [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
@@ -885,6 +889,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
 - [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
@@ -1258,6 +1263,27 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
+### family
+
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### ci
 
 - [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
@@ -1277,26 +1303,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 - [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
-
-### family
-
-- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
-- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### breaking
 
@@ -1483,6 +1489,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
+### backend
+
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [211](211-backend-framework-skills.md) backend framework skills
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+
 ### corpus
 
 - [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
@@ -1508,18 +1527,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### backend
-
-- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
-- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [211](211-backend-framework-skills.md) backend framework skills
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [005](005-backend-framework-skills.md) Backend Framework Skills
 
 ### data
 
@@ -1973,6 +1980,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
 
+### express
+
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+
 ### legal
 
 - [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
@@ -2026,6 +2039,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
 - [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
 - [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
+
+### scaffolding
+
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
+- [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
 
 ### structure
 
