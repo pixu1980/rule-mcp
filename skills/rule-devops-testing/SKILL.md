@@ -7,6 +7,17 @@ tags:
   - "testing"
 frameworks: [all]
 inherits: [rule-devops]
+guardrails:
+  - testing-single-runner
+  - testing-expo-exception-linked
+  - testing-coverage-thresholds
+  - testing-thresholds-single-source
+  - testing-owner-named
+  - testing-no-stale-skill-id
+  - test-coverage-thresholds
+  - test-no-focused
+  - test-no-fixed-sleep
+  - test-setup-required
 ---
 
 # Testing
