@@ -16,6 +16,13 @@ tags:
   - "offline"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - sqlite-foreign-keys-on
+  - sqlite-busy-timeout
+  - sqlite-wal-mode
+  - sqlite-version-single-source
+  - sqlite-owner-named
+  - sqlite-wal
 ---
 
 # rule-data-sqlite - SQLite 3.x Best Practices & Scripts
