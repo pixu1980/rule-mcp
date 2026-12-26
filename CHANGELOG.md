@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **data-sql**: add the six SQL guardrails (`925dfd5`)
 - **devops-testing**: add the ten testing guardrails (`76acfea`)
 - **devops-observability**: add the ten observability guardrails (`365f4af`)
 - **devops-docker**: add the six new docker guardrails (`fdcc6c1`)
