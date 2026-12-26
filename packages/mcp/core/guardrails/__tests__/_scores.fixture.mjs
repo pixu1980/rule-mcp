@@ -56,6 +56,7 @@ import { FRONTEND_SVELTE_CORPUS } from "../../../../../scripts/__tests__/fixture
 import { FRONTEND_VUE_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-vue-corpus.mjs";
 import { FRONTEND_WORKERS_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-workers-corpus.mjs";
 import { DEVOPS_DEPLOY_PREVIEW_CORPUS } from "../../../../../scripts/__tests__/fixtures/devops-deploy-preview-corpus.mjs";
+import { DEVOPS_DOCKER_CORPUS } from "../../../../../scripts/__tests__/fixtures/devops-docker-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -117,6 +118,7 @@ export const CORPUS = [
   ...FRONTEND_VUE_CORPUS,
   ...FRONTEND_WORKERS_CORPUS,
   ...DEVOPS_DEPLOY_PREVIEW_CORPUS,
+  ...DEVOPS_DOCKER_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
