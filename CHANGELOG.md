@@ -198,6 +198,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the backend family shape (`9770769`)
 - **plans**: close the data-validation plan (`841542c`)
 - **plans**: tick data-validation guardrails phase (`8bcf6af`)
 - **data-validation**: ship validation vectors and schema templates (`64cbb34`)
