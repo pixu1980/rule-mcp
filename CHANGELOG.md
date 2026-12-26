@@ -197,6 +197,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-validation restructure phase (`2658692`)
 - **data-validation**: restructure validation skill by domain with standards (`9d2b27d`)
 - **plans**: close the data-sqlite plan (`7ce5ae5`)
 - **plans**: tick data-sqlite shape phase (`0c7285d`)
