@@ -88,9 +88,12 @@ export class TransformInterceptor<T> implements NestInterceptor<T, ApiResponse<T
 
 ## NestJS Testing
 
+Runner, test strategy and coverage policy are owned by
+[rule-devops-testing](../rule-devops-testing/SKILL.md). The NestJS harness
+stays here:
+
 - Unit: `Test.createTestingModule()` with mocked providers
 - E2E: `supertest` + in-memory database
-- Coverage targets: unit 80%, integration 60%, e2e critical paths only
 
 ## See also
 
