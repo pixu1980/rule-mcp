@@ -193,6 +193,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the MongoDB area-rule reading and backlog rules (`e20b6e0`)
 - **plans**: close the data-indexed-db plan (`f7bb09a`)
 - **plans**: tick data-indexed-db shape phase (`d84b3ef`)
 - **data-indexed-db**: point worker work at rule-frontend-workers (`b624108`)
