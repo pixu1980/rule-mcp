@@ -2,11 +2,12 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import { loadLayerGuardrails } from "@mcp/core/layers/_guardrails.js";
+import { GUARDRAIL_HELPERS } from "@mcp/core/guardrails/_helpers.js";
 const layered = await loadLayerGuardrails();
 const rule = (layered.get("rule-devops-deploy-preview")?.guardrails ?? []).find((entry) => entry.id === "preview-envsubst-whitelist");
 assert.ok(rule, "rule not found: preview-envsubst-whitelist");
 const fileName = ".gitlab-ci.preview.yml";
-const check = (code) => rule.check(code, { fileName });
+const check = (code) => rule.check(code, { fileName, helpers: GUARDRAIL_HELPERS });
 test("preview-envsubst-whitelist rejects bare envsubst with no placeholder whitelist", () => {
   const report = check("script:\n  - envsubst < .do/review-app.yaml > /tmp/review-app.yaml\n");
   assert.equal(report.pass, false);

@@ -2,10 +2,11 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import { loadLayerGuardrails } from "@mcp/core/layers/_guardrails.js";
+import { GUARDRAIL_HELPERS } from "@mcp/core/guardrails/_helpers.js";
 const layered = await loadLayerGuardrails();
 const rule = (layered.get("rule-devops-deploy-preview")?.guardrails ?? []).find((entry) => entry.id === "preview-no-secrets-spec");
 assert.ok(rule, "rule not found: preview-no-secrets-spec");
-const check = (code, fileName = "review-app.yaml") => rule.check(code, { fileName });
+const check = (code, fileName = "review-app.yaml") => rule.check(code, { fileName, helpers: GUARDRAIL_HELPERS });
 test("preview-no-secrets-spec rejects a literal secret value", () => {
   const report = check("envs:\n  - key: API_TOKEN\n    value: ghp_literalSecret\n");
   assert.equal(report.pass, false);

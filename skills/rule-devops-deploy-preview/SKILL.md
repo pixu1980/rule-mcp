@@ -11,6 +11,17 @@ tags:
   - "deploy"
 frameworks: [all]
 inherits: [rule-devops]
+guardrails:
+  - preview-listed-in-area
+  - preview-templates-served
+  - preview-templates-parse
+  - preview-todos-labelled
+  - preview-owner-named
+  - preview-no-stale-skill-id
+  - preview-on-stop
+  - preview-auto-stop
+  - preview-no-secrets-spec
+  - preview-envsubst-whitelist
 ---
 
 # Deploy preview
