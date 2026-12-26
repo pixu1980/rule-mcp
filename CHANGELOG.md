@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **data-mongodb**: add the eight MongoDB guardrails (`c6d3a4a`)
 - **data-indexed-db**: add the six IndexedDB guardrails (`57de876`)
 - **data-duckdb**: add the four DuckDB guardrails (`47ac0d4`)
 - **data-sql**: add the six SQL guardrails (`925dfd5`)
