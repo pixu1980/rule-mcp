@@ -225,10 +225,11 @@ Key rules enforced: **no-css-classes**, **no-inline-styles**, **semantic-html**,
 
 ## React Performance
 
-The performance workflow, review assets and worked review live in
-[references/review.md](references/review.md) and
-[references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md).
-The ten patterns and the decision matrix stay here.
+The performance workflow and review assets live in
+[references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md);
+the worked review and PR review style live in
+[references/review.md](references/review.md). The ten patterns and the decision
+matrix stay here.
 
 ### The 10 patterns
 
