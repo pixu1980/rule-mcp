@@ -1,7 +1,7 @@
 # rule-backend-nestjs - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335/336 with ADR 339 (NestJS owns layering contract; router owns HTTP hardening; five Tier B rules incl backlog `nestjs-validation-pipe`; boundary comment dto-validation vs validation-pipe; Phase 3 testing names rule-devops-testing); paths corrected to `scripts/__tests__/fixtures/backend-nestjs/` and `backend-nestjs-corpus.mjs`. Index row `#74`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-nestjs/` (six trees) and `backend-nestjs-corpus.mjs` (five pairs) — all five suites fail 'rule not found'; backlog `nestjs-validation-pipe` included. Index row `#74`.
 
 Area: backend, leaf. **93 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -46,10 +46,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-nestjs/`: `clean/`, `authz-in-controller/`,
+- [x] `tests/fixtures/backend-nestjs/`: `clean/`, `authz-in-controller/`,
       `body-without-dto/`, `fat-controller/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-nestjs` (four core + backlog `nestjs-validation-pipe`).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-backend-nestjs` (four core + backlog `nestjs-validation-pipe`).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -92,6 +92,14 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `authz-in-controller/`,
+  `body-without-dto/`, `fat-controller/`, `unnamed-owner/`,
+  `missing-validation-pipe/` under
+  `scripts/__tests__/fixtures/backend-nestjs/` with one-line READMEs; five
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-nestjs-corpus.mjs` for
+  four core ids and backlog `nestjs-validation-pipe`, spread into
+  `_scores.fixture.mjs`; five red suites fail `rule not found` (tests 5, fail 5) and `_accuracy` reports the five ids invented/missed until Phase 2;
+  inherited area rules get no duplicate fixtures.
 - Phase 0 complete: ADR 339 adopts ADR 335/336 and amends for the layered
   framework — NestJS leaf owns the layering contract (modules per domain, lean
   controllers route/validate/delegate, providers/services single
