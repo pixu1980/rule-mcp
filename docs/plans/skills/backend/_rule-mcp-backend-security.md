@@ -1,7 +1,7 @@
 # rule-backend-security - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335 with ADR 341 (lifecycle here, strategy rule-platform-auth, six hardening rules inherited) and ADR 342 (sixteen Tier B rules: five core + eleven backlog; boundary comments planned); paths corrected to `scripts/__tests__/fixtures/backend-security/` and `backend-security-corpus.mjs`. Index row `#72`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-security/` (seventeen trees) and `backend-security-corpus.mjs` (sixteen pairs) — all sixteen suites fail 'rule not found'; eleven backlog ids included. Index row `#72`.
 
 Area: backend, leaf and the area's security owner. **425 lines**, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -73,11 +73,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-security/`: `clean/`, `parse-without-verify/`,
+- [x] `tests/fixtures/backend-security/`: `clean/`, `parse-without-verify/`,
       `authn-without-authz/`, `logout-cookie-only/`, each with a one-line
       `README.md`.
-- [ ] Sixteen `CORPUS` pairs bound to `rule-backend-security` (five core + eleven backlog ids).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Sixteen `CORPUS` pairs bound to `rule-backend-security` (five core + eleven backlog ids).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -124,6 +124,18 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `parse-without-verify/`,
+  `authn-without-authz/`, `logout-cookie-only/`, `missing-auth-rate-limit/`,
+  `unnamed-owner/`, `jwt-decode-without-verify/`, `jwt-alg-none/`,
+  `insecure-cookie-flags/`, `csrf-missing/`, `auth-log-secret/`,
+  `dynamic-code-exec/`, `prototype-pollution/`, `ssrf-no-allowlist/`,
+  `body-no-limit/`, `pagination-no-max/`, `env-no-schema/` under
+  `scripts/__tests__/fixtures/backend-security/` with one-line READMEs; sixteen
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-security-corpus.mjs`
+  for five core ids and eleven backlog ids, spread into `_scores.fixture.mjs`;
+  sixteen red suites fail `rule not found` (tests 16, fail 16) and `_accuracy`
+  reports the sixteen ids invented/missed until Phase 2; inherited area rules
+  get no duplicate fixtures.
 - Phase 0 complete: ADR 341 adopts ADR 335 and applies the auth boundary —
   `rule-backend-security` owns the request-boundary lifecycle (verify tokens,
   per-route authz, session revocation, auth rate limiting, auth log redaction,
