@@ -1,7 +1,7 @@
 # rule-frontend-svelte - plan
 
-Status: `in-progress`
-Notes: Phase 4 split and served references done; body 237 lines inside ~250 target; svelte scan clean. Index row `#51`.
+Status: `done`
+Notes: Phase 5 verification green; node closed 19/19. Index row `#51`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` (same shape,
 same series), `rule-frontend-workers`, the remaining framework leaves, and
@@ -157,12 +157,12 @@ playbook, and the four folders moved as-is.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-svelte/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold extraction check across all seven affected skills.
-- [ ] Rule-id check across the catalog: no skill names a rule that does not
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-svelte/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold extraction check across all seven affected skills.
+- [x] Rule-id check across the catalog: no skill names a rule that does not
       exist.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -210,6 +210,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `d89a8661` gave Svelte the exact `## Guardrails` heading and brought catalog
   scaffold findings to 0. The invented `guardrail-*` ids and the CSS Modules
   finding stay for Phase 3.
+- Phase 5 complete: svelte suite 10/10; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); scaffold extraction check across all seven
+  affected skills ok (no extracted block contains Guardrails, findings 0);
+  svelte leaf 0 findings; catalog rule-id 0; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 4 complete: four auxiliary folders under `references/`; file tree, CSS
   loading detail and the whole performance section (workflow, ten patterns,
   decision matrix, supporting resources) moved to
