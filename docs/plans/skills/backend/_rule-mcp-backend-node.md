@@ -1,7 +1,7 @@
 # rule-backend-node - plan
 
-Status: `in-progress`
-Notes: Phase 3 dry-run suite in temp dir exercises both scripts and Express rules over generated bootstrap (required typed error-handler fix in express rules); assets declared by path and covered; local-first prose trimmed to rule-backend pointer; owner-named cleared (leaf 0 findings). Index row `#73`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 15/15 (nine Node rules, scaffold dry run against Express rules; leaf 0 findings, catalog 0). Index row `#73`.
 
 Area: backend, leaf and the area's scaffolding runbook. **395 lines**, three
 files: the body plus `assets/templates/scripts/create-tool.ts` and
@@ -94,10 +94,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-node/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold dry run green against the Express rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-node/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold dry run green against the Express rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -123,6 +123,11 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Node guardrail suite 22/22 including scaffold dry run;
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); scaffold dry
+  run green against `rule-backend-express` (0 express failures); Node leaf 0
+  findings and catalog 0 for the nine rules; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 3 complete: `_scaffold-dry-run.test.mjs` creates a temp directory,
   copies and runs `create-tool.ts`/`create-agent.ts` (emitting
   `src/tools/sample-tool.tool.ts` and `src/agents/sample-agent.agent.ts`),
