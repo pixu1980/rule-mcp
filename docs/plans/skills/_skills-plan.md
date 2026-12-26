@@ -373,7 +373,7 @@ file, so a stale row fails rather than misleads.
 | `rule-toolchain-tauri`          | leaf   | done        | 15/15 | 4     |
 | `rule-frontend-angular`         | leaf   | done        | 19/19 | 5     |
 | `rule-frontend-react`           | leaf   | done        | 19/19 | 5     |
-| `rule-frontend-solidjs`         | leaf   | in-progress | 11/18 | 5     |
+| `rule-frontend-solidjs`         | leaf   | in-progress | 14/18 | 5     |
 | `rule-frontend-svelte`          | leaf   | planned     | 0/19  | 5     |
 | `rule-frontend-vue`             | leaf   | planned     | 0/18  | 5     |
 | `rule-frontend-workers`         | leaf   | planned     | 0/21  | 5     |

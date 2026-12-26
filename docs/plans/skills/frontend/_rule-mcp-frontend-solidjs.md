@@ -1,7 +1,7 @@
 # rule-frontend-solidjs - plan
 
 Status: `in-progress`
-Notes: Phase 3 rule ids fixed and styleguide references linked; stale-ref and id findings cleared. Index row `#52`.
+Notes: Phase 4 split and served references done; body 244 lines, within the ~250 target; solidjs scan clean. Index row `#52`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` and
 `rule-frontend-svelte` (same shape, same series), `rule-frontend-workers`,
@@ -145,10 +145,10 @@ playbook, and the four folders moved as-is.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading and performance sections into
+- [x] Move the file tree, CSS loading and performance sections into
       `references/`; move the four folders under `references/` too.
-- [ ] Core Rules collapse to one pointer line.
-- [ ] Consume the served-references surface from `rule-platform-desktop`.
+- [x] Core Rules collapse to one pointer line.
+- [x] Consume the served-references surface from `rule-platform-desktop`.
 
 ## Phase 5 - Verification
 
@@ -201,6 +201,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   applications of ADR 325/326.
 - Known state folded in: the Phase 3 scaffold box is already satisfied because
   `d89a8661` brought catalog scaffold findings to 0; no edit is left for it.
+- Phase 4 complete: four auxiliary folders moved under `references/`; file
+  tree, CSS loading detail and the full performance section (workflow, ten
+  patterns, decision matrix, supporting resources) moved to
+  `references/{file-tree,css-loading,performance}.md`; Core Rules collapsed to
+  one pointer; body 244 lines (target ~250). Line map: Core Rules 9, File Tree
+  pointer 8, Component Pattern 41, mapping 20, CSS Loading 5, State Management
+  22, Lists and Conditionals 18, Barrel 9, Project Scaffolding 10, Guardrails
+  10, Performance pointer 9, Forms 56, See also 5. SolidJS rule scan 0
+  findings; resource count 201 for `rule://rule-frontend-solidjs/references`.
 - Phase 3 complete: `barrel-file` -> `barrel-file-tree`; `data-part` ->
   `data-part-naming`; three dangling `rule-styleguide -> *.md` references now
   link `rule-styleguide-comments`, `-css` and `-a11y`. SolidJS leaf scan after
