@@ -1,7 +1,7 @@
 # rule-devops-deploy-preview - plan
 
 Status: `in-progress`
-Notes: Phase 2 ten preview rules registered and green (six core + four backlog); catalog, leaf and both templates scan clean. Index row `#60`.
+Notes: Phase 3 dispatcher row, templates moved under references served (resource 205), both templates parsed in suite with labelled TODO markers; area row already present/ROUTER_GAPS empty. Index row `#60`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-docker` (same series) and `rule-devops`
@@ -100,11 +100,11 @@ replace. Otherwise the template silently rots into something that almost works.
 
 ## Phase 3 - Doors and templates
 
-- [ ] `rule-devops` table row; delete the `"rule-devops"` gap entry.
-- [ ] `rule-mcp` dispatcher row.
-- [ ] Move `assets/templates/` under `references/` and consume the
+- [x] `rule-devops` table row; delete the `"rule-devops"` gap entry.
+- [x] `rule-mcp` dispatcher row.
+- [x] Move `assets/templates/` under `references/` and consume the
       served-references surface from `rule-platform-desktop`.
-- [ ] Parse both templates in the suite; label every `# TODO`.
+- [x] Parse both templates in the suite; label every `# TODO`.
 
 ## Phase 4 - Verification
 
@@ -174,6 +174,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `devops-deploy-preview-corpus.mjs` spread into the scores fixture, not the
   ratcheted `guardrail-corpus.mjs`; verification gates use
   `packages/mcp/core/...`.
+- Phase 3 complete: verified `rule-devops` table row already present and
+  `ROUTER_GAPS` empty (no edit needed); added `rule-devops-deploy-preview` dispatcher row to `skills/rule/SKILL.md`; moved
+  `assets/templates/` to `references/templates/` and updated body links;
+  resource count 204 -> 205 (`rule://rule-devops-deploy-preview/references`);
+  added labelled `# TODO adapt: ...` to CI template and `_templates.test.mjs`
+  parses both templates with `parseYaml` and asserts every template ships a
+  labelled TODO marker. Preview rule scan 0, dispatcher 0, templates 0.
 - Phase 2 complete: ten Tier B advisory rules under
   `skills/rule-devops-deploy-preview/guardrails/` (core:
   `preview-listed-in-area`, `preview-templates-served`,
