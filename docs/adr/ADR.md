@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | SQLite adopts the data family shape with per-connection pragmas and single-writer limits                             | 2026-12-26 | accepted   | data, sqlite, embedded, wal, skills, guardrails, family, decision                   |
 | [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md)                                | MongoDB applies the data family shape to a document store with eight rules                                           | 2026-12-26 | accepted   | data, mongodb, document, nosql, skills, guardrails, family, decision                |
 | [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md)                      | IndexedDB leaf owns client persistence with File System Access and the WASM boundary                                 | 2026-12-26 | accepted   | data, indexeddb, filesystem, storage, wasm, skills, guardrails, family, decision    |
 | [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md)                               | DuckDB adopts the data family shape with analytical-engine area rule limits                                          | 2026-12-26 | accepted   | data, duckdb, analytics, skills, guardrails, family, decision                       |
@@ -349,6 +350,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | `rule-data-sqlite` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The local-first leaf inherits the same four area rules with embedded.                                                                                                                                                           |
 | [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md)                                | `rule-data-mongodb` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                      | The document-store leaf inherits the same four area rules with its engine.                                                                                                                                                      |
 | [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md)                      | `rule-data-indexed-db` adopts ADR 329 and ADR 330 and records its side of the.                                                                                                                                                  | One client-storage leaf keeps both browser APIs and states the same boundary.                                                                                                                                                   |
 | [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md)                               | `rule-data-duckdb` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The second data leaf inherits the four area rules untouched and gains four.                                                                                                                                                     |
@@ -690,6 +692,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
 - [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
 - [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
 - [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
@@ -807,6 +810,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
 - [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
 - [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
 - [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
@@ -859,6 +863,53 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
 - [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
+### skills
+
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+- [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
+- [259](259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md) Codex reads flat custom prompts again, and no command set lands in a skill directory
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
+- [211](211-backend-framework-skills.md) backend framework skills
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [143](143-open-a-rule-mcp-method-area-with-one-skill-per-methodology-framework.md) Open a rule-mcp-method area with one skill per methodology framework
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [113](113-the-install-reconciles-the-bundled-skills-when-the-step-is-not-selected.md) The install reconciles the bundled skills when the step is not selected
+- [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
+- [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
+- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
+- [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
+- [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
+- [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
+- [009](009-database-skills.md) Database Skills
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+- [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
+
 ### installer
 
 - [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
@@ -904,52 +955,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [033](033-lossless-installer-preserve-toolprefix-normalize-rule-blank-lines.md) Lossless installer: preserve toolPrefix and normalize rule blank lines
 - [031](031-fix-vscode-extension-and-derivatives-install-uninstall.md) Fix VS Code extension and derivatives install/uninstall
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
-
-### skills
-
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
-- [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
-- [259](259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md) Codex reads flat custom prompts again, and no command set lands in a skill directory
-- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
-- [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
-- [211](211-backend-framework-skills.md) backend framework skills
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [143](143-open-a-rule-mcp-method-area-with-one-skill-per-methodology-framework.md) Open a rule-mcp-method area with one skill per methodology framework
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [113](113-the-install-reconciles-the-bundled-skills-when-the-step-is-not-selected.md) The install reconciles the bundled skills when the step is not selected
-- [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
-- [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
-- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
-- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
-- [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
-- [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
-- [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-- [009](009-database-skills.md) Database Skills
-- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
-- [005](005-backend-framework-skills.md) Backend Framework Skills
-- [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
 
 ### closeout
 
@@ -1302,6 +1307,22 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
+### family
+
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### decision-models
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1316,21 +1337,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 - [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-
-### family
-
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### plans
 
@@ -1473,6 +1479,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
+### data
+
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+
 ### frontend
 
 - [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
@@ -1508,17 +1526,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
-
-### data
-
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 
 ### handoff
 
