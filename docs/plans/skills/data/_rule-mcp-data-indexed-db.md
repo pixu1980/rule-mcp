@@ -1,7 +1,7 @@
 # rule-data-indexed-db - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-indexed-db/` (seven trees) and `data-indexed-db-corpus.mjs` (six pairs) — all six suites fail 'rule not found'. Index row `#68`.
+Notes: Phase 2 six IndexedDB rules registered and green; inherited area rules untouched; catalog scan reports owner-named on one section (Offline Sync Patterns) and stale ids clean. Index row `#68`.
 
 Area: data, leaf. **323 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -74,9 +74,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-data-indexed-db/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-data-indexed-db/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Doors and title
 
@@ -118,6 +118,16 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: six Tier B rules in
+  `skills/rule-data-indexed-db/guardrails/` (`idb-versioned-schema`,
+  `idb-no-await-in-transaction`, `idb-quota-handled`, `idb-compound-index`,
+  `idb-owner-named`, `idb-no-stale-skill-id`) with `_data-indexed-db-source.js`,
+  `index.js` and frontmatter listing six while keeping
+  `inherits: [rule-data]`; no inherited area rule restated; corpus all six
+  1.00/1.00; no promotion step. Catalog scan: IndexedDB leaf 1 section
+  `idb-owner-named` (9. Offline Sync Patterns); `idb-no-stale-skill-id` clean
+  catalog-wide (0 stale ids); all other skills 0 findings. Owner finding is
+  Phase 3 trim target.
 - Phase 1 complete: fixture trees `clean/`, `adhoc-store/`,
   `await-in-transaction/`, `no-quota-branch/`, `no-compound-index/`,
   `unnamed-owner/`, `stale-skill-id/` under
