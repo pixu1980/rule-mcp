@@ -16,6 +16,9 @@ tags:
   - "compliance"
   - "eu"
 frameworks: [all]
+guardrails:
+  - validation-checksum-required
+  - validation-unsourced-pattern
 ---
 
 # rule-data-validation - Business Data Validation Patterns
