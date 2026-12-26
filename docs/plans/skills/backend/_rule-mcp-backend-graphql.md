@@ -1,7 +1,7 @@
 # rule-backend-graphql - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-graphql/` (ten trees) and `backend-graphql-corpus.mjs` (nine pairs) — all nine suites fail 'rule not found'; five backlog ids included. Index row `#76`.
+Notes: Phase 2 nine GraphQL rules registered and green (boundary comments for depth vs complexity, batching vs N+1, authz-edges-nodes vs boundary); inherited area rules untouched; catalog scan reports owner-named on one section for Phase 3. Index row `#76`.
 
 Area: backend, leaf. **113 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -59,9 +59,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-graphql/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-graphql/guardrails/`: four rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Shape
 
@@ -98,6 +98,17 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: nine Tier B rules in
+  `skills/rule-backend-graphql/guardrails/` (four core + five retained backlog
+  ids) with `_backend-graphql-source.js`, `index.js` and frontmatter listing
+  nine while keeping `inherits: [rule-backend]`; boundary comments distinguish
+  `gql-depth-limit` from `graphql-query-complexity-limit`,
+  `gql-batching-limit` from `graphql-no-n-plus-one`, and
+  `gql-authz-edges-nodes` from `graphql-authz-at-boundary`; inherited area
+  rules not restated; corpus all nine 1.00/1.00; no promotion step. Catalog
+  scan: GraphQL leaf 1 section `graphql-owner-named` (`2. Keep resolvers thin
+and authorize at the boundary`); all other skills 0 findings. Owner finding
+  is a Phase 3 target.
 - Phase 1 complete: fixture trees `clean/`, `n-plus-one/`,
   `authz-in-field/`, `no-complexity-cap/`, `unnamed-owner/`,
   `missing-depth-limit/`, `introspection-enabled/`, `unbounded-batch/`,
