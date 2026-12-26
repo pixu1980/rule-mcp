@@ -54,6 +54,7 @@ import { FRONTEND_REACT_CORPUS } from "../../../../../scripts/__tests__/fixtures
 import { FRONTEND_SOLIDJS_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-solidjs-corpus.mjs";
 import { FRONTEND_SVELTE_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-svelte-corpus.mjs";
 import { FRONTEND_VUE_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-vue-corpus.mjs";
+import { FRONTEND_WORKERS_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-workers-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -113,6 +114,7 @@ export const CORPUS = [
   ...FRONTEND_SOLIDJS_CORPUS,
   ...FRONTEND_SVELTE_CORPUS,
   ...FRONTEND_VUE_CORPUS,
+  ...FRONTEND_WORKERS_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */

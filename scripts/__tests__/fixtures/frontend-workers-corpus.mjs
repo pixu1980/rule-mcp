@@ -1,0 +1,111 @@
+/** Labeled pairs for the six rule-frontend-workers guardrails. */
+
+const SKILL = "rule-frontend-workers";
+const WORKERS_BODY = "skills/rule-frontend-workers/SKILL.md";
+const EXAMPLE = "skills/rule-frontend-workers/examples/src/workers/_worker-pool.js";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, fileList?: string[], why: string, code: string}>} */
+export const FRONTEND_WORKERS_CORPUS = [
+  {
+    rule: "workers-examples-pass-guardrails",
+    skill: SKILL,
+    label: "bad",
+    fileName: EXAMPLE,
+    fileList: [EXAMPLE],
+    why: "the shipped example export lacks its required JSDoc",
+    code: "export function createPool(size) {\n  return { size };\n}\n",
+  },
+  {
+    rule: "workers-examples-pass-guardrails",
+    skill: SKILL,
+    label: "good",
+    fileName: EXAMPLE,
+    fileList: [EXAMPLE],
+    why: "the shipped example export carries JSDoc and has no blank-line block",
+    code: "/** Create a worker pool. */\nexport function createPool(size) {\n  return { size };\n}\n",
+  },
+  {
+    rule: "workers-aux-served",
+    skill: SKILL,
+    label: "bad",
+    fileName: WORKERS_BODY,
+    fileList: [WORKERS_BODY, "skills/rule-frontend-workers/patterns.md", "skills/rule-frontend-workers/examples/src/workers/index.js"],
+    why: "patterns.md and examples are outside references/ and undeclared",
+    code: "## Tools\n\nNo companion file is named here.\n",
+  },
+  {
+    rule: "workers-aux-served",
+    skill: SKILL,
+    label: "good",
+    fileName: WORKERS_BODY,
+    fileList: [WORKERS_BODY, "skills/rule-frontend-workers/references/patterns.md", "skills/rule-frontend-workers/references/examples/src/workers/index.js"],
+    why: "moved files under references/ are served by the resource",
+    code: "## Tools\n\nReferences live under references/.\n",
+  },
+  {
+    rule: "workers-listed-in-dispatcher",
+    skill: SKILL,
+    label: "bad",
+    fileName: "skills/rule/SKILL.md",
+    why: "the dispatcher has no row for the workers leaf",
+    code: "| Skill | Purpose |\n| --- | --- |\n| [rule-frontend](../rule-frontend/SKILL.md) | Frontend |\n",
+  },
+  {
+    rule: "workers-listed-in-dispatcher",
+    skill: SKILL,
+    label: "good",
+    fileName: "skills/rule/SKILL.md",
+    why: "the dispatcher links rule-frontend-workers",
+    code: "| [rule-frontend-workers](../rule-frontend-workers/SKILL.md) | Browser workers |\n",
+  },
+  {
+    rule: "workers-no-duplicate-budget-numbers",
+    skill: SKILL,
+    label: "bad",
+    fileName: WORKERS_BODY,
+    why: "the body states an INP budget number instead of pointing at the owner",
+    code: "The INP budget is 200 ms for this skill.\n",
+  },
+  {
+    rule: "workers-no-duplicate-budget-numbers",
+    skill: SKILL,
+    label: "good",
+    fileName: WORKERS_BODY,
+    why: "budget numbers point at rule-platform-web",
+    code: "INP, LoAF and LCP budgets are owned by rule-platform-web.\n",
+  },
+  {
+    rule: "workers-owner-named",
+    skill: SKILL,
+    label: "bad",
+    fileName: WORKERS_BODY,
+    why: "a delegating section names no owner skill",
+    code: "## See also\n\n- [Worker docs](https://developer.mozilla.org)\n",
+  },
+  {
+    rule: "workers-owner-named",
+    skill: SKILL,
+    label: "good",
+    fileName: WORKERS_BODY,
+    why: "the delegating section names the owning skill",
+    code: "## See also\n\n- [rule-platform-web](../rule-platform-web/SKILL.md) - budgets\n",
+  },
+  {
+    rule: "workers-no-stale-skill-id",
+    skill: SKILL,
+    label: "bad",
+    fileName: WORKERS_BODY,
+    fileList: [WORKERS_BODY],
+    why: "a skill id names no skill directory",
+    code: "Use rule-frontend-missing for the worker page.\n",
+  },
+  {
+    rule: "workers-no-stale-skill-id",
+    skill: SKILL,
+    label: "good",
+    fileName: WORKERS_BODY,
+    fileList: [WORKERS_BODY, "skills/rule-frontend-workers/SKILL.md"],
+    why: "the skill id names an existing directory",
+    code: "Use rule-frontend-workers for browser workers.\n",
+  },
+];
