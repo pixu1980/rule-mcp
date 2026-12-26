@@ -46,6 +46,22 @@ The preview leaf owns ten Tier B advisory guardrails, all with dual detection
   stale). Each backlog id gets its own fixture/corpus pair and unit suite like
   the six core ids.
 
+## Amendment 2026-12-25: observability guardrail set and overlap split
+
+`rule-devops-observability` adopts the same Tier B advisory dual-detection
+design over section/table parsing plus injected `fileList`. Six core rules:
+`observability-redaction-at-emission` (emit with masking at the point of
+emission), `observability-behavior-versions` (trace carries prompt, model,
+tool-schema and index versions), `observability-no-pii-logged` (log call with a
+whole request/user object), `observability-slo-defined` (alert rule with no
+service objective), `observability-owner-named` (delegating telemetry/eval/
+harness section names owner) and `observability-no-stale-skill-id`
+(catalog-wide). The owner-standing backlog adds four Tier B rules:
+`obs-health-endpoint`, `obs-structured-logs`, `obs-no-pii-in-logs` (literal PII
+fields such as email/password/token/authorization in log payloads, distinct
+from the core whole-object rule) and `obs-span-versioning` (span version
+attributes). No promotion step exists.
+
 ## Amendment 2026-12-25: Docker guardrail set and base image policy
 
 `rule-devops-docker` adopts the same Tier B advisory design with dual

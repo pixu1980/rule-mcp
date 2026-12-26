@@ -56,6 +56,21 @@ them instead of restating them. The validation checklist's owner (human versus
 automated pipeline) is a Phase 3 decision of the Docker plan and is not settled
 here.
 
+## Amendment 2026-12-25: observability ownership and the AI boundary
+
+`rule-devops-observability` owns the telemetry contract: service objectives
+(SLI/SLO/error budget/alert owner), structured logs, metrics, correlated traces,
+deployments observable and reversible, alerting and incident learning, and the
+agent telemetry contract (GenAI spans, token ledger, cost per task/session,
+replay and behaviour versioning). Redaction at the point of emission is stated
+once here, not in `rule-backend-security`. The AI area owns the harness and the
+evaluation: `rule-ai-agent-architecture` and `rule-ai-evals` own agent
+architecture, tools, prompts, budgets and eval runs; observability owns what the
+telemetry records and how it is sampled/versioned. The leaf keeps its owned
+self-contradiction section (`Where this contradicts section 2, and why`: keep
+every agent trace while sampling healthy request traffic) and cites it from the
+sampling rules.
+
 ## Consequences
 
 The preview runbook remains a compact procedural leaf while its two templates
