@@ -203,6 +203,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-nestjs guardrails phase (`ec735c8`)
 - **plans**: tick backend-nestjs fixtures phase (`c9895d6`)
 - **plans**: tick backend-nestjs decisions phase (`a8bf78b`)
 - **adr**: record the NestJS layering contract and validation pipe boundary (`e20a394`)
