@@ -205,6 +205,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the sixteen backend security guardrails (`1cffa49`)
 - **plans**: close the backend-node plan (`b059753`)
 - **plans**: tick backend-node shape phase (`a6af201`)
 - **backend-node**: add scaffold dry run and declare the template scripts (`ca63e86`)
