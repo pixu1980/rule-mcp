@@ -1,7 +1,7 @@
 # rule-backend-node - plan
 
 Status: `in-progress`
-Notes: Phase 2 nine Node rules registered and green (boundary comments graceful-shutdown vs express-graceful-shutdown and no-sync-blocking vs express-no-sync-fs-in-handler); catalog scan: node-assets-served 2 files, node-assets-run 2 files, node-owner-named 1 section for Phase 3. Index row `#73`.
+Notes: Phase 3 dry-run suite in temp dir exercises both scripts and Express rules over generated bootstrap (required typed error-handler fix in express rules); assets declared by path and covered; local-first prose trimmed to rule-backend pointer; owner-named cleared (leaf 0 findings). Index row `#73`.
 
 Area: backend, leaf and the area's scaffolding runbook. **395 lines**, three
 files: the body plus `assets/templates/scripts/create-tool.ts` and
@@ -86,11 +86,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Make the scaffold checkable
 
-- [ ] A dry run generates the app into a temp directory and runs the
+- [x] A dry run generates the app into a temp directory and runs the
       `rule-backend-express` rules over the result.
-- [ ] The two template scripts are served (the references surface planned in
+- [x] The two template scripts are served (the references surface planned in
       `rule-platform-desktop`) or declared in the body.
-- [ ] Trim the prose that restates the router's layout section.
+- [x] Trim the prose that restates the router's layout section.
 
 ### Phase 4 - Verification
 
@@ -123,6 +123,18 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: `_scaffold-dry-run.test.mjs` creates a temp directory,
+  copies and runs `create-tool.ts`/`create-agent.ts` (emitting
+  `src/tools/sample-tool.tool.ts` and `src/agents/sample-agent.agent.ts`),
+  writes a conforming Express bootstrap and runs the `rule-backend-express`
+  rules over all generated files; the dry run surfaced that the Express
+  error-handler rules did not parse typed TS parameters, fixed in
+  `_error-handler.js`/`_error-middleware-last.js`. Template scripts are
+  declared by relative path in the layout section and covered by the dry-run
+  test (`node-assets-served`/`node-assets-run` cleared); local-first storage
+  prose trimmed to a `rule-backend` pointer and Required layout opens with the
+  router pointer; section 4 names `rule-devops-testing` (`node-owner-named`
+  cleared). Node leaf 0 findings, catalog 0; leaf 384 lines.
 - Phase 2 complete: nine Tier B rules in
   `skills/rule-backend-node/guardrails/` (five core + four retained backlog
   ids) with `_backend-node-source.js`, `index.js` and frontmatter listing nine
