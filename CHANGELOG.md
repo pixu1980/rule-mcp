@@ -200,6 +200,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-fastify guardrails phase (`c2857ab`)
 - **plans**: tick backend-fastify fixtures phase (`ede18d9`)
 - **plans**: tick backend-fastify decisions phase (`fd2044a`)
 - **plans**: close the backend-express plan (`70cc8c9`)
