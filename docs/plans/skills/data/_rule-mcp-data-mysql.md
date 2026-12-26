@@ -1,7 +1,7 @@
 # rule-data-mysql - plan
 
-Status: `in-progress`
-Notes: Phase 3 body trimmed 639→286 lines; generic DDL/transactions point at rule-data-sql; my.cnf kept with workload-vs-policy sentence; MariaDB dropped from title/description/tag/router; owner findings cleared (leaf 0). Index row `#66`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (five MySQL rules; leaf 0 findings). Index row `#66`.
 
 Area: data, leaf. **633 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mongodb`, `rule-data-sqlite`,
@@ -78,9 +78,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-mysql/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-mysql/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -109,6 +109,10 @@ pnpm lint
 
 ## Open notes
 
+- Phase 4 complete: MySQL guardrail suite 10/10; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); MySQL leaf 0 findings and catalog 0 for
+  the five rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: body measured 286 lines (was 639): header/title/TOC 44,
   DDL 61, InnoDB tuning 52, indexing 23, query optimization 18, replication
   24, backup 16, monitoring 8, maintenance 8, migration 12, security 14, see
