@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#53`.
+Notes: Phase 2 five new react rules registered and green; catalog scan reported. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -149,9 +149,9 @@ its own templates.
 
 ## Phase 2 - The rules
 
-- [ ] Add the five new rules beside the two existing files.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the five new rules beside the two existing files.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Settle the contradiction
 
@@ -220,6 +220,16 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   rule-id check and the CSS Modules verdict (allowed, matching the engine's
   external-CSS rule). React adds no new area decision; its review material move
   and the seven rule ids are applications of ADR 325/326.
+- Phase 2 complete: five new Tier B advisory rules beside `react-hooks-rules`
+  and `react-no-classname` (`react-guardrail-ids-real`,
+  `react-css-modules-consistent`, `react-scaffold-terminated`,
+  `react-aux-served`, `react-no-duplicate-core-rules`) with `_react-source.js`
+  helper, `index.js`, frontmatter with all seven ids; leaf-scoped id check skips
+  other skills so catalog-wide id findings are 0 outside React; corpus all seven
+  at 1.00/1.00; no promotion step exists. Catalog scan before Phase 3/4: React
+  leaf 3 findings (2 near-miss ids, 10 unserved aux/examples, 6 restated core
+  rules); catalog-wide: aux-served 13, no-duplicate-core-rules 16, guardrail ids
+  1 (React only); css/modules and scaffold clean. Census 287 rules in 56 dirs.
 - Phase 1 complete: six fixture trees, `frontend-react-corpus.mjs` with five
   new-rule pairs (ten entries; `react-hooks-rules` and `react-no-classname`
   already have their pairs in `guardrail-corpus.mjs`, no duplicates added), and
