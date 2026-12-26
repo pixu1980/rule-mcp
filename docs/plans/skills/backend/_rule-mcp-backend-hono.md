@@ -1,7 +1,7 @@
 # rule-backend-hono - plan
 
-Status: `in-progress`
-Notes: Phase 3 multi-runtime section tabulates translation of all six inherited rules per ADR 338; Request Validation names rule-data-validation/rule-backend-security; owner-named cleared (leaf 0 findings). Index row `#75`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 12/12 (five Hono rules; leaf 0 findings, catalog 0). Index row `#75`.
 
 Area: backend, leaf. **89 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -73,9 +73,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-hono/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-hono/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -101,6 +101,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Hono guardrail suite 10/10; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); Hono leaf 0 findings and catalog 0 for
+  the five rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: Hono Multi-Runtime Deployment tabulates how the six
   inherited rules change shape per ADR 338 (`helmet-headers` →
   `hono/secure-headers`, `cors-explicit` → `hono/cors` explicit origins,
