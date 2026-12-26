@@ -169,6 +169,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick react fix phase (`cf75162`)
 - **frontend-react**: settle the CSS Modules verdict and real rule ids (`cf3b3b7`)
 - **plans**: tick react guardrails phase (`cbef1be`)
 - **plans**: tick react fixture phase (`95b1825`)
