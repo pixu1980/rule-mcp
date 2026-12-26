@@ -136,6 +136,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **frontend-workers**: fix the three example files failing catalog guardrails (`1e88e7e`)
 - **frontend-workers**: align the example guardrail with catalog JSDoc and blank-line rules (`33cb7ac`)
 - **frontend-angular**: scope the rule-id guardrail to the Angular leaf (`3126ea2`)
 - **frontend-angular**: ignore frontmatter and headings in the duplicate-core rule (`97a0421`)
