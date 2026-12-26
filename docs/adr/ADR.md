@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md)                                             | Server workers and browser workers are two counterpart leaves                                                        | 2026-12-26 | accepted   | backend, workers, node, runtime, family, skills, guardrails, decision               |
 | [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | Backend security guardrails are Tier B advisory with sixteen rules                                                   | 2026-12-26 | accepted   | backend, security, guardrails, corpus, decision                                     |
 | [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md)                                | Backend security owns the auth lifecycle while platform-auth owns strategy                                           | 2026-12-26 | accepted   | backend, security, authentication, lifecycle, family, skills, guardrails, decision  |
 | [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | A scaffolding runbook must produce code the framework leaf accepts                                                   | 2026-12-26 | accepted   | backend, node, express, scaffolding, family, skills, guardrails, decision           |
@@ -358,6 +359,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md)                                             | `rule-backend-workers` adopts ADR 335 and ADR 336 and records the two-leaf.                                                                                                                                                     | Server and browser worker guidance have one owner each and point at each other.                                                                                                                                                 |
 | [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | `rule-backend-security` owns sixteen Tier B advisory rules with dual detection.                                                                                                                                                 | The security leaf gains sixteen deterministic checks around its six inherited.                                                                                                                                                  |
 | [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md)                                | `rule-backend-security` adopts ADR 335 and applies the auth boundary:.                                                                                                                                                          | One home per fact: lifecycle invariants here, strategy choice in.                                                                                                                                                               |
 | [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | `rule-backend-node` adopts ADR 335 and ADR 336 and amends the family shape with.                                                                                                                                                | The runbook and the framework leaf can no longer drift silently: their.                                                                                                                                                         |
@@ -708,6 +710,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
 - [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
@@ -778,6 +781,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
 - [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
@@ -897,6 +901,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
 - [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
@@ -1228,6 +1233,29 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 - [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
 
+### family
+
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### commands
 
 - [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
@@ -1249,28 +1277,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
-
-### family
-
-- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
-- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
-- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
-- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### styleguide
 
@@ -1372,6 +1378,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### backend
 
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
 - [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
 - [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
@@ -1906,6 +1913,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
 
+### runtime
+
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
+- [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
+- [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
+
 ### sql
 
 - [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
@@ -2031,6 +2045,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [009](009-database-skills.md) Database Skills
 - [005](005-backend-framework-skills.md) Backend Framework Skills
 
+### node
+
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
+
 ### orchestration
 
 - [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
@@ -2048,12 +2068,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
-
-### runtime
-
-- [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
-- [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
-- [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
 
 ### scaffolding
 
