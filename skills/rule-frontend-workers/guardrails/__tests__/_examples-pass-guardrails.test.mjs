@@ -12,7 +12,10 @@ const fileName = "skills/rule-frontend-workers/examples/src/workers/_worker-pool
 const check = (code, extra = {}) => rule.check(code, { fileName, fileList: [fileName], ...extra });
 
 test("workers-examples-pass-guardrails rejects shipped example code failing JSDoc or blank-line rules", () => {
-  for (const code of ["export function createPool(size) {\n  return { size };\n}\n", "/** Watch a worker. */\nexport function watch() {\n\n\n  return null;\n}\n"]) {
+  for (const code of [
+    "export function createPool(size) {\n  return { size };\n}\n",
+    "/** Watch a worker. */\nexport function watch() {\n  const x = 1;\n  if (x) {\n    return null;\n  }\n  return x;\n}\n",
+  ]) {
     const report = check(code);
     assert.equal(report.pass, false, code);
     assert.match(report.detail.join(" "), /JSDoc|blank|guardrail/i);
