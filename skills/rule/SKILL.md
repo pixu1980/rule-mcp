@@ -55,6 +55,7 @@ Responses are compressed automatically by the server: keep them factual and free
 ## See also
 
 - [rule-backend-graphql](../rule-backend-graphql/SKILL.md)
+- [rule-backend-workers](../rule-backend-workers/SKILL.md) - Node runtime model, event loop and server worker contract
 - [rule-data-duckdb](../rule-data-duckdb/SKILL.md) - Embedded OLAP analytics over Parquet and CSV
 - [rule-data-indexed-db](../rule-data-indexed-db/SKILL.md) - Browser IndexedDB persistence, File System Access and client storage
 - [rule-data-sqlite](../rule-data-sqlite/SKILL.md) - Embedded single-file SQLite with WAL and per-connection pragmas
