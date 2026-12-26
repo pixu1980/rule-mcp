@@ -1,7 +1,7 @@
 # rule-backend-security - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-security/` (seventeen trees) and `backend-security-corpus.mjs` (sixteen pairs) — all sixteen suites fail 'rule not found'; eleven backlog ids included. Index row `#72`.
+Notes: Phase 2 sixteen security rules registered and green (boundary comments verify-not-parse vs jwt-verify-not-decode, rate-limit-auth vs rate-limiting, env-validation-at-boot vs node-env-validated-at-boot); inherited area rules untouched; catalog scan reports owner-named on two strategy sections for Phase 3. Index row `#72`.
 
 Area: backend, leaf and the area's security owner. **425 lines**, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -81,9 +81,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-security/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-security/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Apply the boundary
 
@@ -124,6 +124,19 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: sixteen Tier B rules in
+  `skills/rule-backend-security/guardrails/` (five core + eleven retained
+  backlog ids) with `_backend-security-source.js`, `index.js` and frontmatter
+  listing sixteen while keeping `inherits: [rule-backend]`; boundary comments
+  separate `security-verify-not-parse` (generic decode helpers) from
+  `jwt-verify-not-decode` (`jwt.decode`), `security-rate-limit-auth` (auth
+  endpoints) from inherited `rate-limiting` (generic API), and
+  `env-validation-at-boot` (security env schema) from
+  `rule-backend-node`'s `node-env-validated-at-boot`; inherited area rules not
+  restated; corpus all sixteen 1.00/1.00; no promotion step. Catalog scan:
+  Backend security leaf 2 sections `security-owner-named` (`Authentication and
+authorization`, `JWTs`); all other skills 0 findings. Owner findings are a
+  Phase 3 target.
 - Phase 1 complete: fixture trees `clean/`, `parse-without-verify/`,
   `authn-without-authz/`, `logout-cookie-only/`, `missing-auth-rate-limit/`,
   `unnamed-owner/`, `jwt-decode-without-verify/`, `jwt-alg-none/`,
