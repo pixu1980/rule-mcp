@@ -1,7 +1,7 @@
 # rule-backend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 2 six worker rules registered and green (boundary comment pool-sized vs worker-pool-per-request); inherited/browser rules untouched; catalog scan reports owner-named on one section (Main Thread) for Phase 3. Index row `#71`.
+Notes: Phase 3 dispatcher row added; both worker leaves cross-link; Main Thread names rule-devops-observability/rule-frontend-workers (owner-named cleared); leaf 434 lines incl guardrails frontmatter, no trim; leaf 0 findings catalog 0. Index row `#71`.
 
 Area: backend, leaf and the server-side counterpart of `rule-frontend-workers`.
 **424 lines**, one file, no `guardrails/`. It inherits the router's six rules
@@ -79,10 +79,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Door and shape
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] Both worker leaves cross-link each other as counterparts (the frontend one
+- [x] `rule-mcp` dispatcher row.
+- [x] Both worker leaves cross-link each other as counterparts (the frontend one
       already does; the reverse link exists too, and the plan keeps it).
-- [ ] No trim: the explanatory depth is the value here, and 424 lines is the
+- [x] No trim: the explanatory depth is the value here, and 424 lines is the
       price of teaching an event loop.
 
 ## Phase 4 - Verification
@@ -115,6 +115,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: `rule-mcp` dispatcher row added; counterpart cross-links
+  verified both ways (`rule-backend-workers` ↔ `rule-frontend-workers`); Main
+  Thread section names `rule-devops-observability` and `rule-frontend-workers`
+  plus `node-workers-no-cpu-in-handler` (`node-workers-owner-named` cleared);
+  no trim performed (424-line explanatory body kept; leaf 434 lines including
+  the 7-line guardrails frontmatter and owner pointer); leaf 0 findings,
+  catalog 0.
 - Phase 2 complete: six Tier B rules in
   `skills/rule-backend-workers/guardrails/` (five core + retained backlog
   `worker-pool-per-request`) with `_backend-workers-source.js`, `index.js` and
