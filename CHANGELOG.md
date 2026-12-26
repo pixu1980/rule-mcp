@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **backend-express**: add the six Express guardrails (`fc72d57`)
 - **data-validation**: add the two advisory validation guardrails (`ab1c61b`)
 - **data-sqlite**: add the six SQLite guardrails (`7958bae`)
 - **data-postgresql**: add the seven PostgreSQL guardrails (`3fd7b77`)
