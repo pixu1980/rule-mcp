@@ -1,7 +1,7 @@
 # rule-devops-docker - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#59`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded via ADR 327 amendment (Docker owns image contract) and ADR 328 amendment (eight Tier B rules incl three backlog). Index row `#59`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-deploy-preview` (same series) and
@@ -69,10 +69,10 @@ boot are neither.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape. Docker owns the image contract; the
+- [x] ADR (area): the devops family shape. Docker owns the image contract; the
       preview pipeline and CI belong to `rule-devops-deploy-preview` and the
-      toolchain.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+      toolchain (ADR 327 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328 amended 2026-12-25, including the three backlog rules).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -129,8 +129,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-docker/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -147,6 +147,22 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 327 amended 2026-12-25 for Docker owning the image
+  contract (multi-stage shape, base image policy, healthcheck, non-root user,
+  `.dockerignore` and compose; preview pipeline/CI stay elsewhere; validation
+  checklist human-vs-automated remains Phase 3). ADR 328 amended 2026-12-25
+  for the eight Tier B dual-detection rules: existing `docker-healthcheck` and
+  `docker-non-root` kept, new `docker-pinned-base-image`,
+  `docker-multistage-runtime`, `docker-owner-named`, plus owner-standing
+  backlog `dockerignore-hardening`, `docker-no-build-secrets`,
+  `compose-hardening` tracked for this node's later phases. No promotion.
+- Re-measured state: body 166 lines (plan says 169), two existing guardrails
+  (`docker-healthcheck`, `docker-non-root`) and no references/ folder yet.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-docker/`; shared pairs live in
+  `devops-docker-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs` (existing two pairs already live in
+  `guardrail-corpus.mjs`); verification gates use `packages/mcp/core/...`.
 - This is the model the other leaves in this series should follow: a 169-line
   runbook with two rules that match its own content. It needs three more, not a
   rewrite, which is why it has the shortest plan in the devops area.

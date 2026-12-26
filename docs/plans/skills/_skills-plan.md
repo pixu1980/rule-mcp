@@ -378,7 +378,7 @@ file, so a stale row fails rather than misleads.
 | `rule-frontend-vue`             | leaf   | done        | 18/18 | 5     |
 | `rule-frontend-workers`         | leaf   | done        | 21/21 | 5     |
 | `rule-devops-deploy-preview`    | leaf   | done        | 16/16 | 6     |
-| `rule-devops-docker`            | leaf   | planned     | 0/14  | 6     |
+| `rule-devops-docker`            | leaf   | in-progress | 2/14  | 6     |
 | `rule-devops-observability`     | leaf   | planned     | 0/14  | 6     |
 | `rule-devops-testing`           | leaf   | planned     | 0/15  | 6     |
 | `rule-data-duckdb`              | leaf   | planned     | 0/14  | 7     |
