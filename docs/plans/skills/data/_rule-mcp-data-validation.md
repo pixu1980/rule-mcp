@@ -1,7 +1,7 @@
 # rule-data-validation - best-practice implementation plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `in-progress`
+Notes: Phase 1 restructures the skill into nine domain sections with cited standards, adds IBAN/SEPA mod-97 and payment cards Luhn, and the shared client/server schema rule (562→482 lines). Stale gates corrected to `packages/mcp/core` and `scripts/__tests__/fixtures`; Phase 3 target corrected `docs/15-guardrails.md`→`docs/19-guardrails.md`. Index row `#62`.
 
 Area: data. Order: after the move from styleguide (ADR 136).
 
@@ -129,7 +129,7 @@ Depends on: `rule-process-ai` (HARD), `rule-data-sql` (ORDER)
 
 Feeds: `rule-data` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Evaluation, move and decisions
 
@@ -140,10 +140,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Restructure
 
-- [ ] Rewrite the skill into the nine domain sections.
-- [ ] Add the standard cited by each section.
-- [ ] Add IBAN/SEPA and payment cards.
-- [ ] Add the library-sharing rule for client and server.
+- [x] Rewrite the skill into the nine domain sections.
+- [x] Add the standard cited by each section.
+- [x] Add IBAN/SEPA and payment cards.
+- [x] Add the library-sharing rule for client and server.
 
 ### Phase 2 - Guardrails and assets
 
@@ -157,7 +157,7 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
       every invalid sample fails.
 - [ ] Verify the IBAN mod-97 and the Luhn implementation with known vectors.
 - [ ] Mock VIES and confirm the client handles both answers.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -175,14 +175,31 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-data-validation/guardrails/
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+pnpm census && pnpm census:check
 pnpm lint
-pnpm census
-pnpm test
 ```
 
 ## Open notes
 
+- Phase 1 complete: skill rewritten into nine domain sections (email, phone,
+  postal, VAT, tax/national IDs, IBAN/SEPA, payment cards, address/entity
+  schemas, library integration), each citing its standard (RFC 5322/5321,
+  ITU-T E.164, national postal authorities, EU VIES/national VAT formats,
+  DPR 396/1974 and national tax authorities, ISO 13616 + ISO 7064 mod-97,
+  ISO/IEC 7812 + Luhn, ISO 3166-1 alpha-2, library APIs/Standard Schema).
+  Added IBAN country lengths and mod-97 check, card brand prefixes/lengths and
+  Luhn check with the "passing check is not payment authorization" warning,
+  and the shared client/server schema rule. Skill measured 482 lines (was 562).
+  Plan notes corrected: stale gates now use `packages/mcp/core` and
+  `scripts/__tests__/fixtures`; Phase 3 target is `docs/19-guardrails.md` (not
+  `docs/15-guardrails.md`); planned rule ids
+  `validation-checksum-required`/`validation-unsourced-pattern` remain Phase 2
+  and no `guardrails:` frontmatter was added yet.
 - The move is complete; this plan is the skill's first implementation pass in
   its new area.
 - The local articles are context only. None of them is a primary source for a
