@@ -170,6 +170,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick solidjs decisions with ADR pointers (`27de8f7`)
 - **frontend-react**: place the performance workflow in the playbook reference (`4d2a075`)
 - **plans**: close the frontend-react plan (`9887d26`)
 - **frontend-react**: move workflow, forms and file tree to references (`6c22fdc`)
