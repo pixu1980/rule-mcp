@@ -32,7 +32,7 @@ export const SUITES = {
     // docs/plans/skills/frontend/_rule-mcp-frontend-workers.md).
     steps: ["scripts/ci/example-lint/index.mjs"],
     globs: ["skills/**/tests/*.test.js", "skills/**/scripts/*.test.mjs"],
-    exclude: ["skills/rule-frontend-workers/examples/src/tasks/_parse-csv.test.js"],
+    exclude: ["skills/rule-frontend-workers/references/examples/src/tasks/_parse-csv.test.js"],
   },
   foundations: {
     // `tests/` is not one directory: the docs, the installers, the plans and the
