@@ -189,6 +189,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the devops-observability plan (`0503dda`)
 - **plans**: tick observability contradiction and owners phase (`d978dfc`)
 - **devops-observability**: cite the contradiction and name the AI owners (`f3fcd6c`)
 - **plans**: tick observability guardrails phase (`6503929`)
