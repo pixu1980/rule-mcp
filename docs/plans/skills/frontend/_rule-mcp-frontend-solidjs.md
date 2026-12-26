@@ -1,7 +1,7 @@
 # rule-frontend-solidjs - plan
 
-Status: `in-progress`
-Notes: Phase 4 split and served references done; body 244 lines, within the ~250 target; solidjs scan clean. Index row `#52`.
+Status: `done`
+Notes: Phase 5 verification green; node closed 18/18. Index row `#52`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` and
 `rule-frontend-svelte` (same shape, same series), `rule-frontend-workers`,
@@ -152,10 +152,10 @@ playbook, and the four folders moved as-is.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-solidjs/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Rule-id check across the catalog, and the scaffold check across all seven.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-solidjs/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Rule-id check across the catalog, and the scaffold check across all seven.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -201,6 +201,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   applications of ADR 325/326.
 - Known state folded in: the Phase 3 scaffold box is already satisfied because
   `d89a8661` brought catalog scaffold findings to 0; no edit is left for it.
+- Phase 5 complete: solidjs suite 12/12; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); solidjs leaf 0 findings; catalog rule-id 0;
+  scaffold findings across all seven skills 0; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 4 complete: four auxiliary folders moved under `references/`; file
   tree, CSS loading detail and the full performance section (workflow, ten
   patterns, decision matrix, supporting resources) moved to
