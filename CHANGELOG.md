@@ -203,6 +203,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the scaffolding runbook and framework leaf agreement (`d3a6c0c`)
 - **plans**: close the backend-nestjs plan (`bb960be`)
 - **plans**: tick backend-nestjs shape phase (`5c4673a`)
 - **backend-nestjs**: point testing runner at rule-devops-testing (`3044298`)
