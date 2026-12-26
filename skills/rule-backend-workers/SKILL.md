@@ -386,7 +386,10 @@ piscina
 
 ### Main Thread
 
-- ✅ Keep the event loop free - no synchronous CPU work in request handlers
+Production observability belongs to `rule-devops-observability`; browser
+workers belong to `rule-frontend-workers`.
+
+- ✅ Keep the event loop free - no synchronous CPU work in request handlers (`node-workers-no-cpu-in-handler`)
 - ✅ `monitorEventLoopDelay` for production observability
 - ✅ `UV_THREADPOOL_SIZE` set before Node starts, not mutated at runtime
 
