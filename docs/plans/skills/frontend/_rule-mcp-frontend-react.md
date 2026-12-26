@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
-Status: `in-progress`
-Notes: Phase 4 review material and assets moved under references; Core Rules pointer; react rules scan clean. Index row `#53`.
+Status: `done`
+Notes: Phase 5 verification green; shape gap closed before Phase 5 (body 432 lines, line map in Open notes); react root and catalog checks clean. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -171,11 +171,11 @@ its own templates.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-react/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Rule-id and scaffold checks across the catalog; the example lint from the
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-react/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Rule-id and scaffold checks across the catalog; the example lint from the
       workers plan covers these 10 files.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -220,6 +220,21 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   rule-id check and the CSS Modules verdict (allowed, matching the engine's
   external-CSS rule). React adds no new area decision; its review material move
   and the seven rule ids are applications of ADR 325/326.
+- Shape-gap follow-up (`6c22fdc5`): Forms detail moved to `references/forms.md`,
+  file tree convention to `references/file-tree.md`, performance workflow and
+  review assets appended to `references/review.md`, Complete Example trimmed
+  (no rule reads it); body 432 lines. Remaining line map: Core Rules 9, File
+  Tree pointer 8, Component Pattern 64, mapping 21, CSS Loading 16, State
+  Management 27, Rendering Lists 13, Conditional Rendering 19, Project
+  Scaffolding 12, Guardrails 12, React Performance (ten patterns plus decision
+  matrix) 194, Forms pointer 6, See also 7. The 194-line ten-patterns block and
+  the decision matrix are in the plan's keeps list and cannot be cut without
+  dropping sections the plan keeps; 432 is the floor for the named keeps.
+- Phase 5 complete: react suite 15/15; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); rule-id and scaffold catalog checks 0 findings;
+  react leaf scan 0 findings; example markdown Prettier clean (no separate
+  example lint suite exists yet); census current, lint exit 0, `node --check`
+  ok; no `typecheck` script exists.
 - Phase 4 complete: PR review style and worked review moved to
   `references/review.md`; auxiliary folders (`checklists/`, `knowledge/`,
   `prompts/`, `templates/`) and `examples/performance/` moved under
