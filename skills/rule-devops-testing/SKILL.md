@@ -45,9 +45,10 @@ the same package-level `tests/` directory and the same thresholds, run with
 `node --test`; this repository is the live example.
 
 **Jest stays the Expo and React Native exception.** That stack lives in
-[rule-platform-mobile](../rule-platform-mobile/SKILL.md) and uses `jest` with
-the `jest-expo` preset and `@testing-library/react-native`, because the native
-module layer does not run under Vitest. Everything else in this skill still
+[rule-platform-mobile](../rule-platform-mobile/SKILL.md) under the
+`mobile-test-runner` rule and uses `jest` with the `jest-expo` preset and
+`@testing-library/react-native`, because the native module layer does not run
+under Vitest. Everything else in this skill still
 applies - the same `*.test.ts(x)` naming, the same package-level `tests/`
 directory, the same thresholds enforced locally and in CI.
 

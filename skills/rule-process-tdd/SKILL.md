@@ -87,7 +87,8 @@ Templates use the catalog names `a11y-test-basic`, `a11y-test-forms`,
   package-level `tests/` directory and the same thresholds apply, run with
   `node --test`.
 - **Jest stays the Expo and React Native exception**, because the native module
-  layer does not run under Vitest.
+  layer does not run under Vitest; see the
+  [`mobile-test-runner`](../rule-platform-mobile/SKILL.md) rule.
 
 This repository runs its suites with `node --import ./scripts/alias-hook.mjs --test`,
 a citable case of the admitted runner. Runner configuration, mocking and
