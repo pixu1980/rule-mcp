@@ -1,7 +1,7 @@
 # rule-backend-node - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-node/` (ten trees) and `backend-node-corpus.mjs` (nine pairs) — all nine suites fail 'rule not found'; four backlog ids included. Index row `#73`.
+Notes: Phase 2 nine Node rules registered and green (boundary comments graceful-shutdown vs express-graceful-shutdown and no-sync-blocking vs express-no-sync-fs-in-handler); catalog scan: node-assets-served 2 files, node-assets-run 2 files, node-owner-named 1 section for Phase 3. Index row `#73`.
 
 Area: backend, leaf and the area's scaffolding runbook. **395 lines**, three
 files: the body plus `assets/templates/scripts/create-tool.ts` and
@@ -80,9 +80,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-node/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-node/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Make the scaffold checkable
 
@@ -123,6 +123,17 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: nine Tier B rules in
+  `skills/rule-backend-node/guardrails/` (five core + four retained backlog
+  ids) with `_backend-node-source.js`, `index.js` and frontmatter listing nine
+  while keeping `inherits: [rule-backend]`; boundary comments separate
+  `graceful-shutdown` from `express-graceful-shutdown` and `no-sync-blocking`
+  from `express-no-sync-fs-in-handler`; inherited area rules not restated;
+  corpus all nine 1.00/1.00; no promotion step. Catalog scan: Node leaf 3
+  rules — `node-assets-served` 2 (`assets/templates/scripts/create-tool.ts`,
+  `create-agent.ts` not declared by path), `node-assets-run` 2 (same scripts
+  no test/dry run), `node-owner-named` 1 (`4 - Ship the generators and the
+test suite`); all other skills 0. These are Phase 3 targets.
 - Phase 1 complete: fixture trees `clean/`,
   `scaffold-breaks-framework-rule/`, `unserved-assets/`, `assets-unrun/`,
   `env-at-use-site/`, `unnamed-owner/`, `missing-outbound-timeout/`,
