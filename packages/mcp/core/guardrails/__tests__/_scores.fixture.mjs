@@ -69,6 +69,7 @@ import { DATA_SQLITE_CORPUS } from "../../../../../scripts/__tests__/fixtures/da
 import { DATA_VALIDATION_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-validation-corpus.mjs";
 import { BACKEND_EXPRESS_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-express-corpus.mjs";
 import { BACKEND_FASTIFY_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-fastify-corpus.mjs";
+import { BACKEND_GRAPHQL_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-graphql-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -143,6 +144,7 @@ export const CORPUS = [
   ...DATA_VALIDATION_CORPUS,
   ...BACKEND_EXPRESS_CORPUS,
   ...BACKEND_FASTIFY_CORPUS,
+  ...BACKEND_GRAPHQL_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
