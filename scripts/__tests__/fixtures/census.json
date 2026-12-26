@@ -31,11 +31,11 @@
     },
     {
       "file": "20-resources.md",
-      "sha256": "b712ce98e1daee94f9d419c617add8dbf07ffb4793eca2e3408a4d21ecf5b3b7"
+      "sha256": "7e3901ba62a343993d20067999e6ccc4ea8ab63c2d854ebc4859bf203f57c274"
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "cce0f16780c9246d3dc7e72a344f6855d57bb8711dfb24994f20d4c58c44bbd3"
+      "sha256": "eee94b20dd96f01d962af20cef6532ab7eb585ef1e2f0312f39ad74c069fc1ec"
     },
     {
       "file": "22-install-targets.md",

@@ -44,7 +44,7 @@ Skip it when the merge request cannot be exercised through a URL, or when the pr
 
 ## Step 1 - Generate the review app pipeline
 
-Copy `assets/templates/.gitlab-ci.preview.yml` to `.gitlab-ci.yml` at the project root.
+Copy `references/templates/.gitlab-ci.preview.yml` to `.gitlab-ci.yml` at the project root.
 
 If the project already has a `.gitlab-ci.yml`, **merge** the three jobs into it rather than overwriting. Only two top-level keys collide:
 
@@ -55,7 +55,7 @@ Adapt the branch filter to the team convention, or drop its second condition to 
 
 ## Step 2 - Generate the DigitalOcean App Spec template
 
-Copy `assets/templates/review-app.yaml` to `.do/review-app.yaml`, then adapt every `# TODO` marker to the target project. Run `rule_tool_detect` on the project path for the runtime and port instead of guessing.
+Copy `references/templates/review-app.yaml` to `.do/review-app.yaml`, then adapt every `# TODO` marker to the target project. Run `rule_tool_detect` on the project path for the runtime and port instead of guessing.
 
 | App Spec field           | Where it comes from in the target project                                                                                                                  |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
