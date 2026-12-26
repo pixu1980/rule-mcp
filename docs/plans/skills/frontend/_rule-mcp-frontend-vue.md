@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
 Status: `in-progress`
-Notes: Phase 2 five new vue rules registered and green; pre-Phase-3 catalog findings reported. Index row `#48`.
+Notes: Phase 3 scaffold contract verified across six pointer skills with suite assertion; configuration template-owner block exempt by owner decision. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -136,12 +136,12 @@ playbook, and the four folders moved as-is.
 
 ## Phase 3 - Fix the scaffold contract, catalog-wide
 
-- [ ] Move `## Project Scaffolding` above `## Guardrails` in the seven affected
+- [x] Move `## Project Scaffolding` above `## Guardrails` in the seven affected
       skills, or give the scaffold block an explicit end marker the parser
       reads.
-- [ ] Assert in the suite that each extracted block is shorter than 60 lines
+- [x] Assert in the suite that each extracted block is shorter than 60 lines
       and contains no See-also link.
-- [ ] This is one commit touching seven skills, and it is the item this plan
+- [x] This is one commit touching seven skills, and it is the item this plan
       shares with the astro, react, angular, svelte, solidjs and
       solidjs plans.
 
@@ -202,6 +202,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
   dual-detection rule design plus the scaffold-termination contract. Vue
   differs on no area decision; the six-rule set applies ADR 325/326.
+- Phase 3 complete (`95c31d4f`): all six pointer skills already had
+  `## Project Scaffolding` above an exact `## Guardrails`; extracted blocks are
+  angular 7, react 11, solidjs 9, svelte 7, vue 9, astro 9 lines — all under 60
+  with no See-also link; `_scaffold-blocks.test.mjs` asserts that across the
+  six and name the exemption. Owner decision: `rule-styleguide-configuration`
+  (242 lines / 4404 chars template block at EOF, no Guardrails heading, read by
+  scaffold guardrails) stays unchanged and exempt, nothing trimmed.
 - Phase 2 complete: five new Tier B advisory rules beside
   `vue-no-class-binding` (`vue-no-duplicate-core-rules`,
   `vue-scaffold-terminated`, `vue-aux-served`, `vue-owner-named`,
