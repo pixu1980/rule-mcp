@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions already covered by ADR 325 and ADR 326; no new ADR. Index row `#48`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -121,12 +121,12 @@ playbook, and the four folders moved as-is.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-vue/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/frontend-vue/`: `clean/`, `core-rules-restated/`,
       `unterminated-scaffold/`, `unserved-aux/`, `unnamed-owner/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-vue`, including the existing
+- [x] Six `CORPUS` pairs bound to `rule-frontend-vue`, including the existing
       `vue-no-class-binding` pair if it is missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -202,6 +202,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
   dual-detection rule design plus the scaffold-termination contract. Vue
   differs on no area decision; the six-rule set applies ADR 325/326.
+- Phase 1 complete: five fixture trees, `frontend-vue-corpus.mjs` with five
+  new-rule pairs (ten entries; `vue-no-class-binding` already has its pair in
+  `guardrail-corpus.mjs`, no duplicate added), and five red suites failing with
+  `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/frontend-vue/`; shared pairs live in
   `frontend-vue-corpus.mjs` spread into the scores fixture, not the ratcheted
