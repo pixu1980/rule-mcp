@@ -1,7 +1,7 @@
 # rule-data-indexed-db - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row; title and router name IndexedDB + File System Access; worker section points at rule-frontend-workers; IndexedDB leaf 0 findings. Index row `#68`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (six IndexedDB rules; leaf 0 findings). Index row `#68`.
 
 Area: data, leaf. **323 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -87,9 +87,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-indexed-db/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-data-indexed-db/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -118,6 +118,10 @@ pnpm lint
 
 ## Open notes
 
+- Phase 4 complete: IndexedDB guardrail suite 12/12; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); IndexedDB leaf 0 findings and catalog 0
+  for the six rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: dispatcher row in `skills/rule/SKILL.md`; title and
   frontmatter description name IndexedDB + File System Access, `rule-data`
   router row agrees; Offline Sync Patterns names persisted policy owner plus
