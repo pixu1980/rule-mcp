@@ -184,6 +184,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick deploy-preview fixture phase (`7be7293`)
 - **plans**: tick deploy-preview decisions with ADR pointers (`630e542`)
 - **adr**: record the preview guardrail set and backlog rules (`b39d4e7`)
 - **adr**: record the devops family shape and preview leaf (`165b29f`)
