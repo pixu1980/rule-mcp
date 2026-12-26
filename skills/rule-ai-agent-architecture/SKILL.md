@@ -14,6 +14,18 @@ tags:
   - architecture
   - protocol
 frameworks: [all]
+guardrails:
+  - ai-tool-schema
+  - ai-call-timeout
+  - ai-max-tokens
+  - ai-output-validated
+  - ai-no-secrets-in-prompt
+  - ai-trace-span
+  - ai-eval-presence
+  - ai-mcp-token-validation
+  - agent-loop-has-exit
+  - agent-loop-before-graph
+  - agent-owner-named
 ---
 
 # rule-ai-agent-architecture - The harness is the product
