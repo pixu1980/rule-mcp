@@ -11,6 +11,12 @@ tags:
   - "http"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - fastify-schema-every-route
+  - fastify-plugin-encapsulation
+  - fastify-heading-names-framework
+  - fastify-owner-named
+  - fastify-route-schema
 ---
 
 # rule-backend-fastify - Fastify Best Practices
