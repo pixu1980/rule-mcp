@@ -191,6 +191,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the DuckDB analytical area-rule limits (`e8895aa`)
 - **plans**: close the data-sql plan (`cc36894`)
 - **plans**: tick data-sql trim phase (`be61712`)
 - **data**: defer dialect versions to the owning leaves (`f8f5b5b`)
