@@ -1,7 +1,7 @@
 # rule-data-duckdb - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-duckdb/` (five trees incl `unnamed-owner`) and `data-duckdb-corpus.mjs` (four pairs) — all four suites fail 'rule not found'; index row `#69`.
+Notes: Phase 2 four DuckDB rules registered and green; inherited area rules untouched; catalog scan reports title version and three owner sections for Phase 3. Index row `#69`.
 
 Area: data, leaf. **235 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -69,9 +69,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-data-duckdb/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-data-duckdb/guardrails/`: four rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Doors and shape
 
@@ -113,6 +113,16 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: four Tier B rules in `skills/rule-data-duckdb/guardrails/`
+  (`duckdb-analytical-only`, `duckdb-pragma-at-connect`,
+  `duckdb-version-single-source`, `duckdb-owner-named`) with
+  `_data-duckdb-source.js`, `index.js` and frontmatter listing four while
+  keeping `inherits: [rule-data]`; inherited area rules not restated
+  (`transaction-safety` semantics per ADR 331); corpus all four 1.00/1.00; no
+  promotion step. Catalog scan: DuckDB leaf 2 rules — title `1.x` floating
+  version (1) and three generic-SQL sections without owner (Window Functions &
+  Analytics, CTEs, Performance Tuning); all other skills 0 findings. Both are
+  Phase 3 trim targets.
 - Phase 1 complete: fixture trees `clean/`, `oltp-pattern/`, `adhoc-pragma/`,
   `two-versions/`, `unnamed-owner/` under
   `scripts/__tests__/fixtures/data-duckdb/` with one-line READMEs; four
