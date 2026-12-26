@@ -193,6 +193,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the data-indexed-db plan (`f7bb09a`)
 - **plans**: tick data-indexed-db shape phase (`d84b3ef`)
 - **data-indexed-db**: point worker work at rule-frontend-workers (`b624108`)
 - **data-indexed-db**: name both storage technologies in title and router (`f78cdc3`)
