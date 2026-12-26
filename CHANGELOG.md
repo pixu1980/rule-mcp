@@ -202,6 +202,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the NestJS layering contract and validation pipe boundary (`e20a394`)
 - **plans**: close the backend-hono plan (`ad2ab6f`)
 - **plans**: tick backend-hono shape phase (`5d80564`)
 - **backend-hono**: state the multi-runtime rule translations and name owners (`4accd64`)
