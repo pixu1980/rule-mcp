@@ -138,18 +138,32 @@ development.
 Every image derives from the current `alpine` variant of the Node major of the
 application (for backend and agent stacks) or the matching static-server image
 for frontend work. Pin by major and patch: `node:22-alpine`, not `node:latest`.
-The generated image should stay lean, multi-stage pruning plus alpine bases
-keep it in the tens of megabytes for backend work; a build that bloats past the
-framework's baseline is a signal to recheck what made it into the runtime stage.
+The policy is enforced by the `docker-pinned-base-image` guardrail: `node:latest`,
+`node:alpine` and untagged bases fail. The generated image should stay lean,
+multi-stage pruning plus alpine bases keep it in the tens of megabytes for
+backend work; a build that bloats past the framework's baseline is a signal to
+recheck what made it into the runtime stage.
 
 ## Validation
 
-Before calling the container work done:
+Validation has two owners: a human runs the four local checks before opening a
+PR, and CI reruns the build as a gate.
+
+**Human, before opening a PR:**
 
 1. `docker build -f Dockerfile -t ci-smoke .` completes.
 2. `docker images ci-smoke` shows the image within the size targets above.
 3. `docker run --rm ci-smoke` boots without error.
 4. The healthcheck answers when the container is queried.
+
+**Automated gate:** this repository's own `.github/workflows/ci.yml` does not
+build Docker images. For a project that adopts the deploy-preview leaf's GitLab
+pipeline, `build_review_image` in
+[rule-devops-deploy-preview](../rule-devops-deploy-preview/SKILL.md) runs
+`docker build --pull --tag "$IMAGE_URL" .` on merge requests, so the smoke
+build reruns as a CI gate. That template builds and pushes only; the `docker
+run` boot and healthcheck checks above remain human checks until a project
+pipeline adds them.
 
 ## Edge cases
 
