@@ -187,6 +187,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick docker fixture phase (`671a6a6`)
 - **plans**: tick docker decisions and backlog tracking (`14566e4`)
 - **adr**: record docker image contract and guardrail set (`489e709`)
 - **plans**: close the devops-deploy-preview plan (`f9c2b15`)
