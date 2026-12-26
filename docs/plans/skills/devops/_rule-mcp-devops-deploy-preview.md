@@ -1,7 +1,7 @@
 # rule-devops-deploy-preview - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#60`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 devops area decisions recorded in ADR 327 (family shape) and ADR 328 (Tier B rule design + backlog four rules tracked for this node). Index row `#60`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-docker` (same series) and `rule-devops`
@@ -79,9 +79,9 @@ replace. Otherwise the template silently rots into something that almost works.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape, with the preview pipeline as its own
-      concern rather than a section of the docker skill.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the devops family shape, with the preview pipeline as its own
+      concern rather than a section of the docker skill (ADR 327).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328, including the four retained backlog rules).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -139,9 +139,9 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-deploy-preview/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -158,6 +158,24 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 327 records the devops family shape (one concern per
+  leaf; preview owns GitLab review-app pipeline, DOCR build, App Spec, dynamic
+  URL, teardown; templates move under references, served and parsed). ADR 328
+  records the ten Tier B advisory rules (six core plus owner-decided retained
+  backlog `preview-on-stop`, `preview-auto-stop`, `preview-no-secrets-spec`,
+  `preview-envsubst-whitelist`) with dual detection and no promotion.
+- Re-measured state: body 107 lines (plan says 111), `assets/templates/` holds
+  two files with five `# TODO` markers, no `guardrails/` or `references/`.
+  The `rule-devops` area table row and Quick Selection line already exist
+  (plan's missing-row evidence is stale; `ROUTER_GAPS` is empty); only the
+  `rule-mcp` dispatcher row is still missing.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-deploy-preview/`; shared pairs live in
+  `devops-deploy-preview-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`.
+- Backlog implementation is tracked in Phase 1/2/4 extra fixtures, suites and
+  rules per owner standing decision.
 - The self-contradiction in `rule-devops` - a Quick Selection line for a row the
   table does not carry - is the clearest evidence yet that Quick Selection and
   table need the same source. The router plan makes both generated.
