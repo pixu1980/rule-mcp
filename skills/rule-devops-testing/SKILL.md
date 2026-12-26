@@ -227,7 +227,10 @@ Or use `pnpm` alternatively.
 - **Debugging failing tests**: Run the specific failing test in isolation. Add `console.log` inside the test (allowed in test files by Biome config). Use `it.only()` to focus on one test.
 - **Mock reset**: Check that mocks are reset between tests (`beforeEach` with fresh mocks). Stale mocks are the most common cause of flaky tests.
 - **Async tests**: Ensure all promises are awaited. Unhandled rejections cause misleading failures.
-- **Coverage thresholds**: This skill owns coverage enforcement. Thresholds are configured in `vitest.config.ts` and verified in CI.
+- **Coverage thresholds**: This skill owns coverage enforcement. Thresholds are
+  configured in `vitest.config.ts` and enforced in CI by `pnpm test:coverage`
+  (Step 2). In this repository the `skills` suite is part of `all`, so the
+  skill-local example checks run in `.github/workflows/ci.yml`.
 
 ## What a flaky test actually costs: DORA metrics and the rerun habit
 
