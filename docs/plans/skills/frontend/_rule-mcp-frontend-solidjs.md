@@ -1,7 +1,7 @@
 # rule-frontend-solidjs - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions already covered by ADR 325 and ADR 326; Phase 3 scaffold box already satisfied (catalog scaffold findings 0 since d89a8661). Index row `#52`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#52`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` and
 `rule-frontend-svelte` (same shape, same series), `rule-frontend-workers`,
@@ -122,11 +122,11 @@ playbook, and the four folders moved as-is.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-solidjs/`: `clean/`, `props-destructured/`,
+- [x] `tests/fixtures/frontend-solidjs/`: `clean/`, `props-destructured/`,
       `near-miss-rule-ids/`, `unterminated-scaffold/`, `unserved-aux/`,
       `stale-file-ref/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-solidjs`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-frontend-solidjs`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -201,6 +201,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   applications of ADR 325/326.
 - Known state folded in: the Phase 3 scaffold box is already satisfied because
   `d89a8661` brought catalog scaffold findings to 0; no edit is left for it.
+- Phase 1 complete: six fixture trees, `frontend-solidjs-corpus.mjs` with six
+  CORPUS pairs (twelve entries) spread into the scores fixture, and six red
+  suites failing with `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/frontend-solidjs/`; shared pairs live in
   `frontend-solidjs-corpus.mjs` spread into the scores fixture, not the
