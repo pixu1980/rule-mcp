@@ -1,7 +1,7 @@
 # rule-backend-nestjs - plan
 
-Status: `in-progress`
-Notes: Phase 3 testing section names rule-devops-testing for runner/coverage and keeps Test.createTestingModule(); owner-named cleared (leaf 0 findings). Index row `#74`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 12/12 (five NestJS rules; leaf 0 findings, catalog 0). Index row `#74`.
 
 Area: backend, leaf. **93 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -64,9 +64,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-nestjs/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-nestjs/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -92,6 +92,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: NestJS guardrail suite 10/10; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); NestJS leaf 0 findings and catalog 0 for
+  the five rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: NestJS Testing section names
   [rule-devops-testing](../rule-devops-testing/SKILL.md) for the runner, test
   strategy and coverage policy, keeping only the NestJS harness
