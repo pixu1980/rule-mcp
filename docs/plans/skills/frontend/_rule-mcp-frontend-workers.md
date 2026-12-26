@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 2 six workers rules registered and green; catalog scan findings reported (dispatcher row stays for Phase 5; three example files fail for Phase 3). Index row `#47`.
+Notes: Phase 3 example lint, three example fixes, exclusion decisions and skills suite wiring into all done; ADR 326 amendment bc0051bf covers the gate change. Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -128,15 +128,15 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 3 - Check the examples
 
-- [ ] Add `skills/**/examples/**/*.js` to a lint scope, or to a dedicated
+- [x] Add `skills/**/examples/**/*.js` to a lint scope, or to a dedicated
       example-lint script the `skills` suite runs.
-- [ ] Fix the three failing files: `jsdoc-required` twice,
+- [x] Fix the three failing files: `jsdoc-required` twice,
       `js-blank-lines-blocks` once.
-- [ ] Decide the fate of the two exclusions in
+- [x] Decide the fate of the two exclusions in
       `scripts/ci/run-tests/_suites.data.mjs`: `demo.test.js` is a Playwright
       spec and stays out; `_parse-csv.test.js` is a vitest example and stays
       out, but its exclusion gets a comment pointing at this plan.
-- [ ] Wire the `skills` suite into `all`, so skill-local tests and example
+- [x] Wire the `skills` suite into `all`, so skill-local tests and example
       checks run in CI. This is the item with the widest blast radius in the
       plan and the reason it carries an ADR line.
 
@@ -213,6 +213,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
+- Phase 3 complete: `scripts/ci/example-lint/index.mjs` runs the catalog
+  JavaScript guardrails over every non-test example JS file (12 files pass);
+  `skills/rule-frontend-workers/tests/_examples-guardrails.test.js` (node:test)
+  guards it; `skills` suite now runs that step + test and is included in `all`
+  (all files 1160 incl new test; 1 skills-suite file; suite test passes).
+  Fixed the three failing example files (`_pool-internal.js` and
+  `_worker-pool.js` JSDoc; `_task-envelope.js` blank line before if). Exclusion
+  note in `_suites.data.mjs`: demo.test.js stays out as Playwright spec (no
+  such file in current tree), `_parse-csv.test.js` stays out as vitest example
+  with comment pointing at this plan. ADR 326 amendment `bc0051bf` already
+  records the example lint + skills suite gate, so no new ADR.
 - Phase 2 complete: six Tier B advisory rules under
   `skills/rule-frontend-workers/guardrails/`
   (`workers-examples-pass-guardrails`, `workers-aux-served`,
