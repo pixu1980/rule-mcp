@@ -46,6 +46,13 @@ The preview leaf owns ten Tier B advisory guardrails, all with dual detection
   stale). Each backlog id gets its own fixture/corpus pair and unit suite like
   the six core ids.
 
+## Amendment 2026-12-25: real YAML parsing helper
+
+Template checks use a real YAML parser, not a regex guess. `yaml` 2.9.1 is a
+dependency of the server package, and the existing ADR 081 helper bag gains
+`parseYaml(text)`: rules import nothing and call `context.helpers.parseYaml`.
+The helper is shared by the parse, no-secrets and CI-template checks.
+
 ## Consequences
 
 The preview leaf gains a deterministic guardrail family covering its doors,

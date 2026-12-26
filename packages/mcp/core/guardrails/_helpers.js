@@ -23,6 +23,7 @@ import { findRaggedBoxes } from "../text/ascii-box/index.js";
 import { parseWorkflow } from "./workflow/index.js";
 import { scanCodeForForeign, scanDocumentForForeign, scanPathForForeign } from "../text/en-english/index.js";
 import { findFingerprints } from "../text/fingerprint/index.js";
+import { parse as parseYamlText } from "yaml";
 
 /**
  * The helpers every check is handed, frozen so one rule cannot reshape what
@@ -59,6 +60,9 @@ export const GUARDRAIL_HELPERS = Object.freeze({
 
   // Workflows: jobs and steps, for the release rules.
   parseWorkflow,
+
+  // YAML templates: a real parser for rules that read config templates.
+  parseYaml: (text) => parseYamlText(String(text)),
 
   // Prose: the scanners the prose rules are built on.
   findFingerprints,
