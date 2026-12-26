@@ -1,7 +1,7 @@
 # rule-data-postgresql - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-postgresql/` (eight trees) and `data-postgresql-corpus.mjs` (seven pairs) — all seven suites fail 'rule not found'; backlog `index-on-fk` included. Index row `#65`.
+Notes: Phase 2 seven PostgreSQL rules registered and green (boundary comments on postgresql-index-foreign-key vs index-on-fk); inherited area rules untouched; catalog scan reports owner-named on two sections (Connection Management, Migration Scripts) and stale ids clean. Index row `#65`.
 
 Area: data, leaf. **736 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql` (dialect-neutral rules), `rule-data-mysql`, `rule-data-mongodb`,
@@ -69,9 +69,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-data-postgresql/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-data-postgresql/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Trim
 
@@ -121,6 +121,17 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: seven Tier B rules in
+  `skills/rule-data-postgresql/guardrails/` (six core + backlog `index-on-fk`)
+  with `_data-postgresql-source.js`, `index.js` and frontmatter listing seven
+  while keeping `inherits: [rule-data]`; boundary comments document
+  `postgresql-index-foreign-key` (inline CREATE TABLE REFERENCES form) versus
+  retained backlog `index-on-fk` (inline and table-level forms); inherited area
+  rules not restated; corpus all seven 1.00/1.00; no promotion step. Catalog
+  scan: PostgreSQL leaf 2 sections `postgresql-owner-named` (6. Connection
+  Management, 11. Migration Scripts); `postgresql-no-stale-skill-id` clean
+  catalog-wide (0 stale ids); all other skills 0 findings. Owner findings are
+  Phase 3 trim targets.
 - Phase 1 complete: fixture trees `clean/`, `unindexed-fk/`, `serial-ids/`,
   `jsonb-as-tables/`, `partition-key-first/`, `unnamed-owner/`,
   `stale-skill-id/`, `index-on-fk/` under
