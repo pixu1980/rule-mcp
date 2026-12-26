@@ -37,6 +37,19 @@ The frontend family shares one shape across the five framework leaves:
 - **Reach.** The `rule-frontend` area router lists every leaf; the leaf does not
   re-list the area.
 
+## Amendment 2026-12-25: the Svelte `<style>` exception
+
+The Svelte 5 leaf is the one documented exception to the external-CSS house
+rule. Svelte's compiler scopes a native `<style>` tag per component at build
+time, so the leaf uses `<style>` as its primary component CSS mechanism, with
+external `.css` imports only for global styles. The engine already encodes this
+exception (`external-css` accepts `<style>` in a `.svelte` file while
+`css-comments-required` still applies); the umbrella text in
+`rule-platform-web` and the global instruction block do not yet state it and
+their plans record the fix. The CSS Modules verdict from ADR 326 is unchanged:
+CSS Modules remain allowed as external `.css` files alongside the Svelte
+`<style>` tag.
+
 ## Consequences
 
 Every frontend leaf becomes navigable with a bounded body and served references.
