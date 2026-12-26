@@ -1,7 +1,7 @@
 # rule-backend-fastify - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#77`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335/336 unchanged (Fastify leaf inherits six rule-backend area rules; five Tier B rules incl backlog `fastify-route-schema`; boundary comments between fastify-schema-every-route and fastify-route-schema planned Phase 2); paths corrected to `scripts/__tests__/fixtures/backend-fastify/` and `backend-fastify-corpus.mjs`. Index row `#77`.
 
 Area: backend, leaf. **81 lines**, the smallest skill in the area, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -54,19 +54,19 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape; area rules in the router, framework
+- [x] ADR (area): the backend family shape; area rules in the router, framework
       rules in the leaf.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
 - [ ] `tests/fixtures/backend-fastify/`: `clean/`, `schema-less-route/`,
       `unwrapped-plugin/`, `wrong-heading/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-backend-fastify`.
+- [ ] Five `CORPUS` pairs bound to `rule-backend-fastify` (including backlog `fastify-route-schema`).
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -111,6 +111,21 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: adopts ADR 335 and ADR 336 with pointers only; Fastify adds
+  no family or rule-design divergence — `rule-backend` owns the six area rules
+  (`cors-explicit`, `error-exposure`, `helmet-headers`, `input-validation`,
+  `rate-limiting`, `sql-injection`) and the Fastify leaf keeps
+  `inherits: [rule-backend]` with no copies; one leaf per framework remains.
+  Five Tier B advisory rules with dual detection, no promotion: four core
+  (`fastify-schema-every-route`, `fastify-plugin-encapsulation`,
+  `fastify-heading-names-framework`, `fastify-owner-named`) plus retained
+  backlog `fastify-route-schema` as an extra rule with fixtures, corpus pair,
+  suite and frontmatter; boundary comments planned between
+  `fastify-schema-every-route` and `fastify-route-schema`. Fixture paths
+  corrected to `scripts/__tests__/fixtures/backend-fastify/` and corpus
+  `backend-fastify-corpus.mjs`; suites under `packages/mcp/core`. Phase 3 fixes
+  the `NestJS Testing` heading to `Fastify Testing` and makes the
+  `2-3x faster than Express` claim cite a benchmark or drops the number.
 - 81 lines with six inherited rules behind it is the best size/coverage ratio in
   the backend area. The plan fixes a heading, adds three rules, and is done.
 - `fastify-heading-names-framework` generalizes to any leaf that copies a section
