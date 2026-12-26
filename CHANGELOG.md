@@ -181,6 +181,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick workers split phase (`8aeff4a`)
 - **frontend-workers**: split and serve the workers references (`29f0edd`)
 - **plans**: tick workers example checks phase (`2c4f8f4`)
 - **plans**: tick workers guardrails phase (`531fbd7`)
