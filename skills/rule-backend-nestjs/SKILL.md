@@ -15,6 +15,12 @@ tags:
   - "modular"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - nestjs-authz-in-guard
+  - nestjs-dto-validation
+  - nestjs-no-logic-in-controller
+  - nestjs-owner-named
+  - nestjs-validation-pipe
 ---
 
 # rule-backend-nestjs - NestJS Best Practices
