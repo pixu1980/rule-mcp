@@ -1,7 +1,7 @@
 # rule-data-validation - best-practice implementation plan
 
-Status: `in-progress`
-Notes: Phase 2 adds two Tier B advisory rules (`validation-checksum-required`, `validation-unsourced-pattern`) with fixtures/corpus/suites and ships assets templates; no ADR because rules stay advisory and never promote; catalog scan 0. Index row `#62`.
+Status: `done`
+Notes: Phase 3 verification green (vectors, IBAN mod-97, Luhn, mocked VIES, census docs/19 regenerated/current); node closed 15/15. Index row `#62`.
 
 Area: data. Order: after the move from styleguide (ADR 136).
 
@@ -153,11 +153,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Verification
 
-- [ ] Run the test vectors against the schemas: every valid sample passes and
+- [x] Run the test vectors against the schemas: every valid sample passes and
       every invalid sample fails.
-- [ ] Verify the IBAN mod-97 and the Luhn implementation with known vectors.
-- [ ] Mock VIES and confirm the client handles both answers.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Verify the IBAN mod-97 and the Luhn implementation with known vectors.
+- [x] Mock VIES and confirm the client handles both answers.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -186,6 +186,17 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: `_vectors.test.mjs` runs every valid/invalid sample in
+  `assets/templates/validation-vectors.json` against `validation-schemas.ts`
+  (email, phone, postal, VAT, IBAN, card, Italian CF) and explicit IBAN mod-97
+  known vectors (`GB82WEST12345698765432` valid / `...33` invalid,
+  `DE89370400440532013000` valid / `...01` invalid) and Luhn known vectors
+  (`4532015112830366` valid / `...67` invalid, `5555555555554444` valid /
+  `...43` invalid); `_vies.test.mjs` mocks VIES fetch for both true and false
+  answers plus unavailable/timeout and malformed XML (`parseViesResponse` /
+  `checkVatVies` shipped in the schema template and referenced in the skill).
+  `pnpm census && pnpm census:check` current (`docs/19-guardrails.md` up to
+  date; no changes needed); node 15/15.
 - Phase 2 complete: two Tier B advisory rules in
   `skills/rule-data-validation/guardrails/` (`validation-checksum-required`,
   `validation-unsourced-pattern`) with `_data-validation-source.js`, `index.js`
