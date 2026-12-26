@@ -1,7 +1,7 @@
 # rule-backend-hono - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#75`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335/336 with ADR 338 (multi-runtime edge translation of the six inherited area rules; five Tier B rules incl backlog `hono-secure-headers`; boundary comment vs inherited helmet-headers planned); paths corrected to `scripts/__tests__/fixtures/backend-hono/` and `backend-hono-corpus.mjs`. Index row `#75`.
 
 Area: backend, leaf. **89 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -45,19 +45,19 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape, including how the router's HTTP
+- [x] ADR (area): the backend family shape, including how the router's HTTP
       hardening rules translate to an edge runtime.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
 - [ ] `tests/fixtures/backend-hono/`: `clean/`, `untyped-bindings/`,
       `wrong-middleware-order/`, `node-only-api/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-backend-hono`.
+- [ ] Five `CORPUS` pairs bound to `rule-backend-hono` (four core + backlog `hono-secure-headers`).
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -101,6 +101,22 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 338 adopts ADR 335/336 and amends the family reading
+  for the multi-runtime edge leaf — `inherits: [rule-backend]` keeps the six
+  area rules one owner; Hono translates enforcement without copying:
+  `helmet-headers` via `hono/secure-headers`, `cors-explicit` via `hono/cors`
+  with explicit origins, `rate-limiting` at the edge/gateway/WAF or shared
+  store (not an in-memory isolate handler), `error-exposure` via `app.onError`,
+  `input-validation` via Zod/`@hono/zod-openapi`, `sql-injection` via
+  parameterized queries on D1/Hyperdrive bindings. Hono leaf owns typed
+  `c.env` bindings, middleware order, runtime portability and RPC type sharing;
+  Phase 3 multi-runtime section names which of the six rules change shape.
+  Five Tier B advisory rules, no promotion: `hono-bindings-typed`,
+  `hono-middleware-order`, `hono-runtime-portability`, `hono-owner-named`, plus
+  retained backlog `hono-secure-headers` with fixtures, corpus pair, suite and
+  frontmatter (boundary comment vs inherited `helmet-headers` planned for Phase
+  2). Fixture paths corrected to `scripts/__tests__/fixtures/backend-hono/` and
+  corpus `backend-hono-corpus.mjs`; suites under `packages/mcp/core`.
 - 89 lines, six sections, no duplication: the leaf is in good shape. The only
   real design work is the Node-assumption in the inherited rules.
 - `hono-runtime-portability` keeps the multi-runtime claim honest and is the rule
