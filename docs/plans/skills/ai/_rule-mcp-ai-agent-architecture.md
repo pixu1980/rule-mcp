@@ -1,7 +1,7 @@
 # rule-ai-agent-architecture - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/ai-agent-architecture/` (twelve trees) and `ai-agent-architecture-corpus.mjs` (eleven pairs) — all eleven suites fail 'rule not found'. Index row `#83`.
+Notes: Phase 2 eleven AI rules registered and green; all eleven advisory (no Tier A promotion in this phase); corpus gate 100% precision/recall for all eleven reported; catalog scan reports owner-named on two sections for Phase 3. Index row `#83`.
 
 Area: ai, leaf and the area's architectural center. **205 lines**, one file, no
 `guardrails/`, **no dispatcher row**, no `inherits:` (it had one until this
@@ -94,10 +94,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-agent-architecture/guardrails/`: eleven rule files plus
+- [x] `skills/rule-ai-agent-architecture/guardrails/`: eleven rule files plus
       `index.js`.
-- [ ] `guardrails:` frontmatter lists them all, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter lists them all, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Door and neighbors
 
@@ -129,6 +129,21 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: eleven Tier B/advisory rules in
+  `skills/rule-ai-agent-architecture/guardrails/`: six Tier A from ADR 129
+  (`ai-tool-schema`, `ai-call-timeout`, `ai-max-tokens`,
+  `ai-output-validated`, `ai-no-secrets-in-prompt`, `ai-trace-span`), two
+  Tier B from ADR 129 (`ai-eval-presence`, `ai-mcp-token-validation`) and
+  three leaf additions (`agent-loop-has-exit`, `agent-loop-before-graph`,
+  `agent-owner-named`); `frontmatter` guardrails list equals the eleven
+  exports; helper `_ai-agent-source.js`; source citations in rule descriptions
+  (OWASP Top 10 LLM, MCP Security Best Practices, NIST AI RMF, OpenTelemetry
+  GenAI). All eleven remain advisory; no Tier A promotion performed in this
+  phase. Corpus gate output reported: 100% precision / 100% recall for all
+  eleven on the labeled corpus. Catalog scan: AI leaf 2 sections
+  `agent-owner-named` (`Agents in the browser: an application as a tool
+surface`, `Judging an agent framework`); all other skills 0. Owner findings
+  are Phase 3 targets.
 - Phase 1 complete: fixture trees `clean/`, `tool-without-schema/`,
   `missing-call-timeout/`, `unbounded-generation/`, `unvalidated-output/`,
   `secret-in-prompt/`, `missing-trace-span/`, `missing-eval/`,
