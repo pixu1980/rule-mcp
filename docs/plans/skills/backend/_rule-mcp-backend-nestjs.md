@@ -1,7 +1,7 @@
 # rule-backend-nestjs - plan
 
 Status: `in-progress`
-Notes: Phase 2 five NestJS rules registered and green (boundary comment dto-validation vs validation-pipe); inherited area rules untouched; catalog scan reports owner-named on one section for Phase 3. Index row `#74`.
+Notes: Phase 3 testing section names rule-devops-testing for runner/coverage and keeps Test.createTestingModule(); owner-named cleared (leaf 0 findings). Index row `#74`.
 
 Area: backend, leaf. **93 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -59,7 +59,7 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Shape
 
-- [ ] The testing section names `rule-devops-testing` for the runner and keeps
+- [x] The testing section names `rule-devops-testing` for the runner and keeps
       only the NestJS harness (`Test.createTestingModule`).
 
 ### Phase 4 - Verification
@@ -92,6 +92,11 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: NestJS Testing section names
+  [rule-devops-testing](../rule-devops-testing/SKILL.md) for the runner, test
+  strategy and coverage policy, keeping only the NestJS harness
+  (`Test.createTestingModule()` unit, `supertest` e2e); `nestjs-owner-named`
+  cleared (leaf 0 findings, catalog 0). Leaf measured 102 lines.
 - Phase 2 complete: five Tier B rules in
   `skills/rule-backend-nestjs/guardrails/` (four core + retained backlog
   `nestjs-validation-pipe`) with `_backend-nestjs-source.js`, `index.js` and
