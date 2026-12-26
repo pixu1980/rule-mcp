@@ -189,6 +189,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **devops-observability**: cite the contradiction and name the AI owners (`f3fcd6c`)
 - **plans**: tick observability guardrails phase (`6503929`)
 - **plans**: tick observability fixture phase (`8360d06`)
 - **plans**: tick observability decisions and backlog tracking (`1e6d8a1`)
