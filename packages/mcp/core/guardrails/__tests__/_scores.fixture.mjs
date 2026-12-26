@@ -63,6 +63,7 @@ import { DATA_SQL_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-
 import { DATA_DUCKDB_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-duckdb-corpus.mjs";
 import { DATA_INDEXED_DB_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-indexed-db-corpus.mjs";
 import { DATA_MONGODB_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-mongodb-corpus.mjs";
+import { DATA_MYSQL_CORPUS } from "../../../../../scripts/__tests__/fixtures/data-mysql-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -131,6 +132,7 @@ export const CORPUS = [
   ...DATA_DUCKDB_CORPUS,
   ...DATA_INDEXED_DB_CORPUS,
   ...DATA_MONGODB_CORPUS,
+  ...DATA_MYSQL_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
