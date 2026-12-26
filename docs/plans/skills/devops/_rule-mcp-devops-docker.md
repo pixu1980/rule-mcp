@@ -1,7 +1,7 @@
 # rule-devops-docker - plan
 
 Status: `in-progress`
-Notes: Phase 2 six new rules registered and green beside existing two; all eight ids in frontmatter; catalog scan 0. Index row `#59`.
+Notes: Phase 3 validation ownership settled (human + CI build gate; repo CI has no Docker build, deploy-preview template build_review_image named) and base image policy links docker-pinned-base-image. Index row `#59`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-deploy-preview` (same series) and
@@ -91,9 +91,9 @@ boot are neither.
 
 ## Phase 3 - Say who runs the checklist
 
-- [ ] Decide whether the validation list is human or automated, and say which.
+- [x] Decide whether the validation list is human or automated, and say which.
       If automated, name the pipeline that runs it; if human, say so.
-- [ ] The base image policy links the new rule by id, so a reader can point at
+- [x] The base image policy links the new rule by id, so a reader can point at
       something.
 
 ## Phase 4 - Verification
@@ -158,6 +158,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `compose-hardening` tracked for this node's later phases. No promotion.
 - Re-measured state: body 166 lines (plan says 169), two existing guardrails
   (`docker-healthcheck`, `docker-non-root`) and no references/ folder yet.
+- Phase 3 complete: Validation section states both owners — human runs the four
+  local commands before a PR; CI gate is the deploy-preview GitLab pipeline
+  `build_review_image` build (`docker build --pull`), explicitly noting this
+  repo's `.github/workflows/ci.yml` builds no Docker image and the template
+  builds/pushes only (boot/healthcheck stay human); base image policy names and
+  links `docker-pinned-base-image`.
 - Phase 2 complete: six new Tier B rules beside existing `docker-healthcheck`
   and `docker-non-root` (`docker-pinned-base-image`,
   `docker-multistage-runtime`, `docker-owner-named`,
