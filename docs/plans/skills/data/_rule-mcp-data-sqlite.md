@@ -1,7 +1,7 @@
 # rule-data-sqlite - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-sqlite/` (seven trees) and `data-sqlite-corpus.mjs` (six pairs) — all six suites fail 'rule not found'; backlog `sqlite-wal` included. Index row `#63`.
+Notes: Phase 2 six SQLite rules registered and green (boundary comment between sqlite-wal-mode and sqlite-wal); inherited area rules untouched; catalog scan reports title 3.x and three owner sections for Phase 3. Index row `#63`.
 
 Area: data, leaf. **243 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -68,9 +68,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-data-sqlite/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-data-sqlite/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Doors and versions
 
@@ -119,6 +119,18 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: six Tier B rules in `skills/rule-data-sqlite/guardrails/`
+  (`sqlite-foreign-keys-on`, `sqlite-busy-timeout`, `sqlite-wal-mode`,
+  `sqlite-version-single-source`, `sqlite-owner-named`, `sqlite-wal`) with
+  `_data-sqlite-source.js`, `index.js` and frontmatter listing six while
+  keeping `inherits: [rule-data]`; boundary comments separate
+  `sqlite-wal-mode` (application connection setup) from retained backlog
+  `sqlite-wal` (raw SQL setup/migration); inherited area rules not restated;
+  corpus all six 1.00/1.00; no promotion step. Catalog scan: SQLite leaf 2 rules
+  — `sqlite-version-single-source` 1 (`3.x` title floating finding, intentionally
+  left for Phase 3) and `sqlite-owner-named` 3 sections (1. DDL Scripts, 2.
+  Journal Modes & Transaction Control, 8. Backup & Migration); all other skills
+  0 findings. Both are Phase 3 targets.
 - Phase 1 complete: fixture trees `clean/`, `foreign-keys-off/`,
   `no-busy-timeout/`, `rollback-journal/`, `sqlite-version/`,
   `unnamed-owner/`, `sqlite-wal/` under
