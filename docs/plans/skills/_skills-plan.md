@@ -379,7 +379,7 @@ file, so a stale row fails rather than misleads.
 | `rule-frontend-workers`         | leaf   | done        | 21/21 | 5     |
 | `rule-devops-deploy-preview`    | leaf   | done        | 16/16 | 6     |
 | `rule-devops-docker`            | leaf   | done        | 14/14 | 6     |
-| `rule-devops-observability`     | leaf   | in-progress | 2/14  | 6     |
+| `rule-devops-observability`     | leaf   | in-progress | 5/14  | 6     |
 | `rule-devops-testing`           | leaf   | planned     | 0/15  | 6     |
 | `rule-data-duckdb`              | leaf   | planned     | 0/14  | 7     |
 | `rule-data-indexed-db`          | leaf   | planned     | 0/14  | 7     |

@@ -1,7 +1,7 @@
 # rule-devops-observability - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded via ADR 327 amendment (observability ownership + AI boundary) and ADR 328 amendment (ten Tier B rules incl four backlog). Index row `#58`.
+Notes: Phase 1 red fixtures and suites recorded for ten rules (six core plus four backlog). Index row `#58`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`, `rule-devops-docker`,
 `rule-devops-deploy-preview` (same series) and `rule-devops` (the router).
@@ -80,11 +80,11 @@ keeps it stated.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-observability/`: `clean/`, `unredacted-payload/`,
+- [x] `tests/fixtures/devops-observability/`: `clean/`, `unredacted-payload/`,
       `trace-without-versions/`, `alert-without-slo/`, each with a one-line
       `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-devops-observability`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-devops-observability`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -164,6 +164,13 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   backlog obs-no-pii-in-logs rejects literal PII fields in log payloads.
 - Re-measured state: body 211 lines (plan says 214), one file only, no
   `guardrails/` or `references/`; the owned contradiction section exists.
+- Phase 1 complete: eleven fixture trees under
+  `scripts/__tests__/fixtures/devops-observability/` (`clean`,
+  `unredacted-payload`, `trace-without-versions`, `alert-without-slo`,
+  `whole-object-logged`, `unnamed-owner`, `stale-skill-id`,
+  `missing-health-endpoint`, `unstructured-logs`, `pii-in-logs`,
+  `missing-span-version`); `devops-observability-corpus.mjs` with ten CORPUS
+  pairs (twenty entries); ten red suites failing `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/devops-observability/`; shared pairs live in
   `devops-observability-corpus.mjs` spread into the scores fixture, not the
