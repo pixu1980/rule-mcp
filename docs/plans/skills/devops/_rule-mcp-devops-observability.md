@@ -1,7 +1,7 @@
 # rule-devops-observability - plan
 
 Status: `in-progress`
-Notes: Phase 2 ten observability rules registered and green (six core + four backlog); overlap split in comments; catalog/leaf scan 0. Index row `#58`.
+Notes: Phase 3 contradiction section cited from sampling rules and AI owners (rule-ai-agent-architecture, rule-ai-evals) named for harness/evaluation. Index row `#58`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`, `rule-devops-docker`,
 `rule-devops-deploy-preview` (same series) and `rule-devops` (the router).
@@ -95,9 +95,9 @@ keeps it stated.
 
 ## Phase 3 - Keep the contradiction section and cite it
 
-- [ ] Link the contradiction section from the sampling rules, so a reader who
+- [x] Link the contradiction section from the sampling rules, so a reader who
       lands on "sample deliberately" also lands on "keep every agent trace".
-- [ ] Name the owners for the harness and evaluation sections.
+- [x] Name the owners for the harness and evaluation sections.
 
 ## Phase 4 - Verification
 
@@ -164,6 +164,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   backlog obs-no-pii-in-logs rejects literal PII fields in log payloads.
 - Re-measured state: body 211 lines (plan says 214), one file only, no
   `guardrails/` or `references/`; the owned contradiction section exists.
+- Phase 3 complete: section 2 Traces links the owned contradiction section
+  (`keep every agent trace`); section 5 names `rule-ai-agent-architecture` for
+  harness/runtime and `rule-ai-evals` for evaluation, with harness token
+  budget/turn cap linked to the AI architecture owner; leaf keeps its telemetry
+  contract.
 - Phase 2 complete: ten Tier B advisory rules under
   `skills/rule-devops-observability/guardrails/` (core:
   `observability-redaction-at-emission`, `observability-behavior-versions`,
