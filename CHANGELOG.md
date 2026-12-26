@@ -173,6 +173,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick svelte fix phase (`b536521`)
 - **frontend-svelte**: replace the invented checklist with owner links (`aefc40f`)
 - **plans**: tick svelte guardrails phase (`f6c6f05`)
 - **plans**: tick svelte fixture phase (`a120b8a`)
