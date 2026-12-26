@@ -1,7 +1,7 @@
 # rule-frontend-solidjs - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#52`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions already covered by ADR 325 and ADR 326; Phase 3 scaffold box already satisfied (catalog scaffold findings 0 since d89a8661). Index row `#52`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` and
 `rule-frontend-svelte` (same shape, same series), `rule-frontend-workers`,
@@ -116,9 +116,9 @@ playbook, and the four folders moved as-is.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape, shared with the other leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the
-      rule-id-exists rule this leaf and Svelte both motivated.
+- [x] ADR (area): the frontend family shape, shared with the other leaves (already covered by ADR 325; no new ADR).
+- [x] ADR (area): the rule design, Tier B, dual detection, and the
+      rule-id-exists rule this leaf and Svelte both motivated (already covered by ADR 326; the rule-id rule is per-leaf `*-guardrail-ids-real` as decided for Angular and React).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -141,7 +141,7 @@ playbook, and the four folders moved as-is.
       `data-part-naming`.
 - [ ] The three dangling references point at `rule-styleguide-comments`,
       `rule-styleguide-css` and `rule-styleguide-a11y`.
-- [ ] Fix the scaffold block with the other six affected skills.
+- [x] Fix the scaffold block with the other six affected skills (already satisfied: catalog scaffold findings are 0 since d89a8661, nothing left to fix).
 
 ## Phase 4 - Split and serve
 
@@ -176,8 +176,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-solidjs/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -194,6 +194,19 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new ADR: ADR 325 fixes the frontend family shape
+  and ADR 326 fixes the Tier B dual-detection rule design, the rule-id check
+  and the CSS Modules verdict. SolidJS differs on no area decision; its
+  framework rule `solidjs-no-props-destructuring` and the six-rule set are
+  applications of ADR 325/326.
+- Known state folded in: the Phase 3 scaffold box is already satisfied because
+  `d89a8661` brought catalog scaffold findings to 0; no edit is left for it.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-solidjs/`; shared pairs live in
+  `frontend-solidjs-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`. Re-measured state: body 519 lines, no guardrails
+  folder or frontmatter key yet, ten auxiliary files.
 - This leaf has zero rules while teaching a reactivity model that breaks
   silently when a prop is destructured. That is the strongest case in the area
   for a framework rule, and it is the only one of the three frameworks whose
