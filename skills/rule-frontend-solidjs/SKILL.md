@@ -194,10 +194,10 @@ Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
 Run `rule_tool_frontend_solidjs` mode=check or `rule_tool_check` to validate code against these rules.
 
 Key rules enforced: **no-css-classes**, **no-inline-styles**, **semantic-html**,
-**external-css** (adoptedStyleSheets or CSS imports), **barrel-file**, **data-part**,
-**jsdoc-required** (every JS/TS file MUST have complete JSDoc - see rule-styleguide -> comments.md),
-**css-comments-required** (every CSS file MUST have file-level + section comments - see rule-styleguide -> css.md),
-**a11y-test-required** (every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` - see rule-styleguide -> a11y.md -> Automated Testing).
+**external-css** (adoptedStyleSheets or CSS imports), **barrel-file-tree**, **data-part-naming**,
+**jsdoc-required** (every JS/TS file MUST have complete JSDoc - see [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md)),
+**css-comments-required** (every CSS file MUST have file-level + section comments - see [rule-styleguide-css](../rule-styleguide-css/SKILL.md)),
+**a11y-test-required** (every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` - see [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) -> Automated Testing).
 
 ## SolidJS Performance & Best Practices
 
