@@ -208,6 +208,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the ai-agent-architecture plan (`42ae055`)
 - **plans**: tick ai-agent-architecture shape phase (`50c0be2`)
 - **ai-agent-architecture**: point browser agents and evals at their owners (`66a6f9f`)
 - **rule**: list ai-agent-architecture in the dispatcher (`447a38d`)
