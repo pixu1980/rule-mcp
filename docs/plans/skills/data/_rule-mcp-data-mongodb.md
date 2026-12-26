@@ -1,7 +1,7 @@
 # rule-data-mongodb - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-mongodb/` (nine trees) and `data-mongodb-corpus.mjs` (eight pairs) — all eight suites fail 'rule not found'; backlog ids included. Index row `#67`.
+Notes: Phase 2 eight MongoDB rules registered and green; inherited area rules untouched; catalog scan reports owner-named on two sections (Performance Optimization, Security) and stale ids clean. Index row `#67`.
 
 Area: data, leaf. **735 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-sqlite`,
@@ -72,9 +72,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-data-mongodb/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-data-mongodb/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Trim
 
@@ -124,6 +124,13 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: eight Tier B rules in
+  `skills/rule-data-mongodb/guardrails/` (six core + backlog `mongo-projection`,
+  `mongo-esr-index`) with `_data-mongodb-source.js`, `index.js` and frontmatter
+  listing eight while keeping `inherits: [rule-data]`; inherited area rules
+  not restated; corpus all eight 1.00/1.00; no promotion step. Catalog scan:
+  MongoDB leaf 2 sections `mongodb-owner-named` (8. Performance Optimization, 10. Security); `mongodb-no-stale-skill-id` clean catalog-wide (0 stale ids);
+  all other skills 0 findings. Owner finding is Phase 3 trim target.
 - Phase 1 complete: fixture trees `clean/`, `unbounded-array/`,
   `unindexed-query/`, `embed-vs-reference/`, `operator-injection/`,
   `unnamed-owner/`, `stale-skill-id/`, `missing-projection/`,
