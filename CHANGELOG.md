@@ -170,6 +170,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick solidjs fixture phase (`1085c2f`)
 - **plans**: tick solidjs decisions with ADR pointers (`27de8f7`)
 - **frontend-react**: place the performance workflow in the playbook reference (`4d2a075`)
 - **plans**: close the frontend-react plan (`9887d26`)
