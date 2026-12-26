@@ -1,7 +1,7 @@
 # rule-devops-testing - plan
 
 Status: `in-progress`
-Notes: Phase 0 pointers to ADR 327 (already names testing runner/coverage ownership) and ADR 328 (Tier B dual detection); owner decision implements all four backlog ids incl overlaps; track ten rules. Index row `#57`.
+Notes: Phase 1 red fixtures and suites recorded for ten rules (six core plus four backlog). Index row `#57`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-observability`,
 `rule-devops-docker`, `rule-devops-deploy-preview` (same series) and `rule-devops`
@@ -82,11 +82,11 @@ class of mistake as a rule with no fixture: a claim with nothing behind it.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-testing/`: `clean/`, `second-runner/`,
+- [x] `tests/fixtures/devops-testing/`: `clean/`, `second-runner/`,
       `unlinked-exception/`, `no-thresholds/`, `restated-numbers/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-devops-testing`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-devops-testing`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -172,6 +172,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `guardrails/` or `references/`. The `skills` suite joined `all` earlier in
   `d86af117` (workers Phase 3), so Phase 3's "verified in CI" claim may already
   be true; check when Phase 3 is reached.
+- Phase 1 complete: eleven fixture trees under
+  `scripts/__tests__/fixtures/devops-testing/` (`clean`, `second-runner`,
+  `unlinked-exception`, `no-thresholds`, `restated-numbers`, `unnamed-owner`,
+  `stale-skill-id`, `zero-thresholds`, `focused-test`, `fixed-sleep`,
+  `missing-setup`); `devops-testing-corpus.mjs` with ten CORPUS pairs (twenty
+  entries); ten red suites failing `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/devops-testing/`; shared pairs live in
   `devops-testing-corpus.mjs` spread into the scores fixture, not the ratcheted
