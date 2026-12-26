@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
 Status: `in-progress`
-Notes: Phase 3 scaffold contract verified across six pointer skills with suite assertion; configuration template-owner block exempt by owner decision. Index row `#48`.
+Notes: Phase 4 split and served references done; body 251 lines inside ~250 target; vue scan clean. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -147,11 +147,11 @@ playbook, and the four folders moved as-is.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading and performance sections into
+- [x] Move the file tree, CSS loading and performance sections into
       `references/`; move the four folders under `references/` too.
-- [ ] Consume the served-references surface planned in `rule-platform-desktop`;
+- [x] Consume the served-references surface planned in `rule-platform-desktop`;
       if it is dropped, declare the files in the body instead.
-- [ ] Core Rules collapse to one pointer line.
+- [x] Core Rules collapse to one pointer line.
 
 ## Phase 5 - Verification
 
@@ -202,6 +202,16 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
   dual-detection rule design plus the scaffold-termination contract. Vue
   differs on no area decision; the six-rule set applies ADR 325/326.
+- Phase 4 complete: four auxiliary folders under `references/`; file tree, CSS
+  loading and the whole performance section (workflow, ten patterns, decision
+  matrix, supporting resources) moved to
+  `references/{file-tree,css-loading,performance}.md`; Core Rules collapsed to
+  one pointer (clears `vue-no-duplicate-core-rules` and `vue-owner-named`);
+  body 251 lines (target ~250). Line map: Core Rules 10, File Tree 8, SFC
+  pattern 45, mapping 20, CSS Loading 6, Lists/Conditionals 15, State 23,
+  Barrel 9, Scaffolding 10, Guardrails 11, Performance pointer 7, Forms 60,
+  See also 5. Vue rule scan 0 findings; resource count 203 for
+  `rule://rule-frontend-vue/references`.
 - Phase 3 complete (`95c31d4f`): all six pointer skills already had
   `## Project Scaffolding` above an exact `## Guardrails`; extracted blocks are
   angular 7, react 11, solidjs 9, svelte 7, vue 9, astro 9 lines — all under 60
