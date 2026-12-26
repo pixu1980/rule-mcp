@@ -188,6 +188,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **devops-docker**: name validation owners and link the base image rule (`eb960ef`)
 - **plans**: tick docker guardrails phase (`9a97d06`)
 - **plans**: tick docker fixture phase (`671a6a6`)
 - **plans**: tick docker decisions and backlog tracking (`14566e4`)
