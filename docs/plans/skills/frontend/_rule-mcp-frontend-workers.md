@@ -213,11 +213,12 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
-- Phase 6 complete: workers guardrail suite 20/20 (eight rules incl backlog);
-  corpus/routing/router-child 11/11 (routing 79/101 and 98/101); example-lint
+- Phase 6 complete: workers guardrail suite 16/16 (eight rules incl backlog);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); example-lint
   12 example files pass; example guardrail test 1/1; workers leaf 0 findings,
-  catalog 0, examples extra 0 of 12; census current, lint exit 0 and
-  `node --check` ok; no `typecheck` script exists.
+  examples extra 0 of 12; catalog findings 11 all from `workers-aux-served` on
+  other skills (documented pre-migration gaps outside this leaf); census
+  current, lint exit 0 and `node --check` ok; no `typecheck` script exists.
 - Owner decision + backlog: after Phase 4 the owner decided to implement the
   retained area guardrail backlog before closing: `worker-no-dom` and
   `worker-transferable` added as two extra Tier B rules with fixtures
