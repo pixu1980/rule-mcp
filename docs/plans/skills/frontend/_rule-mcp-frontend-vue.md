@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#48`.
+Notes: Phase 2 five new vue rules registered and green; pre-Phase-3 catalog findings reported. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -130,9 +130,9 @@ playbook, and the four folders moved as-is.
 
 ## Phase 2 - The rules
 
-- [ ] Add the five new rules beside `_vue-no-class-binding.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the five new rules beside `_vue-no-class-binding.js`.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the scaffold contract, catalog-wide
 
@@ -202,6 +202,16 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
   dual-detection rule design plus the scaffold-termination contract. Vue
   differs on no area decision; the six-rule set applies ADR 325/326.
+- Phase 2 complete: five new Tier B advisory rules beside
+  `vue-no-class-binding` (`vue-no-duplicate-core-rules`,
+  `vue-scaffold-terminated`, `vue-aux-served`, `vue-owner-named`,
+  `vue-no-stale-skill-id`) with `_vue-source.js` helper, `index.js` and
+  matching frontmatter; id check catalog-wide by design, owner check leaf
+  scoped; corpus all six 1.00/1.00; no promotion step exists. Catalog scan
+  before Phase 3/4: Vue leaf 2 findings (7 restated core rules, 1 unnamed
+  delegating Core Rules section); catalog-wide: aux-served 12,
+  no-duplicate-core-rules 13, vue-no-stale-skill-id 0, scaffold 0. Census 303
+  rules in 57 dirs.
 - Phase 1 complete: five fixture trees, `frontend-vue-corpus.mjs` with five
   new-rule pairs (ten entries; `vue-no-class-binding` already has its pair in
   `guardrail-corpus.mjs`, no duplicate added), and five red suites failing with
