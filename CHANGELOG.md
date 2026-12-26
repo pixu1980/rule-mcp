@@ -137,6 +137,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ci**: update the vitest example exclusion path after the references move (`8d937ad`)
 - **frontend-workers**: keep owner and aux checks aligned with the served references (`454c782`)
 - **frontend-workers**: fix the three example files failing catalog guardrails (`1e88e7e`)
 - **frontend-workers**: align the example guardrail with catalog JSDoc and blank-line rules (`33cb7ac`)
