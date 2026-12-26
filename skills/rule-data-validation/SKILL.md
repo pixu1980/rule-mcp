@@ -197,6 +197,11 @@ export function validateVat(vatNumber: string, countryCode: string): boolean {
 // Treat timeouts, member-state outages and unavailable services as unknown, not valid.
 ```
 
+The shared template [validation-schemas.ts](assets/templates/validation-schemas.ts)
+ships `checkVatVies(countryCode, vatNumber, fetchImpl)` and
+`parseViesResponse(xml)`, so tests inject a mock fetch and cover both valid and
+invalid answers without a live VIES call.
+
 ## 5. Tax and National Identifiers
 
 Sources: national tax authority formats; checksums where the country defines

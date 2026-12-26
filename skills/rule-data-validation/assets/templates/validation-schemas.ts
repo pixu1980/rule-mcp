@@ -55,6 +55,36 @@ export function getPhoneSchema(countryCode: string): z.ZodString {
   return phoneSchemas[countryCode] ?? phoneSchemas.INT;
 }
 
+export type ViesResult = "valid" | "invalid" | "unavailable";
+
+/** Parse the <valid> element of an EU VIES checkVatResponse SOAP envelope. */
+export function parseViesResponse(xml: string): ViesResult {
+  const match = /<valid>\s*(true|false)\s*<\/valid>/i.exec(xml);
+  if (!match) return "unavailable";
+  return match[1].toLowerCase() === "true" ? "valid" : "invalid";
+}
+
+/** EU VIES client; inject `fetchImpl` in tests so no network call is made. */
+export async function checkVatVies(countryCode: string, vatNumber: string, fetchImpl: typeof fetch = fetch): Promise<ViesResult> {
+  const clean = (value: string) => String(value).replace(/[<>&]/g, "");
+  const body =
+    `<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body>` +
+    `<checkVat xmlns="urn:ec.europa.eu:taxud:vies:services:checkVat:types">` +
+    `<countryCode>${clean(countryCode)}</countryCode><vatNumber>${clean(vatNumber)}</vatNumber>` +
+    `</checkVat></s:Body></s:Envelope>`;
+  try {
+    const response = await fetchImpl("https://ec.europa.eu/taxation_customs/vies/services/checkVatService", {
+      method: "POST",
+      headers: { "content-type": "text/xml" },
+      body,
+    });
+    if (!response.ok) return "unavailable";
+    return parseViesResponse(await response.text());
+  } catch {
+    return "unavailable";
+  }
+}
+
 const IBAN_LENGTHS: Record<string, number> = {
   AT: 20,
   BE: 16,
