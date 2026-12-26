@@ -1,7 +1,7 @@
 # rule-data-sql - plan
 
 Status: `in-progress`
-Notes: Phase 0 data area decisions recorded in ADR 329 (family shape + inheritance boundary) and ADR 330 (six Tier B rules incl version single source and owner named). Index row `#64`.
+Notes: Phase 1 red fixtures and suites recorded for six rules; inherited area rules untouched. Index row `#64`.
 
 Area: data, leaf. It is the dialect-neutral member of the area and the largest
 file in it (**821 lines**). Siblings: `rule-data-postgresql`, `rule-data-mysql`,
@@ -65,11 +65,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-sql/`: `clean/`, `select-star/`,
+- [x] `tests/fixtures/data-sql/`: `clean/`, `select-star/`,
       `irreversible-migration/`, `unindexed-fk/`, `two-versions/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-data-sql`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-data-sql`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -129,6 +129,12 @@ pnpm lint
   `references/`; `inherits: [rule-data]` already delivers four area rules;
   version duplication observed (router SQLite 3.45+/DuckDB 1+ vs leaf titles
   3.x/1.x).
+- Phase 1 complete: seven fixture trees under
+  `scripts/__tests__/fixtures/data-sql/` (`clean`, `select-star`,
+  `irreversible-migration`, `unindexed-fk`, `two-versions`, `unnamed-owner`,
+  `stale-skill-id`); `data-sql-corpus.mjs` with six CORPUS pairs (twelve
+  entries) spread into the scores fixture; six red suites failing `rule not
+found`; inherited area rules get no new fixtures/copies.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/data-sql/`; shared pairs live in
   `data-sql-corpus.mjs` spread into the scores fixture, not the ratcheted
