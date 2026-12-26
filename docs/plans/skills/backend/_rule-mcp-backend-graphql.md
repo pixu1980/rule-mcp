@@ -1,7 +1,7 @@
 # rule-backend-graphql - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335/336 with ADR 337 (GraphQL owns query contract + boundary authorization; nine Tier B rules incl backlog `gql-depth-limit`, `gql-introspection-prod`, `gql-batching-limit`, `gql-pagination`, `gql-authz-edges-nodes`; boundary comments planned); paths corrected to `scripts/__tests__/fixtures/backend-graphql/` and `backend-graphql-corpus.mjs`. Index row `#76`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-graphql/` (ten trees) and `backend-graphql-corpus.mjs` (nine pairs) — all nine suites fail 'rule not found'; five backlog ids included. Index row `#76`.
 
 Area: backend, leaf. **113 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -52,10 +52,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-graphql/`: `clean/`, `n-plus-one/`,
+- [x] `tests/fixtures/backend-graphql/`: `clean/`, `n-plus-one/`,
       `authz-in-field/`, `no-complexity-cap/`, each with a one-line `README.md`.
-- [ ] Nine `CORPUS` pairs bound to `rule-backend-graphql` (four core + five backlog ids).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Nine `CORPUS` pairs bound to `rule-backend-graphql` (four core + five backlog ids).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -98,6 +98,16 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `n-plus-one/`,
+  `authz-in-field/`, `no-complexity-cap/`, `unnamed-owner/`,
+  `missing-depth-limit/`, `introspection-enabled/`, `unbounded-batch/`,
+  `unpaginated-list/`, `missing-edge-authz/` under
+  `scripts/__tests__/fixtures/backend-graphql/` with one-line READMEs; nine
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-graphql-corpus.mjs`
+  for four core ids and five backlog ids, spread into `_scores.fixture.mjs`;
+  nine red suites fail `rule not found` (tests 9, fail 9) and `_accuracy`
+  reports the nine ids invented/missed until Phase 2; inherited area rules get
+  no duplicate fixtures.
 - Phase 0 complete: ADR 337 adopts ADR 335/336 and records the GraphQL
   amendment — `rule-backend` keeps umbrella + shared HTTP hardening; GraphQL
   leaf owns the query contract (schema-first SDL, thin resolvers, DataLoader
