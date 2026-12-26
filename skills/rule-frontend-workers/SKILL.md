@@ -11,6 +11,13 @@ tags:
   - "offscreen-canvas"
   - "inp"
 frameworks: [all]
+guardrails:
+  - workers-examples-pass-guardrails
+  - workers-aux-served
+  - workers-listed-in-dispatcher
+  - workers-no-duplicate-budget-numbers
+  - workers-owner-named
+  - workers-no-stale-skill-id
 ---
 
 # rule-frontend-workers - Off-Main-Thread JavaScript
