@@ -9,6 +9,13 @@ tags:
   - "performance"
 frameworks: [node, worker-threads]
 inherits: [rule-backend]
+guardrails:
+  - node-workers-no-cpu-in-handler
+  - node-workers-pool-sized
+  - node-workers-transfer-detached
+  - node-workers-piscina-for-pooling
+  - node-workers-owner-named
+  - worker-pool-per-request
 ---
 
 # rule-backend-workers - Node.js Concurrency & Worker Threads
