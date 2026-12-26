@@ -198,6 +198,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-express decisions phase (`45bdc01`)
 - **adr**: record the express guardrail design (`04bf61d`)
 - **adr**: record the backend family shape (`9770769`)
 - **plans**: close the data-validation plan (`841542c`)
