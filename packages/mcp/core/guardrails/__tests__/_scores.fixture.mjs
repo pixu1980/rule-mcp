@@ -51,6 +51,7 @@ import { TOOLCHAIN_ELECTRON_CORPUS } from "../../../../../scripts/__tests__/fixt
 import { TOOLCHAIN_TAURI_CORPUS } from "../../../../../scripts/__tests__/fixtures/toolchain-tauri-corpus.mjs";
 import { FRONTEND_ANGULAR_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-angular-corpus.mjs";
 import { FRONTEND_REACT_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-react-corpus.mjs";
+import { FRONTEND_SOLIDJS_CORPUS } from "../../../../../scripts/__tests__/fixtures/frontend-solidjs-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -107,6 +108,7 @@ export const CORPUS = [
   ...TOOLCHAIN_TAURI_CORPUS,
   ...FRONTEND_ANGULAR_CORPUS,
   ...FRONTEND_REACT_CORPUS,
+  ...FRONTEND_SOLIDJS_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
