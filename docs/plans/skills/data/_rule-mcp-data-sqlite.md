@@ -1,7 +1,7 @@
 # rule-data-sqlite - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 329/330 with ADR 334 (per-connection pragmas, single-writer transactions, rebuild migrations; six Tier B rules incl backlog `sqlite-wal`; version finding `3.x` and missing dispatcher noted for Phase 3); paths corrected to `scripts/__tests__/fixtures/data-sqlite/` and `data-sqlite-corpus.mjs`. Index row `#63`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-sqlite/` (seven trees) and `data-sqlite-corpus.mjs` (six pairs) — all six suites fail 'rule not found'; backlog `sqlite-wal` included. Index row `#63`.
 
 Area: data, leaf. **243 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -61,10 +61,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-sqlite/`: `clean/`, `foreign-keys-off/`,
+- [x] `tests/fixtures/data-sqlite/`: `clean/`, `foreign-keys-off/`,
       `no-busy-timeout/`, `rollback-journal/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-data-sqlite`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-data-sqlite`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -119,6 +119,15 @@ pnpm lint
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `foreign-keys-off/`,
+  `no-busy-timeout/`, `rollback-journal/`, `sqlite-version/`,
+  `unnamed-owner/`, `sqlite-wal/` under
+  `scripts/__tests__/fixtures/data-sqlite/` with one-line READMEs; six
+  `CORPUS` pairs in `scripts/__tests__/fixtures/data-sqlite-corpus.mjs` for
+  the five core ids and backlog `sqlite-wal`, spread into `_scores.fixture.mjs`;
+  six red suites fail `rule not found` (tests 6, fail 6) and `_accuracy`
+  reports the six ids invented/missed until Phase 2; inherited area rules get
+  no duplicate fixtures.
 - Phase 0 complete: ADR 334 adopts ADR 329/330 and amends the family reading
   for the embedded single-writer engine — `connection-pool` becomes
   per-connection pragma setup (`foreign_keys = ON`, `busy_timeout`, WAL) on
