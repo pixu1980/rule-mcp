@@ -1,7 +1,7 @@
 # rule-backend-fastify - plan
 
 Status: `in-progress`
-Notes: Phase 2 five Fastify rules registered and green (boundary comments between fastify-schema-every-route and fastify-route-schema); inherited area rules untouched; catalog scan reports wrong heading (NestJS) and owner-named on two sections for Phase 3. Index row `#77`.
+Notes: Phase 3 `NestJS Testing`→`Fastify Testing`; unsourced `2-3x faster than Express` replaced by benchmark-your-routes guidance; Schema Validation and Performance Tuning name owners; leaf 0 findings, catalog 0. Index row `#77`.
 
 Area: backend, leaf. **81 lines**, the smallest skill in the area, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -77,8 +77,8 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Fix the heading
 
-- [ ] "NestJS Testing" becomes "Fastify Testing".
-- [ ] The benchmark claim ("2-3x faster than Express") cites a benchmark or
+- [x] "NestJS Testing" becomes "Fastify Testing".
+- [x] The benchmark claim ("2-3x faster than Express") cites a benchmark or
       loses the number.
 
 ### Phase 4 - Verification
@@ -111,6 +111,16 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: heading `NestJS Testing` becomes `Fastify Testing`
+  (`fastify-heading-names-framework` cleared); unsupported `Fastest Node.js
+HTTP framework - 2-3x faster than Express` claim replaced with schema
+  serialization/router guidance telling readers to benchmark their own routes
+  with `autocannon` (no unmeasured number); Validation &
+  Serialization names `rule-data-validation`, `rule-devops-observability` and
+  `rule-data` (`connection-pool`); Performance Tuning names
+  `rule-devops-observability`, `rule-data` (`connection-pool`) and
+  `rule-backend-security` (`fastify-owner-named` cleared); Fastify leaf 0
+  findings, catalog 0.
 - Phase 2 complete: five Tier B rules in
   `skills/rule-backend-fastify/guardrails/` (four core + backlog
   `fastify-route-schema`) with `_backend-fastify-source.js`, `index.js` and
