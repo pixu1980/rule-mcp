@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | Hono translates the six backend area rules for multi-runtime edge deployment                                         | 2026-12-26 | accepted   | backend, hono, edge, workers, family, skills, guardrails, decision                  |
 | [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | GraphQL leaf owns the query contract and boundary authorization                                                      | 2026-12-26 | accepted   | backend, graphql, authorization, family, skills, guardrails, decision               |
 | [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | Backend guardrails are Tier B advisory with dual detection                                                           | 2026-12-26 | accepted   | backend, express, guardrails, corpus, decision                                      |
 | [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | Backend family shape: one router, framework leaves inherit area guardrails                                           | 2026-12-26 | accepted   | backend, express, family, skills, guardrails, routing, decision                     |
@@ -353,6 +354,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | `rule-backend-hono` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                   | The multi-runtime leaf inherits the same six area rules with the edge.                                                                                                                                                          |
 | [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | `rule-backend-graphql` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                | The GraphQL leaf gains nine deterministic checks around its six inherited area.                                                                                                                                                 |
 | [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | `rule-backend-express` owns six Tier B advisory rules with dual detection.                                                                                                                                                      | The Express leaf gains six deterministic checks around its six inherited area.                                                                                                                                                  |
 | [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | The backend family has one shape:.                                                                                                                                                                                              | The first backend leaf gains framework rules without duplicating the six.                                                                                                                                                       |
@@ -698,6 +700,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
@@ -763,6 +766,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
@@ -877,6 +881,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
@@ -1289,6 +1294,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### family
 
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
 - [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
@@ -1545,6 +1551,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
+### backend
+
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [211](211-backend-framework-skills.md) backend framework skills
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+
 ### handoff
 
 - [235](235-handoff-proposes-only-the-plan-cascade-and-every-plan-carries-workstreams-checkb.md) Handoff proposes only the plan cascade, and every plan carries workstreams, checkboxes and a graph
@@ -1576,16 +1593,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [187](187-number-pending-adrs-when-they-land-on-the-trunk.md) Number pending ADRs when they land on the trunk
 - [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 - [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
-
-### backend
-
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [211](211-backend-framework-skills.md) backend framework skills
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [005](005-backend-framework-skills.md) Backend Framework Skills
 
 ### coverage
 
