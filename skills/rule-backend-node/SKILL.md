@@ -18,6 +18,16 @@ tags:
   - "packages"
 frameworks: [node, api]
 inherits: [rule-backend]
+guardrails:
+  - node-scaffold-matches-framework-rules
+  - node-assets-served
+  - node-assets-run
+  - node-env-validated-at-boot
+  - node-owner-named
+  - outbound-timeout
+  - bounded-concurrency
+  - no-sync-blocking
+  - graceful-shutdown
 ---
 
 # Scaffolding Backend Node
