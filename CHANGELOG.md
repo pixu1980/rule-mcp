@@ -195,6 +195,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-mysql trim phase (`c8f7b7d`)
 - **data-mysql**: trim MySQL leaf to InnoDB specifics and name owners (`cda3402`)
 - **plans**: tick data-mysql guardrails phase (`cc3aaf7`)
 - **plans**: tick data-mysql fixtures phase (`f650204`)
