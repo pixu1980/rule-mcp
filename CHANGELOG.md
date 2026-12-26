@@ -201,6 +201,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-graphql shape phase (`7b09884`)
 - **backend-graphql**: add rule ids to the checklist and name the owner (`1e31e4a`)
 - **plans**: tick backend-graphql guardrails phase (`493bb27`)
 - **plans**: tick backend-graphql fixtures phase (`5dc8f3d`)
