@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
-Status: `in-progress`
-Notes: Phase 4 split and served references done; body 251 lines inside ~250 target; vue scan clean. Index row `#48`.
+Status: `done`
+Notes: Phase 5 verification green; node closed 18/18. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -155,10 +155,10 @@ playbook, and the four folders moved as-is.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-vue/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold extraction check across all seven affected skills.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-vue/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold extraction check across all seven affected skills.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -202,6 +202,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
   dual-detection rule design plus the scaffold-termination contract. Vue
   differs on no area decision; the six-rule set applies ADR 325/326.
+- Phase 5 complete: vue suite 12/12; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); scaffold extraction check across all seven
+  affected skills clean (six pointer blocks <60; configuration template owner
+  exempt); vue leaf 0 findings; catalog stale-skill-id 0, scaffold 0; census
+  current, lint exit 0 and `node --check` ok; no `typecheck` script exists.
 - Phase 4 complete: four auxiliary folders under `references/`; file tree, CSS
   loading and the whole performance section (workflow, ten patterns, decision
   matrix, supporting resources) moved to
