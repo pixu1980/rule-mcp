@@ -1,7 +1,7 @@
 # rule-data-mysql - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#66`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 329/330 unchanged (InnoDB relational engine; four area rules apply directly, no amendment needed); five Tier B rules; paths corrected to `scripts/__tests__/fixtures/data-mysql/` and `data-mysql-corpus.mjs`; MariaDB title question deferred to Phase 3 note. Index row `#66`.
 
 Area: data, leaf. **633 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mongodb`, `rule-data-sqlite`,
@@ -52,9 +52,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape; area rules in the router, dialect rules
+- [x] ADR (area): the data family shape; area rules in the router, dialect rules
       in the leaf.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -100,14 +100,28 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-mysql/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: adopts ADR 329 and ADR 330 with pointers only; no MySQL
+  amendment is needed because InnoDB is a relational ACID engine and the four
+  area rules apply directly (`inherits: [rule-data]` stays, no area copy):
+  `connection-pool` for driver pool sizing, `transaction-safety` for InnoDB
+  transactions, `parameterized-queries` for prepared statements,
+  `migration-safety` for online DDL and reversible migrations. Five Tier B
+  advisory rules with dual detection, no promotion: `mysql-innodb-only`,
+  `mysql-utf8mb4`, `mysql-index-foreign-key`, `mysql-owner-named`,
+  `mysql-no-stale-skill-id`. Fixture paths corrected to
+  `scripts/__tests__/fixtures/data-mysql/` and corpus
+  `data-mysql-corpus.mjs`; suites under `packages/mcp/core`. Phase 3 records
+  whether the title keeps MariaDB or one rule names the differences, and keeps
+  the my.cnf block with workload-dependent vs policy sentence.
 - `mysql-utf8mb4` is the cheapest high-value rule in the area: one pattern, one
   consequence (index length limits and silent data loss), no false positives.
 - MariaDB is in the title and never in the rules. If the leaf claims both, one
