@@ -18,6 +18,7 @@ import { poolInternalMethods } from "./_pool-internal.js";
 import { poolPublicMethods } from "./_pool-public.js";
 import { defaultSize } from "./_pool-size.js";
 
+/** Fixed-size pool of module workers with a FIFO job queue. */
 export class WorkerPool {
   /**
    * @param {() => Worker} createWorker - Factory holding the inline `new Worker(new URL(...))`

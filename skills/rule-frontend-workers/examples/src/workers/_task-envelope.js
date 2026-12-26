@@ -37,6 +37,7 @@ export function deserializeError(serialized) {
   const error = new Error(serialized?.message ?? "Worker task failed");
 
   error.name = serialized?.name ?? "Error";
+
   if (serialized?.stack) {
     error.stack = serialized.stack;
   }

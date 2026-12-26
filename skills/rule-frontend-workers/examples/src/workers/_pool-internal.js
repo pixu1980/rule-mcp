@@ -6,6 +6,7 @@
 
 import { deserializeError } from "./_task-envelope.js";
 
+/** Internal WorkerPool bookkeeping methods: drain, spawn, settle, fail, abort, retire. */
 export const poolInternalMethods = {
   /** Hand queued jobs to idle workers, spawning up to `_size` on demand. */
   _drain() {
