@@ -1,7 +1,7 @@
 # rule-backend-nestjs - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#74`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335/336 with ADR 339 (NestJS owns layering contract; router owns HTTP hardening; five Tier B rules incl backlog `nestjs-validation-pipe`; boundary comment dto-validation vs validation-pipe; Phase 3 testing names rule-devops-testing); paths corrected to `scripts/__tests__/fixtures/backend-nestjs/` and `backend-nestjs-corpus.mjs`. Index row `#74`.
 
 Area: backend, leaf. **93 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -36,19 +36,19 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape; NestJS owns the layering contract,
+- [x] ADR (area): the backend family shape; NestJS owns the layering contract,
       the router owns the HTTP hardening.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
 - [ ] `tests/fixtures/backend-nestjs/`: `clean/`, `authz-in-controller/`,
       `body-without-dto/`, `fat-controller/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-backend-nestjs`.
+- [ ] Five `CORPUS` pairs bound to `rule-backend-nestjs` (four core + backlog `nestjs-validation-pipe`).
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -92,6 +92,23 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 339 adopts ADR 335/336 and amends for the layered
+  framework — NestJS leaf owns the layering contract (modules per domain, lean
+  controllers route/validate/delegate, providers/services single
+  responsibility, guards own authorization `AuthGuard`/`RolesGuard`/`@Roles()`,
+  DTO classes + `ValidationPipe` own input validation, interceptors own
+  logging/response, TypeORM/MikroORM repositories + migrations, code-first
+  GraphQL with DataLoader); router keeps shared HTTP hardening; `inherits:
+[rule-backend]` stays with no copies. Five Tier B advisory rules, no
+  promotion: four core (`nestjs-authz-in-guard`, `nestjs-dto-validation`,
+  `nestjs-no-logic-in-controller`, `nestjs-owner-named`) plus retained backlog
+  `nestjs-validation-pipe` as an extra rule with fixtures, corpus pair, suite
+  and frontmatter; boundary comments planned for
+  `nestjs-dto-validation` vs `nestjs-validation-pipe`. Fixture paths corrected
+  to `scripts/__tests__/fixtures/backend-nestjs/` and corpus
+  `backend-nestjs-corpus.mjs`; Phase 3 testing section names
+  `rule-devops-testing` for runner/coverage and keeps
+  `Test.createTestingModule()` harness.
 - Guards and DTOs are the two NestJS mechanisms a reader must know, and both are
   statements with no rule behind them. Enforcing them is the difference between a
   skill that describes the framework and one that keeps a codebase inside it.
