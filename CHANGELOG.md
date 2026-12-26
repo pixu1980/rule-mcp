@@ -170,6 +170,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **frontend-react**: split the review material into served references (`187d2d7`)
 - **plans**: tick react fix phase (`cf75162`)
 - **frontend-react**: settle the CSS Modules verdict and real rule ids (`cf3b3b7`)
 - **plans**: tick react guardrails phase (`cbef1be`)
