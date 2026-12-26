@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | GraphQL leaf owns the query contract and boundary authorization                                                      | 2026-12-26 | accepted   | backend, graphql, authorization, family, skills, guardrails, decision               |
 | [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | Backend guardrails are Tier B advisory with dual detection                                                           | 2026-12-26 | accepted   | backend, express, guardrails, corpus, decision                                      |
 | [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | Backend family shape: one router, framework leaves inherit area guardrails                                           | 2026-12-26 | accepted   | backend, express, family, skills, guardrails, routing, decision                     |
 | [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | SQLite adopts the data family shape with per-connection pragmas and single-writer limits                             | 2026-12-26 | accepted   | data, sqlite, embedded, wal, skills, guardrails, family, decision                   |
@@ -352,6 +353,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | `rule-backend-graphql` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                | The GraphQL leaf gains nine deterministic checks around its six inherited area.                                                                                                                                                 |
 | [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | `rule-backend-express` owns six Tier B advisory rules with dual detection.                                                                                                                                                      | The Express leaf gains six deterministic checks around its six inherited area.                                                                                                                                                  |
 | [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | The backend family has one shape:.                                                                                                                                                                                              | The first backend leaf gains framework rules without duplicating the six.                                                                                                                                                       |
 | [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | `rule-data-sqlite` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The local-first leaf inherits the same four area rules with embedded.                                                                                                                                                           |
@@ -696,6 +698,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
@@ -760,6 +763,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
@@ -873,6 +877,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
 - [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
@@ -1282,6 +1287,24 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
 
+### family
+
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### git
 
 - [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
@@ -1299,23 +1322,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-
-### family
-
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### security
 
@@ -1571,6 +1577,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 - [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
 
+### backend
+
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [211](211-backend-framework-skills.md) backend framework skills
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+
 ### coverage
 
 - [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
@@ -1619,15 +1635,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### backend
-
-- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [211](211-backend-framework-skills.md) backend framework skills
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [005](005-backend-framework-skills.md) Backend Framework Skills
 
 ### meta
 
