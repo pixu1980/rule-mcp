@@ -199,6 +199,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-express shape phase (`4258ed5`)
 - **backend-express**: point layered architecture at the router and name owners (`f1b610c`)
 - **plans**: tick backend-express guardrails phase (`eeab247`)
 - **plans**: tick backend-express fixtures phase (`87a2602`)
