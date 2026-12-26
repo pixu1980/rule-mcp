@@ -1,7 +1,7 @@
 # rule-backend-express - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-express/` (seven trees) and `backend-express-corpus.mjs` (six pairs) — all six suites fail 'rule not found'; backlog `express-error-handler` included. Index row `#78`.
+Notes: Phase 2 six Express rules registered and green (boundary comments between express-error-middleware-last and express-error-handler); inherited area rules untouched; catalog scan reports owner-named on four sections for Phase 3. Index row `#78`.
 
 Area: backend, leaf. **153 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -68,9 +68,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-express/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-express/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Shape
 
@@ -108,6 +108,18 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: six Tier B rules in
+  `skills/rule-backend-express/guardrails/` (five core + backlog
+  `express-error-handler`) with `_backend-express-source.js`, `index.js` and
+  frontmatter listing six while keeping `inherits: [rule-backend]`; boundary
+  comments separate `express-error-middleware-last` (order/arity of an existing
+  handler) from `express-error-handler` (existence of a four-argument handler);
+  inherited area rules (`cors-explicit`, `error-exposure`, `helmet-headers`,
+  `input-validation`, `rate-limiting`, `sql-injection`) not restated; corpus
+  all six 1.00/1.00; no promotion step. Catalog scan: Express leaf 4 sections
+  `express-owner-named` (`Express Application Structure`, `Express Performance
+Tuning`, `Express Request Validation`, `Layered Architecture`); all other
+  skills 0 findings. Owner findings are Phase 3 targets.
 - Phase 1 complete: fixture trees `clean/`, `unwrapped-async/`,
   `error-handler-first/`, `sync-fs/`, `missing-shutdown/`, `unnamed-owner/`,
   `missing-error-handler/` under
