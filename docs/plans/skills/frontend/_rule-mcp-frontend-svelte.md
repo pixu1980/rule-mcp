@@ -1,7 +1,7 @@
 # rule-frontend-svelte - plan
 
 Status: `in-progress`
-Notes: Phase 3 invented checklist replaced with owner links; stale-ref/id/CSS-Modules findings cleared. Index row `#51`.
+Notes: Phase 4 split and served references done; body 237 lines inside ~250 target; svelte scan clean. Index row `#51`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` (same shape,
 same series), `rule-frontend-workers`, the remaining framework leaves, and
@@ -150,10 +150,10 @@ playbook, and the four folders moved as-is.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading and performance sections into
+- [x] Move the file tree, CSS loading and performance sections into
       `references/`; move the four folders under `references/` too.
-- [ ] Core Rules collapse to the one Svelte-specific line plus a pointer.
-- [ ] Consume the served-references surface from `rule-platform-desktop`.
+- [x] Core Rules collapse to the one Svelte-specific line plus a pointer.
+- [x] Consume the served-references surface from `rule-platform-desktop`.
 
 ## Phase 5 - Verification
 
@@ -210,6 +210,16 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `d89a8661` gave Svelte the exact `## Guardrails` heading and brought catalog
   scaffold findings to 0. The invented `guardrail-*` ids and the CSS Modules
   finding stay for Phase 3.
+- Phase 4 complete: four auxiliary folders under `references/`; file tree, CSS
+  loading detail and the whole performance section (workflow, ten patterns,
+  decision matrix, supporting resources) moved to
+  `references/{file-tree,css-loading,performance}.md`; Core Rules keep the
+  Svelte `<style>` line plus one pointer at owners; body 237 lines (target
+  ~250). Line map: Core Rules 10, File Tree 8, Component Pattern 41, CSS
+  Loading 6, mapping 19, Lists and Conditionals 16, State Management 20,
+  Barrel 9, Project Scaffolding 8, Guardrails 14, Performance pointer 7,
+  Forms 52, See also 5. Svelte rule scan 0 findings; resource count 202 for
+  `rule://rule-frontend-svelte/references`.
 - Phase 3 complete: eleven invented `guardrail-*` ids and three dangling
   references replaced by `## Guardrails` pointing at `rule-styleguide-css`,
   `-html`, `-a11y`, `-comments` and listing the six real Svelte rule ids;
