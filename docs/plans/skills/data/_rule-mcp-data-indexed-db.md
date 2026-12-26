@@ -1,7 +1,7 @@
 # rule-data-indexed-db - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 329/330 with ADR 332 (client persistence + File System Access stays, WASM boundary side, six Tier B rules); paths corrected to `scripts/__tests__/fixtures/data-indexed-db/` and `data-indexed-db-corpus.mjs`. Index row `#68`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-indexed-db/` (seven trees) and `data-indexed-db-corpus.mjs` (six pairs) — all six suites fail 'rule not found'. Index row `#68`.
 
 Area: data, leaf. **323 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -66,11 +66,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-indexed-db/`: `clean/`, `adhoc-store/`,
+- [x] `tests/fixtures/data-indexed-db/`: `clean/`, `adhoc-store/`,
       `await-in-transaction/`, `no-quota-branch/`, each with a one-line
       `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-data-indexed-db`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-data-indexed-db`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -118,6 +118,17 @@ pnpm lint
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `adhoc-store/`,
+  `await-in-transaction/`, `no-quota-branch/`, `no-compound-index/`,
+  `unnamed-owner/`, `stale-skill-id/` under
+  `scripts/__tests__/fixtures/data-indexed-db/` with one-line READMEs; six
+  `CORPUS` pairs in `scripts/__tests__/fixtures/data-indexed-db-corpus.mjs`
+  for `idb-versioned-schema`, `idb-no-await-in-transaction`,
+  `idb-quota-handled`, `idb-compound-index`, `idb-owner-named`,
+  `idb-no-stale-skill-id` spread into `_scores.fixture.mjs`; six red suites
+  fail `rule not found` (tests 6, fail 6) and `_accuracy` reports the six ids
+  invented/missed until Phase 2; inherited area rules get no duplicate
+  fixtures.
 - Phase 0 complete: ADR 332 adopts ADR 329/330 and records the IndexedDB side
   of the ADR 331 WASM boundary — IndexedDB is client persistence; File System
   Access/OPFS is client file access/storage; DuckDB-WASM is analysis over files
