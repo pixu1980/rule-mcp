@@ -176,6 +176,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record cross-framework frontend leaves in the family shape (`8a11ec3`)
 - **plans**: close the frontend-vue plan (`02911e7`)
 - **plans**: tick vue split phase (`83df7c5`)
 - **frontend-vue**: split long sections into served references (`a46f2ee`)
