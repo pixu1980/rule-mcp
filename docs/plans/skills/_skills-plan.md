@@ -381,7 +381,7 @@ file, so a stale row fails rather than misleads.
 | `rule-devops-docker`            | leaf   | done        | 14/14 | 6     |
 | `rule-devops-observability`     | leaf   | done        | 14/14 | 6     |
 | `rule-devops-testing`           | leaf   | done        | 15/15 | 6     |
-| `rule-data-duckdb`              | leaf   | in-progress | 8/14  | 7     |
+| `rule-data-duckdb`              | leaf   | in-progress | 11/14 | 7     |
 | `rule-data-indexed-db`          | leaf   | planned     | 0/14  | 7     |
 | `rule-data-mongodb`             | leaf   | planned     | 0/14  | 7     |
 | `rule-data-mysql`               | leaf   | planned     | 0/14  | 7     |

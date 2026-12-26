@@ -1,7 +1,7 @@
 # rule-data-duckdb - plan
 
 Status: `in-progress`
-Notes: Phase 2 four DuckDB rules registered and green; inherited area rules untouched; catalog scan reports title version and three owner sections for Phase 3. Index row `#69`.
+Notes: Phase 3 dispatcher row added; title exact `1.1`; Parquet/CSV and browser/WASM kept, generic SQL sections point at rule-data-sql/owner rules; DuckDB leaf 0 findings. Index row `#69`.
 
 Area: data, leaf. **235 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -75,9 +75,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Doors and shape
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] One version claim.
-- [ ] Keep the Parquet/CSV section and the WASM section: they are the reason the
+- [x] `rule-mcp` dispatcher row.
+- [x] One version claim.
+- [x] Keep the Parquet/CSV section and the WASM section: they are the reason the
       leaf exists. Trim the generic SQL to a pointer.
 
 ### Phase 4 - Verification
@@ -113,6 +113,13 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: dispatcher row in `skills/rule/SKILL.md`; title
+  `DuckDB 1.1` exact (single version claim); Parquet/CSV/JSON and browser/WASM
+  sections kept (WASM section states the IndexedDB boundary; the
+  `rule-data-indexed-db` plan still owes its side); Window Functions and CTE
+  sections trimmed to pointers at `rule-data-sql`, Performance Tuning names
+  `rule-data-sql` and inherited `connection-pool`; DuckDB leaf scan 0 findings
+  (version and owner cleared); catalog 0 for the four DuckDB rules.
 - Phase 2 complete: four Tier B rules in `skills/rule-data-duckdb/guardrails/`
   (`duckdb-analytical-only`, `duckdb-pragma-at-connect`,
   `duckdb-version-single-source`, `duckdb-owner-named`) with
