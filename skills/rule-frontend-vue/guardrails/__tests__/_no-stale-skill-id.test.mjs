@@ -17,8 +17,11 @@ test("vue-no-stale-skill-id rejects an id with no directory", () => {
   assert.match(report.detail.join(" "), /rule-frontend-missing/);
 });
 
-test("vue-no-stale-skill-id accepts existing ids and skips without list or outside the leaf", () => {
+test("vue-no-stale-skill-id accepts existing ids, is catalog-wide and skips without list", () => {
   assert.equal(check("Use rule-styleguide-css and rule-mcp.\n").pass, true);
   assert.match(rule.check("rule-frontend-missing", { fileName }).note, /file list/i);
-  assert.match(check("rule-frontend-missing", ["skills/rule-frontend-react/SKILL.md"]).note, /file list|Vue leaf/i);
+  assert.match(
+    rule.check("Use rule-frontend-missing.\n", { fileName: "skills/rule-frontend-react/SKILL.md", fileList: ["skills/rule-frontend-react/SKILL.md"] }).detail.join(" "),
+    /rule-frontend-missing/,
+  );
 });

@@ -6,7 +6,13 @@ tags:
   - "frontend"
   - "vue"
 frameworks: [vue]
-guardrails: [vue-no-class-binding]
+guardrails:
+  - vue-no-class-binding
+  - vue-no-duplicate-core-rules
+  - vue-scaffold-terminated
+  - vue-aux-served
+  - vue-owner-named
+  - vue-no-stale-skill-id
 ---
 
 # rule-frontend-vue - Vue 3 with rule-mcp Principles
