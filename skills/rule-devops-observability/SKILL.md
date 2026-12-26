@@ -10,6 +10,17 @@ tags:
   - monitoring
 frameworks: [all]
 inherits: [rule-devops]
+guardrails:
+  - observability-redaction-at-emission
+  - observability-behavior-versions
+  - observability-no-pii-logged
+  - observability-slo-defined
+  - observability-owner-named
+  - observability-no-stale-skill-id
+  - obs-health-endpoint
+  - obs-structured-logs
+  - obs-no-pii-in-logs
+  - obs-span-versioning
 ---
 
 # Production Observability and Reliability
