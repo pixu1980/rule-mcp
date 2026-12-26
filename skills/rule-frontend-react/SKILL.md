@@ -24,12 +24,12 @@ to **React 18+ functional components with hooks**.
 
 ## Core Rules (inherited from rule-mcp skills)
 
-1. **Zero CSS classes** - only element selectors + `[data-part="..."]` + `[data-*]` attribute selectors
-2. **Zero inline styles** - all styling in external `.css` files via `adoptedStyleSheets`
-3. **Flex first** - `display: grid` only for named areas, subgrid, explicit placement, or auto-fit tracks; anything a flex row or column can do is flex.
-4. **Semantic HTML is mandatory** - never `<div>` where `<section>`, `<article>`, `<header>`, `<footer>`, `<nav>`, `<main>`, `<aside>`, `<form>`, `<ul>`, `<ol>`, `<li>`, `<search>` exists
-5. **Barrel pattern** - every component folder has `index.js` re-export, files are `_PascalCase.ext`
-6. **No CSS-in-JS, no Tailwind** - external `.css` files or CSS Modules only
+Inherited markup, CSS, flex-first, semantic HTML and barrel conventions live in
+[rule-styleguide-css](../rule-styleguide-css/SKILL.md),
+[rule-styleguide-html](../rule-styleguide-html/SKILL.md) and
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md); CSS Modules
+are allowed beside external CSS files. The React-specific rules stay in the
+Guardrails section below.
 
 ## File Tree Convention
 
@@ -482,71 +482,15 @@ Rule: _If your component API keeps growing flags and render props, split the API
 | Tooltip flickers                    | DOM measurement timing       | Effect after paint     | Use `useLayoutEffect`        |
 | Component has 20+ props             | API design                   | Prop soup              | Use composition              |
 
-### PR review style
+### Review assets
 
-Structure each comment as:
-
-```md
-Observation: [what the code currently does]
-Risk: [why this causes a bug, performance issue, visual glitch, or maintenance problem]
-Suggested fix: [smallest practical change]
-Example: [code snippet]
-Rule of thumb: [one reusable sentence]
-```
-
-### Final response template
-
-```md
-## React performance review
-
-### Main finding
-
-Short summary of the highest-impact issue.
-
-### Issues found
-
-#### 1. Title
-
-- Pattern: one of the 10
-- Risk: what can go wrong
-- Fix: smallest safe change
-
-### Suggested priority
-
-1. Fix correctness risks first
-2. Fix render boundary problems second
-3. Remove premature optimizations third
-
-### Rule of thumb
-
-One reusable principle.
-```
-
-### Refusal and uncertainty handling
-
-If code is missing, do not invent project-specific details. Provide a checklist and ask for the smallest useful snippet (component, parent owner, list rendering, or effect block).
-
-If performance claims are uncertain, say so and suggest measurement with React DevTools Profiler, browser Performance panel, or targeted render logging.
-
-### Supporting resources
-
-All materials from the companion performance skill are integrated into the rule-frontend-react skill directory:
-
-| Resource               | Path                                           |
-| ---------------------- | ---------------------------------------------- |
-| 10 detailed examples   | `examples/performance/01-*.md` ... `10-*.md`   |
-| PR review checklist    | `checklists/react-performance-pr-checklist.md` |
-| Decision matrix        | `checklists/decision-matrix.md`                |
-| System prompt          | `prompts/portable-system-prompt.md`            |
-| Code review prompt     | `prompts/code-review-prompt.md`                |
-| Refactor prompt        | `prompts/refactor-prompt.md`                   |
-| Teaching prompt        | `prompts/teaching-prompt.md`                   |
-| Audit report template  | `templates/audit-report-template.md`           |
-| PR comment template    | `templates/pr-comment-template.md`             |
-| Refactor plan template | `templates/refactor-plan-template.md`          |
-| Performance playbook   | `knowledge/react-performance-playbook.md`      |
-
----
+The worked review, PR review style and response template live in
+[references/review.md](references/review.md). The full playbook and supporting
+assets are served from [references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md),
+[references/checklists/](references/checklists/),
+[references/prompts/](references/prompts/),
+[references/templates/](references/templates/) and
+[references/examples/performance/](references/examples/performance/).
 
 ## Forms (React Hook Form)
 
