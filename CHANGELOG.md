@@ -193,6 +193,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-mongodb fixtures phase (`bc2125f`)
 - **plans**: tick data-mongodb decisions phase (`29c0bae`)
 - **adr**: record the MongoDB area-rule reading and backlog rules (`e20b6e0`)
 - **plans**: close the data-indexed-db plan (`f7bb09a`)
