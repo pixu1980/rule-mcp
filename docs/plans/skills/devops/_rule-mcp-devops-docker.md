@@ -1,7 +1,7 @@
 # rule-devops-docker - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded for six new rules (two existing pairs kept in guardrail-corpus, add backlog fixtures/corpus). Index row `#59`.
+Notes: Phase 2 six new rules registered and green beside existing two; all eight ids in frontmatter; catalog scan 0. Index row `#59`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-deploy-preview` (same series) and
@@ -84,10 +84,10 @@ boot are neither.
 
 ## Phase 2 - The rules
 
-- [ ] Add the three new rules beside `_docker-healthcheck.js` and
+- [x] Add the three new rules beside `_docker-healthcheck.js` and
       `_docker-non-root.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Say who runs the checklist
 
@@ -158,6 +158,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `compose-hardening` tracked for this node's later phases. No promotion.
 - Re-measured state: body 166 lines (plan says 169), two existing guardrails
   (`docker-healthcheck`, `docker-non-root`) and no references/ folder yet.
+- Phase 2 complete: six new Tier B rules beside existing `docker-healthcheck`
+  and `docker-non-root` (`docker-pinned-base-image`,
+  `docker-multistage-runtime`, `docker-owner-named`,
+  `dockerignore-hardening`, `docker-no-build-secrets`, `compose-hardening`)
+  with `_docker-source.js` helper, `index.js` and frontmatter with all eight
+  ids; existing two rules scoped to Dockerfile files so catalog scan stays 0;
+  compose hardening uses `context.helpers.parseYaml`; corpus all eight
+  1.00/1.00; no promotion step. Catalog scan: 0 across catalog and Docker
+  leaf; census 327 rules in 59 skill directories.
 - Phase 1 complete: nine fixture trees under
   `scripts/__tests__/fixtures/devops-docker/` (`clean`, `latest-tag`,
   `single-stage`, `root-user`, `no-healthcheck`, `unnamed-owner`,
