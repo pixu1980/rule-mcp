@@ -3,7 +3,8 @@
 import { isExampleFile } from "./_workers-source.js";
 
 const EXPORT = /^\s*export\s+(?:async\s+)?(?:function|class|const|let|var)\b/u;
-const BLANK_RUN = /\n{3,}/u;
+const BLOCK = /^\s*(?:if|for|while|switch|try)\s*\(/u;
+const SCAFFOLD_PREVIOUS = /^\s*(?:\/\/|\/\*|\*|if|for|while|switch|try|case|default)/u;
 
 export const workersExamplesPassGuardrails = {
   id: "workers-examples-pass-guardrails",
@@ -19,16 +20,21 @@ export const workersExamplesPassGuardrails = {
     const detail = [];
 
     for (let index = 0; index < lines.length; index += 1) {
-      if (EXPORT.test(lines[index])) {
-        const previous = lines[index - 1]?.trim() ?? "";
-        if (!previous.endsWith("*/")) {
-          detail.push(`example export lacks JSDoc: ${lines[index].trim().slice(0, 80)}`);
-        }
+      if (!EXPORT.test(lines[index])) continue;
+      let cursor = index - 1;
+      while (cursor >= 0 && (lines[cursor].trim() === "" || lines[cursor].trimStart().startsWith("@"))) cursor -= 1;
+      if (!lines[cursor]?.trim().endsWith("*/")) {
+        detail.push(`example export lacks JSDoc: ${lines[index].trim().slice(0, 80)}`);
       }
     }
 
-    if (BLANK_RUN.test(text)) {
-      detail.push("example code has a multi-line blank block (js-blank-lines-blocks)");
+    for (let index = 1; index < lines.length - 1; index += 1) {
+      if (!BLOCK.test(lines[index])) continue;
+      const previous = lines[index - 1].trim();
+      const scaffolding = previous === "" || previous.endsWith("{") || previous.startsWith("}") || SCAFFOLD_PREVIOUS.test(previous);
+      if (!scaffolding) {
+        detail.push(`example multi-line block lacks a blank line above (js-blank-lines-blocks): ${lines[index].trim()}`);
+      }
     }
 
     return {
