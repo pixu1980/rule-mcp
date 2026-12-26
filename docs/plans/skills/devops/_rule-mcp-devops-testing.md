@@ -1,7 +1,7 @@
 # rule-devops-testing - plan
 
-Status: `in-progress`
-Notes: Phase 3 Expo exception links mobile-test-runner here and in rule-process-tdd; thresholds live once; CI claim states actual suite wiring; testing rules scan 0. Index row `#57`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 15/15 (ten rules incl four backlog and owner-decided overlaps). Index row `#57`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-observability`,
 `rule-devops-docker`, `rule-devops-deploy-preview` (same series) and `rule-devops`
@@ -104,10 +104,10 @@ class of mistake as a rule with no fixture: a claim with nothing behind it.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-testing/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-testing/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -172,6 +172,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `guardrails/` or `references/`. The `skills` suite joined `all` earlier in
   `d86af117` (workers Phase 3), so Phase 3's "verified in CI" claim may already
   be true; check when Phase 3 is reached.
+- Phase 4 complete: testing guardrail suite 20/20 (ten rule suites);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); catalog scan
+  with all ten testing rules 0 findings (leaf 0, catalog 0); census current,
+  lint exit 0 and `node --check` ok; no `typecheck` script exists. Stage 6
+  closes with this leaf.
 - Phase 3 complete: `rule-devops-testing` Expo exception names
   `mobile-test-runner` (also added to `rule-process-tdd` runner rule); Frontend
   config, threshold table and Step 1 now point at the Backend / AI Agent
