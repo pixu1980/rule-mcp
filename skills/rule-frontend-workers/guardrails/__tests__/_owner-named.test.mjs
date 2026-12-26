@@ -16,8 +16,9 @@ test("workers-owner-named rejects a delegating section naming no owner", () => {
   assert.match(report.detail.join(" "), /owner/i);
 });
 
-test("workers-owner-named accepts named owners and skips non-docs or other leaves", () => {
+test("workers-owner-named accepts named owners and own core rules, and skips non-docs or other leaves", () => {
   assert.equal(check("## See also\n\n- [rule-platform-web](../rule-platform-web/SKILL.md)\n").pass, true);
+  assert.equal(check("## Core rules\n\n1. **Diagnose before offloading.**\n").pass, true);
   assert.match(check("## See also\n\n- [docs](https://mdn.io)\n", "src/workers.js").note, /skip/i);
   assert.match(check("## See also\n\n- [docs](https://mdn.io)\n", "skills/rule-frontend-react/SKILL.md").note, /Workers leaf/i);
 });

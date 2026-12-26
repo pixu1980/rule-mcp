@@ -29,7 +29,7 @@ export const workersAuxServed = {
     for (const file of files.map(normalize)) {
       if (!file.startsWith(root)) continue;
       const relative = file.slice(root.length);
-      if (relative === "SKILL.md" || relative.startsWith("guardrails/")) continue;
+      if (relative === "SKILL.md" || relative.startsWith("guardrails/") || relative.startsWith("tests/")) continue;
       const served = relative.startsWith("references/");
       const basename = relative.split("/").at(-1) ?? relative;
       const declared = body.includes(relative) || body.includes(basename);

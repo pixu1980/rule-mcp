@@ -1,6 +1,6 @@
 # rule-frontend-workers - Patterns
 
-Companion to [SKILL.md](SKILL.md). Contracts, framework wiring, and the
+Companion to [SKILL.md](../SKILL.md). Contracts, framework wiring, and the
 decisions that are easy to get wrong.
 
 ## Decision tree
@@ -240,8 +240,226 @@ path - test the task function directly and the pool with a fake.
 7. Watch field INP after release. Lab numbers on a developer machine routinely
    hide the regression that matters.
 
+## Creating a worker
+
+Use module workers and the `new URL(..., import.meta.url)` form. Every modern
+bundler (Vite, Rspack, webpack 5, Parcel) statically detects that exact shape and
+emits a separate chunk; a plain string path does not survive bundling.
+
+```js
+// Correct - bundler-resolvable, ESM inside the worker
+const worker = new Worker(new URL("./_pool-worker.js", import.meta.url), {
+  type: "module",
+  name: "rule-mcp-pool-0",
+});
+```
+
+Constraints that bite:
+
+- `new URL()` must appear **inline** in the `new Worker()` call, and the options
+  object must be static literals. Hoisting the URL into a variable breaks
+  detection in Vite and webpack.
+- Module workers (`type: "module"`) are supported by every current evergreen
+  browser; Firefox shipped them last, in 2023. Classic workers plus
+  `importScripts()` are only needed for legacy targets.
+- The worker script must be same-origin. Cross-origin worker code needs a
+  `blob:` shim, which then **inherits the page's CSP** instead of getting its own.
+- Vite also accepts `import Worker from "./worker.js?worker"` and
+  `?sharedworker`, `?worker&inline`, `?worker&url`. Prefer the standard form so
+  the code stays portable.
+- Workers need a server. A page opened over `file://` cannot create one.
+- Feature-detect only where you have a real fallback: `if (globalThis.Worker)`.
+  Every target browser has had workers since 2015, so an absent `Worker` means a
+  policy block, not an old browser.
+
+### Loading libraries inside a worker
+
+A module worker uses plain `import`. Classic workers use `importScripts()`,
+which fetches in any order but **executes in the listed order** and blocks until
+every script has loaded:
+
+```js
+// classic worker only - legacy targets
+importScripts("lib1.js", "lib2.js");
+```
+
+### Inline workers, and why to avoid them
+
+A worker can be built from a string at runtime:
+
+```js
+const source = `self.onmessage = ({ data }) => self.postMessage(compute(data));`;
+const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+const worker = new Worker(url);
+
+URL.revokeObjectURL(url); // safe once the worker exists; leaks otherwise
+```
+
+Reach for this only for a genuinely dynamic worker body. The costs are real: a
+`blob:` worker inherits the document's CSP instead of getting its own, has no
+stable source URL for breakpoints or stack traces, and defeats bundler chunking.
+Serializing an existing function with `fn.toString()` is worse still - the
+function loses its closure, so anything it captured is silently undefined inside
+the worker.
+
+## Message protocol
+
+Structured clone is what crosses the boundary. It copies deeply and drops
+everything that is not data: functions, DOM nodes, class prototypes, getters and
+setters, and property descriptors. `Date`, `Map`, `Set`, `RegExp` (minus
+`lastIndex`), `Error`, `Blob`, `File`, `ImageData`, and typed arrays all survive.
+Anything else throws `DataCloneError`.
+
+Send a tagged envelope, never a raw value:
+
+```js
+// main -> worker
+{ id: 17, task: "parseCsv", payload: { text } }
+
+// worker -> main (success)
+{ id: 17, ok: true, result: [...] }
+
+// worker -> main (failure)
+{ id: 17, ok: false, error: { name: "TypeError", message: "...", stack: "..." } }
+```
+
+The pending-request map lives on the main thread and is keyed by `id`. See the Envelope contract above for the full contract, cancellation and
+progress events.
+
+## Worker pool
+
+Spawn one worker per logical core minus one, capped, and reuse them.
+
+```js
+const size = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1));
+```
+
+`navigator.hardwareConcurrency` is a hint, not a guarantee: browsers clamp it for
+fingerprinting reasons, and it says nothing about how loaded those cores are.
+Cap it - more workers than useful work means more memory and more clone traffic.
+
+The reference pool in [examples/src/workers/_worker-pool.js](examples/src/workers/_worker-pool.js)
+implements: lazy spawn, idle/busy tracking, FIFO queue, per-task
+`AbortSignal`, transferables, error propagation, and `dispose()`.
+
+The pool takes a **factory**, not a URL, so the detectable literal stays at the
+call site:
+
+```js
+import { WorkerPool } from "./workers/index.js";
+
+const pool = new WorkerPool(() => new Worker(new URL("./_pool-worker.js", import.meta.url), { type: "module", name: "rule-mcp-pool" }));
+
+const rows = await pool.run("parseCsv", { text }, { signal });
+
+pool.dispose(); // on teardown
+```
+
+Application code should not see the pool at all - import `runTask` from the
+barrel, which owns the singleton and falls back to running the same task inline
+when `Worker` is missing (server rendering).
+
+For third-party alternatives, `comlink` (~1.1 kB brotli) replaces the envelope
+with an ES-Proxy RPC: `expose()` in the worker, `wrap()` on the page, every call
+returns a promise. It still uses structured clone, so `Comlink.proxy()` is
+required for callbacks and `Comlink.transfer()` for buffers. Use it when the
+worker API is wide; use the explicit envelope when the API is two or three tasks.
+
+## Transferables and shared memory
+
+```js
+// Zero-copy: ownership moves, the source buffer is detached
+const pixels = new Uint8ClampedArray(width * height * 4);
+worker.postMessage({ id, task: "filter", payload: pixels.buffer }, [pixels.buffer]);
+// pixels.buffer.byteLength === 0 here - reading it is a bug
+```
+
+Transferable: `ArrayBuffer`, `MessagePort`, `ImageBitmap`, `OffscreenCanvas`,
+`ReadableStream`/`WritableStream`/`TransformStream`, `VideoFrame`, `AudioData`,
+`RTCDataChannel`.
+
+Copying cost is only worth engineering around when it is measurable: web.dev puts
+JSON payloads under ~10 KB in the negligible range. Above that, or for anything
+binary, transfer instead.
+
+`SharedArrayBuffer` is the only true shared memory, and it is gated:
+
+```js
+if (crossOriginIsolated) {
+  const shared = new SharedArrayBuffer(1024, { maxByteLength: 4096 });
+  worker.postMessage({ shared });
+} else {
+  worker.postMessage({ buffer: new ArrayBuffer(1024) });
+}
+```
+
+Requires a secure context plus both headers on the document:
+
+```
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+```
+
+Enabling those breaks every cross-origin embed that lacks
+`Cross-Origin-Resource-Policy` - audit ads, analytics, maps, and iframes first.
+Coordinate with `Atomics`: `Atomics.wait()` throws on the main thread by design,
+so use `Atomics.waitAsync()` on the page and `Atomics.wait()` only inside workers.
+
+## OffscreenCanvas
+
+Canvas and WebGL rendering can leave the main thread entirely.
+
+```js
+// main thread - once; the element can never be drawn to from the page again
+const offscreen = document.querySelector("canvas").transferControlToOffscreen();
+worker.postMessage({ canvas: offscreen }, [offscreen]);
+```
+
+```js
+// worker - owns the frame loop
+self.addEventListener("message", ({ data }) => {
+  const context = data.canvas.getContext("2d");
+  const draw = (time) => {
+    renderFrame(context, time);
+    requestAnimationFrame(draw);
+  };
+
+  requestAnimationFrame(draw);
+});
+```
+
+Widely available: every Baseline browser has shipped `OffscreenCanvas` for more
+than 2.5 years. Notes: one context per canvas;
+resizing must be messaged in, because the worker has no `ResizeObserver` on the
+element; pointer and keyboard events still arrive on the main thread and must be
+forwarded; `transferToImageBitmap()` + a `bitmaprenderer` context is the
+alternative when you want the page to control presentation.
+
+## Framework integration
+
+The pool is application infrastructure, not component state. Create it once in a
+module, hand components a promise-returning function, and let the component own
+only cancellation.
+
+| Framework | Own the pool in                            | Cancel on                                        |
+| --------- | ------------------------------------------ | ------------------------------------------------ |
+| React     | module singleton or context provider       | `useEffect` cleanup -> `AbortController.abort()` |
+| Vue 3     | composable over a module singleton         | `onScopeDispose`                                 |
+| Svelte 5  | module-level store                         | `$effect` teardown                               |
+| Angular   | `providedIn: "root"` service               | `DestroyRef.onDestroy`                           |
+| Vanilla   | module singleton in `src/workers/index.js` | element `disconnectedCallback`                   |
+
+Rules that hold everywhere: never instantiate a worker inside a render function;
+never keep worker results in a ref that outlives the request; always pass an
+`AbortSignal` so a superseded request cannot overwrite fresher state.
+
+Meta-frameworks (Next, Nuxt, Remix, Astro, SvelteKit) run the same module on the
+server, where `Worker` does not exist. Guard construction behind a
+`typeof window !== "undefined"` check or a dynamic `import()` in a
+client-only lifecycle hook.
+
 ## See also
 
-- [SKILL.md](SKILL.md) - Rules, APIs, and budgets
+- [SKILL.md](../SKILL.md) - Rules, APIs, and budgets
 - [examples/src/workers/_worker-pool.js](examples/src/workers/_worker-pool.js) - Pool implementation
 - [examples/src/tasks/index.js](examples/src/tasks/index.js) - Task registry

@@ -3,7 +3,7 @@
 import { isMarkdown } from "./_workers-source.js";
 
 const LEAF = /rule-frontend-workers\//u;
-const DELEGATING_HEADING = /^#{2,3}\s+(see also|related|core rules?|references|delegat\w*)\b/iu;
+const DELEGATING_HEADING = /^#{2,3}\s+(see also|related|references|delegat\w*)\b/iu;
 const OWNER_ID = /\brule-(?!mcp\b)[a-z0-9]+(?:-[a-z0-9]+)*\b/u;
 
 export const workersOwnerNamed = {
