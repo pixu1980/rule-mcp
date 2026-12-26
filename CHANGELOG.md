@@ -201,6 +201,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the Hono multi-runtime translation of backend area rules (`3788c27`)
 - **plans**: close the backend-graphql plan (`6c501b2`)
 - **plans**: tick backend-graphql shape phase (`7b09884`)
 - **backend-graphql**: add rule ids to the checklist and name the owner (`1e31e4a`)
