@@ -45,6 +45,17 @@ The devops family has one shape across its leaves:
   rules for its own leaf (see ADR 328): `preview-on-stop`, `preview-auto-stop`,
   `preview-no-secrets-spec`, `preview-envsubst-whitelist`.
 
+## Amendment 2026-12-25: Docker owns the image contract
+
+`rule-devops-docker` owns the container image contract: Dockerfile multi-stage
+shape, the base image policy (`alpine` variant of the Node major, pinned; never
+`node:latest`), healthcheck, non-root runtime user, `.dockerignore` build
+context and the development/autodeploy compose files. The preview pipeline and
+CI stay with `rule-devops-deploy-preview` and the toolchain skills; Docker links
+them instead of restating them. The validation checklist's owner (human versus
+automated pipeline) is a Phase 3 decision of the Docker plan and is not settled
+here.
+
 ## Consequences
 
 The preview runbook remains a compact procedural leaf while its two templates

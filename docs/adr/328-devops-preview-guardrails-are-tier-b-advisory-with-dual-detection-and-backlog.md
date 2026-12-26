@@ -46,6 +46,19 @@ The preview leaf owns ten Tier B advisory guardrails, all with dual detection
   stale). Each backlog id gets its own fixture/corpus pair and unit suite like
   the six core ids.
 
+## Amendment 2026-12-25: Docker guardrail set and base image policy
+
+`rule-devops-docker` adopts the same Tier B advisory design with dual
+detection over Dockerfile/compose parsing and injected `fileList`. It keeps the
+two existing rules (`docker-healthcheck`, `docker-non-root`) and adds three:
+`docker-pinned-base-image` enforces the stated base image policy (a pinned major
+and patch tag; `node:latest` and floating tags fail),
+`docker-multistage-runtime` rejects copying the build toolchain into the
+runtime stage, and `docker-owner-named` requires delegating sections to name
+an owner. The owner-standing backlog adds three more Tier B rules:
+`dockerignore-hardening`, `docker-no-build-secrets`, `compose-hardening`. No
+promotion step exists.
+
 ## Amendment 2026-12-25: real YAML parsing helper
 
 Template checks use a real YAML parser, not a regex guess. `yaml` 2.9.1 is a
