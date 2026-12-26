@@ -1,7 +1,7 @@
 # rule-data-mysql - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-mysql/` (six trees) and `data-mysql-corpus.mjs` (five pairs) — all five suites fail 'rule not found'. Index row `#66`.
+Notes: Phase 2 five MySQL rules registered and green; inherited area rules untouched; catalog scan reports owner-named on two sections (Query Optimization, Migration Scripts) and stale ids clean. Index row `#66`.
 
 Area: data, leaf. **633 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mongodb`, `rule-data-sqlite`,
@@ -65,9 +65,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-data-mysql/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-data-mysql/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-data]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Trim
 
@@ -109,6 +109,15 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: five Tier B rules in `skills/rule-data-mysql/guardrails/`
+  (`mysql-innodb-only`, `mysql-utf8mb4`, `mysql-index-foreign-key`,
+  `mysql-owner-named`, `mysql-no-stale-skill-id`) with `_data-mysql-source.js`,
+  `index.js` and frontmatter listing five while keeping
+  `inherits: [rule-data]`; inherited area rules not restated; corpus all five
+  1.00/1.00; no promotion step. Catalog scan: MySQL leaf 2 sections
+  `mysql-owner-named` (4. Query Optimization, 9. Migration Scripts);
+  `mysql-no-stale-skill-id` clean catalog-wide (0 stale ids); all other skills
+  0 findings. Owner findings are Phase 3 trim targets.
 - Phase 1 complete: fixture trees `clean/`, `myisam/`, `utf8-column/`,
   `unindexed-fk/`, `unnamed-owner/`, `stale-skill-id/` under
   `scripts/__tests__/fixtures/data-mysql/` with one-line READMEs; five `CORPUS`
