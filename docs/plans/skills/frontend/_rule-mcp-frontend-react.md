@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions already covered by ADR 325 (family shape) and ADR 326 (rule design, CSS Modules verdict); no new area decision recorded. Index row `#53`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -140,12 +140,12 @@ its own templates.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-react/`: `clean/`, `near-miss-rule-ids/`,
+- [x] `tests/fixtures/frontend-react/`: `clean/`, `near-miss-rule-ids/`,
       `css-modules-contradiction/`, `unterminated-scaffold/`, `unserved-aux/`,
       `core-rules-restated/`, each with a one-line `README.md`.
-- [ ] Seven `CORPUS` pairs bound to `rule-frontend-react`, including the two
+- [x] Seven `CORPUS` pairs bound to `rule-frontend-react`, including the two
       existing rules if their pairs are missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -220,6 +220,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   rule-id check and the CSS Modules verdict (allowed, matching the engine's
   external-CSS rule). React adds no new area decision; its review material move
   and the seven rule ids are applications of ADR 325/326.
+- Phase 1 complete: six fixture trees, `frontend-react-corpus.mjs` with five
+  new-rule pairs (ten entries; `react-hooks-rules` and `react-no-classname`
+  already have their pairs in `guardrail-corpus.mjs`, no duplicates added), and
+  five red suites failing with `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/frontend-react/`; shared pairs live in
   `frontend-react-corpus.mjs` spread into the scores fixture, not the ratcheted
