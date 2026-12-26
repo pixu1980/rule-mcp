@@ -15,6 +15,13 @@ tags:
   - "sync"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - idb-versioned-schema
+  - idb-no-await-in-transaction
+  - idb-quota-handled
+  - idb-compound-index
+  - idb-owner-named
+  - idb-no-stale-skill-id
 ---
 
 # rule-data-indexed-db - IndexedDB / File System Best Practices & Scripts
