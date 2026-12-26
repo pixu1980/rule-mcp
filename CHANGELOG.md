@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **data-sqlite**: add the six SQLite guardrails (`7958bae`)
 - **data-postgresql**: add the seven PostgreSQL guardrails (`3fd7b77`)
 - **data-mysql**: add the five MySQL guardrails (`b657116`)
 - **data-mongodb**: add the eight MongoDB guardrails (`c6d3a4a`)
