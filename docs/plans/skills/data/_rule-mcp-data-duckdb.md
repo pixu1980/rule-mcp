@@ -1,7 +1,7 @@
 # rule-data-duckdb - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 329/330 with ADR 331 analytical-engine limits (area rules; Parquet/CSV/WASM kept; WASM/IndexedDB boundary; DuckDB title `DuckDB 1.x` still flagged by `sql-version-single-source`, fixed in Phase 3). Index row `#69`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/data-duckdb/` (five trees incl `unnamed-owner`) and `data-duckdb-corpus.mjs` (four pairs) — all four suites fail 'rule not found'; index row `#69`.
 
 Area: data, leaf. **235 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -62,10 +62,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-duckdb/`: `clean/`, `oltp-pattern/`,
+- [x] `tests/fixtures/data-duckdb/`: `clean/`, `oltp-pattern/`,
       `adhoc-pragma/`, `two-versions/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-data-duckdb`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs bound to `rule-data-duckdb`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -113,6 +113,14 @@ pnpm lint
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `oltp-pattern/`, `adhoc-pragma/`,
+  `two-versions/`, `unnamed-owner/` under
+  `scripts/__tests__/fixtures/data-duckdb/` with one-line READMEs; four
+  `CORPUS` pairs in `scripts/__tests__/fixtures/data-duckdb-corpus.mjs`
+  (`duckdb-analytical-only`, `duckdb-pragma-at-connect`,
+  `duckdb-version-single-source`, `duckdb-owner-named`) spread into
+  `_scores.fixture.mjs`; four red suites fail `rule not found` (tests 4, fail 4) and `_accuracy` reports the four ids invented/missed until Phase 2;
+  inherited area rules get no duplicate fixtures.
 - Phase 0 complete: ADR 331 adopts ADR 329/330 and amends the family shape for
   DuckDB — `connection-pool`, `parameterized-queries` and `migration-safety`
   apply directly; `transaction-safety` applies as single-writer read/checkpoint
