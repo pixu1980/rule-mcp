@@ -205,6 +205,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **backend-node**: add scaffold dry run and declare the template scripts (`ca63e86`)
 - **plans**: tick backend-node guardrails phase (`871a9a8`)
 - **plans**: tick backend-node fixtures phase (`1001309`)
 - **plans**: tick backend-node decisions phase (`86b51d7`)
