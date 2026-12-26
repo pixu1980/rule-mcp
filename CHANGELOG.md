@@ -200,6 +200,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the backend-fastify plan (`ad3a7e5`)
 - **plans**: tick backend-fastify shape phase (`a9a5548`)
 - **backend-fastify**: fix heading, drop unsourced benchmark and name owners (`2c3b57c`)
 - **plans**: tick backend-fastify guardrails phase (`c2857ab`)
