@@ -1,7 +1,7 @@
 # rule-backend-security - plan
 
 Status: `in-progress`
-Notes: Phase 2 sixteen security rules registered and green (boundary comments verify-not-parse vs jwt-verify-not-decode, rate-limit-auth vs rate-limiting, env-validation-at-boot vs node-env-validated-at-boot); inherited area rules untouched; catalog scan reports owner-named on two strategy sections for Phase 3. Index row `#72`.
+Notes: Phase 3 description names lifecycle and rule-platform-auth strategy; headers/rate-limit/CORS/validation point at inherited ids; five attacker assumptions gain rule ids; owner-named cleared (leaf 0 findings). Index row `#72`.
 
 Area: backend, leaf and the area's security owner. **425 lines**, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -87,11 +87,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Apply the boundary
 
-- [ ] The description stops claiming the whole of auth; it names the lifecycle
+- [x] The description stops claiming the whole of auth; it names the lifecycle
       and links `rule-platform-auth` for the choice.
-- [ ] The header, rate-limit, CORS and validation sections point at the
+- [x] The header, rate-limit, CORS and validation sections point at the
       inherited rule ids instead of restating the principles.
-- [ ] The five attacker assumptions gain their rule ids, so a reader can run
+- [x] The five attacker assumptions gain their rule ids, so a reader can run
       them.
 
 ### Phase 4 - Verification
@@ -124,6 +124,18 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: description says hardening + credential lifecycle and
+  points at `rule-platform-auth` for strategy; HTTP headers point at inherited
+  `helmet-headers`, rate limiting at `rate-limiting` + `security-rate-limit-auth`,
+  CORS at `cors-explicit`, input validation at `input-validation` +
+  `rule-data-validation` + `error-exposure`; the five attacker assumptions
+  (password belief, IP rate limit, JWT decoded, logout, authenticated session)
+  now name `security-rate-limit-auth`, `security-verify-not-parse`,
+  `jwt-verify-not-decode`, `jwt-alg-none-banned`, `security-session-revoked`,
+  `security-authz-per-route`; strategy sections `Authentication and
+authorization` and `JWTs` name `rule-platform-auth`/rule ids
+  (`security-owner-named` cleared). Security leaf 443 lines; leaf 0 findings,
+  catalog 0.
 - Phase 2 complete: sixteen Tier B rules in
   `skills/rule-backend-security/guardrails/` (five core + eleven retained
   backlog ids) with `_backend-security-source.js`, `index.js` and frontmatter
