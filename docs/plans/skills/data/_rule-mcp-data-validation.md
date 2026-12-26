@@ -1,7 +1,7 @@
 # rule-data-validation - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 1 restructures the skill into nine domain sections with cited standards, adds IBAN/SEPA mod-97 and payment cards Luhn, and the shared client/server schema rule (562→482 lines). Stale gates corrected to `packages/mcp/core` and `scripts/__tests__/fixtures`; Phase 3 target corrected `docs/15-guardrails.md`→`docs/19-guardrails.md`. Index row `#62`.
+Notes: Phase 2 adds two Tier B advisory rules (`validation-checksum-required`, `validation-unsourced-pattern`) with fixtures/corpus/suites and ships assets templates; no ADR because rules stay advisory and never promote; catalog scan 0. Index row `#62`.
 
 Area: data. Order: after the move from styleguide (ADR 136).
 
@@ -147,9 +147,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the two advisory rules with fixtures and a unit test each.
-- [ ] Ship the test-vector and schema templates.
-- [ ] Write the ADR for the checksum policy if the rules ever promote.
+- [x] Implement the two advisory rules with fixtures and a unit test each.
+- [x] Ship the test-vector and schema templates.
+- [x] Write the ADR for the checksum policy if the rules ever promote.
 
 ### Phase 3 - Verification
 
@@ -186,6 +186,21 @@ pnpm lint
 
 ## Open notes
 
+- Phase 2 complete: two Tier B advisory rules in
+  `skills/rule-data-validation/guardrails/` (`validation-checksum-required`,
+  `validation-unsourced-pattern`) with `_data-validation-source.js`, `index.js`
+  and `guardrails:` frontmatter listing both; fixtures under
+  `scripts/__tests__/fixtures/data-validation/` (clean/checksum-missing/
+  unsourced-pattern) and two CORPUS pairs in `data-validation-corpus.mjs`;
+  suites `_checksum-required.test.mjs`, `_unsourced-pattern.test.mjs`,
+  `_templates.test.mjs`; templates shipped at
+  `assets/templates/validation-vectors.json` (valid/invalid vectors for email,
+  phone, postalCode, vat, iban, card, taxId) and
+  `assets/templates/validation-schemas.ts` (Zod schemas + mod-97 + Luhn + CF
+  check). No ADR is written: the checksum policy ADR is conditional on the
+  rules ever promoting, and both stay Tier B advisory with no promotion step
+  (no promotion exists for Tier B). Catalog scan 0 findings on the validation
+  leaf; corpus both rules 1.00/1.00; CLAUDE 391 rules in 69 skills.
 - Phase 1 complete: skill rewritten into nine domain sections (email, phone,
   postal, VAT, tax/national IDs, IBAN/SEPA, payment cards, address/entity
   schemas, library integration), each citing its standard (RFC 5322/5321,
