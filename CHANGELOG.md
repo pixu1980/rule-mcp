@@ -190,6 +190,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the data family shape and inheritance boundary (`c8669ee`)
 - **plans**: close the devops-testing plan (`eae2f17`)
 - **plans**: tick testing claim fixes phase (`0260432`)
 - **devops-testing**: state the CI suite that runs the examples (`a5e7eae`)
