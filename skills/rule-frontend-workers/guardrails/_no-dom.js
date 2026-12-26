@@ -5,6 +5,13 @@ import { isJsFile } from "./_workers-source.js";
 const WORKER_FILE = /(?:^|\/)(?:workers?\/|.*(?:_worker|\.worker)\.[cm]?js)/iu;
 const DOM = /\b(?:document|window|localStorage|sessionStorage|HTMLElement|requestAnimationFrame)\b/u;
 
+function stripCommentsAndStrings(text) {
+  return text
+    .replaceAll(/\/\*[\s\S]*?\*\//gu, " ")
+    .replaceAll(/(^|[^:])\/\/.*$/gmu, "$1")
+    .replaceAll(/(["'`])(?:\\.|(?!\1)[^\\])*\1/gu, " ");
+}
+
 export const workerNoDom = {
   id: "worker-no-dom",
   label: "No DOM in worker code",
@@ -18,7 +25,7 @@ export const workerNoDom = {
     if (!WORKER_FILE.test(fileName)) {
       return { pass: true, note: "Not a worker file, skipping" };
     }
-    const matches = [...String(code).matchAll(new RegExp(DOM.source, "gu"))].map((match) => match[0]);
+    const matches = [...stripCommentsAndStrings(String(code)).matchAll(new RegExp(DOM.source, "gu"))].map((match) => match[0]);
     return {
       pass: matches.length === 0,
       failCount: matches.length,

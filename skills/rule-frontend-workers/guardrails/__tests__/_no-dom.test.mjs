@@ -25,5 +25,6 @@ test("worker-no-dom rejects document, window and DOM globals in worker code", ()
 test("worker-no-dom accepts self and pure task code and skips non-workers", () => {
   assert.equal(check("self.onmessage = (event) => self.postMessage(event.data);\n").pass, true);
   assert.equal(check("export function run(input) { return input.map((value) => value * 2); }\n").pass, true);
+  assert.equal(check('/** One pool per document. */\nexport const owner = "window";\n').pass, true);
   assert.match(check("document.querySelector('main');\n", "src/components/App.jsx").note, /skip/i);
 });
