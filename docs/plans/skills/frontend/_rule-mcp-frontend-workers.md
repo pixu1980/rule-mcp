@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 4 split and served references done; body 203 lines inside ~200 target; workers leaf 0 findings (dispatcher row remains for Phase 5). Index row `#47`.
+Notes: owner decision implemented worker-no-dom/worker-transferable (backlog) plus dispatcher row; workers rules and dispatcher findings 0; Phase 5 done. Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -151,8 +151,8 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 5 - Open the door
 
-- [ ] Dispatcher row for `rule-frontend-workers`.
-- [ ] Keep the `rule-frontend` area row and Quick Selection line as they are.
+- [x] Dispatcher row for `rule-frontend-workers`.
+- [x] Keep the `rule-frontend` area row and Quick Selection line as they are.
 
 ## Phase 6 - Verification
 
@@ -213,6 +213,16 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
+- Owner decision + backlog: after Phase 4 the owner decided to implement the
+  retained area guardrail backlog before closing: `worker-no-dom` and
+  `worker-transferable` added as two extra Tier B rules with fixtures
+  (`worker-dom/`, `untransferred-buffer/`), corpus pairs, red suites and green
+  implementations. `worker-no-dom` is leaf-file-scoped to worker JS files and
+  ignores comments/strings; `worker-transferable` rejects a transferable posted
+  without the transfer list. Workers leaf scan 0 findings; examples scan 0.
+- Phase 5 complete: added the `rule-frontend-workers` link row to
+  `skills/rule/SKILL.md` See also; `rule-frontend` area row and Quick
+  Selection line untouched; dispatcher rule finding cleared (0).
 - Phase 4 complete: `patterns.md` and `examples/` moved under `references/`
   (12 example files); new served `references/diagnose.md` (diagnosis +
   measurement + runtime capabilities/shared workers) and
