@@ -1,7 +1,7 @@
 # rule-backend-fastify - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335/336 unchanged (Fastify leaf inherits six rule-backend area rules; five Tier B rules incl backlog `fastify-route-schema`; boundary comments between fastify-schema-every-route and fastify-route-schema planned Phase 2); paths corrected to `scripts/__tests__/fixtures/backend-fastify/` and `backend-fastify-corpus.mjs`. Index row `#77`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-fastify/` (six trees) and `backend-fastify-corpus.mjs` (five pairs) — all five suites fail 'rule not found'; backlog `fastify-route-schema` included. Index row `#77`.
 
 Area: backend, leaf. **81 lines**, the smallest skill in the area, one file, no
 `guardrails/`. It inherits the router's six rules through `inherits: [rule-backend]`.
@@ -64,10 +64,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-fastify/`: `clean/`, `schema-less-route/`,
+- [x] `tests/fixtures/backend-fastify/`: `clean/`, `schema-less-route/`,
       `unwrapped-plugin/`, `wrong-heading/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-fastify` (including backlog `fastify-route-schema`).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-backend-fastify` (including backlog `fastify-route-schema`).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -111,6 +111,14 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `schema-less-route/`,
+  `unwrapped-plugin/`, `wrong-heading/`, `unnamed-owner/`,
+  `missing-route-schema/` under
+  `scripts/__tests__/fixtures/backend-fastify/` with one-line READMEs; five
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-fastify-corpus.mjs`
+  for the four core ids and backlog `fastify-route-schema`, spread into
+  `_scores.fixture.mjs`; five red suites fail `rule not found` (tests 5, fail 5) and `_accuracy` reports the five ids invented/missed until Phase 2;
+  inherited area rules get no duplicate fixtures.
 - Phase 0 complete: adopts ADR 335 and ADR 336 with pointers only; Fastify adds
   no family or rule-design divergence — `rule-backend` owns the six area rules
   (`cors-explicit`, `error-exposure`, `helmet-headers`, `input-validation`,
