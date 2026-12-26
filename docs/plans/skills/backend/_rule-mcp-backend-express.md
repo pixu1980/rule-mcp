@@ -1,7 +1,7 @@
 # rule-backend-express - plan
 
-Status: `in-progress`
-Notes: Phase 3 layered section points at rule-backend layout owner; Express 4 vs 5 difference stated once next to express-async-errors-forwarded; owner-named cleared (leaf 0 findings). Index row `#78`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 13/13 (six Express rules; leaf 0 findings). Index row `#78`.
 
 Area: backend, leaf. **153 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -80,9 +80,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-express/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-express/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -108,6 +108,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Express guardrail suite 16/16; corpus/routing/router-child
+  11/11 (routing 80/101 and 98/101); Express leaf 0 findings and catalog 0 for
+  the six rules; census current, lint exit 0 and `node --check` ok; no
+  `typecheck` script exists.
 - Phase 3 complete: Layered Architecture section becomes a pointer at
   `rule-backend`'s layout section keeping only Express wiring (Router modules,
   handlers -> services, final error middleware); Express 4 vs 5 difference
