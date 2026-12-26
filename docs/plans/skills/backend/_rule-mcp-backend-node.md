@@ -1,7 +1,7 @@
 # rule-backend-node - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335/336 with ADR 340 (scaffolding runbook must produce code framework leaf accepts; nine Tier B rules incl four backlog `outbound-timeout`, `bounded-concurrency`, `no-sync-blocking`, `graceful-shutdown`; boundaries vs express-graceful-shutdown/no-sync-fs-in-handler planned); paths corrected to `scripts/__tests__/fixtures/backend-node/` and `backend-node-corpus.mjs`. Index row `#73`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-node/` (ten trees) and `backend-node-corpus.mjs` (nine pairs) — all nine suites fail 'rule not found'; four backlog ids included. Index row `#73`.
 
 Area: backend, leaf and the area's scaffolding runbook. **395 lines**, three
 files: the body plus `assets/templates/scripts/create-tool.ts` and
@@ -73,10 +73,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-node/`: `clean/`, `scaffold-breaks-framework-rule/`,
+- [x] `tests/fixtures/backend-node/`: `clean/`, `scaffold-breaks-framework-rule/`,
       `unserved-assets/`, `env-at-use-site/`, each with a one-line `README.md`.
-- [ ] Nine `CORPUS` pairs bound to `rule-backend-node` (five core + four backlog ids).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Nine `CORPUS` pairs bound to `rule-backend-node` (five core + four backlog ids).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -123,6 +123,16 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`,
+  `scaffold-breaks-framework-rule/`, `unserved-assets/`, `assets-unrun/`,
+  `env-at-use-site/`, `unnamed-owner/`, `missing-outbound-timeout/`,
+  `unbounded-concurrency/`, `sync-blocking/`, `missing-graceful-shutdown/`
+  under `scripts/__tests__/fixtures/backend-node/` with one-line READMEs; nine
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-node-corpus.mjs` for
+  five core ids and four backlog ids, spread into `_scores.fixture.mjs`; nine
+  red suites fail `rule not found` (tests 9, fail 9) and `_accuracy` reports
+  the nine ids invented/missed until Phase 2; inherited area rules get no
+  duplicate fixtures.
 - Phase 0 complete: ADR 340 adopts ADR 335/336 and records the
   scaffolding-runbook contract — a runbook in this catalog must generate code
   the owning framework leaf accepts; the Node runbook's Express bootstrap obeys
