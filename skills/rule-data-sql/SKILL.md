@@ -15,6 +15,13 @@ tags:
   - "migration"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - sql-no-select-star
+  - sql-migration-reversible
+  - sql-index-foreign-key
+  - sql-version-single-source
+  - sql-owner-named
+  - sql-no-stale-skill-id
 ---
 
 # rule-data-sql - SQL Best Practices & Scripts
