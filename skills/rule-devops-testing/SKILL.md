@@ -82,7 +82,8 @@ export default defineConfig({
 
 ### Frontend
 
-Create `vitest.config.ts`:
+Create `vitest.config.ts` with the same `coverage.thresholds` as the Backend / AI
+Agent config above (do not restate the numbers here):
 
 ```ts
 import { defineConfig } from "vitest/config";
@@ -101,12 +102,6 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/types/**", "src/**/*.d.ts", "src/main.tsx"],
       reporter: ["text", "lcov", "cobertura"],
-      thresholds: {
-        statements: 60,
-        branches: 50,
-        functions: 60,
-        lines: 60,
-      },
     },
   },
 });
@@ -294,34 +289,19 @@ prioritized.
 
 ### Mandatory thresholds
 
-| Metric     | Minimum |
-| ---------- | ------- |
-| Statements | 60%     |
-| Branches   | 50%     |
-| Functions  | 60%     |
-| Lines      | 60%     |
-
-These thresholds are non-negotiable. They must be enforced in two places:
+The four threshold numbers (`statements`, `branches`, `functions`, `lines`) are
+defined once in the Backend / AI Agent `vitest.config.ts` config above; every
+stack uses the same values. They are non-negotiable and must be enforced in two
+places:
 
 1. **Locally** via `vitest.config.ts` - `pnpm test:coverage` (or `pnpm`) fails if below thresholds.
 2. **In CI** via `.gitlab-ci.yml` - pipeline fails if coverage check fails.
 
 ### Step 1 - Configure local enforcement in vitest.config.ts
 
-The `thresholds` key causes the process to exit with a non-zero code if any threshold is not met:
-
-```ts
-coverage: {
-  provider: 'v8',
-  reporter: ['text', 'lcov', 'cobertura'],
-  thresholds: {
-    statements: 60,
-    branches: 50,
-    functions: 60,
-    lines: 60,
-  },
-},
-```
+The `thresholds` key from the Backend / AI Agent config above causes the process
+to exit with a non-zero code if any threshold is not met; do not restate the
+numbers in a second block.
 
 Developers run `pnpm test:coverage` (or `pnpm test:coverage`) before pushing. If it fails, they must add tests.
 
