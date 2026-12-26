@@ -1,7 +1,7 @@
 # rule-devops-observability - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#58`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded via ADR 327 amendment (observability ownership + AI boundary) and ADR 328 amendment (ten Tier B rules incl four backlog). Index row `#58`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`, `rule-devops-docker`,
 `rule-devops-deploy-preview` (same series) and `rule-devops` (the router).
@@ -74,9 +74,9 @@ keeps it stated.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape, including the boundary with the AI
-      leaves on agent telemetry.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the devops family shape, including the boundary with the AI
+      leaves on agent telemetry (ADR 327 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328 amended 2026-12-25, six core plus four backlog).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -132,8 +132,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-observability/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -150,6 +150,25 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 327 amended 2026-12-25 for observability ownership
+  (telemetry contract, SLOs, logs/metrics/traces, alerting, agent spans/cost/
+  replay/versioning, redaction at emission once) and the boundary with AI leaves
+  (`rule-ai-agent-architecture`/`rule-ai-evals` own harness/eval; observability
+  owns the telemetry contract). ADR 328 amended 2026-12-25 for six core rules
+  (`observability-redaction-at-emission`, `observability-behavior-versions`,
+  `observability-no-pii-logged`, `observability-slo-defined`,
+  `observability-owner-named`, `observability-no-stale-skill-id`) plus
+  owner-standing backlog `obs-health-endpoint`, `obs-structured-logs`,
+  `obs-no-pii-in-logs`, `obs-span-versioning` tracked for this node. Overlap
+  distinguished: core no-pii-logged rejects whole request/user objects;
+  backlog obs-no-pii-in-logs rejects literal PII fields in log payloads.
+- Re-measured state: body 211 lines (plan says 214), one file only, no
+  `guardrails/` or `references/`; the owned contradiction section exists.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-observability/`; shared pairs live in
+  `devops-observability-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`.
 - The undocumented self-contradiction section should be copied, not fixed. It is
   the honest form of a trade-off, and most skills in this catalog would rather
   repeat an absolute than admit the exception.
