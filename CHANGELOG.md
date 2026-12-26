@@ -190,6 +190,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick testing guardrails phase (`ef55844`)
 - **plans**: tick testing fixture phase (`2b92c9a`)
 - **plans**: tick testing decisions and backlog overlaps (`caffe54`)
 - **plans**: close the devops-observability plan (`0503dda`)
