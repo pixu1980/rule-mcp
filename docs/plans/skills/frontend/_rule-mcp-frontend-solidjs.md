@@ -1,7 +1,7 @@
 # rule-frontend-solidjs - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#52`.
+Notes: Phase 2 six solidjs rules registered and green; pre-Phase-3 catalog findings reported. Index row `#52`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` and
 `rule-frontend-svelte` (same shape, same series), `rule-frontend-workers`,
@@ -130,10 +130,10 @@ playbook, and the four folders moved as-is.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-frontend-solidjs/guardrails/`: six rule files plus
+- [x] `skills/rule-frontend-solidjs/guardrails/`: six rule files plus
       `index.js`, the first rules this leaf has ever had.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the body's rule ids and links
 
@@ -201,6 +201,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   applications of ADR 325/326.
 - Known state folded in: the Phase 3 scaffold box is already satisfied because
   `d89a8661` brought catalog scaffold findings to 0; no edit is left for it.
+- Phase 2 complete: six Tier B advisory rules under
+  `skills/rule-frontend-solidjs/guardrails/` (`solidjs-no-props-destructuring`,
+  `solidjs-guardrail-ids-real`, `solidjs-scaffold-terminated`,
+  `solidjs-aux-served`, `solidjs-no-stale-file-ref`,
+  `solidjs-no-duplicate-core-rules`) with `_solidjs-source.js` helper,
+  `index.js` and matching frontmatter; leaf-scoped id and stale-ref checks skip
+  other skills; corpus all six 1.00/1.00; no promotion step exists. Catalog
+  scan before Phase 3/4: SolidJS leaf 3 findings (2 near-miss ids, 1 stale file
+  reference, 6 restated core rules); catalog-wide: aux-served 12,
+  no-duplicate-core-rules 15, guardrail ids 1 (SolidJS only), stale ref 1
+  (SolidJS only); scaffold clean. Census 293 rules in 57 dirs.
 - Phase 1 complete: six fixture trees, `frontend-solidjs-corpus.mjs` with six
   CORPUS pairs (twelve entries) spread into the scores fixture, and six red
   suites failing with `rule not found`.
