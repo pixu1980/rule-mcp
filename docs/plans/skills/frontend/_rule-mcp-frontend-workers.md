@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded via ADR 325 amendment (cross-framework leaves) and ADR 326 amendment (example-code rule). Index row `#47`.
+Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -113,11 +113,11 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-workers/`: `clean/`, `example-fails-guardrail/`,
+- [x] `tests/fixtures/frontend-workers/`: `clean/`, `example-fails-guardrail/`,
       `unserved-aux/`, `dispatcher-unlisted/`, `duplicate-budget/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-workers`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-frontend-workers`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
@@ -213,6 +213,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   amended 2026-12-25 for the Tier B example-code rule
   (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
   gates that remain Phase 3 work. No new ADR written.
+- Phase 1 complete: five fixture trees, `frontend-workers-corpus.mjs` with six
+  CORPUS pairs (twelve entries) spread into the scores fixture, and six red
+  suites failing with `rule not found`.
 - Path corrections: fixture trees live under
   `scripts/__tests__/fixtures/frontend-workers/`; shared pairs live in
   `frontend-workers-corpus.mjs` spread into the scores fixture, not the
