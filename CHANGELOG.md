@@ -194,6 +194,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data-mysql fixtures phase (`f650204`)
 - **plans**: tick data-mysql decisions phase (`8ee152c`)
 - **plans**: close the data-mongodb plan (`d7ba9e8`)
 - **plans**: tick data-mongodb trim phase (`f736120`)
