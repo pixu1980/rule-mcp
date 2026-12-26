@@ -1,7 +1,6 @@
 /** Labeled pairs for the sixteen rule-backend-security guardrails. */
 
 const SKILL = "rule-backend-security";
-const BODY = "skills/rule-backend-security/SKILL.md";
 
 /** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, fileList?: string[], why: string, code: string}>} */
 export const BACKEND_SECURITY_CORPUS = [
