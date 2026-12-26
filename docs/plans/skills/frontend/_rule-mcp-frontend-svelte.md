@@ -1,7 +1,7 @@
 # rule-frontend-svelte - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded; path correction in open notes. Index row `#51`.
+Notes: Phase 2 five new svelte rules registered and green; pre-Phase-3 catalog findings reported. Index row `#51`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` (same shape,
 same series), `rule-frontend-workers`, the remaining framework leaves, and
@@ -136,9 +136,9 @@ playbook, and the four folders moved as-is.
 
 ## Phase 2 - The rules
 
-- [ ] Add the five new rules beside `_svelte-no-class-directive.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the five new rules beside `_svelte-no-class-directive.js`.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the Guardrails section
 
@@ -210,6 +210,16 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `d89a8661` gave Svelte the exact `## Guardrails` heading and brought catalog
   scaffold findings to 0. The invented `guardrail-*` ids and the CSS Modules
   finding stay for Phase 3.
+- Phase 2 complete: five new Tier B advisory rules beside
+  `svelte-no-class-directive` (`svelte-guardrail-ids-real`,
+  `svelte-scaffold-terminated`, `svelte-aux-served`,
+  `svelte-no-stale-file-ref`, `svelte-no-duplicate-core-rules`) with
+  `_svelte-source.js` helper, `index.js` and matching frontmatter; leaf-scoped
+  id/stale-ref checks skip other skills; corpus all six 1.00/1.00; no promotion
+  step exists. Catalog scan before Phase 3/4: Svelte leaf 3 findings (11
+  invented ids, 1 stale reference, 5 restated core rules); catalog-wide:
+  aux-served 12, no-duplicate-core-rules 14, guardrail ids 1 (Svelte only),
+  stale ref 1 (Svelte only); scaffold clean. Census 298 rules in 57 dirs.
 - Phase 1 complete: six fixture trees, `frontend-svelte-corpus.mjs` with five
   new-rule pairs (ten entries; `svelte-no-class-directive` already has its pair
   in `guardrail-corpus.mjs`, no duplicate added), and five red suites failing
