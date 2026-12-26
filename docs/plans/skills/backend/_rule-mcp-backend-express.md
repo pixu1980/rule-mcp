@@ -1,7 +1,7 @@
 # rule-backend-express - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335 (backend family shape: router owns HTTP hardening, leaves inherit six area rules, Express owns middleware contract) and ADR 336 (six Tier B advisory rules incl backlog `express-error-handler`; boundary comments planned); paths corrected to `scripts/__tests__/fixtures/backend-express/` and `backend-express-corpus.mjs`. Index row `#78`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-express/` (seven trees) and `backend-express-corpus.mjs` (six pairs) — all six suites fail 'rule not found'; backlog `express-error-handler` included. Index row `#78`.
 
 Area: backend, leaf. **153 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -61,10 +61,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-express/`: `clean/`, `unwrapped-async/`,
+- [x] `tests/fixtures/backend-express/`: `clean/`, `unwrapped-async/`,
       `error-handler-first/`, `sync-fs/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-express`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-backend-express`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -108,6 +108,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `unwrapped-async/`,
+  `error-handler-first/`, `sync-fs/`, `missing-shutdown/`, `unnamed-owner/`,
+  `missing-error-handler/` under
+  `scripts/__tests__/fixtures/backend-express/` with one-line READMEs; six
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-express-corpus.mjs`
+  for the five core ids and backlog `express-error-handler`, spread into
+  `_scores.fixture.mjs`; six red suites fail `rule not found` (tests 6, fail 6)
+  and `_accuracy` reports the six ids invented/missed until Phase 2; inherited
+  area rules get no duplicate fixtures.
 - Phase 0 complete: ADR 335 records the backend family shape — `rule-backend`
   is the umbrella/router and owns the six area guardrails (`cors-explicit`,
   `error-exposure`, `helmet-headers`, `input-validation`, `rate-limiting`,
