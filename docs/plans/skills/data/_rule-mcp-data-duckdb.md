@@ -1,7 +1,7 @@
 # rule-data-duckdb - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#69`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 329/330 with ADR 331 analytical-engine limits (area rules; Parquet/CSV/WASM kept; WASM/IndexedDB boundary; DuckDB title `DuckDB 1.x` still flagged by `sql-version-single-source`, fixed in Phase 3). Index row `#69`.
 
 Area: data, leaf. **235 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -56,9 +56,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape, including which of the four area rules
+- [x] ADR (area): the data family shape, including which of the four area rules
       do not translate to an analytical engine.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -104,14 +104,28 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-duckdb/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: ADR 331 adopts ADR 329/330 and amends the family shape for
+  DuckDB — `connection-pool`, `parameterized-queries` and `migration-safety`
+  apply directly; `transaction-safety` applies as single-writer read/checkpoint
+  contention starving writes, not OLTP lost transactions; `inherits: [rule-data]`
+  stays and no area rule is copied. Kept sections: Parquet/CSV/JSON direct
+  import/export and browser/WASM analytics. Generic SQL trims to pointers to
+  `rule-data-sql` and the inherited rule ids. WASM/IndexedDB boundary (analysis
+  over files versus persistence) recorded for both leaves; the
+  `rule-data-indexed-db` plan owes its side. Four Tier B advisory rules, no
+  promotion: `duckdb-analytical-only`, `duckdb-pragma-at-connect`,
+  `duckdb-version-single-source`, `duckdb-owner-named`. Fixtures paths are
+  `scripts/__tests__/fixtures/data-duckdb/`; title `DuckDB 1.x` still triggers
+  `sql-version-single-source` and is fixed in Phase 3.
 - Four rules rather than six because an analytical engine has fewer correctness
   traps in the documented surface: the interesting ones are architectural
   (don't use it for OLTP), and an architectural rule is hard to check. The plan
