@@ -6,7 +6,14 @@ tags:
   - "frontend"
   - "react"
 frameworks: [react]
-guardrails: [react-hooks-rules, react-no-classname]
+guardrails:
+  - react-hooks-rules
+  - react-no-classname
+  - react-guardrail-ids-real
+  - react-css-modules-consistent
+  - react-scaffold-terminated
+  - react-aux-served
+  - react-no-duplicate-core-rules
 ---
 
 # rule-frontend-react - React with rule-mcp Principles
