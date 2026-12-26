@@ -187,6 +187,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the devops-deploy-preview plan (`f9c2b15`)
 - **plans**: tick deploy-preview doors and templates phase (`5c0a51b`)
 - **rule**: list devops-deploy-preview in the dispatcher (`9906507`)
 - **plans**: tick deploy-preview guardrails phase (`d5c7327`)
