@@ -202,6 +202,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **backend-hono**: state the multi-runtime rule translations and name owners (`4accd64`)
 - **plans**: tick backend-hono guardrails phase (`be22597`)
 - **plans**: tick backend-hono fixtures phase (`2f366f5`)
 - **plans**: tick backend-hono decisions phase (`dc2573b`)
