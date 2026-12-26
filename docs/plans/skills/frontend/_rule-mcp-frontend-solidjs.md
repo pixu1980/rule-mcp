@@ -1,7 +1,7 @@
 # rule-frontend-solidjs - plan
 
 Status: `in-progress`
-Notes: Phase 2 six solidjs rules registered and green; pre-Phase-3 catalog findings reported. Index row `#52`.
+Notes: Phase 3 rule ids fixed and styleguide references linked; stale-ref and id findings cleared. Index row `#52`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` and
 `rule-frontend-svelte` (same shape, same series), `rule-frontend-workers`,
@@ -137,9 +137,9 @@ playbook, and the four folders moved as-is.
 
 ## Phase 3 - Fix the body's rule ids and links
 
-- [ ] `barrel-file` becomes `barrel-file-tree`, `data-part` becomes
+- [x] `barrel-file` becomes `barrel-file-tree`, `data-part` becomes
       `data-part-naming`.
-- [ ] The three dangling references point at `rule-styleguide-comments`,
+- [x] The three dangling references point at `rule-styleguide-comments`,
       `rule-styleguide-css` and `rule-styleguide-a11y`.
 - [x] Fix the scaffold block with the other six affected skills (already satisfied: catalog scaffold findings are 0 since d89a8661, nothing left to fix).
 
@@ -201,6 +201,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   applications of ADR 325/326.
 - Known state folded in: the Phase 3 scaffold box is already satisfied because
   `d89a8661` brought catalog scaffold findings to 0; no edit is left for it.
+- Phase 3 complete: `barrel-file` -> `barrel-file-tree`; `data-part` ->
+  `data-part-naming`; three dangling `rule-styleguide -> *.md` references now
+  link `rule-styleguide-comments`, `-css` and `-a11y`. SolidJS leaf scan after
+  edit: 1 finding left for Phase 4 (`solidjs-no-duplicate-core-rules`, 6
+  restated lines); stale-ref, guardrail-id, aux and scaffold findings 0.
 - Phase 2 complete: six Tier B advisory rules under
   `skills/rule-frontend-solidjs/guardrails/` (`solidjs-no-props-destructuring`,
   `solidjs-guardrail-ids-real`, `solidjs-scaffold-terminated`,
