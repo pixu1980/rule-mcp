@@ -15,6 +15,15 @@ tags:
   - "performance"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - mongodb-no-unbounded-array
+  - mongodb-index-matches-query
+  - mongodb-embed-vs-reference
+  - mongodb-operator-injection
+  - mongodb-owner-named
+  - mongodb-no-stale-skill-id
+  - mongo-projection
+  - mongo-esr-index
 ---
 
 # rule-data-mongodb - MongoDB 7+ Best Practices & Scripts
