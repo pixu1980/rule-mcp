@@ -192,6 +192,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **data-duckdb**: one version claim and point generic SQL at owners (`a2aff24`)
 - **rule**: list data-duckdb in the dispatcher (`5546c49`)
 - **plans**: tick data-duckdb guardrails phase (`95e30f8`)
 - **plans**: tick data-duckdb fixtures phase (`b7c2fff`)
