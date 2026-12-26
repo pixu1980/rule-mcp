@@ -33,33 +33,11 @@ Guardrails section below.
 
 ## File Tree Convention
 
-```
-src/
-├── index.html
-├── index.jsx                        <- Entry point
-├── components/
-│   ├── TodoList/
-│   │   ├── index.js                 <- Barrel
-│   │   ├── _TodoList.jsx            <- Component (PascalCase + _ prefix)
-│   │   ├── _TodoList.css            <- External CSS (co-located)
-│   │   ├── _TodoList.consts.js      <- Constants (optional)
-│   │   └── __tests__/
-│   │       └── _TodoList.test.jsx
-│   └── TodoItem/
-│       ├── index.js
-│       ├── _TodoItem.jsx
-│       ├── _TodoItem.css
-│       └── __tests__/
-└── helpers/
-    ├── index.js
-    ├── _formatDate.js
-    └── __tests__/
-```
-
-- Component folders: `PascalCase/`
-- Non-component folders: `kebab-case/`
-- Non-index files: `_PascalCase.ext` (components), `_kebab-case.ext` (utilities)
-- Barrel: `index.js` in every folder
+Keep `src/index.html`, `src/index.jsx`, `components/` with one `PascalCase/`
+folder per component (`index.js` barrel, `_Name.jsx`, `_Name.css`,
+`_Name.consts.js`, `__tests__/`) and `helpers/` with `_kebab-case.js`. Full
+tree and naming rules: [references/file-tree.md](references/file-tree.md) and
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md).
 
 ## Component Pattern
 
@@ -221,13 +199,6 @@ export function useAppDispatch() {
 }
 ```
 
-## Complete Example: TodoApp
-
-See the full working example in `examples/react/` of the rule-frontend-react skill directory,
-or adapt the vanilla Hello World to JSX syntax.
-
----
-
 ## Project Scaffolding
 
 All rule-mcp projects include standard config files. See [`rule-styleguide-configuration`](../rule-styleguide-configuration/SKILL.md) -> Project Scaffolding.
@@ -254,46 +225,10 @@ Key rules enforced: **no-css-classes**, **no-inline-styles**, **semantic-html**,
 
 ## React Performance
 
-This section extends rule-frontend-react with a structured performance review and refactoring methodology based on 10 common React performance and architecture mistakes.
-
-### When to activate
-
-Activate this performance lens when the user asks for any of:
-
-- Review React performance
-- Refactor React state logic
-- Explain unexpected re-renders
-- Improve slow input, filtering, search, forms, lists, tooltips, accordions, modals, dashboards, or large components
-- Decide between `useState`, `useReducer`, `useEffect`, `useLayoutEffect`, `useMemo`, `React.memo`, `useTransition`, debounce, or composition
-- Write PR feedback about React code quality
-- Turn a large React component into smaller pieces
-- Create a React performance checklist or training material
-
-### Operating principles
-
-1. **Prefer structural fixes before micro-optimizations.** Do not reach for `React.memo`, `useMemo`, `useCallback`, or `useTransition` as a reflex. First inspect state ownership, render boundaries, derived state, effects, keys, and component responsibilities.
-
-2. **Classify each issue** as one of: correctness bug, performance risk, maintainability risk, API design risk, visual rendering glitch, premature optimization.
-
-3. **Keep the smallest safe change first.** Then optionally suggest a more complete refactor.
-
-4. **Preserve public behavior** unless the user asks for API changes.
-
-5. **Prefer TypeScript examples** when the project already uses TypeScript.
-
-6. **Do not introduce dependencies** unless the user already uses them or explicitly allows them.
-
-### Review workflow
-
-1. Identify the symptom (slow typing, UI freeze, too many network requests, stale data, flicker, lost input state, hard to customize, confusing effects, large component)
-2. Find the owner of the problem (state ownership, render boundary, effect dependency, network boundary, DOM measurement timing, component API surface)
-3. Match the issue to one of the 10 patterns below
-4. Explain the risk in plain language
-5. Propose the smallest practical fix
-6. Add a before/after example when useful
-7. End with a rule of thumb
-
-Review order: correctness risks -> state consistency -> state ownership and render boundaries -> effects and derived values -> keys and component identity -> network frequency vs UI rendering -> memoization discipline -> DOM measurement timing -> component responsibility boundaries -> component API design.
+The performance workflow, review assets and worked review live in
+[references/review.md](references/review.md) and
+[references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md).
+The ten patterns and the decision matrix stay here.
 
 ### The 10 patterns
 
@@ -482,109 +417,11 @@ Rule: _If your component API keeps growing flags and render props, split the API
 | Tooltip flickers                    | DOM measurement timing       | Effect after paint     | Use `useLayoutEffect`        |
 | Component has 20+ props             | API design                   | Prop soup              | Use composition              |
 
-### Review assets
-
-The worked review, PR review style and response template live in
-[references/review.md](references/review.md). The full playbook and supporting
-assets are served from [references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md),
-[references/checklists/](references/checklists/),
-[references/prompts/](references/prompts/),
-[references/templates/](references/templates/) and
-[references/examples/performance/](references/examples/performance/).
-
 ## Forms (React Hook Form)
 
-### Prerequisites
-
-- Use `react-hook-form` for all forms
-- Use `zod` with `@hookform/resolvers` for validation
-- Avoid form-level ad-hoc validation in individual inputs
-
-### Step 1 - Define controlled defaults
-
-```tsx
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-
-const schema = z.object({
-  email: z.string().email(),
-  name: z.string().min(2).max(255),
-});
-
-type FormData = z.infer<typeof schema>;
-
-function MyForm() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
-    defaultValues: { email: "", name: "" },
-  });
-
-  const onSubmit = async (data: FormData) => {
-    // send data
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} data-part="form">
-      <label data-part="field">
-        <span data-part="label">Email</span>
-        <input data-part="input" type="email" {...register("email")} />
-        {errors.email && <span data-part="error">{errors.email.message}</span>}
-      </label>
-      <button data-part="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Saving..." : "Save"}
-      </button>
-    </form>
-  );
-}
-```
-
-### Step 2 - Scale complex forms
-
-- Split large forms into subcomponents bound via `FormProvider` + `useFormContext`
-- Use `useFieldArray` for dynamic collections
-- Disable submit while `isSubmitting` to prevent double submission
-- Show field-level errors consistently
-
-```tsx
-import { useForm, useFieldArray, FormProvider } from "react-hook-form";
-
-function OrderForm() {
-  const form = useForm({ defaultValues: { items: [{ product: "", qty: 1 }] } });
-  const { fields, append, remove } = useFieldArray({ control: form.control, name: "items" });
-
-  return (
-    <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        {fields.map((field, index) => (
-          <ItemRow key={field.id} index={index} onRemove={() => remove(index)} />
-        ))}
-        <button type="button" onClick={() => append({ product: "", qty: 1 })}>
-          Add Item
-        </button>
-        <button type="submit" disabled={form.formState.isSubmitting}>
-          Submit
-        </button>
-      </form>
-    </FormProvider>
-  );
-}
-```
-
-### Checklist
-
-- [ ] `react-hook-form` + `@hookform/resolvers` + `zod` in use
-- [ ] Schema validation covers full form
-- [ ] Default values are controlled (no null/undefined)
-- [ ] Field-level errors rendered
-- [ ] Submission guarded with `isSubmitting`
-- [ ] Large forms split via `FormProvider`
-
----
+Use `react-hook-form` with `zod` and `@hookform/resolvers` for all forms; define
+controlled defaults, schema validation and the checklist in
+[references/forms.md](references/forms.md).
 
 ## See also
 

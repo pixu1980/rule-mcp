@@ -67,3 +67,58 @@ All materials from the companion performance skill are integrated into the rule-
 | Performance playbook   | `knowledge/react-performance-playbook.md`      |
 
 ---
+
+## React Performance
+
+Performance workflow and review assets for rule-frontend-react.
+
+This section extends rule-frontend-react with a structured performance review and refactoring methodology based on 10 common React performance and architecture mistakes.
+
+### When to activate
+
+Activate this performance lens when the user asks for any of:
+
+- Review React performance
+- Refactor React state logic
+- Explain unexpected re-renders
+- Improve slow input, filtering, search, forms, lists, tooltips, accordions, modals, dashboards, or large components
+- Decide between `useState`, `useReducer`, `useEffect`, `useLayoutEffect`, `useMemo`, `React.memo`, `useTransition`, debounce, or composition
+- Write PR feedback about React code quality
+- Turn a large React component into smaller pieces
+- Create a React performance checklist or training material
+
+### Operating principles
+
+1. **Prefer structural fixes before micro-optimizations.** Do not reach for `React.memo`, `useMemo`, `useCallback`, or `useTransition` as a reflex. First inspect state ownership, render boundaries, derived state, effects, keys, and component responsibilities.
+
+2. **Classify each issue** as one of: correctness bug, performance risk, maintainability risk, API design risk, visual rendering glitch, premature optimization.
+
+3. **Keep the smallest safe change first.** Then optionally suggest a more complete refactor.
+
+4. **Preserve public behavior** unless the user asks for API changes.
+
+5. **Prefer TypeScript examples** when the project already uses TypeScript.
+
+6. **Do not introduce dependencies** unless the user already uses them or explicitly allows them.
+
+### Review workflow
+
+1. Identify the symptom (slow typing, UI freeze, too many network requests, stale data, flicker, lost input state, hard to customize, confusing effects, large component)
+2. Find the owner of the problem (state ownership, render boundary, effect dependency, network boundary, DOM measurement timing, component API surface)
+3. Match the issue to one of the 10 patterns below
+4. Explain the risk in plain language
+5. Propose the smallest practical fix
+6. Add a before/after example when useful
+7. End with a rule of thumb
+
+Review order: correctness risks -> state consistency -> state ownership and render boundaries -> effects and derived values -> keys and component identity -> network frequency vs UI rendering -> memoization discipline -> DOM measurement timing -> component responsibility boundaries -> component API design.
+
+## Review assets
+
+The worked review, PR review style and response template live in
+[references/review.md](references/review.md). The full playbook and supporting
+assets are served from [references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md),
+[references/checklists/](references/checklists/),
+[references/prompts/](references/prompts/),
+[references/templates/](references/templates/) and
+[references/examples/performance/](references/examples/performance/).
