@@ -202,6 +202,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick backend-hono guardrails phase (`be22597`)
 - **plans**: tick backend-hono fixtures phase (`2f366f5`)
 - **plans**: tick backend-hono decisions phase (`dc2573b`)
 - **adr**: record the Hono multi-runtime translation of backend area rules (`3788c27`)
