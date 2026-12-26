@@ -1,7 +1,7 @@
 ---
 name: rule-data-indexed-db
 description: >-
-  Use when using IndexedDB in the browser for client-side storage. Covers object stores, indexes, transactions, cursors, and versioning.
+  Use when using IndexedDB or the File System Access API in the browser for client-side storage. Covers object stores, indexes, transactions, cursors, versioning, and client file access.
 tags:
   - "indexeddb"
   - "data"
@@ -24,7 +24,7 @@ guardrails:
   - idb-no-stale-skill-id
 ---
 
-# rule-data-indexed-db - IndexedDB / File System Best Practices & Scripts
+# rule-data-indexed-db - IndexedDB / File System Access Best Practices & Scripts
 
 ## Table of Contents
 
