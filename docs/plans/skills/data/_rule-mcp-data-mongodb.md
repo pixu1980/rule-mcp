@@ -1,7 +1,7 @@
 # rule-data-mongodb - plan
 
 Status: `in-progress`
-Notes: Phase 2 eight MongoDB rules registered and green; inherited area rules untouched; catalog scan reports owner-named on two sections (Performance Optimization, Security) and stale ids clean. Index row `#67`.
+Notes: Phase 3 body trimmed 744→337 lines; CRUD/aggregation/mongoose/operations served under references/ (4 files, resources 205→206); owner-named cleared (leaf 0 findings). Index row `#67`.
 
 Area: data, leaf. **735 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-sqlite`,
@@ -78,10 +78,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Trim
 
-- [ ] Keep the schema design patterns and the decision matrix: they are the
+- [x] Keep the schema design patterns and the decision matrix: they are the
       reason to read this leaf.
-- [ ] Generic CRUD scripts and the aggregation tour become references.
-- [ ] Target ~350 lines.
+- [x] Generic CRUD scripts and the aggregation tour become references.
+- [x] Target ~350 lines.
 
 ### Phase 4 - Verification
 
@@ -124,6 +124,18 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: schema design patterns and the embed-vs-reference matrix
+  stay in the body; generic CRUD, aggregation tour, Mongoose/driver and
+  operations material move to served references (`references/crud.md`,
+  `references/aggregation.md`, `references/mongoose.md`,
+  `references/operations.md`; references index count rises 19→20, resources
+  205→206, README/CLAUDE synced). Body measured 337 lines (was 744): header/title/
+  TOC 47, schema design 105, CRUD summary 22, indexing strategy 70, aggregation
+  summary 22, replica 10, sharding 8, mongoose 9, performance 13, backup 8,
+  security 10, see-also/references 12. Section 8 names `connection-pool` +
+  rule-data-sql; section 10 names `rule-data-validation` +
+  `parameterized-queries`; IndexedDB-era owner findings cleared (leaf 0
+  findings, catalog 0).
 - Phase 2 complete: eight Tier B rules in
   `skills/rule-data-mongodb/guardrails/` (six core + backlog `mongo-projection`,
   `mongo-esr-index`) with `_data-mongodb-source.js`, `index.js` and frontmatter
