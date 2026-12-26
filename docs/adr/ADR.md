@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog                           | 2026-12-25 | accepted   | devops, deploy-preview, guardrails, corpus, decision                                |
 | [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md)                         | DevOps family shape: the preview pipeline is its own leaf with served parsed templates                               | 2026-12-25 | accepted   | devops, deploy-preview, gitlab, digitalocean, skills, family, decision              |
 | [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md)                     | Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract                | 2026-12-25 | accepted   | frontend, angular, react, vue, svelte, solidjs, guardrails, corpus, decision        |
 | [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md)                                   | Frontend family shape: thin leaves with served references and one router                                             | 2026-12-25 | accepted   | frontend, angular, react, vue, svelte, solidjs, skills, family, decision            |
@@ -343,6 +344,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | The preview leaf owns ten Tier B advisory guardrails, all with dual detection.                                                                                                                                                  | The preview leaf gains a deterministic guardrail family covering its doors,.                                                                                                                                                    |
 | [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md)                         | The devops family has one shape across its leaves:.                                                                                                                                                                             | The preview runbook remains a compact procedural leaf while its two templates.                                                                                                                                                  |
 | [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md)                     | Frontend leaves adopt one rule design, all Tier B advisory with dual detection:.                                                                                                                                                | Invented rule ids fail the catalog check instead of surviving as checklist.                                                                                                                                                     |
 | [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md)                                   | The frontend family shares one shape across the five framework leaves:.                                                                                                                                                         | Every frontend leaf becomes navigable with a bounded body and served references.                                                                                                                                                |
@@ -734,6 +736,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
 - [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
 - [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
 - [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
@@ -789,6 +792,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
 - [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
 - [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
 - [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
@@ -1454,6 +1458,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
+### corpus
+
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+
 ### family
 
 - [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
@@ -1496,16 +1511,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [187](187-number-pending-adrs-when-they-land-on-the-trunk.md) Number pending ADRs when they land on the trunk
 - [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 - [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
-
-### corpus
-
-- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### coverage
 
@@ -1720,6 +1725,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 
+### devops
+
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+
 ### documentation
 
 - [230](230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md) MCP-authored Markdown uses ASD-STE100 at about 80 percent
@@ -1865,12 +1877,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [086](086-rename-the-compression-subsystem-and-apply-it-to-every-model-facing-surface.md) Rename the compression subsystem and apply it to every model-facing surface
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 - [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-
-### devops
-
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 
 ### devx
 
