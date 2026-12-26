@@ -1,7 +1,7 @@
 # rule-data-postgresql - plan
 
 Status: `in-progress`
-Notes: Phase 2 seven PostgreSQL rules registered and green (boundary comments on postgresql-index-foreign-key vs index-on-fk); inherited area rules untouched; catalog scan reports owner-named on two sections (Connection Management, Migration Scripts) and stale ids clean. Index row `#65`.
+Notes: Phase 3 body trimmed 744→323 lines; DDL/PLpgSQL/migration/operations served under references/ (4 files, resources 206→207); owner-named cleared (leaf 0 findings). Index row `#65`.
 
 Area: data, leaf. **736 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql` (dialect-neutral rules), `rule-data-mysql`, `rule-data-mongodb`,
@@ -75,10 +75,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Trim
 
-- [ ] Generic DDL and transaction prose becomes a pointer to `rule-data-sql` and
+- [x] Generic DDL and transaction prose becomes a pointer to `rule-data-sql` and
       to the inherited rule ids.
-- [ ] Keep: indexing strategy, JSONB discipline, partitioning, replication.
-- [ ] Target ~350 lines.
+- [x] Keep: indexing strategy, JSONB discipline, partitioning, replication.
+- [x] Target ~350 lines.
 
 ### Phase 4 - Verification
 
@@ -121,6 +121,19 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: body measured 323 lines (was 744): header/title/TOC 47,
+  DDL 11, indexing strategy 80, partitioning 29, JSONB 60, full-text 8,
+  connection 11, performance 10, replication 13, maintenance 9, PL/pgSQL 9,
+  migration 12, security 11, PostgreSQL 18 note 6, see also 7; target ~350.
+  Generic DDL/transactions point at `rule-data-sql` plus inherited
+  `migration-safety`/`transaction-safety`; indexing strategy, JSONB discipline,
+  partitioning and replication stay in the body. Detail moved to served
+  references `references/ddl.md`, `references/operations.md`,
+  `references/plpgsql.md`, `references/migration.md` (references index 20→21,
+  resources 206→207; README/CLAUDE synced). Section 6 names inherited
+  `connection-pool`; section 11 names `migration-safety` + `rule-data-sql`;
+  owner findings cleared (leaf 0 findings, catalog 0); credentials in
+  connection/replication examples sanitized.
 - Phase 2 complete: seven Tier B rules in
   `skills/rule-data-postgresql/guardrails/` (six core + backlog `index-on-fk`)
   with `_data-postgresql-source.js`, `index.js` and frontmatter listing seven

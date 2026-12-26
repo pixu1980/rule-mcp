@@ -385,7 +385,7 @@ file, so a stale row fails rather than misleads.
 | `rule-data-indexed-db`          | leaf   | done        | 14/14 | 7     |
 | `rule-data-mongodb`             | leaf   | done        | 14/14 | 7     |
 | `rule-data-mysql`               | leaf   | done        | 14/14 | 7     |
-| `rule-data-postgresql`          | leaf   | in-progress | 8/14  | 7     |
+| `rule-data-postgresql`          | leaf   | in-progress | 11/14 | 7     |
 | `rule-data-sql`                 | leaf   | done        | 14/14 | 7     |
 | `rule-data-sqlite`              | leaf   | planned     | 0/14  | 7     |
 | `rule-data-validation`          | leaf   | in-progress | 4/15  | 7     |
