@@ -5,8 +5,20 @@
 
 import { isJsFile } from "./_backend-express-source.js";
 
-const ERROR_HANDLER = /app\.use\s*\(\s*(?:async\s*)?(?:function\s*)?\(\s*(?:err|error)\w*\s*,\s*req\s*,\s*res(?:\s*,[^)]*)?\)/giu;
+const USE_HANDLER = /app\.use\s*\(\s*(?:async\s*)?(?:function\s*)?\(([^)]*)\)\s*(?:=>|\{)/giu;
 const ROUTE = /\.(?:get|post|put|patch|delete|all)\s*\(/u;
+
+function paramsOf(match) {
+  return match[1]
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function isErrorHandler(match) {
+  const first = /^\s*(?:\.\.\.)?([A-Za-z_$][\w$]*)/u.exec(match[1].split(",")[0] ?? "")?.[1] ?? "";
+  return /^(?:err|error)\w*/iu.test(first);
+}
 
 export const expressErrorMiddlewareLast = {
   id: "express-error-middleware-last",
@@ -18,17 +30,11 @@ export const expressErrorMiddlewareLast = {
       return { pass: true, note: "Not an Express application file, skipping" };
     }
     const text = String(code);
-    const handlers = [...text.matchAll(ERROR_HANDLER)];
+    const handlers = [...text.matchAll(USE_HANDLER)].filter(isErrorHandler);
     if (handlers.length === 0) return { pass: true, failCount: 0, detail: [] };
     const detail = [];
     for (const handler of handlers) {
-      const params =
-        handler[0]
-          .match(/\(([^)]*)\)/u)?.[1]
-          .split(",")
-          .map((part) => part.trim())
-          .filter(Boolean) ?? [];
-      if (params.length < 4) {
+      if (paramsOf(handler).length < 4) {
         detail.push("error handler must take four arguments (err, req, res, next)");
       }
       const after = text.slice((handler.index ?? 0) + handler[0].length);

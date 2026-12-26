@@ -7,7 +7,18 @@
 import { isJsFile } from "./_backend-express-source.js";
 
 const ROUTE = /\.(?:get|post|put|patch|delete|all)\s*\(/u;
-const ERROR_HANDLER = /app\.use\s*\(\s*(?:async\s*)?(?:function\s*)?\(\s*(?:err|error)\w*\s*,\s*req\s*,\s*res\s*,\s*next\s*\)/iu;
+const USE_HANDLER = /app\.use\s*\(\s*(?:async\s*)?(?:function\s*)?\(([^)]*)\)\s*(?:=>|\{)/giu;
+
+function hasErrorHandler(text) {
+  return [...text.matchAll(USE_HANDLER)].some((match) => {
+    const params = match[1]
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const first = /^\s*(?:\.\.\.)?([A-Za-z_$][\w$]*)/u.exec(params[0] ?? "")?.[1] ?? "";
+    return /^(?:err|error)\w*/iu.test(first) && params.length === 4;
+  });
+}
 
 export const expressErrorHandler = {
   id: "express-error-handler",
@@ -20,7 +31,7 @@ export const expressErrorHandler = {
     }
     const text = String(code);
     if (!ROUTE.test(text)) return { pass: true, failCount: 0, detail: [] };
-    if (ERROR_HANDLER.test(text)) return { pass: true, failCount: 0, detail: [] };
+    if (hasErrorHandler(text)) return { pass: true, failCount: 0, detail: [] };
     return {
       pass: false,
       failCount: 1,
