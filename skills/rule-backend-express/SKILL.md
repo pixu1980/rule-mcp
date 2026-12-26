@@ -13,6 +13,13 @@ tags:
   - "http"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - express-async-errors-forwarded
+  - express-error-middleware-last
+  - express-graceful-shutdown
+  - express-no-sync-fs-in-handler
+  - express-owner-named
+  - express-error-handler
 ---
 
 # rule-backend-express - Express.js Best Practices
