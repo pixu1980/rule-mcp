@@ -193,6 +193,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **rule**: list data-indexed-db in the dispatcher (`9952d3a`)
 - **plans**: tick data-indexed-db guardrails phase (`f5cee0e`)
 - **plans**: tick data-indexed-db fixtures phase (`f177f9a`)
 - **plans**: tick data-indexed-db decisions phase (`abf10a2`)
