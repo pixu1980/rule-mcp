@@ -1,7 +1,7 @@
 # rule-devops-deploy-preview - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites recorded for ten rules (six core plus four backlog). Index row `#60`.
+Notes: Phase 2 ten preview rules registered and green (six core + four backlog); catalog, leaf and both templates scan clean. Index row `#60`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-docker` (same series) and `rule-devops`
@@ -93,10 +93,10 @@ replace. Otherwise the template silently rots into something that almost works.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-devops-deploy-preview/guardrails/`: six rule files plus
+- [x] `skills/rule-devops-deploy-preview/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Doors and templates
 
@@ -174,6 +174,19 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   `devops-deploy-preview-corpus.mjs` spread into the scores fixture, not the
   ratcheted `guardrail-corpus.mjs`; verification gates use
   `packages/mcp/core/...`.
+- Phase 2 complete: ten Tier B advisory rules under
+  `skills/rule-devops-deploy-preview/guardrails/` (core:
+  `preview-listed-in-area`, `preview-templates-served`,
+  `preview-templates-parse`, `preview-todos-labelled`, `preview-owner-named`,
+  `preview-no-stale-skill-id`; backlog: `preview-on-stop`,
+  `preview-auto-stop`, `preview-no-secrets-spec`,
+  `preview-envsubst-whitelist`) with `_preview-source.js` helper, `index.js`
+  and matching frontmatter; real YAML parsing via `context.helpers.parseYaml`
+  (`yaml` 2.9.1 dependency, ADR 328 amendment); `preview-no-stale-skill-id`
+  catalog-wide (0 findings); corpus all ten 1.00/1.00; no promotion step.
+  Catalog scan: 0 findings across catalog, deploy-preview leaf 0, both template
+  files 0; area table row already present (plan evidence stale), dispatcher row
+  remains for Phase 3; census 321 rules in 59 skill directories.
 - Phase 1 complete: ten fixture trees under
   `scripts/__tests__/fixtures/devops-deploy-preview/` (`clean`, `unlisted`,
   `unserved-templates`, `invalid-yaml`, `unlabelled-todos`, `unnamed-owner`,
