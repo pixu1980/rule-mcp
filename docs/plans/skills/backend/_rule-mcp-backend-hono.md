@@ -1,7 +1,7 @@
 # rule-backend-hono - plan
 
 Status: `in-progress`
-Notes: Phase 2 five Hono rules registered and green (boundary comment hono-secure-headers vs inherited helmet-headers); inherited area rules untouched; catalog scan reports owner-named on one section for Phase 3. Index row `#75`.
+Notes: Phase 3 multi-runtime section tabulates translation of all six inherited rules per ADR 338; Request Validation names rule-data-validation/rule-backend-security; owner-named cleared (leaf 0 findings). Index row `#75`.
 
 Area: backend, leaf. **89 lines**, one file, no `guardrails/`. It inherits the
 router's six rules through `inherits: [rule-backend]`.
@@ -68,7 +68,7 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Shape
 
-- [ ] The multi-runtime section says which of the six inherited rules it changes
+- [x] The multi-runtime section says which of the six inherited rules it changes
       and how, so the reader does not have to infer it.
 
 ### Phase 4 - Verification
@@ -101,6 +101,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: Hono Multi-Runtime Deployment tabulates how the six
+  inherited rules change shape per ADR 338 (`helmet-headers` →
+  `hono/secure-headers`, `cors-explicit` → `hono/cors` explicit origins,
+  `rate-limiting` → edge/gateway/WAF/shared store, `error-exposure` →
+  `app.onError`, `input-validation` → Zod/`@hono/zod-openapi` unchanged,
+  `sql-injection` → parameterized D1/Hyperdrive bindings unchanged); Hono
+  Request Validation names `rule-data-validation` and `rule-backend-security`
+  (`hono-owner-named` cleared). Leaf measured 113 lines; leaf 0 findings,
+  catalog 0.
 - Phase 2 complete: five Tier B rules in
   `skills/rule-backend-hono/guardrails/` (four core + retained backlog
   `hono-secure-headers`) with `_backend-hono-source.js`, `index.js` and
