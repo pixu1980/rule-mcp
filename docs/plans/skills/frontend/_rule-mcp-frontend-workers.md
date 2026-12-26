@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#47`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded via ADR 325 amendment (cross-framework leaves) and ADR 326 amendment (example-code rule). Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -104,12 +104,12 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape. Framework leaves own the component
+- [x] ADR (area): the frontend family shape. Framework leaves own the component
       model; cross-framework concerns (workers, custom elements, template
       engine) own their subject and nothing else; budgets stay in
-      `rule-platform-web`.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the
-      example-code rule this leaf motivated.
+      `rule-platform-web` (ADR 325 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection, and the
+      example-code rule this leaf motivated (ADR 326 amended 2026-12-25).
 
 ## Phase 1 - Fixtures first (red)
 
@@ -189,8 +189,8 @@ Plan default: `T5-bulk` - `minimax-m3.1-flash`. Fallback: `step-5-preview` for a
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-workers/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -207,6 +207,19 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 325 amended 2026-12-25 for cross-framework leaves
+  (framework leaves own the component model; workers/custom elements/template
+  engines own their subject only; budgets stay `rule-platform-web`); ADR 326
+  amended 2026-12-25 for the Tier B example-code rule
+  (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
+  gates that remain Phase 3 work. No new ADR written.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-workers/`; shared pairs live in
+  `frontend-workers-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`. Re-measured state: body 564 lines, `patterns.md`
+  247 lines, twelve files under `examples/` (plan says thirteen), no
+  `guardrails/` or `references/`.
 - The unchecked-examples finding is bigger than this skill: 79 example JS files
   and 10 skill-local test files sit outside every gate. This plan fixes the
   workers ones and wires the suite; the other six skills with `examples/` or
