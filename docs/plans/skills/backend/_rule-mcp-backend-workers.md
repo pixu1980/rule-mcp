@@ -1,7 +1,7 @@
 # rule-backend-workers - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#71`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 335/336 with ADR 343 (two-leaf boundary: Node runtime + worker contract here, browser workers rule-frontend-workers; six Tier B rules incl backlog `worker-pool-per-request`; boundary comment pool-sized vs per-request planned); paths corrected to `scripts/__tests__/fixtures/backend-workers/` and `backend-workers-corpus.mjs`. Index row `#71`.
 
 Area: backend, leaf and the server-side counterpart of `rule-frontend-workers`.
 **424 lines**, one file, no `guardrails/`. It inherits the router's six rules
@@ -55,20 +55,20 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape; this leaf owns the runtime model and
+- [x] ADR (area): the backend family shape; this leaf owns the runtime model and
       the worker contract, `rule-frontend-workers` owns the browser side.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
 - [ ] `tests/fixtures/backend-workers/`: `clean/`, `cpu-in-handler/`,
       `worker-per-request/`, `read-after-transfer/`, each with a one-line
       `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-workers`.
+- [ ] Six `CORPUS` pairs bound to `rule-backend-workers` (five core + backlog `worker-pool-per-request`).
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -115,6 +115,22 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 343 adopts ADR 335/336 and records the two-leaf worker
+  boundary — `rule-backend-workers` owns the Node runtime model and worker
+  contract (event loop, libuv, `worker_threads`, piscina, cluster, decision
+  framework; 424-line body kept, no trim); `rule-frontend-workers` owns browser
+  main-thread budgets and Web Workers; they cross-link as counterparts and do
+  not duplicate; `inherits: [rule-backend]` stays with no copies; Phase 3 adds
+  the missing `rule-mcp` dispatcher row. Six Tier B advisory rules, no
+  promotion: five core (`node-workers-no-cpu-in-handler`,
+  `node-workers-pool-sized`, `node-workers-transfer-detached`,
+  `node-workers-piscina-for-pooling`, `node-workers-owner-named`) plus
+  retained backlog `worker-pool-per-request` with fixtures, corpus pair, suite
+  and frontmatter; boundary comment planned between
+  `node-workers-pool-sized` (configured pool size cap) and
+  `worker-pool-per-request` (constructing a worker/pool per request). Fixture
+  paths corrected to `scripts/__tests__/fixtures/backend-workers/` and corpus
+  `backend-workers-corpus.mjs`; Phase 1 corpus count corrected to six.
 - The runtime model is the one subject where a long body is justified, so this
   plan trims nothing. It adds rules and a door.
 - `node-workers-no-cpu-in-handler` is the cheapest high-value rule in the backend
