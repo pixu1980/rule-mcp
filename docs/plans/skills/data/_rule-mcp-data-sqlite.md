@@ -1,7 +1,7 @@
 # rule-data-sqlite - plan
 
 Status: `in-progress`
-Notes: Phase 2 six SQLite rules registered and green (boundary comment between sqlite-wal-mode and sqlite-wal); inherited area rules untouched; catalog scan reports title 3.x and three owner sections for Phase 3. Index row `#63`.
+Notes: Phase 3 dispatcher row added; title exact `SQLite 3.45+` (data-sql deferred sql-version-single-source finding closed); DDL/transaction/migration sections point at rule-data-sql and inherited ids (leaf 0 findings). Index row `#63`.
 
 Area: data, leaf. **243 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -74,9 +74,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 3 - Doors and versions
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] One version claim; the other reference points at it.
-- [ ] Trim the generic SQL prose to a pointer at `rule-data-sql`.
+- [x] `rule-mcp` dispatcher row.
+- [x] One version claim; the other reference points at it.
+- [x] Trim the generic SQL prose to a pointer at `rule-data-sql`.
 
 ### Phase 4 - Verification
 
@@ -119,6 +119,13 @@ pnpm lint
 
 ## Open notes
 
+- Phase 3 complete: dispatcher row in `skills/rule/SKILL.md`; title exact
+  `SQLite 3.45+` (one version claim, settles the deferred
+  `sql-version-single-source` finding from the data-sql plan, which now reports
+  0 on this title); DDL, transaction control and backup/migration sections name
+  `rule-data-sql` and the inherited `migration-safety`/`transaction-safety`
+  rules (`sqlite-owner-named` cleared; SQLite leaf 0 findings, catalog 0 for
+  the six SQLite rules).
 - Phase 2 complete: six Tier B rules in `skills/rule-data-sqlite/guardrails/`
   (`sqlite-foreign-keys-on`, `sqlite-busy-timeout`, `sqlite-wal-mode`,
   `sqlite-version-single-source`, `sqlite-owner-named`, `sqlite-wal`) with
