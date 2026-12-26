@@ -1,7 +1,7 @@
 # rule-backend-workers - plan
 
 Status: `in-progress`
-Notes: Phase 0 adopts ADR 335/336 with ADR 343 (two-leaf boundary: Node runtime + worker contract here, browser workers rule-frontend-workers; six Tier B rules incl backlog `worker-pool-per-request`; boundary comment pool-sized vs per-request planned); paths corrected to `scripts/__tests__/fixtures/backend-workers/` and `backend-workers-corpus.mjs`. Index row `#71`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/backend-workers/` (seven trees) and `backend-workers-corpus.mjs` (six pairs) — all six suites fail 'rule not found'; backlog `worker-pool-per-request` included. Index row `#71`.
 
 Area: backend, leaf and the server-side counterpart of `rule-frontend-workers`.
 **424 lines**, one file, no `guardrails/`. It inherits the router's six rules
@@ -65,11 +65,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-workers/`: `clean/`, `cpu-in-handler/`,
+- [x] `tests/fixtures/backend-workers/`: `clean/`, `cpu-in-handler/`,
       `worker-per-request/`, `read-after-transfer/`, each with a one-line
       `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-backend-workers` (five core + backlog `worker-pool-per-request`).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-backend-workers` (five core + backlog `worker-pool-per-request`).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -115,6 +115,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `cpu-in-handler/`,
+  `worker-per-request/`, `read-after-transfer/`, `handrolled-pool/`,
+  `unnamed-owner/`, `worker-pool-per-request/` under
+  `scripts/__tests__/fixtures/backend-workers/` with one-line READMEs; six
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-workers-corpus.mjs`
+  for five core ids and backlog `worker-pool-per-request`, spread into
+  `_scores.fixture.mjs`; six red suites fail `rule not found` (tests 6, fail 6)
+  and `_accuracy` reports the six ids invented/missed until Phase 2; inherited
+  area rules get no duplicate fixtures.
 - Phase 0 complete: ADR 343 adopts ADR 335/336 and records the two-leaf worker
   boundary — `rule-backend-workers` owns the Node runtime model and worker
   contract (event loop, libuv, `worker_threads`, piscina, cluster, decision
