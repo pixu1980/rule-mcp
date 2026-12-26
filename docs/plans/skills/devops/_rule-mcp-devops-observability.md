@@ -1,7 +1,7 @@
 # rule-devops-observability - plan
 
-Status: `in-progress`
-Notes: Phase 3 contradiction section cited from sampling rules and AI owners (rule-ai-agent-architecture, rule-ai-evals) named for harness/evaluation. Index row `#58`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (ten rules incl four backlog). Index row `#58`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`, `rule-devops-docker`,
 `rule-devops-deploy-preview` (same series) and `rule-devops` (the router).
@@ -101,10 +101,10 @@ keeps it stated.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-observability/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-observability/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -164,6 +164,10 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
   backlog obs-no-pii-in-logs rejects literal PII fields in log payloads.
 - Re-measured state: body 211 lines (plan says 214), one file only, no
   `guardrails/` or `references/`; the owned contradiction section exists.
+- Phase 4 complete: observability guardrail suite 20/20 (ten rule suites);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); catalog scan
+  with all ten rules 0 findings; census current, lint exit 0 and `node --check`
+  ok; no `typecheck` script exists.
 - Phase 3 complete: section 2 Traces links the owned contradiction section
   (`keep every agent trace`); section 5 names `rule-ai-agent-architecture` for
   harness/runtime and `rule-ai-evals` for evaluation, with harness token
