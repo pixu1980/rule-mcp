@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | Backend guardrails are Tier B advisory with dual detection                                                           | 2026-12-26 | accepted   | backend, express, guardrails, corpus, decision                                      |
 | [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | Backend family shape: one router, framework leaves inherit area guardrails                                           | 2026-12-26 | accepted   | backend, express, family, skills, guardrails, routing, decision                     |
 | [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | SQLite adopts the data family shape with per-connection pragmas and single-writer limits                             | 2026-12-26 | accepted   | data, sqlite, embedded, wal, skills, guardrails, family, decision                   |
 | [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md)                                | MongoDB applies the data family shape to a document store with eight rules                                           | 2026-12-26 | accepted   | data, mongodb, document, nosql, skills, guardrails, family, decision                |
@@ -351,6 +352,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | `rule-backend-express` owns six Tier B advisory rules with dual detection.                                                                                                                                                      | The Express leaf gains six deterministic checks around its six inherited area.                                                                                                                                                  |
 | [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | The backend family has one shape:.                                                                                                                                                                                              | The first backend leaf gains framework rules without duplicating the six.                                                                                                                                                       |
 | [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | `rule-data-sqlite` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The local-first leaf inherits the same four area rules with embedded.                                                                                                                                                           |
 | [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md)                                | `rule-data-mongodb` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                      | The document-store leaf inherits the same four area rules with its engine.                                                                                                                                                      |
@@ -694,6 +696,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
 - [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
@@ -757,6 +760,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 - [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
 - [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
@@ -1461,6 +1465,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
+### corpus
+
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+
 ### hooks
 
 - [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
@@ -1473,18 +1490,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### corpus
-
-- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
-- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
-- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
-- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
-- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
-- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
-- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
 ### data
 
@@ -1615,6 +1620,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### backend
+
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [211](211-backend-framework-skills.md) backend framework skills
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+
 ### meta
 
 - [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
@@ -1658,14 +1672,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
 - [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
-
-### backend
-
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [211](211-backend-framework-skills.md) backend framework skills
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [005](005-backend-framework-skills.md) Backend Framework Skills
 
 ### compression
 
