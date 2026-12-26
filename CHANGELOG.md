@@ -169,6 +169,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick react guardrails phase (`cbef1be`)
 - **plans**: tick react fixture phase (`95b1825`)
 - **plans**: tick react decisions with ADR pointers (`10109ba`)
 - **plans**: close the frontend-angular plan (`ebc2aff`)
