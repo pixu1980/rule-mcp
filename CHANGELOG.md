@@ -203,6 +203,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **backend-nestjs**: point testing runner at rule-devops-testing (`3044298`)
 - **plans**: tick backend-nestjs guardrails phase (`ec735c8`)
 - **plans**: tick backend-nestjs fixtures phase (`c9895d6`)
 - **plans**: tick backend-nestjs decisions phase (`a8bf78b`)
