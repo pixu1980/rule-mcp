@@ -1,7 +1,7 @@
 # rule-data-indexed-db - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#68`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 adopts ADR 329/330 with ADR 332 (client persistence + File System Access stays, WASM boundary side, six Tier B rules); paths corrected to `scripts/__tests__/fixtures/data-indexed-db/` and `data-indexed-db-corpus.mjs`. Index row `#68`.
 
 Area: data, leaf. **323 lines**, one file, no auxiliary folders. Siblings:
 `rule-data-sql`, `rule-data-postgresql`, `rule-data-mysql`, `rule-data-mongodb`,
@@ -58,11 +58,11 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape, including whether the File System
+- [x] ADR (area): the data family shape, including whether the File System
       Access material stays in this leaf or becomes its own skill. The plan
       keeps it here and says why: one leaf, two APIs, one client-side storage
       question.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -109,14 +109,27 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-data-indexed-db/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 complete: ADR 332 adopts ADR 329/330 and records the IndexedDB side
+  of the ADR 331 WASM boundary — IndexedDB is client persistence; File System
+  Access/OPFS is client file access/storage; DuckDB-WASM is analysis over files
+  and stays with `rule-data-duckdb`. File System Access stays in this leaf (one
+  client-storage question and permission model); Phase 3 makes the title and
+  `rule-data` router row name both technologies. Six Tier B advisory rules, no
+  promotion: `idb-versioned-schema`, `idb-no-await-in-transaction`,
+  `idb-quota-handled`, `idb-compound-index`, `idb-owner-named`,
+  `idb-no-stale-skill-id`; worker section points at `rule-frontend-workers` in
+  Phase 3. Fixture paths corrected to
+  `scripts/__tests__/fixtures/data-indexed-db/` and corpus
+  `data-indexed-db-corpus.mjs`; suite paths under `packages/mcp/core`.
 - `idb-no-await-in-transaction` is the most valuable rule in the data area
   written against a non-SQL case: it is a one-pattern check for a bug that
   produces a confusing `TransactionInactiveError` hours into a feature.
