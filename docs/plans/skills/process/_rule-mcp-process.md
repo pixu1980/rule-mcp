@@ -1,7 +1,7 @@
 # rule-process - plan
 
 Status: `in-progress`
-Notes: Phase 2 six router rules green; frontmatter 6 ids equal exports; tool-name reads context.toolNames with helper fallback and tolerates placeholder; catalog scan: quick-selection 1 (readme missing) + tag-single-owner 5 overlaps remain for Phase 4; all Tier B advisory. Index row `#35`.
+Notes: Phase 3 census route-table + quick-selection generator with markers, hook staging, headings fixed; readme reachability fixed; only tag-single-owner 5 overlaps remain for Phase 4; census current. Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
@@ -154,16 +154,16 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 3 - Generate the table
 
-- [ ] A census section that renders a route table from the directory listing:
+- [x] A census section that renders a route table from the directory listing:
       link, tool name via `toolOf`, frameworks from frontmatter, purpose from
       the heading suffix.
-- [ ] `<!-- census:begin:route-table -->` markers in `rule-process`, and the
+- [x] `<!-- census:begin:route-table -->` markers in `rule-process`, and the
       hand-written table replaced by the generated block.
-- [ ] Quick Selection generated from the same rows, one line per skill.
-- [ ] Fix the two headings the generator would carry as a wrong purpose
+- [x] Quick Selection generated from the same rows, one line per skill.
+- [x] Fix the two headings the generator would carry as a wrong purpose
       (`rule-process-readme`, `rule-process-tdd`) in the children, not in the
       router.
-- [ ] `pnpm census && pnpm census:check` green; `router-gaps` entry for
+- [x] `pnpm census && pnpm census:check` green; `router-gaps` entry for
       `rule-process` deleted (the file only shrinks).
 
 ## Phase 4 - Finish the door
@@ -227,7 +227,21 @@ Feeds:,
 
 Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Open notes
+## Phase 3 complete: census generator `scripts/reports/census/_route-tables.mjs`
+
+(data in `_route-tables.data.mjs`) renders the route table from the
+`rule-process-*` directory listing (link, tool name via `toolOf`, frameworks
+from frontmatter, purpose from the heading suffix) and the Quick Selection
+from the same rows in explicit order; `skills/rule-process/SKILL.md` carries
+`<!-- census:begin:route-table -->` and `<!-- census:begin:quick-selection -->`
+markers and no hand-written table anymore; `scripts/reports/census/index.mjs`
+writes/checks skill blocks and the pre-commit hook stages
+`skills/rule-process/SKILL.md`; two child headings fixed in
+`rule-process-readme` and `rule-process-tdd`; `census` and `census:check`
+idempotent; `ROUTER_GAPS` has no `rule-process` entry. Quick Selection now
+includes `rule-process-readme`, clearing `router-quick-selection`; only the
+five `router-tag-single-owner` overlaps remain for Phase 4. New test:
+`scripts/reports/census/__tests__/_route-tables.test.mjs`.
 
 - Phase 2 complete: six Tier B rules in `skills/rule-process/guardrails/`
   (`router-dead-link`, `router-tool-name`, `router-child-listed`,
