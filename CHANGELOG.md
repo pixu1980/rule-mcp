@@ -219,6 +219,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick frontend router red fixtures phase (`cd1b2de`)
 - **plans**: tick frontend router decisions phase (`2aecbf6`)
 - **plans**: record frontend router decisions and eleven rules (`3a4b4cc`)
 - **adr**: record frontend router guardrail design (`8f5f58a`)
