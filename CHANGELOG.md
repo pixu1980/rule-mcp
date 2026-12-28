@@ -211,6 +211,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the ai-evals plan (`35e9422`)
 - **plans**: tick ai-evals shape phase (`48f641e`)
 - **ai-evals**: name owners and link observability (`863ee58`)
 - **rule**: list ai-evals in the dispatcher (`a66b6e0`)
