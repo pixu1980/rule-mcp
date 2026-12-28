@@ -218,6 +218,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the devops router plan (`7f41e23`)
 - **plans**: tick devops router drift phase (`b691bf4`)
 - **devops**: trim router tags to devops and index (`3f088b4`)
 - **plans**: tick devops router guardrails phase (`7be9fc1`)
