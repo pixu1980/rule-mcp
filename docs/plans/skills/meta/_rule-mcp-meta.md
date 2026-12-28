@@ -1,7 +1,7 @@
 # rule-meta - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#46`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 16/16 (11 rules; 138 routing prompts exact 116/138 84%, top 135/138 98%; four leaf prompts + rendering prompt exact to rule-meta area; catalog 0 findings; no inherits change). Index row `#46`.
 
 Area: meta, dispatcher, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next`, `rule-meta-astro`.
@@ -112,13 +112,13 @@ routing corpus in Phase 4 is the closest thing to a test.
 
 ## Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One prompt per leaf: Astro islands, Next server components, Nuxt Nitro,
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One prompt per leaf: Astro islands, Next server components, Nuxt Nitro,
       Remix loaders each reach their leaf from a request that does not name it.
-- [ ] A prompt that names no framework and asks about rendering reaches
+- [x] A prompt that names no framework and asks about rendering reaches
       `rule-meta`.
-- [ ] Catalog scan with the eleven rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+- [x] Catalog scan with the eleven rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
       (use `node --check`).
 
 ## Retained area guardrail backlog
@@ -167,6 +167,15 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 4 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+  green; added `scripts/__tests__/fixtures/meta-routing-corpus.mjs` with four
+  leaf prompts (astro islands, next server components, nuxt nitro, remix
+  loaders) plus "rendering with no framework named file based routing" pinned
+  exactly to `rule-meta-nuxt` (meta family, not frontend router; hub
+  `rule-meta` is excluded from `rule_tool` candidates); routing now exact
+  116/138 (84%) and top-or-alternative 135/138 (98%), floors hold; catalog
+  scan with all eleven rules 0 findings; census current, lint exit 0, no
+  `typecheck` script (`node --check` ok).
 - Phase 3 complete: `rule-mcp` dispatcher row for `rule-meta` added to the
   `skills/rule/SKILL.md` See also list (the dispatcher skill has no table; the
   family routing tree line stays in `skills/rule-meta/SKILL.md` dispatch
