@@ -220,6 +220,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick meta router red fixtures phase (`6a10e37`)
 - **plans**: tick meta router decisions phase (`9211f84`)
 - **plans**: record meta router decisions and eleven rules (`eb2a74c`)
 - **adr**: record meta router guardrail design (`d8538bb`)
