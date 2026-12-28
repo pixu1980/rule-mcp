@@ -1,7 +1,7 @@
 # rule-ai - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 344/345 pointers (family shape, no inherits, floor owner) plus ADR 346 for the seven Tier B router rules; no duplicated ADR. Index row `#84`.
+Notes: Phase 0 decisions recorded: ADR 344/345 pointers (family shape, no inherits, floor owner) plus ADR 346 for the seven Tier B router rules; no duplicated ADR; 2 of 18 boxes closed (Phase 0 has 2 boxes). Index row `#84`.
 
 Area: ai, router, planned last in the area and last in the catalog.
 Siblings: `rule-ai-prompting`, `rule-ai-evals`, `rule-ai-context-engineering`,
