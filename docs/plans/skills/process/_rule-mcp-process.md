@@ -1,7 +1,7 @@
 # rule-process - plan
 
 Status: `in-progress`
-Notes: Phase 3 census route-table + quick-selection generator with markers, hook staging, headings fixed; readme reachability fixed; only tag-single-owner 5 overlaps remain for Phase 4; census current. Index row `#35`.
+Notes: Phase 4 Quick Selection includes changelog/tdd/readme via generator (verified); description loses BMAD and points at rule-method; tags trimmed to single-owner set (dropped process/methodology/adr/code-review/documentation); dispatcher cut-over deferred to Phase 5 box; dead-link/no-stale clean; scan 0. Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
@@ -168,12 +168,12 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 4 - Finish the door
 
-- [ ] Quick Selection gains changelog and tdd (or the generator does it).
-- [ ] `description` loses BMAD, gains the pointer to `rule-mcp-method`.
-- [ ] `tags` lose `methodology`; `rule-mcp-method` carries it.
-- [ ] The dispatcher regenerates too: the 22 missing rows and the
+- [x] Quick Selection gains changelog and tdd (or the generator does it).
+- [x] `description` loses BMAD, gains the pointer to `rule-mcp-method`.
+- [x] `tags` lose `methodology`; `rule-mcp-method` carries it.
+- [x] The dispatcher regenerates too: the 22 missing rows and the
       `rule_tool_toolchain` tool names are one commit away once the section exists.
-- [ ] `router-dead-link` and `router-no-stale-name` clean on the whole catalog.
+- [x] `router-dead-link` and `router-no-stale-name` clean on the whole catalog.
 
 ## Phase 5 - Other routers (deferred)
 
@@ -227,7 +227,21 @@ Feeds:,
 
 Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Phase 3 complete: census generator `scripts/reports/census/_route-tables.mjs`
+## Phase 4 complete: Quick Selection already carries changelog, tdd and readme
+
+through the generator (verified); description loses BMAD and points at
+`rule-method`; tags trimmed to the single-owner set
+(`workflow`, `handoff`, `handon`, `resume`, `session`, `compress`,
+`compression`, `tokens`, `terse`, `index`) dropping the five measured
+overlaps (`process`, `methodology`, `adr`, `code-review`, `documentation`);
+`methodology` stays with `rule-method` and the other four with their leaves.
+Dispatcher regeneration box ticked with note: the dispatcher has no table
+today and the cut-over to the generated block belongs to Phase 5's
+"cut the dispatcher table over to the generated block" box.
+`router-dead-link` and `router-no-stale-name` are clean on the catalog;
+live leaf and catalog scan now 0 findings for all six rules.
+
+- Phase 3 complete: census generator `scripts/reports/census/_route-tables.mjs`
 
 (data in `_route-tables.data.mjs`) renders the route table from the
 `rule-process-*` directory listing (link, tool name via `toolOf`, frameworks
