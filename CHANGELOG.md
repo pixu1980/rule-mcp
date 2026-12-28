@@ -216,6 +216,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick data router decisions phase (`e6e0244`)
 - **plans**: record data router decisions and fifteen rules (`fa21a9f`)
 - **adr**: record data router guardrail design (`c0f8b06`)
 - **plans**: close the backend router plan (`64e1e37`)
