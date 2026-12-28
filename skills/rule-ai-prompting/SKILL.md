@@ -48,10 +48,9 @@ Then read the answer as a proposal, not a result.
 ## Context engineering beats prompt tricks
 
 The phrasing matters far less than what is in the window when the model reads it.
-The levers below are the short version;
-[rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md) is
-the skill that owns the window - what earns a place in it, why adding a file can
-make an answer worse, and when to compact, hand off or start fresh.
+Budget rules - token budget, compaction threshold, retrieval over paste - live in
+[rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md), which
+owns the window; this skill keeps only the prompt-facing summary.
 
 The levers, in order of effect:
 
