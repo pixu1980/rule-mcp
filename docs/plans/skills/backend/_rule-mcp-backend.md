@@ -1,7 +1,7 @@
 # rule-backend - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites for the seven new router rules; six existing rules remain in guardrail-corpus (13 total for rule-backend). Index row `#79`.
+Notes: Phase 2 seven new router rules registered and green; frontmatter 13 ids equal exports; leaf/catalog scan 0 findings (plan's 4 data rows already gone); all Tier B advisory. Index row `#79`.
 
 Area: backend, router, planned last in the area (`DEPENDENCIES.md`). Siblings:
 the eight leaves (`workers`, `security`, `node`, `nestjs`, `hono`, `graphql`,
@@ -109,9 +109,9 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 2 - The rules
 
-- [ ] Register the shared six beside the six existing files.
-- [ ] `guardrails:` frontmatter lists all thirteen, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Register the shared six beside the six existing files.
+- [x] `guardrails:` frontmatter lists all thirteen, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Finish the area
 
@@ -145,6 +145,20 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: seven new Tier B rules in
+  `skills/rule-backend/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `backend-no-cross-area-rows`) beside the six
+  existing HTTP rules; five shared wrappers reuse
+  `GUARDRAIL_HELPERS.router`, `router-tag-single-owner` and
+  `backend-no-cross-area-rows` are backend-local; frontmatter lists all
+  thirteen ids equal to exports, no `inherits` frontmatter here (leaves keep
+  `inherits: [rule-backend]`); corpus all thirteen 1.00/1.00; all Tier B
+  advisory, no promotion step. Catalog scan: backend leaf 0 findings, catalog
+  0 findings — the four `rule-data-*` rows the plan expected are already
+  replaced by the one `rule-data` pointer, so
+  `backend-no-cross-area-rows` is clean on the live router and is proven by its
+  synthetic corpus.
 - Phase 1 complete: fourteen fixture trees under
   `scripts/__tests__/fixtures/backend-router/` (`clean` plus one predicate
   tree per rule for all thirteen); `backend-router-corpus.mjs` has seven
