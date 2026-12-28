@@ -71,6 +71,10 @@ For multi-turn traces, group by logical step - thinking, tool call, tool result 
 rather than showing a flat message list. The reviewer is looking for where the
 run went wrong, and that is a step, not a message.
 
+The review process and its human roles are owned by
+[rule-process-ai](../rule-process-ai/SKILL.md); this interface only serves the
+reviewer.
+
 ## Reach for code before reaching for a judge
 
 Many failure modes that sound subjective are decidable in code once you
@@ -179,6 +183,11 @@ change on the eval result.
 Every production incident earns an eval, and that eval stays in the suite
 permanently. This is the mechanism that stops a fixed bug from returning.
 
+The spans and cost per session these evals read are owned by
+[rule-devops-observability](../rule-devops-observability/SKILL.md); the
+deterministic tests underneath belong to
+[rule-devops-testing](../rule-devops-testing/SKILL.md).
+
 ## Generating tests with a model: what it does well, and what it gets wrong quietly
 
 Generated tests are the case where a bad result looks exactly like a good one:
@@ -249,4 +258,5 @@ nothing is reproduced from anyone else's material.
 - [rule-process-ai](../rule-process-ai/SKILL.md) - where evals sit in the lifecycle
 - [rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md) - building the agent these evals measure
 - [rule-devops-testing](../rule-devops-testing/SKILL.md) - the deterministic tests underneath
+- [rule-devops-observability](../rule-devops-observability/SKILL.md) - spans, cost per session and trace replay for the runs an eval reads
 - [rule-ai-prompting](../rule-ai-prompting/SKILL.md) - writing the prompts being evaluated
