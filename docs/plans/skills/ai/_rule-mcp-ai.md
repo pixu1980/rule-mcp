@@ -1,7 +1,7 @@
 # rule-ai - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 344/345 pointers (family shape, no inherits, floor owner) plus ADR 346 for the seven Tier B router rules; no duplicated ADR; 2 of 18 boxes closed (Phase 0 has 2 boxes). Index row `#84`.
+Notes: Phase 1 red fixtures and suites for seven router rules (`scripts/__tests__/fixtures/ai-router/`, `ai-router-corpus.mjs`); no inherits. Index row `#84`.
 
 Area: ai, router, planned last in the area and last in the catalog.
 Siblings: `rule-ai-prompting`, `rule-ai-evals`, `rule-ai-context-engineering`,
@@ -118,12 +118,12 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/ai-router/`: `clean/`, `stale-package/`,
+- [x] `scripts/__tests__/fixtures/ai-router/`: `clean/`, `stale-package/`,
       `unlinked-floor/`, `selection-without-row/`, each with a one-line
       `README.md` (plus one tree per remaining rule).
-- [ ] Seven `CORPUS` pairs in `scripts/__tests__/fixtures/ai-router-corpus.mjs`
+- [x] Seven `CORPUS` pairs in `scripts/__tests__/fixtures/ai-router-corpus.mjs`
       bound to `rule-ai`.
-- [ ] Suites under `skills/rule-ai/guardrails/__tests__/` written and watched
+- [x] Suites under `skills/rule-ai/guardrails/__tests__/` written and watched
       to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -178,6 +178,13 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ## Open notes
 
+- Phase 1 complete: eight fixture trees under
+  `scripts/__tests__/fixtures/ai-router/` (`clean`, `dead-link`,
+  `unknown-tool-name`, `unlisted-child`, `selection-without-row`,
+  `stale-name`, `stale-package`, `unlinked-floor`), seven corpus pairs (14
+  entries) in `ai-router-corpus.mjs` spread into `_scores.fixture.mjs`, seven
+  red suites under `skills/rule-ai/guardrails/__tests__/` failing
+  "rule not found"; no `inherits` line.
 - Phase 0 complete: router side recorded with pointers, no duplicate ADR —
   ADR 344 (eleven-rule leaf floor, ADR 130/166 P10 placement) and ADR 345
   (no child `inherits`, floor owner link kept by `router-ai-floor-reachable`);
