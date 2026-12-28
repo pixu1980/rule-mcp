@@ -156,6 +156,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **routing**: keep the corpus test under the line cap (`e18fbee`)
 - **ai-router**: split the shared router helper under the line cap (`e5d5357`)
 - **devops-deploy-preview**: move templates under references (`c0c6c44`)
 - **frontend-vue**: move auxiliary folders under references (`9311afa`)
