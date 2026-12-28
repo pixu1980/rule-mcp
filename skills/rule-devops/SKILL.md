@@ -4,13 +4,6 @@ description: >-
   Use when setting up CI/CD, Docker, testing, or production reliability infrastructure to route to the correct DevOps skill. Covers pipelines, containers, observability, and version management.
 tags:
   - "devops"
-  - "ci"
-  - "cd"
-  - "docker"
-  - "preview"
-  - "testing"
-  - "observability"
-  - "version"
   - "index"
 frameworks: [all]
 guardrails:
