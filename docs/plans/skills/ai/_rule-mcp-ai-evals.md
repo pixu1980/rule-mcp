@@ -1,7 +1,7 @@
 # rule-ai-evals - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions applied per ADR 344/345 — no `inherits` line; floor lives in `rule-ai-agent-architecture`. Index row `#81`.
+Notes: Phase 1 red fixtures and suites for four eval rules (`scripts/__tests__/fixtures/ai-evals/`, `ai-evals-corpus.mjs`); no `inherits` line. Index row `#81`.
 
 Area: ai, leaf. **247 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-context-engineering`,
@@ -55,11 +55,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/ai-evals/`: `clean/`, `no-error-analysis/`,
+- [x] `scripts/__tests__/fixtures/ai-evals/`: `clean/`, `no-error-analysis/`,
       `uncalibrated-judge/`, `multi-mode-scale/`, each with a one-line
       `README.md`.
-- [ ] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-evals-corpus.mjs` bound to `rule-ai-evals`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-evals-corpus.mjs` bound to `rule-ai-evals`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -97,6 +97,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: five fixture trees under `scripts/__tests__/fixtures/ai-evals/`
+  (`clean`, `no-error-analysis`, `uncalibrated-judge`, `multi-mode-scale`,
+  `unnamed-owner`), four corpus pairs in `ai-evals-corpus.mjs` spread into
+  `_scores.fixture.mjs`, four red suites under
+  `skills/rule-ai-evals/guardrails/__tests__/` failing "rule not found";
+  no `inherits` line.
 - Phase 0 complete: ADR 345 correction applied (the eight `ai-*` floor rules
   live in `rule-ai-agent-architecture`, not `rule-ai/guardrails`; this leaf
   links the floor owner and declares NO `inherits`); ADR 344/345 family shape
