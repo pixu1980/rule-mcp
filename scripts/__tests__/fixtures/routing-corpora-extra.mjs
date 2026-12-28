@@ -8,4 +8,5 @@ export const EXTRA_ROUTING_CORPUS = [
   ...(await import("./data-routing-corpus.mjs")).DATA_ROUTING_CORPUS,
   ...(await import("./devops-routing-corpus.mjs")).DEVOPS_ROUTING_CORPUS,
   ...(await import("./frontend-routing-corpus.mjs")).FRONTEND_ROUTING_CORPUS,
+  ...(await import("./meta-routing-corpus.mjs")).META_ROUTING_CORPUS,
 ];
