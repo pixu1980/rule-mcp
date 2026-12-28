@@ -1,7 +1,7 @@
 # rule-platform - plan
 
-Status: `in-progress`
-Notes: Phase 4 tags trimmed to platform/index (clears 6 tag findings; scan 0); table 5 child rows + 2 toolchain runtime rows, Quick Selection publishing->npm-release and auth line present, description mobile/auth valid, ROUTER_GAPS no platform entry — all verified with notes. Index row `#41`.
+Status: `done`
+Notes: Phase 5 verification green; node closed 20/20 (7 rules; 141 base-universe routing prompts exact 119/141 84%, top 138/141 98%; target-only auth prompt in full union passes separately; catalog 0 findings; no inherits change). Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
@@ -136,11 +136,11 @@ that advertises a platform.
 
 ## Phase 5 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One routing prompt per leaf: auth, desktop, library, web each reach their
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One routing prompt per leaf: auth, desktop, library, web each reach their
       own skill from a request that does not name the skill.
-- [ ] Catalog scan with the seven rules: 0 findings after Phase 4.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+- [x] Catalog scan with the seven rules: 0 findings after Phase 4.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
       (use `node --check`).
 
 ## Model assignment
@@ -180,7 +180,16 @@ Feeds:,
 
 Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Open notes
+## Phase 5 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+
+green; added `scripts/__tests__/fixtures/platform-routing-corpus.mjs` with
+four leaf prompts (auth, desktop, library, web) wired via
+`routing-corpora-extra.mjs`; the auth prompt is marked `targetOnly` because
+`rule-platform-auth` is the target-only skill excluded from the base-universe
+measurement, and `_routing-target-only.test.mjs` verifies it in the full
+union. Base routing is now exact 119/141 (84%) and top-or-alternative 138/141
+(98%), floors hold; catalog scan with all seven rules 0 findings; census
+current, lint exit 0, no `typecheck` script (`node --check` ok).
 
 - Phase 4 complete: tags trimmed to `platform` and `index` (clears
   `router-tag-single-owner` on all six detail tags); live leaf and catalog
