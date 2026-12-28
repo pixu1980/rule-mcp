@@ -132,8 +132,12 @@ Use it heavily for learning. Use it carefully for producing.
 
 ## Reviewing what comes back
 
+The review step is owned by
+[rule-process-code-review](../rule-process-code-review/SKILL.md); the scope
+contract by [rule-process-ai](../rule-process-ai/SKILL.md).
+
 - **Does it do what was asked, and only that?** Unrequested extras are the most
-  common defect (see [rule-process-ai](../rule-process-ai/SKILL.md)).
+  common defect.
 - **Does every API in it exist?** Confident invention is the failure mode of
   these models. Verify against the evidence, not against how right it sounds.
 - **Did the tests come first, and do they fail without the change?**
