@@ -1,7 +1,7 @@
 # rule-process - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 353 router shape (generated table and Quick Selection) and ADR 354 six shared Tier B rules (registry injection, placeholder-tolerant tool names); re-measured stale evidence recorded; gates corrected. Index row `#35`.
+Notes: Phase 1 red fixtures/suites for six router rules (`scripts/__tests__/fixtures/process-router/`, `process-router-corpus.mjs`); shared rule ids already known, accuracy violation fails; no inherits change. Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
@@ -137,12 +137,12 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/process-router/`: `clean/`, `dead-link/`,
+- [x] `scripts/__tests__/fixtures/process-router/`: `clean/`, `dead-link/`,
       `unknown-tool/`, `missing-child/`, `quick-selection-gap/`, `stale-name/`.
       Each with a one-line `README.md` stating what it proves.
-- [ ] Six `CORPUS` pairs in `scripts/__tests__/fixtures/process-router-corpus.mjs`
+- [x] Six `CORPUS` pairs in `scripts/__tests__/fixtures/process-router-corpus.mjs`
       bound to `rule-process` (not the ratcheted `guardrail-corpus.mjs`).
-- [ ] Suites under `skills/rule-process/guardrails/__tests__/` written and
+- [x] Suites under `skills/rule-process/guardrails/__tests__/` written and
       watched to fail with "rule not found".
 
 ## Phase 2 - The rules
@@ -229,6 +229,16 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 1 complete: seven fixture trees under
+  `scripts/__tests__/fixtures/process-router/` (`clean`, `dead-link`,
+  `unknown-tool`, `missing-child`, `quick-selection-gap`, `stale-name`,
+  `tag-overlap`); `process-router-corpus.mjs` has six bad/good pairs bound to
+  `rule-process`, spread into `_scores.fixture.mjs`; the tool-name good pair
+  covers the `rule_tool_<skill>` placeholder beside a real tool; six red
+  suites under the new `skills/rule-process/guardrails/__tests__/`. Because all
+  six ids already exist elsewhere, `_accuracy`'s "rule the checker has"
+  assertion passes while "every labeled violation makes its rule fire" fails
+  until `rule-process` exports them.
 - Phase 0 re-measured the 2026-12-21 evidence and recorded stale corrections:
   `skills/rule-process/SKILL.md` has nine children (`adr`, `ai`,
   `cargo-release`, `changelog`, `code-review`, `npm-release`, `readme`, `tdd`,
