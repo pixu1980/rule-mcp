@@ -58,7 +58,7 @@ the catalog covers them, and no rule can check them. They stay.
 3. **Tag hygiene**: `umbrella` is this router's own word, `api` and `server` are
    reasonable, and none of them collides with a leaf.
 
-## The twelve rules
+## The thirteen rules
 
 | id                           | Rejects                                                  | Tier | Today                        |
 | ---------------------------- | -------------------------------------------------------- | ---- | ---------------------------- |
@@ -86,26 +86,31 @@ Depends on: `rule-backend-express` (HARD), `rule-backend-fastify` (HARD), `rule-
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape, naming the inheritance pattern and
-      the six HTTP rules as the area's safety floor.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR 335/336 carry the backend family shape: the inheritance pattern, the
+      six HTTP rules as the area's safety floor, and Tier B dual detection.
+      No duplicate family ADR.
+- [x] ADR 347 records the router-specific design: thirteen Tier B advisory
+      rules (six HTTP floor, six shared router including `router-tag-single-owner`,
+      and `backend-no-cross-area-rows`), reuse of `GUARDRAIL_HELPERS.router`,
+      no inheritance change.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-router/`: `clean/`, `cross-area-rows/`,
+- [ ] `scripts/__tests__/fixtures/backend-router/`: `clean/`, `cross-area-rows/`,
       `missing-child/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Twelve `CORPUS` pairs bound to `rule-backend`, six of them for the rules it
-      already owns.
-- [ ] Suites written and watched to fail with "rule not found".
+- [ ] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/backend-router-corpus.mjs`
+      bound to `rule-backend`, six of them for the rules it already owns.
+- [ ] Suites under `skills/rule-backend/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
 - [ ] Register the shared six beside the six existing files.
-- [ ] `guardrails:` frontmatter lists all twelve, equal to the exports.
+- [ ] `guardrails:` frontmatter lists all thirteen, equal to the exports.
 - [ ] Green the Phase 1 suites.
 
 ### Phase 3 - Finish the area
@@ -117,11 +122,12 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 
 ### Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [ ] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`, `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites.
 - [ ] One routing prompt per leaf: eight requests that name no skill reach the
       eight leaves.
 - [ ] An inheritance check: every backend leaf declares `inherits: [rule-backend]`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
+      `node --check`).
 
 ## Model assignment
 
@@ -139,13 +145,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
-- Twelve rules on one router sounds like a lot until four of them are why the
-  area works and six are the HTTP safety floor every backend shares. The metric
+- Thirteen rules on one router sounds like a lot until six of them are the
+  HTTP safety floor every backend shares and four are why the area works. The metric
   that matters is statements with nothing behind them, and after this plan the
   backend area has none.
-- `router-quick-selection` cannot run here because this router has no Quick
-  Selection. Registering a rule that cannot fire is worse than not registering
-  it: the plan leaves it out and relies on `router-child-listed`.
+- `router-quick-selection` is registered among the thirteen even though the
+  current router body has no Quick Selection section; its corpus uses synthetic
+  router content and it stays quiet until a quick list exists.
 - The six ideas and the layouts sections are the best prose in the backend area
   and the only part no rule can hold. Keeping them is what stops the router from
   becoming a table.
