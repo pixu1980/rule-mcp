@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | Process router owns six shared Tier B router rules                                                                   | 2026-12-26 | accepted   | process, router, guardrails, routing, registry, skills, decision                    |
 | [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router table and Quick Selection are generated from one listing                                          | 2026-12-26 | accepted   | process, router, census, generator, routing, skills, decision                       |
 | [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | Platform router closes the platform area with seven Tier B guardrails                                                | 2026-12-26 | accepted   | platform, router, guardrails, routing, skills, decision                             |
 | [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | Meta router owns eleven Tier B guardrails                                                                            | 2026-12-26 | accepted   | meta, router, guardrails, routing, skills, decision                                 |
@@ -369,6 +370,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | `rule-process` owns six shared Tier B advisory router rules, no promotion:.                                                                                                                                                     | The process router gets the first complete implementation of the shared router.                                                                                                                                                 |
 | [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router's route table and Quick Selection come from one directory.                                                                                                                                                   | The process router table and Quick Selection can no longer drift apart, and.                                                                                                                                                    |
 | [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | `rule-platform` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                           | The platform area gets a checked closing router: coverage, tags and platform.                                                                                                                                                   |
 | [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | `rule-meta` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                              | The meta router gains a checked guardrail set for the first time: routing.                                                                                                                                                      |
@@ -730,6 +732,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
@@ -810,6 +813,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
@@ -884,6 +888,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
@@ -1126,6 +1131,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### routing
 
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
@@ -1454,6 +1460,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### process
 
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
 - [167](167-drop-the-spdx-file-headers.md) Drop the SPDX file headers
@@ -1650,6 +1657,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [076](076-keep-the-name-with-a-written-posture-no-npm-placeholder-yet.md) Keep the name with a written posture, no npm placeholder yet
 - [001](001-thematic-skill-rename.md) Thematic Skill Taxonomy Rename
 
+### router
+
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+
 ### tokensave
 
 - [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
@@ -1683,17 +1702,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
 - [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 - [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
-
-### router
-
-- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
-- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
-- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### adr
 
@@ -1850,6 +1858,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 
+### registry
+
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
+- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
+- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
+- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+
 ### review
 
 - [193](193-close-out-review-export.md) Close out review export
@@ -1986,13 +2002,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [049](049-reorganize-scripts-src-tests-with-150-line-code-splitting.md) Reorganize scripts, src and tests with 150-line code splitting
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
-
-### registry
-
-- [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
-- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
-- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
-- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
 
 ### runtime
 
