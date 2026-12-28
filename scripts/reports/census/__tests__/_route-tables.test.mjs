@@ -20,6 +20,7 @@ test("the generated Quick Selection covers every child in the explicit order", (
   const ordered = orderedSkills(data, "rule-process");
   assert.deepEqual([...ordered].sort(), children);
   for (const child of children) assert.ok(block.includes(child), `${child} is reachable`);
+  assert.match(block, /Need to write a failing test first\? -> rule-process-tdd/);
   assert.ok(ordered.indexOf("rule-process-tdd") < ordered.indexOf("rule-process-adr"));
 });
 

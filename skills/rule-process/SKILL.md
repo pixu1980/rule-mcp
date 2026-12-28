@@ -55,15 +55,15 @@ guardrails:
 <!-- census:begin:quick-selection -->
 
 ```text
-rule-process-tdd -> Test-first development
-rule-process-adr -> Architecture Decision Records
-rule-process-changelog -> Derive it from the commits, at the tag
-rule-process-code-review -> Code Review Workflow
-rule-process-readme -> README structure for open source and internal repos
-rule-process-npm-release -> Release an npm package securely
-rule-process-uv-release -> Release a Python package with uv, securely
-rule-process-cargo-release -> Release a Rust crate, securely
-rule-process-ai -> When code stops being the bottleneck
+Need to write a failing test first? -> rule-process-tdd
+Need to record a decision? -> rule-process-adr
+Need a changelog from the commits? -> rule-process-changelog
+Need PR/MR review guidance? -> rule-process-code-review
+Need README structure? -> rule-process-readme
+Need to publish an npm package safely? -> rule-process-npm-release
+Need to publish a Python package safely? -> rule-process-uv-release
+Need to publish a Rust crate safely? -> rule-process-cargo-release
+Need to keep a change minimal, or write English prose? -> rule-process-ai
 ```
 
 <!-- census:end:quick-selection -->

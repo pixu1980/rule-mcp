@@ -16,3 +16,18 @@ export const ROUTE_TABLE_ORDER = {
     "rule-process-ai",
   ],
 };
+
+/** Explicit Quick Selection prompts; skills without one use their heading purpose. */
+export const ROUTE_TABLE_QUICK = {
+  "rule-process": {
+    "rule-process-tdd": "Need to write a failing test first?",
+    "rule-process-adr": "Need to record a decision?",
+    "rule-process-changelog": "Need a changelog from the commits?",
+    "rule-process-code-review": "Need PR/MR review guidance?",
+    "rule-process-readme": "Need README structure?",
+    "rule-process-npm-release": "Need to publish an npm package safely?",
+    "rule-process-uv-release": "Need to publish a Python package safely?",
+    "rule-process-cargo-release": "Need to publish a Rust crate safely?",
+    "rule-process-ai": "Need to keep a change minimal, or write English prose?",
+  },
+};

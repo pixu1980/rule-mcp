@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { table, toolOf } from "./_format.mjs";
 import { ROOT, getSkillMetadata } from "./_registries.mjs";
-import { ROUTE_TABLE_ORDER } from "./_route-tables.data.mjs";
+import { ROUTE_TABLE_ORDER, ROUTE_TABLE_QUICK } from "./_route-tables.data.mjs";
 
 function headingPurpose(name) {
   const content = readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
@@ -39,7 +39,8 @@ export function orderedSkills(data, area) {
 }
 
 export function quickSelectionBlock(data, area) {
-  const lines = orderedSkills(data, area).map((name) => `${name} -> ${headingPurpose(name)}`);
+  const labels = ROUTE_TABLE_QUICK[area] ?? {};
+  const lines = orderedSkills(data, area).map((name) => `${labels[name] ?? headingPurpose(name)} -> ${name}`);
   return ["<!-- census:begin:quick-selection -->", "", "```text", ...lines, "```", "", "<!-- census:end:quick-selection -->"].join("\n");
 }
 
