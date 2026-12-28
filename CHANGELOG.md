@@ -222,6 +222,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record the generated process router shape (`d5c5394`)
 - **plans**: close the platform router plan (`6008efb`)
 - **plans**: tick platform router door phase (`e1f1786`)
 - **platform**: trim router tags to platform and index (`e65dff6`)
