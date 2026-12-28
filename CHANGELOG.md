@@ -212,6 +212,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: refresh the adr index for 346 (`0cfc514`)
 - **adr**: record the ai router guardrail design (`7f64236`)
 - **plans**: close the ai-prompting plan (`2333409`)
 - **plans**: tick ai-prompting cross-links phase (`266f671`)
