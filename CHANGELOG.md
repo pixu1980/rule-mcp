@@ -221,6 +221,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the meta router plan (`b61e84f`)
 - **plans**: tick meta router door phase (`4dc3c1e`)
 - **meta**: move subject tags to the meta leaves (`3108ccf`)
 - **meta**: trim router tags to meta dispatcher set (`5e979d8`)
