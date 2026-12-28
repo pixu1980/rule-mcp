@@ -209,6 +209,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-context-engineering guardrails phase (`d31e276`)
 - **plans**: tick ai-context-engineering fixtures phase (`d45d464`)
 - **plans**: tick ai-context-engineering decisions phase (`127a0d5`)
 - **adr**: record no AI child inherits and the floor owner link (`bbf3d05`)
