@@ -210,6 +210,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **ai-context-engineering**: name rule-process-ai as the handoff owner (`e686871`)
 - **rule**: list ai-context-engineering in the dispatcher (`66595bf`)
 - **plans**: tick ai-context-engineering guardrails phase (`d31e276`)
 - **plans**: tick ai-context-engineering fixtures phase (`d45d464`)
