@@ -217,6 +217,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **data**: add validation to the quick selection (`4e8a6a6`)
 - **plans**: tick data router guardrails phase (`4d54785`)
 - **plans**: tick data router red fixtures phase (`2131a1e`)
 - **plans**: tick data router decisions phase (`e6e0244`)
