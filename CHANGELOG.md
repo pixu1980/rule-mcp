@@ -211,6 +211,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-prompting red fixtures phase (`c7192a7`)
 - **plans**: tick ai-prompting decisions phase (`e17a771`)
 - **plans**: apply ADR 345 to the ai-prompting plan (`8085bd4`)
 - **plans**: close the ai-evals plan (`35e9422`)
