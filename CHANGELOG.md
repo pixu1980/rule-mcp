@@ -218,6 +218,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **devops**: trim router tags to devops and index (`3f088b4`)
 - **plans**: tick devops router guardrails phase (`7be9fc1`)
 - **plans**: tick devops router red fixtures phase (`366b792`)
 - **plans**: tick devops router decisions phase (`65cf04e`)
