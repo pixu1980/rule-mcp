@@ -54,30 +54,34 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-ai` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] Implement ADR 129: the eight `ai-*` rules land in `rule-ai/guardrails`,
-      advisory first, each citing OWASP / MCP / OpenTelemetry where the ADR says
-      so.
-- [ ] Answer ADR 129's open question: **the four children declare
-      `inherits: [rule-ai]`**, the same model `rule-data` and `rule-backend` already
-      use. This plan assumes yes; the ADR records it.
-- [ ] ADR: the AI family shape, replacing the "proposed" status of 137 with an
-      accepted one that includes the inheritance decision.
+- [x] ADR 345/344 correction: the eight `ai-*` floor rules live in
+      `rule-ai-agent-architecture` (not `rule-ai/guardrails`), advisory first,
+      citing OWASP / MCP / OpenTelemetry where ADR 129 says so; this leaf does
+      not re-implement them.
+- [x] Answer ADR 129's open question: **no child declares `inherits: [rule-ai]`**
+      (ADR 345). This leaf links `rule-ai-agent-architecture` as floor owner
+      and declares NO `inherits:` frontmatter.
+- [x] ADR 344/345 settle the AI family shape and replace the proposed status
+      of ADR 137. Note: ADR 137 is the README move; the authority is ADR 130 as
+      amended by ADR 166 P10.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/ai-prompting/`: `clean/`, `pasted-file/`,
+- [ ] `scripts/__tests__/fixtures/ai-prompting/`: `clean/`, `pasted-file/`,
       `teaching-code/`, `unreviewed-merge/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-ai-prompting`.
+- [ ] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-prompting-corpus.mjs` bound to `rule-ai-prompting`.
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-prompting/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` and `inherits: [rule-ai]` in the frontmatter.
+- [ ] `skills/rule-ai-prompting/guardrails/`: four rule files plus `index.js`
+      and helper.
+- [ ] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
+      line (ADR 345; links `rule-ai-agent-architecture` as floor owner).
 - [ ] Green the Phase 1 suites.
 
 ### Phase 3 - Door and cross-links
@@ -89,9 +93,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-prompting/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-prompting/guardrails/ packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`
+- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites in `packages/mcp/core/skills/__tests__/`.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use `node --check`).
 
 ## Model assignment
 
