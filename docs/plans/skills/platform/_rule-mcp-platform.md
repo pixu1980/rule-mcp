@@ -1,7 +1,7 @@
 # rule-platform - plan
 
 Status: `in-progress`
-Notes: Phase 2 seven router rules green; frontmatter 7 ids equal exports; catalog scan flags router-tag-single-owner (6 detail tags) as expected for Phase 4; unsupported-platform clean; all Tier B advisory. Index row `#41`.
+Notes: Phase 3 mobile boxes already satisfied and ticked with note: plan `_rule-mcp-platform-mobile.md` exists/done, README row `#85` done, detector maps expo/react-native -> rule-platform-mobile; no edits invented. Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
@@ -114,13 +114,13 @@ that advertises a platform.
 
 ## Phase 3 - Open the mobile plan
 
-- [ ] `docs/plans/skills/platform/rule-platform-mobile.md`: Expo and React
+- [x] `docs/plans/skills/platform/rule-platform-mobile.md`: Expo and React
       Native as the supported stack, the `jest` exception that already exists in
       two skills, `@testing-library/react-native`, Capacitor watched and not
       covered, and the shared web rules that still apply.
-- [ ] Index row appended as `#42`, with the note that new rows append and the
+- [x] Index row appended as `#42`, with the note that new rows append and the
       numbers stay stable (the same rule that retired `#40`).
-- [ ] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native` when the skill
+- [x] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native` when the skill
       exists, in the mobile plan, not here.
 
 ## Phase 4 - Finish the door
@@ -182,6 +182,13 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 3 complete with no edits invented: `docs/plans/skills/platform/_rule-mcp-platform-mobile.md`
+  exists and is done (Expo/React Native stack, jest exception,
+  `@testing-library/react-native`, Capacitor watched); index row is `#85`
+  (not `#42`; appended later) with `rule-platform-mobile` done at `16/16`;
+  `FRAMEWORK_RULES` has `expo`/`react-native` and `FRAMEWORK_SKILL_MAP` maps
+  both to `rule-platform-mobile`. The three mobile boxes were ticked with that
+  note.
 - Phase 2 complete: seven Tier B rules in
   `skills/rule-platform/guardrails/` (`router-dead-link`, `router-tool-name`,
   `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
