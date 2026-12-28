@@ -1,7 +1,7 @@
 # rule-ai-prompting - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites for four prompt rules (`scripts/__tests__/fixtures/ai-prompting/`, `ai-prompting-corpus.mjs`); no `inherits` line. Index row `#80`.
+Notes: Phase 2 four prompt rules registered and green; frontmatter four ids equal exports, no inherits; catalog scan reports owner-named on 1 section for Phase 3; all Tier B advisory. Index row `#80`.
 
 Area: ai, leaf. **159 lines**, one file, no `guardrails/`, **no dispatcher row**
 (zero occurrences in `rule/SKILL.md`), and no `inherits:` line. Siblings:
@@ -78,11 +78,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-prompting/guardrails/`: four rule files plus `index.js`
+- [x] `skills/rule-ai-prompting/guardrails/`: four rule files plus `index.js`
       and helper.
-- [ ] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
+- [x] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
       line (ADR 345; links `rule-ai-agent-architecture` as floor owner).
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Door and cross-links
 
@@ -113,6 +113,14 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: four Tier B rules in
+  `skills/rule-ai-prompting/guardrails/` (`ai-prompt-points-not-pastes`,
+  `ai-prompt-teaching-no-code`, `ai-prompt-output-reviewed`,
+  `ai-prompt-owner-named`) with `_ai-prompting-source.js`, `index.js` and
+  frontmatter listing four ids equal to exports with NO `inherits` line per
+  ADR 345; corpus all four 1.00/1.00; all Tier B advisory, no promotion step.
+  Catalog scan: leaf 1 section `ai-prompt-owner-named` (`When to stop
+prompting`); all other skills 0 findings. Phase 3 clears it.
 - Phase 1 complete: five fixture trees under
   `scripts/__tests__/fixtures/ai-prompting/` (`clean`, `pasted-file`,
   `teaching-code`, `unreviewed-merge`, `unnamed-owner`), four corpus pairs in
