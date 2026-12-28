@@ -215,6 +215,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the ai router plan (`accf20f`)
 - **plans**: tick ai router catalog phase (`8eee76b`)
 - **ai-prompting**: link the shared AI floor owner (`d8c0825`)
 - **plans**: tick ai router package-name phase (`465a0fd`)
