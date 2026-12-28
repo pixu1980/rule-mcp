@@ -216,6 +216,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record data router guardrail design (`c0f8b06`)
 - **plans**: close the backend router plan (`64e1e37`)
 - **plans**: fix the backend router pointer note (`7e9488c`)
 - **plans**: tick backend router area-finish phase (`878c3d3`)
