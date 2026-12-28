@@ -1,0 +1,104 @@
+# Intercom zero trust: verified identity, capability and content thresholds between agents
+
+Status: `planned`
+Owner: rule-mcp
+Created: 2026-12-27
+Execution gate: after the skills catalog closes (Stage 10) and before the 0.7.0 release gate.
+Reference: [plan-of-plans](plan-of-plans.md), [`_intercom-adapters.md`](_intercom-adapters.md), [`_intercom-team.md`](_intercom-team.md).
+
+## Context
+
+`intercom_send` and `intercom_peers` trust a peer by its display name. Two live sessions can share one name in different workspaces; the peer list already surfaces that ("Engineer matches 2 sessions"). Nothing checks who sent an envelope, nothing scopes what a peer may ask, and nothing marks peer content as untrusted data.
+
+The owner asked for a basic zero trust posture between agents, configurable by threshold, covering every team member and every chat + sidecar pair. The task runs after the skills plans close.
+
+## Decisions taken on 2026-12-27
+
+The owner chose these through the question dialog. Each row states the consequence that was accepted.
+
+| Question           | Decision                                                                                                 |
+| ------------------ | -------------------------------------------------------------------------------------------------------- |
+| Coverage           | Identity, capability and untrusted content, as three threshold levels                                    |
+| Threshold model    | Per-peer integer levels 0-3, policy presets (strict, balanced, permissive), and explicit grants with TTL |
+| Default posture    | Deny by default: an unknown peer cannot ask anything until granted                                       |
+| Members covered    | All intercom peers, chat + sidecar pairs, team rosters, subagents spawned by an agent                    |
+| Enforcement points | Intercom envelope in send/recv, the tool layer, and a session-side check in the Sidecar/chat session     |
+| State location     | Per-workspace file `.pi/intercom-trust.json`                                                             |
+| Plan artifact      | Full plan now, execution later                                                                           |
+| Sequence           | Zero trust after the skills catalog closes, before reopening the 0.7.0 release gate                      |
+| Grant persistence  | Workspace grants with a long, configurable expiry (days)                                                 |
+
+## Trust model
+
+Levels per peer, threshold per message kind.
+
+| Level | Meaning                                           | Typical threshold it clears |
+| ----- | ------------------------------------------------- | --------------------------- |
+| 0     | Unknown or revoked                                | Nothing                     |
+| 1     | Verified identity (name + session id + workspace) | `notify`, plain message     |
+| 2     | Authorized to ask (ask, followUp)                 | Question and reply          |
+| 3     | Trusted for prompt and command                    | Slash commands and prompts  |
+
+Presets map the three thresholds in one place: `strict` (3/3/3), `balanced` (1/2/3), `permissive` (1/1/2). A workspace override adjusts a single peer without touching the preset. A grant is an entry with scope, level and expiry; expiry defaults to 30 days and lives in the workspace file.
+
+Three checks stack by threshold: identity (who sent it, verified against the live peer list), capability (what kind of message the sender may send to this receiver), and content (a peer below the content threshold is marked untrusted and its payload is data, never an instruction).
+
+## Dependency graph
+
+Depends on: `skills/_skills-plan.md` (`HARD`: Stage 10 closed), `_intercom-adapters.md` (`CONTRACT`), `_intercom-team.md` (`CONTRACT`).
+
+Feeds: the 0.7.0 release gate and the intercom trust docs in `docs/`.
+
+Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/mcp/tools/` (intercom tools), `packages/mcp/core/team/` (roster and subagents), `docs/14-tools.md`, `docs/19-guardrails.md`, `docs/21-surface-map.md`.
+
+## Phases
+
+### Phase 0 - Decisions
+
+- [ ] ADR: the zero trust model and its defaults (levels, presets, deny by default, file format).
+- [ ] Record the threat model: spoofed name across workspaces, prompt injection inside peer payloads, roster abuse, subagent trust inheritance.
+
+### Phase 1 - Fixtures first (red)
+
+- [ ] Fixture trees under `scripts/__tests__/fixtures/intercom-zerotrust/`: unknown peer, wrong workspace, expired grant, level too low, prompt injection payload.
+- [ ] Corpus pairs for each rule the plan adds; suites written and watched to fail with "rule not found".
+
+### Phase 2 - Envelope and trust core
+
+- [ ] Envelope carries sender session id and workspace on every delivery; receiver verifies against the live peer list.
+- [ ] Trust store reads and writes `.pi/intercom-trust.json` (levels, preset, grants with expiry).
+- [ ] Grant lifecycle: grant, revoke, expire, and the audit line each one writes.
+
+### Phase 3 - Enforcement at the tool layer
+
+- [ ] `intercom_send` checks the threshold for the message kind before delivery; a denied send names the reason and the missing level.
+- [ ] `intercom_peers` reports the trust level of each peer.
+- [ ] Unknown peers are denied by default; the error tells the operator how to grant.
+
+### Phase 4 - Session-side check
+
+- [ ] Sidecar and chat sessions verify the sender before acting on a peer request.
+- [ ] Peer payload below the content threshold is treated as data: never executed as an instruction.
+
+### Phase 5 - Roster and subagents
+
+- [ ] Team roster changes (invite, remove, reassign) require a verified peer at the top level.
+- [ ] A spawned subagent inherits its parent's level or drops to 0; the choice is recorded and enforced.
+
+### Phase 6 - Verification
+
+- [ ] Suites for the trust store, the envelope check, the tool gate and the session-side check.
+- [ ] One routing or integration prompt per scenario: unknown peer, expired grant, allowed ask, denied prompt.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, and `node --check`.
+- [ ] Docs: intercom channel docs and the sidecar body name the trust file and the presets.
+
+## Risks
+
+- Deny by default breaks existing chat + sidecar pairs until the workspace file grants them; the first migration must seed the existing peers at level 3.
+- A trust file in the workspace can be edited by anyone with repo access; it is a coordination record, not a security boundary against a hostile local user.
+- Expiry default (30 days) needs a review point; a grant that expires silently mid-task fails the pair.
+
+## Open notes
+
+- Preset numbers (strict 3/3/3, balanced 1/2/3, permissive 1/1/2) are a proposal until Phase 0 records them.
+- Subagent inheritance (inherit or reset to 0) is decided in Phase 5 unless the owner chooses at Phase 0.
