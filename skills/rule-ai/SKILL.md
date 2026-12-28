@@ -8,6 +8,14 @@ tags:
   - "llm"
   - "index"
 frameworks: [all]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-no-stale-package
+  - router-ai-floor-reachable
 ---
 
 # rule-ai - AI Agent Skills Index

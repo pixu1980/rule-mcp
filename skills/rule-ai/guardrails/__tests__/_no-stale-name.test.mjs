@@ -1,6 +1,7 @@
 /** Red suite for router-no-stale-name: No reference to a skill that no longer exists. */
 import { strict as assert } from "node:assert";
 import test from "node:test";
+import { GUARDRAIL_HELPERS } from "@mcp/core/guardrails/_helpers.js";
 import { loadLayerGuardrails } from "@mcp/core/layers/_guardrails.js";
 const layered = await loadLayerGuardrails();
 const rule = (layered.get("rule-ai")?.guardrails ?? []).find((entry) => entry.id === "router-no-stale-name");
@@ -8,7 +9,7 @@ assert.ok(rule, "rule not found: router-no-stale-name");
 const FILE_LIST = ["skills/rule-ai/SKILL.md", "skills/rule-ai-evals/SKILL.md"];
 const BAD = "See rule-old-thing for details.\n";
 const GOOD = "See rule-ai-evals for details.\n";
-const check = (code, fileName = "skills/rule-ai/SKILL.md", fileList = FILE_LIST) => rule.check(code, { fileName, fileList });
+const check = (code, fileName = "skills/rule-ai/SKILL.md", fileList = FILE_LIST) => rule.check(code, { fileName, fileList, helpers: GUARDRAIL_HELPERS });
 test("router-no-stale-name rejects the violating sample", () => {
   const report = check(BAD);
   assert.equal(report.pass, false);
@@ -16,5 +17,5 @@ test("router-no-stale-name rejects the violating sample", () => {
 });
 test("router-no-stale-name accepts a clean sample and skips non-matching files", () => {
   assert.equal(check(GOOD).pass, true);
-  assert.match(rule.check(BAD, { fileName: "README.md", fileList: FILE_LIST }).note, /skip/i);
+  assert.match(rule.check(BAD, { fileName: "README.md", fileList: FILE_LIST, helpers: GUARDRAIL_HELPERS }).note, /skip/i);
 });

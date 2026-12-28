@@ -24,6 +24,7 @@ import { parseWorkflow } from "./workflow/index.js";
 import { scanCodeForForeign, scanDocumentForForeign, scanPathForForeign } from "../text/en-english/index.js";
 import { findFingerprints } from "../text/fingerprint/index.js";
 import { parse as parseYamlText } from "yaml";
+import { ROUTER_HELPERS } from "./_router-shared.js";
 
 /**
  * The helpers every check is handed, frozen so one rule cannot reshape what
@@ -63,6 +64,9 @@ export const GUARDRAIL_HELPERS = Object.freeze({
 
   // YAML templates: a real parser for rules that read config templates.
   parseYaml: (text) => parseYamlText(String(text)),
+
+  // Routers: shared detection for the area router rules; the AI floor rule stays separate.
+  router: ROUTER_HELPERS,
 
   // Prose: the scanners the prose rules are built on.
   findFingerprints,
