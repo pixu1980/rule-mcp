@@ -212,6 +212,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: correct ai router progress count (`37a8520`)
 - **plans**: update ai router progress rows (`938bc7f`)
 - **plans**: tick ai router decisions phase (`93c0fbf`)
 - **plans**: apply ADR 344-346 to the ai router plan (`24086c2`)
