@@ -217,6 +217,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: record devops router decisions and thirteen rules (`42a96fd`)
 - **adr**: record devops router guardrail design (`64bddc8`)
 - **plans**: close the data router plan (`170d700`)
 - **plans**: tick data router area-finish phase (`ce17eab`)
