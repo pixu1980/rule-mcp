@@ -6,8 +6,6 @@ tags:
   - "data"
   - "database"
   - "index"
-  - "sql"
-  - "nosql"
 frameworks: [all]
 guardrails:
   - connection-pool
