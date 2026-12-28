@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **backend-router**: add the seven new router guardrails (`c6d0f15`)
 - **ai-router**: add the seven router guardrails (`4767e8c`)
 - **ai-prompting**: add the four prompting guardrails (`d00d080`)
 - **ai-evals**: add the four eval guardrails (`49fd939`)
