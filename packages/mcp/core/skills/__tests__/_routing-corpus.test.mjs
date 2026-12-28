@@ -41,7 +41,16 @@ const { PLATFORM_MOBILE_ROUTING_CORPUS } = await import("../../../../../scripts/
 const { AI_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/ai-routing-corpus.mjs");
 const { BACKEND_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/backend-routing-corpus.mjs");
 const { DATA_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/data-routing-corpus.mjs");
-const ROUTING_CORPUS = [...CORPUS, ...METHOD_ROUTING_CORPUS, ...PLATFORM_MOBILE_ROUTING_CORPUS, ...AI_ROUTING_CORPUS, ...BACKEND_ROUTING_CORPUS, ...DATA_ROUTING_CORPUS];
+const { DEVOPS_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/devops-routing-corpus.mjs");
+const ROUTING_CORPUS = [
+  ...CORPUS,
+  ...METHOD_ROUTING_CORPUS,
+  ...PLATFORM_MOBILE_ROUTING_CORPUS,
+  ...AI_ROUTING_CORPUS,
+  ...BACKEND_ROUTING_CORPUS,
+  ...DATA_ROUTING_CORPUS,
+  ...DEVOPS_ROUTING_CORPUS,
+];
 
 /** Measured at 87% exact and 100% top-or-alt when BM25 landed (ADR 048).
  * Floors eased slightly after ADR 115 removed process-handoff/compression skills
@@ -63,7 +72,7 @@ for (const entry of ROUTING_CORPUS) {
   results.push({
     ...entry,
     got: answer.route,
-    exact: answer.route.includes(entry.expect),
+    exact: entry.exact ? answer.route === entry.expect : answer.route.includes(entry.expect),
     inAlternatives: alternatives.some((name) => name.includes(entry.expect)),
   });
 }
