@@ -1,7 +1,7 @@
 # rule-process - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites for six router rules (`scripts/__tests__/fixtures/process-router/`, `process-router-corpus.mjs`); shared rule ids already known, accuracy violation fails; no inherits change. Index row `#35`.
+Notes: Phase 2 six router rules green; frontmatter 6 ids equal exports; tool-name reads context.toolNames with helper fallback and tolerates placeholder; catalog scan: quick-selection 1 (readme missing) + tag-single-owner 5 overlaps remain for Phase 4; all Tier B advisory. Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
@@ -147,10 +147,10 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-process/guardrails/`: six rule files plus `index.js` and a
+- [x] `skills/rule-process/guardrails/`: six rule files plus `index.js` and a
       helper, in the `rule-process-ai` shape.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Generate the table
 
@@ -229,6 +229,22 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 2 complete: six Tier B rules in `skills/rule-process/guardrails/`
+  (`router-dead-link`, `router-tool-name`, `router-child-listed`,
+  `router-quick-selection`, `router-no-stale-name`, `router-tag-single-owner`)
+  with `_process-source.js` and `index.js`; frontmatter lists all six ids equal
+  to exports, no `inherits` line; corpus all six 1.00/1.00; all Tier B
+  advisory, no promotion step. Shape chosen for `router-tool-name`: reads
+  injected `context.toolNames` when non-empty (registry snapshot via test
+  surface) and falls back to `GUARDRAIL_HELPERS.router.unknownToolNames`; the
+  `rule_tool_<skill>` placeholder is skipped explicitly. `router-no-stale-name`
+  strips `/rule-*` slash commands (`/rule-compress`, `/rule-handoff`) so they
+  are not treated as skill ids. Catalog scan corrections: live `rule-process`
+  leaf flags `router-quick-selection` 1 finding — Quick Selection misses
+  `rule-process-readme` (plan said changelog/tdd missing; both are present) —
+  and `router-tag-single-owner` 5 findings (`process`, `methodology`, `adr`,
+  `code-review`, `documentation`); other skills 0 findings. Phase 4 pays the
+  readme line and tag overlaps down.
 - Phase 1 complete: seven fixture trees under
   `scripts/__tests__/fixtures/process-router/` (`clean`, `dead-link`,
   `unknown-tool`, `missing-child`, `quick-selection-gap`, `stale-name`,
