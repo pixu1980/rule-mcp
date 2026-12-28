@@ -208,6 +208,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-context-engineering decisions phase (`127a0d5`)
 - **adr**: record no AI child inherits and the floor owner link (`bbf3d05`)
 - **plans**: close the ai-agent-architecture plan (`42ae055`)
 - **plans**: tick ai-agent-architecture shape phase (`50c0be2`)
