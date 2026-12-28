@@ -1,7 +1,7 @@
 # rule-ai-context-engineering - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#82`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 records ADR 345 and owner decision OPTION 1: no `inherits` line; leaf links `rule-ai-agent-architecture` as floor owner and `router-ai-floor-reachable` keeps it alive; four Tier B rules owned here. Correction owed to rule-ai-evals and rule-ai-prompting plans when their nodes open. Paths corrected to `scripts/__tests__/fixtures/ai-context-engineering/` and `ai-context-engineering-corpus.mjs`. Index row `#82`.
 
 Area: ai, leaf. **195 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-evals`,
@@ -40,13 +40,14 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-ai` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] Implement ADR 129 for the area floor; this leaf inherits it with
-      `inherits: [rule-ai]` even though its own subject is not agent code.
-- [ ] ADR: the AI family shape and the inheritance decision.
+- [x] Implement ADR 129 for the area floor: no `inherits` line on this leaf
+      (owner decision OPTION 1, ADR 345); link `rule-ai-agent-architecture` as
+      the floor owner and let `router-ai-floor-reachable` keep the link alive.
+- [x] ADR: the AI family shape and the inheritance decision (ADR 345).
 
 ### Phase 1 - Fixtures first (red)
 
@@ -59,7 +60,8 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 - [ ] `skills/rule-ai-context-engineering/guardrails/`: four rule files plus
       `index.js`.
-- [ ] `guardrails:` and `inherits: [rule-ai]` in the frontmatter.
+- [ ] `guardrails:` frontmatter lists the four rules; no `inherits` line
+      (ADR 345; `rule-ai` owns no guardrails to inherit).
 - [ ] Green the Phase 1 suites.
 
 ### Phase 3 - Door and neighbors
@@ -91,6 +93,21 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 345 adopts ADR 344 and records owner decision OPTION
+  1 — this leaf declares no `inherits` line (`rule-ai` owns no guardrails to
+  inherit); it links `rule-ai-agent-architecture` as the floor owner for the
+  ADR 129/344 rules, and `router-ai-floor-reachable` (rule-ai plan) keeps the
+  link alive. Four Tier B advisory rules with dual detection and no promotion
+  belong to this leaf: `context-budget-stated`, `context-retrieval-over-paste`,
+  `context-compaction-at-threshold`, `context-owner-named`; the ADR 129 floor
+  is neither copied nor inherited here. Correction owed: the
+  `rule-ai-evals` and `rule-ai-prompting` plans must remove their
+  `inherits` instruction and link the floor owner when their nodes open.
+  Phase 3 adds dispatcher row, has handoff name `rule_tool_handoff` and
+  `rule-process-ai` (compaction advice stays here), and gets the
+  `rule-ai-prompting` cross-link. Fixture paths corrected to
+  `scripts/__tests__/fixtures/ai-context-engineering/` and corpus
+  `ai-context-engineering-corpus.mjs`; suites under `packages/mcp/core`.
 - "Context is a budget, not a bucket" is the thesis of the whole area stated in
   six words. The rule set exists to stop the sentence from being decorative.
 - The usage-limit section is time-sensitive in a way the rest is not: model
