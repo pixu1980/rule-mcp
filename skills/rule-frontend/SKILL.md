@@ -5,12 +5,6 @@ description: >-
 tags:
   - "frontend"
   - "ui"
-  - "react"
-  - "vue"
-  - "angular"
-  - "svelte"
-  - "solidjs"
-  - "astro"
   - "index"
 frameworks: [all]
 guardrails:
