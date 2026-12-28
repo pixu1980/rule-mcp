@@ -217,6 +217,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick devops router red fixtures phase (`366b792`)
 - **plans**: tick devops router decisions phase (`65cf04e`)
 - **plans**: record devops router decisions and thirteen rules (`42a96fd`)
 - **adr**: record devops router guardrail design (`64bddc8`)
