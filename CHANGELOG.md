@@ -219,6 +219,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: record frontend router decisions and eleven rules (`3a4b4cc`)
 - **adr**: record frontend router guardrail design (`8f5f58a`)
 - **plans**: close the devops router plan (`7f41e23`)
 - **plans**: tick devops router drift phase (`b691bf4`)
