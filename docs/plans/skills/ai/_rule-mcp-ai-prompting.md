@@ -1,7 +1,7 @@
 # rule-ai-prompting - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row; context section defers to rule-ai-context-engineering; review section links rule-process-code-review; owner finding cleared 0; no inherits. Index row `#80`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 15/15 (four prompt rules; leaf 0 findings, catalog 0; no inherits). Index row `#80`.
 
 Area: ai, leaf. **159 lines**, one file, no `guardrails/`, **no dispatcher row**
 (zero occurrences in `rule/SKILL.md`), and no `inherits:` line. Siblings:
@@ -93,9 +93,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-prompting/guardrails/ packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites in `packages/mcp/core/skills/__tests__/`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use `node --check`).
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-prompting/guardrails/ packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites in `packages/mcp/core/skills/__tests__/`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use `node --check`).
 
 ## Model assignment
 
@@ -113,6 +113,10 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: prompting guardrail suite 12/12; corpus/routing/router-child
+  11/11 (routing exact 79/101 / 78%, top-or-alternative 98/101 / 97%);
+  prompting leaf 0 findings and catalog 0 for the four rules; no `inherits`
+  line; census current, lint exit 0 and `node --check` ok; no `typecheck` script.
 - Phase 3 complete: `rule-mcp` dispatcher row added; context-engineering
   section defers to `rule-ai-context-engineering` instead of summarizing;
   review section links `rule-process-code-review`; `When to stop prompting`
