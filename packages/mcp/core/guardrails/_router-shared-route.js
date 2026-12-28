@@ -23,7 +23,7 @@ export function unlistedChildren(code, routerSkill, fileList) {
 
 export function unreachableRows(code) {
   const text = String(code);
-  const route = /^## Route the request\s*$/mu.exec(text);
+  const route = /^## (?:Route the request|Available Skills)\s*$/mu.exec(text);
   const quick = /^## Quick Selection(?: Guide)?\s*$/mu.exec(text);
   if (!route || !quick) {
     return [];

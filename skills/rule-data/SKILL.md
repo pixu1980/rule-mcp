@@ -9,7 +9,22 @@ tags:
   - "sql"
   - "nosql"
 frameworks: [all]
-guardrails: [connection-pool, migration-safety, parameterized-queries, transaction-safety]
+guardrails:
+  - connection-pool
+  - migration-safety
+  - parameterized-queries
+  - transaction-safety
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
+  - no-select-star
+  - query-limit
+  - query-timeout
+  - db-least-privilege
+  - migration-down
 ---
 
 # rule-data - Data & Database Skills Index
