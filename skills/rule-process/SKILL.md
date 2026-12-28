@@ -6,12 +6,7 @@ description: >-
   handoff and handon, and prose/prompt compression via rule_tool_compress.
   Methodology choice lives in rule-method.
 tags:
-  - "process"
-  - "methodology"
-  - "adr"
   - "workflow"
-  - "code-review"
-  - "documentation"
   - "handoff"
   - "handon"
   - "resume"
