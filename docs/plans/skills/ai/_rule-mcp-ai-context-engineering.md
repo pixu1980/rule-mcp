@@ -1,7 +1,7 @@
 # rule-ai-context-engineering - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/ai-context-engineering/` (five trees) and `ai-context-engineering-corpus.mjs` (four pairs) — all four suites fail 'rule not found'; no inherits line. Index row `#82`.
+Notes: Phase 2 four context rules registered and green; frontmatter four ids equal exports, no inherits; catalog scan reports owner-named on one section (handoff) for Phase 3; all Tier B advisory. Index row `#82`.
 
 Area: ai, leaf. **195 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-evals`,
@@ -58,11 +58,11 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-context-engineering/guardrails/`: four rule files plus
+- [x] `skills/rule-ai-context-engineering/guardrails/`: four rule files plus
       `index.js`.
-- [ ] `guardrails:` frontmatter lists the four rules; no `inherits` line
+- [x] `guardrails:` frontmatter lists the four rules; no `inherits` line
       (ADR 345; `rule-ai` owns no guardrails to inherit).
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Door and neighbors
 
@@ -93,6 +93,17 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: four Tier B rules in
+  `skills/rule-ai-context-engineering/guardrails/` (`context-budget-stated`,
+  `context-retrieval-over-paste`, `context-compaction-at-threshold`,
+  `context-owner-named`) with `_ai-context-source.js`, `index.js` and
+  frontmatter listing four ids equal to the exports, with **no `inherits`
+  line** per ADR 345; no ADR 129 floor copied or inherited; corpus all four
+  1.00/1.00; all Tier B advisory, no promotion step. Catalog scan: context
+  leaf 1 section `context-owner-named` (`Compaction, handoff, and starting
+fresh` names only `rule_tool_handoff`, missing the owning skill
+  `rule-process-ai`); all other skills 0 findings. Owner finding is a Phase 3
+  target.
 - Phase 1 complete: fixture trees `clean/`, `no-budget/`, `pasted-files/`,
   `no-compaction-point/`, `unnamed-owner/` under
   `scripts/__tests__/fixtures/ai-context-engineering/` with one-line READMEs;
