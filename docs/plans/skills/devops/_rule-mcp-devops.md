@@ -1,7 +1,7 @@
 # rule-devops - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#61`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 327/328 pointers plus ADR 349 for the thirteen Tier B router rules (counts corrected to thirteen; five backlog ids `ci-image-digest-pinned`, `ci-no-secret-echo`, `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance` tracked); gates corrected. Index row `#61`.
 
 Area: devops, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-devops-testing`, `rule-devops-observability`, `rule-devops-docker`,
@@ -187,6 +187,20 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 0 complete: family shape carried by ADR 327 (with Docker and
+  observability amendments), Tier B dual detection by ADR 328, no duplicate
+  family ADR; ADR 349 records the router-specific design — thirteen Tier B
+  advisory rules (two existing secret rules, six shared router rules, five
+  retained backlog rules `ci-image-digest-pinned`, `ci-no-secret-echo`,
+  `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance`), the
+  table-versus-Quick-Selection drift and the seven-tag overlap. Counts
+  corrected to thirteen in heading, table (five backlog rows added), Phase 1
+  corpus box, Phase 2 boxes, Phase 4 catalog box and notes; gate paths
+  corrected to `scripts/__tests__/fixtures/devops-router/`,
+  `devops-router-corpus.mjs`, `skills/rule-devops/guardrails/__tests__/`,
+  `packages/mcp/core/skills/__tests__/` and
+  `scripts/__tests__/fixtures/census.json`; no `typecheck` script
+  (`node --check`).
 - The table and the Quick Selection contradicting each other is not a typo: it
   is what two hand-written surfaces do. The fix is one source, and until that
   source exists the rule is the only thing keeping them equal.
