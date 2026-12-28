@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | Data router owns fifteen Tier B guardrails                                                                           | 2026-12-26 | accepted   | data, router, guardrails, routing, inheritance, skills, decision                    |
 | [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | Backend router owns thirteen Tier B guardrails                                                                       | 2026-12-26 | accepted   | backend, router, guardrails, routing, inheritance, skills, decision                 |
 | [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | AI router owns seven Tier B routing guardrails                                                                       | 2026-12-26 | accepted   | ai, router, guardrails, routing, skills, decision                                   |
 | [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | AI child leaves declare no inherits and link the floor owner                                                         | 2026-12-26 | accepted   | ai, family, inheritance, skills, guardrails, decision                               |
@@ -363,6 +364,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | `rule-data` owns fifteen Tier B advisory guardrails, no promotion:.                                                                                                                                                             | The data router keeps its inheritance floor and gains routing hygiene plus the.                                                                                                                                                 |
 | [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | `rule-backend` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                         | The backend router owns its HTTP floor plus routing hygiene in one place,.                                                                                                                                                      |
 | [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | `rule-ai` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                                 | The AI area has a checked router: dead links, unknown tool names, missing.                                                                                                                                                      |
 | [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | `rule-ai-context-engineering` adopts ADR 344 and the owner decision:.                                                                                                                                                           | The AI children follow the same inheritance truth as the rest of the catalog:.                                                                                                                                                  |
@@ -718,6 +720,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
@@ -793,6 +796,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
@@ -861,6 +865,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
@@ -1129,6 +1134,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### routing
 
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
@@ -1562,6 +1568,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
+### data
+
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+
 ### hooks
 
 - [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
@@ -1574,18 +1593,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### data
-
-- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 
 ### frontend
 
@@ -2044,6 +2051,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
 
+### inheritance
+
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+
 ### legal
 
 - [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
@@ -2097,6 +2110,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
+
+### router
+
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### scaffolding
 
