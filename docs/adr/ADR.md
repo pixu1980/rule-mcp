@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | DevOps router owns thirteen Tier B guardrails                                                                        | 2026-12-26 | accepted   | devops, router, guardrails, routing, skills, decision                               |
 | [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | Data router owns fifteen Tier B guardrails                                                                           | 2026-12-26 | accepted   | data, router, guardrails, routing, inheritance, skills, decision                    |
 | [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | Backend router owns thirteen Tier B guardrails                                                                       | 2026-12-26 | accepted   | backend, router, guardrails, routing, inheritance, skills, decision                 |
 | [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | AI router owns seven Tier B routing guardrails                                                                       | 2026-12-26 | accepted   | ai, router, guardrails, routing, skills, decision                                   |
@@ -364,6 +365,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | `rule-devops` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The devops router keeps its two secret rules and gains routing hygiene plus the.                                                                                                                                                |
 | [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | `rule-data` owns fifteen Tier B advisory guardrails, no promotion:.                                                                                                                                                             | The data router keeps its inheritance floor and gains routing hygiene plus the.                                                                                                                                                 |
 | [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | `rule-backend` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                         | The backend router owns its HTTP floor plus routing hygiene in one place,.                                                                                                                                                      |
 | [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | `rule-ai` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                                 | The AI area has a checked router: dead links, unknown tool names, missing.                                                                                                                                                      |
@@ -720,6 +722,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
@@ -796,6 +799,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
@@ -865,6 +869,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
@@ -1134,6 +1139,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### routing
 
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
@@ -1774,6 +1780,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 
+### devops
+
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+
 ### mcp
 
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
@@ -1872,13 +1886,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 
-### devops
-
-- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-
 ### documentation
 
 - [230](230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md) MCP-authored Markdown uses ASD-STE100 at about 80 percent
@@ -1948,6 +1955,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+
+### router
+
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### runtime
 
@@ -2110,12 +2124,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
-
-### router
-
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### scaffolding
 
