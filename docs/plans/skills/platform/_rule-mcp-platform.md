@@ -1,7 +1,7 @@
 # rule-platform - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 352 closes the platform area and records the seven Tier B router rules; stale evidence corrected (mobile leaf done, row #85, table/quick selection/detector/gaps already satisfied, Phase 3 boxes will tick with note); gates fixed. Index row `#41`.
+Notes: Phase 1 red fixtures/suites for seven router rules (`scripts/__tests__/fixtures/platform-router/`, `platform-router-corpus.mjs`); shared rule ids already known, accuracy violation fails; no inherits change. Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
@@ -96,12 +96,12 @@ that advertises a platform.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/platform-router/`: `clean/`, `missing-child/`,
+- [x] `scripts/__tests__/fixtures/platform-router/`: `clean/`, `missing-child/`,
       `unsupported-platform/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Seven `CORPUS` pairs in
+- [x] Seven `CORPUS` pairs in
       `scripts/__tests__/fixtures/platform-router-corpus.mjs` bound to
       `rule-platform` (not the ratcheted `guardrail-corpus.mjs`).
-- [ ] Suites under `skills/rule-platform/guardrails/__tests__/` written and
+- [x] Suites under `skills/rule-platform/guardrails/__tests__/` written and
       watched to fail with "rule not found".
 
 ## Phase 2 - The rules
@@ -182,6 +182,14 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 1 complete: eight fixture trees under
+  `scripts/__tests__/fixtures/platform-router/` (`clean` plus one tree per all
+  seven rules); `platform-router-corpus.mjs` has seven bad/good pairs bound to
+  `rule-platform`, spread into `_scores.fixture.mjs`; seven red suites under
+  the new `skills/rule-platform/guardrails/__tests__/` failing "rule not
+  found". Because all seven rule ids already exist elsewhere, `_accuracy`'s
+  "rule the checker has" assertion passes while "every labeled violation
+  makes its rule fire" fails until `rule-platform` exports them.
 - Phase 0 re-measured the current state and corrected stale evidence:
   `rule-platform-mobile` exists and its plan
   `docs/plans/skills/platform/_rule-mcp-platform-mobile.md` is done (index row
