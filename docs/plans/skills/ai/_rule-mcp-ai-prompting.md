@@ -1,7 +1,7 @@
 # rule-ai-prompting - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions applied per ADR 344/345 — no `inherits` line; floor lives in `rule-ai-agent-architecture`. Index row `#80`.
+Notes: Phase 1 red fixtures and suites for four prompt rules (`scripts/__tests__/fixtures/ai-prompting/`, `ai-prompting-corpus.mjs`); no `inherits` line. Index row `#80`.
 
 Area: ai, leaf. **159 lines**, one file, no `guardrails/`, **no dispatcher row**
 (zero occurrences in `rule/SKILL.md`), and no `inherits:` line. Siblings:
@@ -71,10 +71,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/ai-prompting/`: `clean/`, `pasted-file/`,
+- [x] `scripts/__tests__/fixtures/ai-prompting/`: `clean/`, `pasted-file/`,
       `teaching-code/`, `unreviewed-merge/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-prompting-corpus.mjs` bound to `rule-ai-prompting`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-prompting-corpus.mjs` bound to `rule-ai-prompting`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -113,6 +113,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: five fixture trees under
+  `scripts/__tests__/fixtures/ai-prompting/` (`clean`, `pasted-file`,
+  `teaching-code`, `unreviewed-merge`, `unnamed-owner`), four corpus pairs in
+  `ai-prompting-corpus.mjs` spread into `_scores.fixture.mjs`, four red suites
+  under `skills/rule-ai-prompting/guardrails/__tests__/` failing
+  "rule not found"; no `inherits` line.
 - Phase 0 complete: ADR 345 correction applied (the eight `ai-*` floor rules
   live in `rule-ai-agent-architecture`, not `rule-ai/guardrails`; this leaf
   links the floor owner and declares NO `inherits`); ADR 344/345 family shape
