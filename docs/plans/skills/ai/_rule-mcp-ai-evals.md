@@ -1,7 +1,7 @@
 # rule-ai-evals - plan
 
 Status: `in-progress`
-Notes: Phase 2 four eval rules registered and green; frontmatter four ids equal exports, no inherits; catalog scan reports owner-named on 2 sections for Phase 3; all Tier B advisory. Index row `#81`.
+Notes: Phase 3 dispatcher row; telemetry links both ways (evals to rule-devops-observability; observability already links rule-ai-evals); owner findings cleared 0; no inherits. Index row `#81`.
 
 Area: ai, leaf. **247 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-context-engineering`,
@@ -70,8 +70,8 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Door and neighbors
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] The telemetry it assumes points at `rule-devops-observability`, which owns
+- [x] `rule-mcp` dispatcher row.
+- [x] The telemetry it assumes points at `rule-devops-observability`, which owns
       spans and cost per session: the two skills describe the same trace from
       different ends and neither links the other.
 
@@ -97,6 +97,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: `rule-mcp` dispatcher row added; telemetry links both
+  ways with `rule-devops-observability` (evals names it for spans and cost
+  per session; observability already points at `rule-ai-evals` in the
+  tracing section); both `eval-owner-named` sections now name owners
+  (review process -> `rule-process-ai`; CI/telemetry -> `rule-devops-observability`
+  and `rule-devops-testing`); leaf 0 findings, catalog 0; no `inherits` line.
 - Phase 2 complete: four Tier B rules in `skills/rule-ai-evals/guardrails/`
   (`eval-error-analysis-first`, `eval-judge-calibrated`,
   `eval-binary-per-failure-mode`, `eval-owner-named`) with
