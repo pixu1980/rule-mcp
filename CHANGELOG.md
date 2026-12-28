@@ -221,6 +221,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **rule**: add the rule-meta dispatcher row (`bf918e0`)
 - **plans**: tick meta router guardrails phase (`e55b725`)
 - **plans**: tick meta router red fixtures phase (`6a10e37`)
 - **plans**: tick meta router decisions phase (`9211f84`)
