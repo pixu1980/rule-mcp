@@ -101,23 +101,30 @@ Depends on: `rule-ai-agent-architecture` (HARD), `rule-ai-context-engineering` (
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR: the AI family shape. Amends ADR 129's placement: the eight rules
-      live in `rule-ai-agent-architecture`, the router stays a list (P10), and 137
-      moves from proposed to superseded.
-- [ ] ADR: the rule design, tiers as ADR 129 set them, detection shared with the
-      other areas.
+- [x] ADR 344/345 record the AI family shape: the eight ADR 129 rules live in
+      `rule-ai-agent-architecture`, the router stays a list (P10), and the four
+      children link the floor owner with no `inherits` line. Note: ADR 137 is
+      the README move; the authority is ADR 130 as amended by ADR 166 P10. No
+      new ADR duplicates them.
+- [x] ADR 346 records the rule design for the seven Tier B router rules
+      (`router-dead-link`, `router-tool-name`, `router-child-listed`,
+      `router-quick-selection`, `router-no-stale-name`,
+      `router-no-stale-package`, `router-ai-floor-reachable`), advisory with
+      detection shared with the other areas and no inheritance.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/ai-router/`: `clean/`, `stale-package/`,
+- [ ] `scripts/__tests__/fixtures/ai-router/`: `clean/`, `stale-package/`,
       `unlinked-floor/`, `selection-without-row/`, each with a one-line
-      `README.md`.
-- [ ] Seven `CORPUS` pairs bound to `rule-ai`.
-- [ ] Suites written and watched to fail with "rule not found".
+      `README.md` (plus one tree per remaining rule).
+- [ ] Seven `CORPUS` pairs in `scripts/__tests__/fixtures/ai-router-corpus.mjs`
+      bound to `rule-ai`.
+- [ ] Suites under `skills/rule-ai/guardrails/__tests__/` written and watched
+      to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -129,7 +136,7 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 ### Phase 3 - Fix the package name
 
 - [ ] `@rule-mcp/rule-mcp-core` leaves the router description, the dispatcher row and
-      `src/core/detector/_rules.data.js`.
+      `packages/mcp/core/detector/_rules.data.js`.
 - [ ] The detector marker becomes a package that exists, and the detector test
       covers the agents key like it covers react, vue and electron.
 - [ ] `router-no-stale-package` keeps the string from returning.
@@ -145,11 +152,14 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 
 ### Phase 5 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [ ] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`,
+      `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites, plus the router
+      guardrail suites under `skills/rule-ai/guardrails/`.
 - [ ] One routing prompt per child: prompting, evals, context, agent
       architecture each reach their leaf from a request that names no skill.
 - [ ] Detector test: a project depending on this server is detected as `agents`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
+      `node --check`).
 
 ## Model assignment
 
