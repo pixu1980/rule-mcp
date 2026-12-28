@@ -216,6 +216,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **meta**: correct the guardrail count after backend router rules (`fb982c4`)
 - **plans**: tick backend router guardrails phase (`a037b39`)
 - **plans**: tick backend router red fixtures phase (`a54360d`)
 - **plans**: tick backend router decisions phase (`ec98088`)
