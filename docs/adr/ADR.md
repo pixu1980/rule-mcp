@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | Frontend router owns eleven Tier B guardrails                                                                        | 2026-12-26 | accepted   | frontend, router, guardrails, routing, skills, decision                             |
 | [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | DevOps router owns thirteen Tier B guardrails                                                                        | 2026-12-26 | accepted   | devops, router, guardrails, routing, skills, decision                               |
 | [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | Data router owns fifteen Tier B guardrails                                                                           | 2026-12-26 | accepted   | data, router, guardrails, routing, inheritance, skills, decision                    |
 | [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | Backend router owns thirteen Tier B guardrails                                                                       | 2026-12-26 | accepted   | backend, router, guardrails, routing, inheritance, skills, decision                 |
@@ -365,6 +366,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | `rule-frontend` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The frontend router gains a checked guardrail set for the first time: routing.                                                                                                                                                  |
 | [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | `rule-devops` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The devops router keeps its two secret rules and gains routing hygiene plus the.                                                                                                                                                |
 | [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | `rule-data` owns fifteen Tier B advisory guardrails, no promotion:.                                                                                                                                                             | The data router keeps its inheritance floor and gains routing hygiene plus the.                                                                                                                                                 |
 | [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | `rule-backend` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                         | The backend router owns its HTTP floor plus routing hygiene in one place,.                                                                                                                                                      |
@@ -722,6 +724,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
@@ -799,6 +802,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
@@ -869,6 +873,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
@@ -1139,6 +1144,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### routing
 
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
 - [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
@@ -1587,6 +1593,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
 - [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 
+### frontend
+
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
+
 ### hooks
 
 - [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
@@ -1599,18 +1618,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
-### frontend
-
-- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
-- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
-- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
 ### naming
 
@@ -1820,6 +1827,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
 
+### router
+
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+
 ### taxonomy
 
 - [216](216-thematic-skill-taxonomy-rename.md) thematic skill taxonomy rename
@@ -1955,13 +1970,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
-
-### router
-
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### runtime
 
