@@ -1,7 +1,7 @@
 # rule-platform - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites for seven router rules (`scripts/__tests__/fixtures/platform-router/`, `platform-router-corpus.mjs`); shared rule ids already known, accuracy violation fails; no inherits change. Index row `#41`.
+Notes: Phase 2 seven router rules green; frontmatter 7 ids equal exports; catalog scan flags router-tag-single-owner (6 detail tags) as expected for Phase 4; unsupported-platform clean; all Tier B advisory. Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
@@ -106,11 +106,11 @@ that advertises a platform.
 
 ## Phase 2 - The rules
 
-- [ ] Register the six shared router rules plus
+- [x] Register the six shared router rules plus
       `router-no-unsupported-platform`.
-- [ ] `guardrails: [...]` frontmatter lists all seven, ids equal to the
+- [x] `guardrails: [...]` frontmatter lists all seven, ids equal to the
       exports.
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Open the mobile plan
 
@@ -182,6 +182,17 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 2 complete: seven Tier B rules in
+  `skills/rule-platform/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `router-no-unsupported-platform`) with
+  `_platform-source.js` and `index.js`; frontmatter lists all seven ids equal
+  to exports, no `inherits` line; corpus all seven 1.00/1.00; all Tier B
+  advisory, no promotion step. Catalog scan: live `rule-platform` leaf flags
+  exactly `router-tag-single-owner` 6 findings (`desktop`, `electron`, `tauri`,
+  `auth`, `library`, `web`); `router-no-unsupported-platform` is clean because
+  desktop, mobile/Expo/React Native, auth, library, web, electron and tauri all
+  have serving skills; other skills 0 findings. Phase 4 trims tags.
 - Phase 1 complete: eight fixture trees under
   `scripts/__tests__/fixtures/platform-router/` (`clean` plus one tree per all
   seven rules); `platform-router-corpus.mjs` has seven bad/good pairs bound to
