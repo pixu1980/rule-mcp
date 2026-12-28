@@ -150,6 +150,10 @@ Reprompting a third time on the same problem usually means the problem is not
 the prompt. Read the code. Add a log line. Reproduce it smaller. Five minutes of
 reading often beats three more attempts, and it leaves you knowing something.
 
+This stop condition sits in the lifecycle owned by
+[rule-process-ai](../rule-process-ai/SKILL.md); the context budget is owned by
+[rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md).
+
 ## See also
 
 - [rule-process-ai](../rule-process-ai/SKILL.md) - where these prompts sit in the lifecycle
