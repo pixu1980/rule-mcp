@@ -1,7 +1,7 @@
 # rule-ai - plan
 
 Status: `in-progress`
-Notes: Phase 2 seven router rules registered and green; shared core router helper added; frontmatter seven ids equal exports, no inherits; catalog scan: leaf 0, prompting 1 floor finding, detector 1 stale package (Phase 3/4). Index row `#84`.
+Notes: Phase 3 detector now uses shipped `rule-mcp`; agents detector test added; detector stale-package scan 0; description/dispatcher were already clean. Index row `#84`.
 
 Area: ai, router, planned last in the area and last in the catalog.
 Siblings: `rule-ai-prompting`, `rule-ai-evals`, `rule-ai-context-engineering`,
@@ -135,11 +135,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 3 - Fix the package name
 
-- [ ] `@rule-mcp/rule-mcp-core` leaves the router description, the dispatcher row and
+- [x] `@rule-mcp/rule-mcp-core` leaves the router description, the dispatcher row and
       `packages/mcp/core/detector/_rules.data.js`.
-- [ ] The detector marker becomes a package that exists, and the detector test
+- [x] The detector marker becomes a package that exists, and the detector test
       covers the agents key like it covers react, vue and electron.
-- [ ] `router-no-stale-package` keeps the string from returning.
+- [x] `router-no-stale-package` keeps the string from returning.
 
 ### Phase 4 - Finish the catalog
 
@@ -178,6 +178,13 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ## Open notes
 
+- Phase 3 complete: stale package fix recorded — the router description and
+  dispatcher row were already clean (the plan's claim was stale); only
+  `packages/mcp/core/detector/_rules.data.js` line 8 carried
+  `@rule-mcp/rule-mcp-core`, changed to `rule-mcp` (the shipped server
+  package). The detector test now covers the `agents` key from a `rule-mcp`
+  dependency; `router-no-stale-package` reports 0 findings on the detector
+  file.
 - Phase 2 complete: seven Tier B router rules in
   `skills/rule-ai/guardrails/` (`router-dead-link`, `router-tool-name`,
   `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
