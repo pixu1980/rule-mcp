@@ -38,7 +38,8 @@ const { callTool, getSkillNames } = await import("../../../tools/router/index.js
 const { CORPUS, NONSENSE, PERSONAS, NOT_PERSONAS } = await import("../../../../../scripts/__tests__/fixtures/routing-corpus.mjs");
 const { METHOD_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/method-routing-corpus.mjs");
 const { PLATFORM_MOBILE_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/platform-mobile-routing-corpus.mjs");
-const ROUTING_CORPUS = [...CORPUS, ...METHOD_ROUTING_CORPUS, ...PLATFORM_MOBILE_ROUTING_CORPUS];
+const { AI_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/ai-routing-corpus.mjs");
+const ROUTING_CORPUS = [...CORPUS, ...METHOD_ROUTING_CORPUS, ...PLATFORM_MOBILE_ROUTING_CORPUS, ...AI_ROUTING_CORPUS];
 
 /** Measured at 87% exact and 100% top-or-alt when BM25 landed (ADR 048).
  * Floors eased slightly after ADR 115 removed process-handoff/compression skills
