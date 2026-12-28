@@ -1,7 +1,7 @@
 # rule-backend - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 335/336 family pointers plus ADR 347 for the thirteen Tier B router rules (count corrected to thirteen); gates corrected. Index row `#79`.
+Notes: Phase 1 red fixtures/suites for the seven new router rules; six existing rules remain in guardrail-corpus (13 total for rule-backend). Index row `#79`.
 
 Area: backend, router, planned last in the area (`DEPENDENCIES.md`). Siblings:
 the eight leaves (`workers`, `security`, `node`, `nestjs`, `hono`, `graphql`,
@@ -100,11 +100,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/backend-router/`: `clean/`, `cross-area-rows/`,
+- [x] `scripts/__tests__/fixtures/backend-router/`: `clean/`, `cross-area-rows/`,
       `missing-child/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/backend-router-corpus.mjs`
+- [x] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/backend-router-corpus.mjs`
       bound to `rule-backend`, six of them for the rules it already owns.
-- [ ] Suites under `skills/rule-backend/guardrails/__tests__/` written and
+- [x] Suites under `skills/rule-backend/guardrails/__tests__/` written and
       watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -145,6 +145,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fourteen fixture trees under
+  `scripts/__tests__/fixtures/backend-router/` (`clean` plus one predicate
+  tree per rule for all thirteen); `backend-router-corpus.mjs` has seven
+  bad/good pairs for the new rules (the six existing HTTP rules keep their
+  pairs in `guardrail-corpus.mjs`, no duplicates — thirteen total for
+  `rule-backend`), spread into `_scores.fixture.mjs`; seven red suites under
+  `skills/rule-backend/guardrails/__tests__/` failing "rule not found".
 - Phase 0 complete: family shape carried by ADR 335 (inheritance pattern and
   six HTTP safety-floor rules) and ADR 336 (Tier B dual detection), no
   duplicate family ADR; ADR 347 records the router-specific design — thirteen
