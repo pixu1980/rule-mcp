@@ -215,6 +215,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record backend router guardrail design (`0b24c30`)
 - **adr**: record ADR 164 successor in canonical form (`fb21bcf`)
 - **plans**: close the ai router plan (`accf20f`)
 - **plans**: tick ai router catalog phase (`8eee76b`)
