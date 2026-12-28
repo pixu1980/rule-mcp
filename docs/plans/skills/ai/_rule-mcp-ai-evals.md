@@ -1,7 +1,7 @@
 # rule-ai-evals - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites for four eval rules (`scripts/__tests__/fixtures/ai-evals/`, `ai-evals-corpus.mjs`); no `inherits` line. Index row `#81`.
+Notes: Phase 2 four eval rules registered and green; frontmatter four ids equal exports, no inherits; catalog scan reports owner-named on 2 sections for Phase 3; all Tier B advisory. Index row `#81`.
 
 Area: ai, leaf. **247 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-context-engineering`,
@@ -63,10 +63,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-evals/guardrails/`: four rule files plus `index.js` and helper.
-- [ ] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
+- [x] `skills/rule-ai-evals/guardrails/`: four rule files plus `index.js` and helper.
+- [x] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
       line (ADR 345; links `rule-ai-agent-architecture` as floor owner).
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Door and neighbors
 
@@ -97,6 +97,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 2 complete: four Tier B rules in `skills/rule-ai-evals/guardrails/`
+  (`eval-error-analysis-first`, `eval-judge-calibrated`,
+  `eval-binary-per-failure-mode`, `eval-owner-named`) with
+  `_ai-evals-source.js`, `index.js` and frontmatter listing four ids equal to
+  exports with NO `inherits` line per ADR 345; corpus all four 1.00/1.00;
+  all Tier B advisory, no promotion step. Catalog scan: leaf 2 sections
+  `eval-owner-named` (`A review interface pays for itself in the first hour`,
+  `Evaluate continuously: evals in CI, including for the agent
+configuration`); all other skills 0 findings. Phase 3 clears them.
 - Phase 1 complete: five fixture trees under `scripts/__tests__/fixtures/ai-evals/`
   (`clean`, `no-error-analysis`, `uncalibrated-judge`, `multi-mode-scale`,
   `unnamed-owner`), four corpus pairs in `ai-evals-corpus.mjs` spread into
