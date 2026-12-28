@@ -147,8 +147,9 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 - Phase 3 complete with no edits needed: dispatcher row for
   `rule-backend-workers` already present at `skills/rule/SKILL.md` line 62;
-  the four data rows are already the single pointer to `rule-data` at
-  `skills/rule-backend/SKILL.md` lines 34-36 with zero `rule-data-*` rows; no
+  the four data rows are already the single pointer to `rule-data` in the
+  "Two other areas answer two of these questions" section of
+  `skills/rule-backend/SKILL.md`, with zero `rule-data-*` rows; no
   version strings remain in the table (grep for `PostgreSQL 16+`,
   `MySQL 8+/MariaDB 11+`, `MongoDB 7+` finds none); census is current. Boxes
   ticked with these verification notes; no invented edits.
