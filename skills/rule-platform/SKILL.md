@@ -4,12 +4,6 @@ description: >-
   Use when building platform-specific projects to route to the correct platform skill. Covers desktop, mobile (Expo and React Native), authentication (sessions, JWTs, OAuth/OIDC, passkeys), library authoring, and web conventions.
 tags:
   - "platform"
-  - "desktop"
-  - "electron"
-  - "tauri"
-  - "auth"
-  - "library"
-  - "web"
   - "index"
 frameworks: [all]
 guardrails:
