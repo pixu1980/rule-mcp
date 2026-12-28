@@ -51,14 +51,19 @@ function resolveTarget(fileName, target) {
   const base = normalize(fileName).split("/").slice(0, -1);
   const parts = [...base];
   for (const segment of String(target).replaceAll("\\", "/").split("/")) {
-    if (segment === ".." && parts.length > 0) parts.pop();
-    else if (segment !== "." && segment !== "") parts.push(segment);
+    if (segment === ".." && parts.length > 0) {
+      parts.pop();
+    } else if (segment !== "." && segment !== "") {
+      parts.push(segment);
+    }
   }
   return parts.join("/");
 }
 
 function knownSkills(fileList) {
-  if (!Array.isArray(fileList)) return null;
+  if (!Array.isArray(fileList)) {
+    return null;
+  }
   return new Set(fileList.map((file) => SKILL_PATH.exec(normalize(file))?.[1]).filter((name) => typeof name === "string"));
 }
 
@@ -67,13 +72,19 @@ export const ROUTER_HELPERS = Object.freeze({
   isSkillMarkdown: (fileName) => SKILL_PATH.test(normalize(fileName)),
   resolveTarget,
   deadLinks: (code, fileName, fileList) => {
-    if (!Array.isArray(fileList)) return [];
+    if (!Array.isArray(fileList)) {
+      return [];
+    }
     const files = new Set(fileList.map(normalize));
     const missing = [];
     for (const match of String(code).matchAll(LINK)) {
       const target = match[1];
-      if (!target.startsWith("../") || !target.endsWith("/SKILL.md")) continue;
-      if (!files.has(resolveTarget(fileName, target))) missing.push(target);
+      if (!target.startsWith("../") || !target.endsWith("/SKILL.md")) {
+        continue;
+      }
+      if (!files.has(resolveTarget(fileName, target))) {
+        missing.push(target);
+      }
     }
     return [...new Set(missing)].map((target) => `dead link: relative target ${target} resolves to no SKILL.md`);
   },
@@ -84,19 +95,27 @@ export const ROUTER_HELPERS = Object.freeze({
     }
     const unknown = [];
     for (const match of String(code).matchAll(RULE_TOOL)) {
-      if (!known.has(match[1])) unknown.push(match[1]);
+      if (!known.has(match[1])) {
+        unknown.push(match[1]);
+      }
     }
     return [...new Set(unknown)].map((name) => `tool name ${name} is unknown to the registry`);
   },
   unlistedChildren: (code, routerSkill, fileList) => {
     const skills = knownSkills(fileList);
-    if (!skills) return [];
+    if (!skills) {
+      return [];
+    }
     const text = String(code);
     const prefix = `${routerSkill}-`;
     const missing = [];
     for (const skill of skills) {
-      if (!skill.startsWith(prefix)) continue;
-      if (!new RegExp(`\\.\\./${skill}/SKILL\\.md\\b`, "u").test(text)) missing.push(skill);
+      if (!skill.startsWith(prefix)) {
+        continue;
+      }
+      if (!new RegExp(String.raw`\.\./${skill}/SKILL\.md\b`, "u").test(text)) {
+        missing.push(skill);
+      }
     }
     return missing.sort().map((skill) => `child skill ${skill} has no table row in the router`);
   },
@@ -104,38 +123,54 @@ export const ROUTER_HELPERS = Object.freeze({
     const text = String(code);
     const route = /^## Route the request\s*$/mu.exec(text);
     const quick = /^## Quick Selection(?: Guide)?\s*$/mu.exec(text);
-    if (!route || !quick) return [];
+    if (!route || !quick) {
+      return [];
+    }
     const routeBody = text.slice(route.index, quick.index);
     const quickBody = text.slice(quick.index);
     const rows = [];
     for (const line of routeBody.split("\n")) {
-      if (!line.trim().startsWith("|")) continue;
+      if (!line.trimStart().startsWith("|")) {
+        continue;
+      }
       const link = /\]\(\.\.\/(rule-[a-z0-9-]+)\/SKILL\.md\)/u.exec(line);
-      if (link) rows.push(link[1]);
+      if (link) {
+        rows.push(link[1]);
+      }
     }
     return [...new Set(rows)].filter((skill) => !quickBody.includes(skill)).map((skill) => `table row ${skill} cannot be reached from Quick Selection`);
   },
   staleNames: (code, fileList) => {
     const skills = knownSkills(fileList);
-    if (!skills) return [];
+    if (!skills) {
+      return [];
+    }
     const stale = [];
     for (const match of String(code).matchAll(REFERENCE)) {
       const name = match[0];
-      if (name === "rule-mcp" || skills.has(name)) continue;
+      if (name === "rule-mcp" || skills.has(name)) {
+        continue;
+      }
       stale.push(name);
     }
     return [...new Set(stale)].map((name) => `stale skill name ${name} no longer exists`);
   },
   stalePackages: (code) => {
     const match = STALE_PACKAGE.exec(String(code));
-    if (!match) return [];
+    if (!match) {
+      return [];
+    }
     return [`dependency ${match[0]} is not shipped by the catalog`];
   },
   floorUnlinked: (code, fileName) => {
     const normalized = normalize(fileName);
     const child = /(?:^|\/)skills\/rule-ai-(?!agent-architecture\/)([a-z0-9-]+)\/SKILL\.md$/u.exec(normalized);
-    if (!child) return null;
-    if (/\brule-ai-agent-architecture\b/u.test(String(code))) return [];
+    if (!child) {
+      return null;
+    }
+    if (/\brule-ai-agent-architecture\b/u.test(String(code))) {
+      return [];
+    }
     return [`AI child ${child[1]} does not link rule-ai-agent-architecture as the floor owner`];
   },
 });
