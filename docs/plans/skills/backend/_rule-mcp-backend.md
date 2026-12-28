@@ -1,7 +1,7 @@
 # rule-backend - plan
 
-Status: `in-progress`
-Notes: Phase 3 verified dispatcher row line 62, data rows already pointer, version strings absent, census current — no code/prose edits needed; nothing invented. Index row `#79`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 16/16 (13 rules; 113 routing prompts exact 91/113 81%, top 110/113 97%; 8 leaf inheritance check; no inherits change). Index row `#79`.
 
 Area: backend, router, planned last in the area (`DEPENDENCIES.md`). Siblings:
 the eight leaves (`workers`, `security`, `node`, `nestjs`, `hono`, `graphql`,
@@ -122,11 +122,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 4 - Verification
 
-- [ ] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`, `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites.
-- [ ] One routing prompt per leaf: eight requests that name no skill reach the
+- [x] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`, `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites.
+- [x] One routing prompt per leaf: eight requests that name no skill reach the
       eight leaves.
-- [ ] An inheritance check: every backend leaf declares `inherits: [rule-backend]`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
+- [x] An inheritance check: every backend leaf declares `inherits: [rule-backend]`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
       `node --check`).
 
 ## Model assignment
@@ -145,6 +145,14 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+  green; added `scripts/__tests__/fixtures/backend-routing-corpus.mjs` with
+  one prompt per backend leaf (express, fastify, graphql, hono, nestjs, node,
+  security, workers) wired into `_routing-corpus.test.mjs` — routing now exact
+  91/113 (81%) and top-or-alternative 110/113 (97%), floors hold; added
+  `skills/rule-backend/guardrails/__tests__/_leaf-inheritance.test.mjs`
+  asserting all eight backend leaves declare `inherits: [rule-backend]`;
+  census current, lint exit 0, no `typecheck` script (`node --check` ok).
 - Phase 3 complete with no edits needed: dispatcher row for
   `rule-backend-workers` already present at `skills/rule/SKILL.md` line 62;
   the four data rows are already the single pointer to `rule-data` in the
