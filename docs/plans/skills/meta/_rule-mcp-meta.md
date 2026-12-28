@@ -56,7 +56,7 @@ skill; add `rule-styleguide` for anything that renders; add the deployment
 skill. That is a routing policy expressed as prose, and nothing checks it. The
 routing corpus in Phase 4 is the closest thing to a test.
 
-## The seven rules
+## The eleven rules
 
 | id                               | Rejects                                                         | Tier | Today                                           |
 | -------------------------------- | --------------------------------------------------------------- | ---- | ----------------------------------------------- |
@@ -67,27 +67,39 @@ routing corpus in Phase 4 is the closest thing to a test.
 | `router-no-stale-name`           | A reference to a skill that no longer exists                    | B    | clean                                           |
 | `router-tag-single-owner`        | A subject tag claimed by the dispatcher and a leaf              | B    | **red**: four tags                              |
 | `router-no-unsupported-platform` | A framework named in the table or tags with no skill serving it | B    | clean: all four exist                           |
+| `meta-public-env-secret`         | A secret exposed through a public env variable prefix           | B    | backlog, new                                    |
+| `meta-server-data-leak`          | Unfiltered server data serialized to the client                 | B    | backlog, new                                    |
+| `hydration-safe`                 | Browser-only globals used during render without a guard         | B    | backlog, new                                    |
+| `meta-route-validation`          | Dynamic route params used without validation                    | B    | backlog, new                                    |
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape. Rendering, routing and data loading
-      belong to the leaves; the component model to the framework skills; the
-      choice between the four to this dispatcher.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR 318 (leaf applications at ADRs 320-322) carries the meta family
+      shape: rendering, routing and data loading belong to the leaves, the
+      component model to the framework skills, the choice to this dispatcher;
+      no duplicate family ADR.
+- [x] ADR 319 carries Tier B dual detection; ADR 351 records the
+      router-specific decisions: eleven Tier B advisory rules (six shared
+      router rules, `router-no-unsupported-platform`, four retained backlog
+      rules `meta-public-env-secret`, `meta-server-data-leak`,
+      `hydration-safe`, `meta-route-validation`), the four-tag overlap and the
+      missing `rule-mcp` dispatcher row.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-router/`: `clean/`, `missing-child/`,
-      `unsupported-framework/`, `tag-overlap/`, each with a one-line
-      `README.md`.
-- [ ] Seven `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
-      `rule-meta`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [ ] `scripts/__tests__/fixtures/meta-router/`: `clean/`, `missing-child/`,
+      `unsupported-framework/`, `tag-overlap/`, each with a one-line `README.md`.
+- [ ] Eleven `CORPUS` pairs in `scripts/__tests__/fixtures/meta-router-corpus.mjs`
+      bound to `rule-meta` (not the ratcheted `guardrail-corpus.mjs`).
+- [ ] Suites under `skills/rule-meta/guardrails/__tests__/` written and watched
+      to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Register the shared six plus `router-no-unsupported-platform`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [ ] Register the six shared router rules, `router-no-unsupported-platform`
+      and the four backlog rules.
+- [ ] `guardrails: [...]` frontmatter lists all eleven, ids equal to the
+      exports.
 - [ ] Green the Phase 1 suites.
 
 ## Phase 3 - Build the door
@@ -105,16 +117,17 @@ routing corpus in Phase 4 is the closest thing to a test.
       Remix loaders each reach their leaf from a request that does not name it.
 - [ ] A prompt that names no framework and asks about rendering reaches
       `rule-meta`.
-- [ ] Catalog scan with the seven rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] Catalog scan with the eleven rules.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+      (use `node --check`).
 
 ## Retained area guardrail backlog
 
 ADR 133 proposed this rule set before ADR 166 moved area work into skill plans.
 This plan owns: `meta-public-env-secret`, `meta-server-data-leak`, `hydration-safe`, `meta-route-validation`.
 
-The fixtures-first, implementation, and verification phases above include these
-rules. They remain planned until those phase checkboxes close.
+All four are implemented as extra Tier B advisory rules in Phase 2 alongside
+the shared router rules (ADR 351); none is promoted.
 
 ## Model assignment
 
@@ -133,11 +146,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-meta/guardrails/__tests__/
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Dependency graph
@@ -148,10 +163,17 @@ Depends on: `rule-meta-astro` (HARD), `rule-meta-next` (HARD), `rule-meta-nuxt` 
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ## Open notes
 
+- Phase 0 tracks the four retained backlog ids (`meta-public-env-secret`,
+  `meta-server-data-leak`, `hydration-safe`, `meta-route-validation`) as extra
+  Tier B rules in ADR 351; corpus path moves to
+  `scripts/__tests__/fixtures/meta-router-corpus.mjs` off the ratcheted
+  `guardrail-corpus.mjs`. Note: the meta family shape is ADR 318 (not ADR 144,
+  which records the retired frontend leaves); the leaf applications are ADRs
+  320-322.
 - This plan waits on the generator (`rule-process` Phase 3) and the shared rule
   set (`rule-process` Phase 2). Both were also awaited by `rule-platform`, so the
   two router plans can be executed in one pass once the generator exists.
