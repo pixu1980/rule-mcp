@@ -1,9 +1,10 @@
 ---
 name: rule-process
 description: >-
-  Use when following development methodologies to route to the correct process
-  skill. Covers ADRs, BMAD, code review, documentation, feature workflow,
-  session handoff and handon, and prose/prompt compression via rule_tool_compress.
+  Use when following development workflows to route to the correct process
+  skill. Covers ADRs, code review, documentation, feature workflow, session
+  handoff and handon, and prose/prompt compression via rule_tool_compress.
+  Methodology choice lives in rule-method.
 tags:
   - "process"
   - "methodology"
