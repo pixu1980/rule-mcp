@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router table and Quick Selection are generated from one listing                                          | 2026-12-26 | accepted   | process, router, census, generator, routing, skills, decision                       |
 | [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | Platform router closes the platform area with seven Tier B guardrails                                                | 2026-12-26 | accepted   | platform, router, guardrails, routing, skills, decision                             |
 | [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | Meta router owns eleven Tier B guardrails                                                                            | 2026-12-26 | accepted   | meta, router, guardrails, routing, skills, decision                                 |
 | [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | Frontend router owns eleven Tier B guardrails                                                                        | 2026-12-26 | accepted   | frontend, router, guardrails, routing, skills, decision                             |
@@ -368,6 +369,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router's route table and Quick Selection come from one directory.                                                                                                                                                   | The process router table and Quick Selection can no longer drift apart, and.                                                                                                                                                    |
 | [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | `rule-platform` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                           | The platform area gets a checked closing router: coverage, tags and platform.                                                                                                                                                   |
 | [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | `rule-meta` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                              | The meta router gains a checked guardrail set for the first time: routing.                                                                                                                                                      |
 | [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | `rule-frontend` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The frontend router gains a checked guardrail set for the first time: routing.                                                                                                                                                  |
@@ -808,6 +810,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
@@ -881,6 +884,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
@@ -1120,6 +1124,39 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
+### routing
+
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
+- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
+- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
+- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
+- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
+- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
+- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
+- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
+- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
+- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
+- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
+- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
+- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
+- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
+- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
+- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
+- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
+
 ### architecture
 
 - [231](231-pnpm-workspace-with-packages-mcp-shared-docs-and-publish-from-packages-mcp.md) pnpm workspace with packages mcp shared docs and publish from packages/mcp
@@ -1151,38 +1188,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
-
-### routing
-
-- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
-- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
-- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
-- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
-- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
-- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
-- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
-- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
-- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
-- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
-- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
-- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
-- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
-- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
-- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
-- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
-- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
 ### governance
 
@@ -1447,6 +1452,22 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
 - [005](005-backend-framework-skills.md) Backend Framework Skills
 
+### process
+
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
+- [167](167-drop-the-spdx-file-headers.md) Drop the SPDX file headers
+- [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
+- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
+- [163](163-retire-closed-plans-into-adrs-and-one-handoff.md) Retire closed plans into ADRs and one handoff
+- [159](159-insert-a-quick-start-chapter-and-shift-the-handbook-numbering.md) Insert a quick-start chapter and shift the handbook numbering
+- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
+- [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
+- [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
+
 ### decision-models
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1491,21 +1512,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 - [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
-
-### process
-
-- [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
-- [167](167-drop-the-spdx-file-headers.md) Drop the SPDX file headers
-- [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
-- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
-- [163](163-retire-closed-plans-into-adrs-and-one-handoff.md) Retire closed plans into ADRs and one handoff
-- [159](159-insert-a-quick-start-chapter-and-shift-the-handbook-numbering.md) Insert a quick-start chapter and shift the handbook numbering
-- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
-- [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
-- [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
 
 ### prompts
 
@@ -1678,6 +1684,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 - [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
 
+### router
+
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+
 ### adr
 
 - [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
@@ -1747,16 +1764,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
 - [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 - [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-
-### router
-
-- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
-- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### agents
 
@@ -2046,6 +2053,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
 - [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
 - [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+
+### census
+
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [244](244-the-documentation-holds-no-html-and-the-census-writes-whole-files.md) The documentation holds no HTML and the census writes whole files
+- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
 
 ### code-graph
 
