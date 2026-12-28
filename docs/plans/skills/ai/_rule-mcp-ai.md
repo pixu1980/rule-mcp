@@ -1,7 +1,7 @@
 # rule-ai - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#84`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 344/345 pointers (family shape, no inherits, floor owner) plus ADR 346 for the seven Tier B router rules; no duplicated ADR. Index row `#84`.
 
 Area: ai, router, planned last in the area and last in the catalog.
 Siblings: `rule-ai-prompting`, `rule-ai-evals`, `rule-ai-context-engineering`,
@@ -178,6 +178,18 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ## Open notes
 
+- Phase 0 complete: router side recorded with pointers, no duplicate ADR —
+  ADR 344 (eleven-rule leaf floor, ADR 130/166 P10 placement) and ADR 345
+  (no child `inherits`, floor owner link kept by `router-ai-floor-reachable`);
+  ADR 137 is the README move and is superseded, authority ADR 130 as amended
+  by ADR 166 P10. ADR 346 records the seven Tier B router rules
+  (`router-dead-link`, `router-tool-name`, `router-child-listed`,
+  `router-quick-selection`, `router-no-stale-name`,
+  `router-no-stale-package`, `router-ai-floor-reachable`), advisory, shared
+  detection, no inheritance. Gate paths corrected to
+  `scripts/__tests__/fixtures/ai-router/`, `ai-router-corpus.mjs`,
+  `packages/mcp/core/detector/_rules.data.js`, `packages/mcp/core/skills/__tests__/`
+  and `packages/mcp/core/guardrails`; no `typecheck` script (`node --check`).
 - ADR 129 has been proposed since 2026-10-17. This plan is the first thing in the
   series that turns a proposed ADR into a plan instead of writing a new one, and
   that is the right order: the decision exists, the execution did not.
