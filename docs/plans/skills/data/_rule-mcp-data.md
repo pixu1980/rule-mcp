@@ -57,7 +57,7 @@ in the catalog duplicates it and no rule can check it. It stays.
    will.
 3. **Tag hygiene**: `sql` and `nosql` belong to the leaves that teach them.
 
-## The ten rules
+## The fifteen rules
 
 | id                        | Rejects                                                | Tier | Today                                         |
 | ------------------------- | ------------------------------------------------------ | ---- | --------------------------------------------- |
@@ -65,6 +65,11 @@ in the catalog duplicates it and no rule can check it. It stays.
 | `migration-safety`        | A migration that locks a hot table or cannot roll back | B    | existing, keep                                |
 | `parameterized-queries`   | A query built by string concatenation                  | B    | existing, keep                                |
 | `transaction-safety`      | A multi-statement write with no transaction boundary   | B    | existing, keep                                |
+| `no-select-star`          | A star projection in generic query-builder code        | B    | backlog, new                                  |
+| `query-limit`             | An unbounded query returning the whole table           | B    | backlog, new                                  |
+| `query-timeout`           | A query with no timeout bound                          | B    | backlog, new                                  |
+| `db-least-privilege`      | An admin or owner role used by the runtime connection  | B    | backlog, new                                  |
+| `migration-down`          | A migration with no down or rollback path              | B    | backlog, new                                  |
 | `router-dead-link`        | A relative link resolving to no `SKILL.md`             | B    | clean                                         |
 | `router-tool-name`        | A tool name the registry does not know                 | B    | clean                                         |
 | `router-child-listed`     | A skill under the area with no row                     | B    | clean: the best-covered router in the catalog |
@@ -82,26 +87,33 @@ Depends on: `rule-data-duckdb` (HARD), `rule-data-indexed-db` (HARD), `rule-data
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the data family shape, naming the inheritance pattern as the
-      area's decision and the reference model for the other areas.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR 329 (amended by ADR 331/333/334) carries the data family shape and
+      inheritance pattern; no duplicate family ADR.
+- [x] ADR 330 carries the Tier B dual-detection design; ADR 348 records the
+      router-specific decisions: fifteen Tier B advisory rules (four existing
+      area safety rules, six shared router rules, five retained backlog rules),
+      the `no-select-star`/`sql-no-select-star` and
+      `migration-down`/`migration-safety` boundaries, the Quick Selection gap
+      for `rule-data-validation`, and the `sql`/`nosql` tag overlap.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/data-router/`: `clean/`, `selection-without-row/`,
+- [ ] `scripts/__tests__/fixtures/data-router/`: `clean/`, `selection-without-row/`,
       `tag-overlap/`, `uninherited-leaf/`, each with a one-line `README.md`.
-- [ ] Ten `CORPUS` pairs bound to `rule-data`, four of them for the rules it
-      already owns.
-- [ ] Suites written and watched to fail with "rule not found".
+- [ ] Fifteen `CORPUS` pairs in `scripts/__tests__/fixtures/data-router-corpus.mjs`
+      bound to `rule-data`, four of them for the rules it already owns.
+- [ ] Suites under `skills/rule-data/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
-- [ ] Register the shared six beside the four existing files.
-- [ ] `guardrails:` frontmatter lists all ten, equal to the exports.
+- [ ] Register the six shared router rules and five backlog rules beside the
+      four existing files.
+- [ ] `guardrails:` frontmatter lists all fifteen, equal to the exports.
 - [ ] Green the Phase 1 suites.
 
 ### Phase 3 - Finish the area
@@ -113,20 +125,21 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 
 ### Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [ ] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`, `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites.
 - [ ] One routing prompt per leaf: eight requests that name no skill reach the
       eight leaves.
 - [ ] An inheritance check: every database leaf declares `inherits: [rule-data]`,
       and a new leaf without it fails.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
+      `node --check`).
 
 ## Retained area guardrail backlog
 
 ADR 131 proposed this rule set before ADR 166 moved area work into skill plans.
 This plan owns: `no-select-star`, `query-limit`, `query-timeout`, `db-least-privilege`, `migration-down`.
 
-The fixtures-first, implementation, and verification phases above include these
-rules. They remain planned until those phase checkboxes close.
+All five are implemented as extra Tier B advisory rules in Phase 2 alongside
+the shared router rules (ADR 348 names their boundaries); none is promoted.
 
 ## Model assignment
 
@@ -145,11 +158,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-data/guardrails/__tests__/
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Open notes
@@ -158,8 +173,8 @@ pnpm lint
   planned before this one, and not one of them used inheritance. A leaf that
   forgets `inherits` silently loses the safety rules, which is worse than owning
   none, because the catalog believes it is protected.
-- Ten rules on a router looks like a lot until four of them are the reason the
-  area works. The catalog's rule count is not the metric; the number of
+- Fifteen rules on a router looks like a lot until four of them are the reason
+  the area works and five are the retained area backlog. The catalog's rule count is not the metric; the number of
   statements with nothing behind them is.
 - The data area is the one area in this series where the plan is mostly
   protection and doors rather than repair: no dangling references, no invented
