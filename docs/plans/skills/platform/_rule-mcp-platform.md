@@ -1,7 +1,7 @@
 # rule-platform - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#41`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 352 closes the platform area and records the seven Tier B router rules; stale evidence corrected (mobile leaf done, row #85, table/quick selection/detector/gaps already satisfied, Phase 3 boxes will tick with note); gates fixed. Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
