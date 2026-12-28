@@ -211,6 +211,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **rule**: list ai-evals in the dispatcher (`a66b6e0`)
 - **plans**: tick ai-evals guardrails phase (`d1f70bc`)
 - **plans**: tick ai-evals red fixtures phase (`5fe5259`)
 - **plans**: tick ai-evals decisions phase (`774a7f3`)
