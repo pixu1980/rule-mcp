@@ -76,12 +76,17 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 | `rule-mcp` dispatcher | listed                                                    |
 | Inbound links         | the four leaves, the toolchain skills, the backend leaves |
 
-## The eight rules
+## The thirteen rules
 
 | id                        | Rejects                                                       | Tier | Today                                              |
 | ------------------------- | ------------------------------------------------------------- | ---- | -------------------------------------------------- |
 | `env-gitignore`           | A committed `.env` that git does not ignore                   | B    | existing, keep                                     |
 | `secret-detection`        | A literal secret in a tracked file                            | B    | existing, keep                                     |
+| `ci-image-digest-pinned`  | A CI container image pinned by tag rather than digest         | B    | backlog, new                                       |
+| `ci-no-secret-echo`       | A CI job echoing a secret to logs or output                   | B    | backlog, new                                       |
+| `ci-no-allow-failure`     | A failing CI gate hidden behind `allow_failure: true`         | B    | backlog, new                                       |
+| `ci-protected-deploy`     | A deploy job allowed on an unprotected ref                    | B    | backlog, new                                       |
+| `ci-provenance`           | A build with no provenance or attestation metadata            | B    | backlog, new                                       |
 | `router-dead-link`        | A relative link resolving to no `SKILL.md`                    | B    | clean                                              |
 | `router-tool-name`        | A tool name the registry does not know                        | B    | clean                                              |
 | `router-child-listed`     | A skill under the area with no row                            | B    | **red**: deploy-preview                            |
@@ -91,27 +96,31 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape. Testing owns the runner and coverage;
-      observability owns SLOs and telemetry; docker owns the image contract;
-      preview owns the pipeline; the router owns the two secret rules and the
-      routing.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the
-      table-versus-Quick-Selection rule this router motivated.
+- [x] ADR 327 (with Docker and observability amendments) carries the devops
+      family shape: testing owns runners and coverage, observability SLOs and
+      telemetry, Docker the image contract, deploy-preview the pipeline, and
+      the router owns the two secret rules and routing; no duplicate family
+      ADR.
+- [x] ADR 328 carries Tier B dual detection; ADR 349 records the
+      router-specific decisions: thirteen Tier B advisory rules (two secret
+      rules, six shared router rules, five retained `ci-*` backlog rules), the
+      table-versus-Quick-Selection rule, the deploy-preview drift and the
+      seven-tag overlap.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-router/`: `clean/`, `missing-child/`,
-      `selection-without-row/`, `tag-overlap/`, each with a one-line
-      `README.md`.
-- [ ] Eight `CORPUS` pairs bound to `rule-devops`, two of them for the rules it
-      already owns.
-- [ ] Suites written and watched to fail with "rule not found".
+- [ ] `scripts/__tests__/fixtures/devops-router/`: `clean/`, `missing-child/`,
+      `selection-without-row/`, `tag-overlap/`, each with a one-line `README.md`.
+- [ ] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/devops-router-corpus.mjs`
+      bound to `rule-devops`, two of them for the rules it already owns.
+- [ ] Suites under `skills/rule-devops/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Register the shared six beside `_env-gitignore.js` and
-      `_secret-detection.js`.
-- [ ] `guardrails:` frontmatter lists all eight ids, equal to the exports.
+- [ ] Register the six shared router rules and five backlog `ci-*` rules beside
+      `_env-gitignore.js` and `_secret-detection.js`.
+- [ ] `guardrails:` frontmatter lists all thirteen ids, equal to the exports.
 - [ ] Green the Phase 1 suites.
 
 ## Phase 3 - Close the drift
@@ -128,16 +137,17 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 - [ ] One routing prompt per leaf: container setup, preview pipeline, telemetry,
       test configuration each reach their leaf.
 - [ ] A prompt about a leaked `.env` still reaches this router, not a leaf.
-- [ ] Catalog scan with the eight rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] Catalog scan with the thirteen rules.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+      (use `node --check`).
 
 ## Retained area guardrail backlog
 
 ADR 128 proposed this rule set before ADR 166 moved area work into skill plans.
 This plan owns: `ci-image-digest-pinned`, `ci-no-secret-echo`, `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance`.
 
-The fixtures-first, implementation, and verification phases above include these
-rules. They remain planned until those phase checkboxes close.
+All five are implemented as extra Tier B advisory rules in Phase 2 alongside
+the shared router rules (ADR 349); none is promoted.
 
 ## Model assignment
 
@@ -156,11 +166,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-devops/guardrails/__tests__/
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Dependency graph
@@ -171,7 +183,7 @@ Depends on: `rule-devops-deploy-preview` (HARD), `rule-devops-docker` (HARD), `r
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ## Open notes
 
