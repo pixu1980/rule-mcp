@@ -212,6 +212,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-prompting cross-links phase (`266f671`)
 - **ai-prompting**: name the lifecycle owner in the stop section (`8e80402`)
 - **ai-prompting**: point the review section at code review (`c94bdac`)
 - **ai-prompting**: defer context engineering to its owner skill (`c445536`)
