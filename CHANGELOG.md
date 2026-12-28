@@ -210,6 +210,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **rule**: list ai-context-engineering in the dispatcher (`66595bf`)
 - **plans**: tick ai-context-engineering guardrails phase (`d31e276`)
 - **plans**: tick ai-context-engineering fixtures phase (`d45d464`)
 - **plans**: tick ai-context-engineering decisions phase (`127a0d5`)
