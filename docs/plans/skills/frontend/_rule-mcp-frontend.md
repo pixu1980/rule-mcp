@@ -1,7 +1,7 @@
 # rule-frontend - plan
 
-Status: `in-progress`
-Notes: Phase 3 verified no rule-frontend gap entry; meta rows/Quick lines replaced by rule-meta pointer; tags trimmed to frontend/ui/index; live scan 0 findings; census current. Index row `#56`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 18/18 (11 rules; 133 routing prompts exact 111/133 83%, top 130/133 98%; six leaf prompts + rendering exact to rule-meta-nuxt; catalog 0 findings). Index row `#56`.
 
 Area: frontend, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: the six leaves (`workers`, `vue`, `svelte`, `solidjs`, `react`,
@@ -129,13 +129,13 @@ instead of copying six lines each.
 
 ## Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One routing prompt per leaf: a request that names no skill reaches each
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One routing prompt per leaf: a request that names no skill reaches each
       of the six frontend leaves.
-- [ ] A prompt about rendering with no framework named reaches `rule-meta`, not
+- [x] A prompt about rendering with no framework named reaches `rule-meta`, not
       this router.
-- [ ] Catalog scan with the eleven rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+- [x] Catalog scan with the eleven rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
       (use `node --check`).
 
 ## Retained area guardrail backlog
@@ -182,7 +182,15 @@ Feeds:,
 
 Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Open notes
+## Phase 4 complete: `_router-child-coverage`/`_corpus`/
+
+`_routing-corpus` green; added `scripts/__tests__/fixtures/frontend-routing-corpus.mjs`
+with six prompts (angular, react, solidjs, svelte, vue, workers) plus the
+rendering prompt "server side rendering with file based routing" pinned
+exactly to `rule-meta-nuxt` (meta set, not the frontend router); routing now
+exact 111/133 (83%) and top-or-alternative 130/133 (98%), floors hold;
+catalog scan with all eleven rules 0 findings; census current, lint exit 0,
+no `typecheck` script (`node --check` ok).
 
 - Phase 3 complete: `scripts/data/router-gaps.data.mjs` `ROUTER_GAPS` is `{}`
   with no `rule-frontend` entry (verified, no edit); the four meta table rows
