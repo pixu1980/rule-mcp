@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ai-context-engineering**: add the four context engineering guardrails (`f31a914`)
 - **ai-agent-architecture**: add the eleven AI agent guardrails (`6a867c7`)
 - **backend-workers**: add the six backend worker guardrails (`5a18b0a`)
 - **backend-security**: add the sixteen backend security guardrails (`513d881`)
