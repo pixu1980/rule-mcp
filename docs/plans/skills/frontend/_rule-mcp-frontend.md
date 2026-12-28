@@ -1,7 +1,7 @@
 # rule-frontend - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#56`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 325/326 pointers plus ADR 350 for the eleven Tier B router rules (four backlog ids `xss-sink-sanitized`, `fe-list-key`, `fe-effect-cleanup`, `ce-valid` tracked); corpus path corrected; gates fixed; 3 of 18 boxes closed. Index row `#56`.
 
 Area: frontend, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: the six leaves (`workers`, `vue`, `svelte`, `solidjs`, `react`,
