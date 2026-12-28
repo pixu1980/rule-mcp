@@ -80,6 +80,7 @@ import { AI_CONTEXT_ENGINEERING_CORPUS } from "../../../../../scripts/__tests__/
 import { AI_EVALS_CORPUS } from "../../../../../scripts/__tests__/fixtures/ai-evals-corpus.mjs";
 import { AI_PROMPTING_CORPUS } from "../../../../../scripts/__tests__/fixtures/ai-prompting-corpus.mjs";
 import { AI_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixtures/ai-router-corpus.mjs";
+import { BACKEND_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-router-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -165,6 +166,7 @@ export const CORPUS = [
   ...AI_EVALS_CORPUS,
   ...AI_PROMPTING_CORPUS,
   ...AI_ROUTER_CORPUS,
+  ...BACKEND_ROUTER_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
