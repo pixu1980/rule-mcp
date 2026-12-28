@@ -222,6 +222,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick platform router door phase (`e1f1786`)
 - **platform**: trim router tags to platform and index (`e65dff6`)
 - **plans**: tick platform router mobile plan phase (`3acc698`)
 - **plans**: tick platform router guardrails phase (`80068af`)
