@@ -222,6 +222,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick process router red fixtures phase (`5df2d54`)
 - **plans**: tick process router decisions phase (`0ab4c9d`)
 - **plans**: record process router decisions and stale-evidence corrections (`9334b3e`)
 - **adr**: record the process router rule design (`81bbbfa`)
