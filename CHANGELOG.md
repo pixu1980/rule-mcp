@@ -221,6 +221,8 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick platform router decisions phase (`c04e54f`)
+- **plans**: record platform router decisions and stale-evidence corrections (`6c2a2d0`)
 - **adr**: record platform router closure and guardrail design (`af073b8`)
 - **plans**: close the meta router plan (`b61e84f`)
 - **plans**: tick meta router door phase (`4dc3c1e`)
