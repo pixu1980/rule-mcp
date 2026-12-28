@@ -217,6 +217,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the data router plan (`170d700`)
 - **plans**: tick data router area-finish phase (`ce17eab`)
 - **data**: trim router tags to data database and index (`0a1bf9a`)
 - **data**: add validation to the quick selection (`4e8a6a6`)
