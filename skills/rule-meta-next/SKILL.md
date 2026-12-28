@@ -6,6 +6,9 @@ tags:
   - "frontend"
   - "meta"
   - "next"
+  - "ssr"
+  - "ssg"
+  - "routing"
 frameworks: [next, react]
 guardrails:
   - meta-no-duplicate-core-rules

@@ -6,6 +6,9 @@ tags:
   - "frontend"
   - "meta"
   - "nuxt"
+  - "ssr"
+  - "ssg"
+  - "routing"
 frameworks: [nuxt, vue]
 guardrails:
   - meta-no-duplicate-core-rules

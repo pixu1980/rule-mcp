@@ -6,6 +6,8 @@ tags:
   - "frontend"
   - "meta"
   - "remix"
+  - "ssr"
+  - "routing"
 frameworks: [remix, react]
 guardrails:
   - meta-no-duplicate-core-rules

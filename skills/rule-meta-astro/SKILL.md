@@ -5,6 +5,7 @@ description: >-
 tags:
   - "frontend"
   - "astro"
+  - "islands"
 frameworks: [astro]
 guardrails:
   - meta-no-duplicate-core-rules
