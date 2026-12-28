@@ -1,7 +1,7 @@
 # rule-devops - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites for eleven new router rules; two existing secret rules keep their pairs in guardrail-corpus/secret-corpus (13 total for rule-devops). Index row `#61`.
+Notes: Phase 2 eleven new router rules green; frontmatter 13 ids equal exports; catalog scan flags only router-tag-single-owner (7 tags) — deploy-preview table/Quick Selection already agree; all Tier B advisory. Index row `#61`.
 
 Area: devops, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-devops-testing`, `rule-devops-observability`, `rule-devops-docker`,
@@ -118,10 +118,10 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 
 ## Phase 2 - The rules
 
-- [ ] Register the six shared router rules and five backlog `ci-*` rules beside
+- [x] Register the six shared router rules and five backlog `ci-*` rules beside
       `_env-gitignore.js` and `_secret-detection.js`.
-- [ ] `guardrails:` frontmatter lists all thirteen ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter lists all thirteen ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Close the drift
 
@@ -187,6 +187,23 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 2 complete: eleven new Tier B rules in
+  `skills/rule-devops/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `ci-image-digest-pinned`, `ci-no-secret-echo`,
+  `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance`) beside the two
+  existing secret rules; four shared wrappers reuse `GUARDRAIL_HELPERS.router`
+  while the devops `router-quick-selection` checks both directions (row
+  without line and line without row), `router-tag-single-owner` and the CI
+  rules are devops-local; frontmatter lists all thirteen ids equal to exports,
+  no `inherits` change; corpus all thirteen 1.00/1.00; helper files stay under
+  the 150-line cap; all Tier B advisory, no promotion step. Catalog scan:
+  live `rule-devops` leaf flags only `router-tag-single-owner` with 7
+  findings (`ci`, `cd`, `docker`, `preview`, `testing`, `observability`,
+  `version`); `router-child-listed` and `router-quick-selection` are clean
+  because the table and Quick Selection already carry deploy-preview (plan
+  evidence stale); other skills 0 findings. Phase 3 trims tags to `devops`
+  and `index`.
 - Phase 1 complete: fourteen fixture trees under
   `scripts/__tests__/fixtures/devops-router/` (`clean` plus one tree per all
   thirteen rules); `devops-router-corpus.mjs` has eleven bad/good pairs for

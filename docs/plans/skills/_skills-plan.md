@@ -404,7 +404,7 @@ file, so a stale row fails rather than misleads.
 | `rule-ai`                       | router | done        | 18/18 | 10    |
 | `rule-backend`                  | router | done        | 16/16 | 10    |
 | `rule-data`                     | router | done        | 16/16 | 10    |
-| `rule-devops`                   | router | in-progress | 5/16  | 10    |
+| `rule-devops`                   | router | in-progress | 8/16  | 10    |
 | `rule-frontend`                 | router | planned     | 1/18  | 10    |
 | `rule-meta`                     | router | planned     | 0/16  | 10    |
 | `rule-platform`                 | router | planned     | 0/20  | 10    |
