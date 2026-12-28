@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **process-router**: add the six shared router guardrails (`ee420bd`)
 - **platform-router**: add the seven router guardrails (`099c4d5`)
 - **meta-router**: add the eleven router guardrails (`a64d74f`)
 - **frontend-router**: add the eleven router guardrails (`10db751`)
