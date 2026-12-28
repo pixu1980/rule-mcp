@@ -87,11 +87,11 @@ routing corpus in Phase 4 is the closest thing to a test.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/meta-router/`: `clean/`, `missing-child/`,
+- [x] `scripts/__tests__/fixtures/meta-router/`: `clean/`, `missing-child/`,
       `unsupported-framework/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Eleven `CORPUS` pairs in `scripts/__tests__/fixtures/meta-router-corpus.mjs`
+- [x] Eleven `CORPUS` pairs in `scripts/__tests__/fixtures/meta-router-corpus.mjs`
       bound to `rule-meta` (not the ratcheted `guardrail-corpus.mjs`).
-- [ ] Suites under `skills/rule-meta/guardrails/__tests__/` written and watched
+- [x] Suites under `skills/rule-meta/guardrails/__tests__/` written and watched
       to fail with "rule not found".
 
 ## Phase 2 - The rules
@@ -167,6 +167,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 1 complete: twelve fixture trees under
+  `scripts/__tests__/fixtures/meta-router/` (`clean` plus one tree per all
+  eleven rules); `meta-router-corpus.mjs` has eleven bad/good pairs bound to
+  `rule-meta`, spread into `_scores.fixture.mjs`; eleven red suites under the
+  new `skills/rule-meta/guardrails/__tests__/` failing "rule not found".
 - Phase 0 tracks the four retained backlog ids (`meta-public-env-secret`,
   `meta-server-data-leak`, `hydration-safe`, `meta-route-validation`) as extra
   Tier B rules in ADR 351; corpus path moves to
