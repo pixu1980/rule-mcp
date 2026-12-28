@@ -1,7 +1,7 @@
 # rule-devops - plan
 
 Status: `in-progress`
-Notes: Phase 2 eleven new router rules green; frontmatter 13 ids equal exports; catalog scan flags only router-tag-single-owner (7 tags) — deploy-preview table/Quick Selection already agree; all Tier B advisory. Index row `#61`.
+Notes: Phase 3 verified preview row present and `ROUTER_GAPS` has no devops entry (empty object); table/Quick Selection already agree and rule keeps them equal; tags trimmed to devops/index; scan 0 findings. Index row `#61`.
 
 Area: devops, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-devops-testing`, `rule-devops-observability`, `rule-devops-docker`,
@@ -125,11 +125,11 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 
 ## Phase 3 - Close the drift
 
-- [ ] The table gains the deploy-preview row and the gap entry is deleted.
-- [ ] Table and Quick Selection are generated from one source once the census
+- [x] The table gains the deploy-preview row and the gap entry is deleted.
+- [x] Table and Quick Selection are generated from one source once the census
       generator exists; until then, both are edited in the same commit and the
       rule keeps them equal.
-- [ ] Tags reduced to `devops` and `index`.
+- [x] Tags reduced to `devops` and `index`.
 
 ## Phase 4 - Verification
 
@@ -187,6 +187,14 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 3 complete: deploy-preview row already at `skills/rule-devops/SKILL.md`
+  line 39 and `scripts/data/router-gaps.data.mjs` `ROUTER_GAPS` is an empty
+  object with no devops entry (verified, no edit); table and Quick Selection
+  already agree on all four leaves and the bidirectional
+  `router-quick-selection` rule keeps them equal (no census generator yet);
+  tags trimmed to `devops` and `index`, clearing
+  `router-tag-single-owner` on all seven findings; live leaf and catalog scan
+  now 0 findings for the eleven rules.
 - Phase 2 complete: eleven new Tier B rules in
   `skills/rule-devops/guardrails/` (`router-dead-link`, `router-tool-name`,
   `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
