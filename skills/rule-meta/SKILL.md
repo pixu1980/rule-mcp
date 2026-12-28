@@ -6,10 +6,6 @@ tags:
   - meta
   - meta-framework
   - dispatcher
-  - ssr
-  - ssg
-  - islands
-  - routing
 frameworks: [astro, next, nuxt, remix]
 guardrails:
   - router-dead-link
