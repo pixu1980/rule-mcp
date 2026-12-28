@@ -1,7 +1,7 @@
 # rule-data - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 329/330 pointers plus ADR 348 for the fifteen Tier B router rules (counts corrected to fifteen); gates corrected. Index row `#70`.
+Notes: Phase 1 red fixtures/suites for the eleven new router rules; four existing area pairs stay in guardrail-corpus (15 total for rule-data). Index row `#70`.
 
 Area: data, router, planned last in the area (`DEPENDENCIES.md`). Siblings: the
 eight leaves. `rule-data-validation` keeps the plan it already has (`#62`), which
@@ -102,11 +102,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/data-router/`: `clean/`, `selection-without-row/`,
+- [x] `scripts/__tests__/fixtures/data-router/`: `clean/`, `selection-without-row/`,
       `tag-overlap/`, `uninherited-leaf/`, each with a one-line `README.md`.
-- [ ] Fifteen `CORPUS` pairs in `scripts/__tests__/fixtures/data-router-corpus.mjs`
+- [x] Fifteen `CORPUS` pairs in `scripts/__tests__/fixtures/data-router-corpus.mjs`
       bound to `rule-data`, four of them for the rules it already owns.
-- [ ] Suites under `skills/rule-data/guardrails/__tests__/` written and
+- [x] Suites under `skills/rule-data/guardrails/__tests__/` written and
       watched to fail with "rule not found".
 
 ### Phase 2 - The rules
@@ -169,6 +169,13 @@ node --check on touched JS (no typecheck script)
 
 ## Open notes
 
+- Phase 1 complete: seventeen fixture trees under
+  `scripts/__tests__/fixtures/data-router/` (`clean`, `uninherited-leaf`, plus
+  one tree per rule for all fifteen); `data-router-corpus.mjs` has eleven
+  bad/good pairs for the new rules (the four existing area rules keep their
+  pairs in `guardrail-corpus.mjs`, no duplicates — fifteen total for
+  `rule-data`), spread into `_scores.fixture.mjs`; eleven red suites under
+  `skills/rule-data/guardrails/__tests__/` failing "rule not found".
 - Phase 0 complete: family shape and inheritance carried by ADR 329 (amended
   by ADR 331/333/334), Tier B design by ADR 330, no duplicate family ADR;
   ADR 348 records the router-specific design — fifteen Tier B advisory rules
