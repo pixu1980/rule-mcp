@@ -1,7 +1,7 @@
 # rule-devops - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 327/328 pointers plus ADR 349 for the thirteen Tier B router rules (counts corrected to thirteen; five backlog ids `ci-image-digest-pinned`, `ci-no-secret-echo`, `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance` tracked); gates corrected. Index row `#61`.
+Notes: Phase 1 red fixtures/suites for eleven new router rules; two existing secret rules keep their pairs in guardrail-corpus/secret-corpus (13 total for rule-devops). Index row `#61`.
 
 Area: devops, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-devops-testing`, `rule-devops-observability`, `rule-devops-docker`,
@@ -109,11 +109,11 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/devops-router/`: `clean/`, `missing-child/`,
+- [x] `scripts/__tests__/fixtures/devops-router/`: `clean/`, `missing-child/`,
       `selection-without-row/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/devops-router-corpus.mjs`
+- [x] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/devops-router-corpus.mjs`
       bound to `rule-devops`, two of them for the rules it already owns.
-- [ ] Suites under `skills/rule-devops/guardrails/__tests__/` written and
+- [x] Suites under `skills/rule-devops/guardrails/__tests__/` written and
       watched to fail with "rule not found".
 
 ## Phase 2 - The rules
@@ -187,6 +187,14 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 1 complete: fourteen fixture trees under
+  `scripts/__tests__/fixtures/devops-router/` (`clean` plus one tree per all
+  thirteen rules); `devops-router-corpus.mjs` has eleven bad/good pairs for
+  the new rules (the two existing secret rules keep their pairs in
+  `guardrail-corpus.mjs` and `secret-corpus.mjs`, no duplicates — thirteen
+  total for `rule-devops`), spread into `_scores.fixture.mjs`; eleven red
+  suites under `skills/rule-devops/guardrails/__tests__/` failing
+  "rule not found".
 - Phase 0 complete: family shape carried by ADR 327 (with Docker and
   observability amendments), Tier B dual detection by ADR 328, no duplicate
   family ADR; ADR 349 records the router-specific design — thirteen Tier B
