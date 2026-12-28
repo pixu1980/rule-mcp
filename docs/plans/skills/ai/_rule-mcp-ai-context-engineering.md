@@ -1,7 +1,7 @@
 # rule-ai-context-engineering - plan
 
-Status: `in-progress`
-Notes: Phase 3 dispatcher row; handoff section names rule_tool_handoff + rule-process-ai (owner-named cleared); rule-ai-prompting cross-links the budget owner; leaf 0 findings, catalog 0; no inherits. Index row `#82`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (four context rules; leaf 0 findings, catalog 0; no inherits). Index row `#82`.
 
 Area: ai, leaf. **195 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-evals`,
@@ -73,9 +73,9 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-context-engineering/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-context-engineering/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -93,6 +93,11 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Context engineering guardrail suite 12/12;
+  corpus/routing/router-child 11/11 (routing exact 79/101 / 78%, top-or-
+  alternative 98/101 / 97%); context leaf 0 findings and catalog 0 for the
+  four rules; no `inherits` line; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Phase 3 complete: `rule-mcp` dispatcher row added; handoff section names
   `rule_tool_handoff` and `rule-process-ai` as artifact owners while compaction
   advice stays here (`context-owner-named` cleared); `rule-ai-prompting`
