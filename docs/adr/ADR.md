@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | AI child leaves declare no inherits and link the floor owner                                                         | 2026-12-26 | accepted   | ai, family, inheritance, skills, guardrails, decision                               |
 | [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md)                                | AI agent architecture owns the eleven-rule AI guardrail family in the leaf                                           | 2026-12-26 | accepted   | ai, agents, guardrails, family, skills, decision                                    |
 | [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md)                                             | Server workers and browser workers are two counterpart leaves                                                        | 2026-12-26 | accepted   | backend, workers, node, runtime, family, skills, guardrails, decision               |
 | [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | Backend security guardrails are Tier B advisory with sixteen rules                                                   | 2026-12-26 | accepted   | backend, security, guardrails, corpus, decision                                     |
@@ -360,6 +361,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | `rule-ai-context-engineering` adopts ADR 344 and the owner decision:.                                                                                                                                                           | The AI children follow the same inheritance truth as the rest of the catalog:.                                                                                                                                                  |
 | [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md)                                | The AI family has one shape:.                                                                                                                                                                                                   | The AI area gets its first deterministic floor at the leaf that explains the.                                                                                                                                                   |
 | [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md)                                             | `rule-backend-workers` adopts ADR 335 and ADR 336 and records the two-leaf.                                                                                                                                                     | Server and browser worker guidance have one owner each and point at each other.                                                                                                                                                 |
 | [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | `rule-backend-security` owns sixteen Tier B advisory rules with dual detection.                                                                                                                                                 | The security leaf gains sixteen deterministic checks around its six inherited.                                                                                                                                                  |
@@ -712,6 +714,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
 - [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
@@ -784,6 +787,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
 - [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
@@ -905,6 +909,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
 - [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
@@ -1189,6 +1194,31 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [038](038-installer-self-heals-global-shim-surfaces-failures-gates-tui-rendering.md) Installer self-heals its global shim, surfaces failures, and gates TUI rendering
 - [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
 
+### family
+
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+
 ### routing
 
 - [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
@@ -1213,30 +1243,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
-
-### family
-
-- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
-- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
-- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
-- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
-- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
-- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
-- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
-- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
-- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
-- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
-- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
-- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
-- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
-- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
-- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
 ### toolchain
 
@@ -1685,6 +1691,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
+### ai
+
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
+- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
+- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
+
 ### auto-log
 
 - [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
@@ -1729,14 +1744,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [117](117-normalize-history-on-the-merge-base-and-hold-every-rewrite-to-a-tree-invariant.md) Normalize history on the merge base and hold every rewrite to a tree invariant
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
-
-### ai
-
-- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
-- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
-- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
-- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
 
 ### compression
 
