@@ -220,6 +220,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the frontend router plan (`d83da3e`)
 - **plans**: tick frontend router boundary phase (`a03e2f0`)
 - **frontend**: trim router tags to frontend ui and index (`54c43dd`)
 - **frontend**: replace meta rows with one rule-meta pointer (`3d82529`)
