@@ -66,4 +66,5 @@ Responses are compressed automatically by the server: keep them factual and free
 - [rule-devops-observability](../rule-devops-observability/SKILL.md)
 - [rule-devops-deploy-preview](../rule-devops-deploy-preview/SKILL.md) - Ephemeral per-MR preview environments on DigitalOcean App Platform
 - [rule-frontend-workers](../rule-frontend-workers/SKILL.md) - Off-main-thread workers, worker pools and measurement
+- [rule-meta](../rule-meta/SKILL.md) - Meta-framework dispatcher for Astro, Next.js, Nuxt and Remix
 - [rule-process-code-review](../rule-process-code-review/SKILL.md)
