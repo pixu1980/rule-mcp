@@ -225,6 +225,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **process**: move the methodology pointer out of the router description (`b49ee28`)
 - **plans**: tick process router generator phase (`7357c77`)
 - **process**: name the readme and tdd purposes in their headings (`e06bb5e`)
 - **plans**: tick process router guardrails phase (`80e1660`)
