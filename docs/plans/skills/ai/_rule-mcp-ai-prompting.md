@@ -1,7 +1,7 @@
 # rule-ai-prompting - plan
 
 Status: `in-progress`
-Notes: Phase 2 four prompt rules registered and green; frontmatter four ids equal exports, no inherits; catalog scan reports owner-named on 1 section for Phase 3; all Tier B advisory. Index row `#80`.
+Notes: Phase 3 dispatcher row; context section defers to rule-ai-context-engineering; review section links rule-process-code-review; owner finding cleared 0; no inherits. Index row `#80`.
 
 Area: ai, leaf. **159 lines**, one file, no `guardrails/`, **no dispatcher row**
 (zero occurrences in `rule/SKILL.md`), and no `inherits:` line. Siblings:
@@ -86,10 +86,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Door and cross-links
 
-- [ ] `rule-mcp` dispatcher row: the leaf has none today.
-- [ ] The context-engineering section points at `rule-ai-context-engineering`
+- [x] `rule-mcp` dispatcher row: the leaf has none today.
+- [x] The context-engineering section points at `rule-ai-context-engineering`
       instead of summarizing it.
-- [ ] The review section points at `rule-process-code-review`.
+- [x] The review section points at `rule-process-code-review`.
 
 ### Phase 4 - Verification
 
@@ -113,6 +113,11 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: `rule-mcp` dispatcher row added; context-engineering
+  section defers to `rule-ai-context-engineering` instead of summarizing;
+  review section links `rule-process-code-review`; `When to stop prompting`
+  names `rule-process-ai` and `rule-ai-context-engineering` (owner finding
+  cleared); leaf 0 findings, catalog 0; no `inherits` line.
 - Phase 2 complete: four Tier B rules in
   `skills/rule-ai-prompting/guardrails/` (`ai-prompt-points-not-pastes`,
   `ai-prompt-teaching-no-code`, `ai-prompt-output-reviewed`,
