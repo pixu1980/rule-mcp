@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | Backend router owns thirteen Tier B guardrails                                                                       | 2026-12-26 | accepted   | backend, router, guardrails, routing, inheritance, skills, decision                 |
 | [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | AI router owns seven Tier B routing guardrails                                                                       | 2026-12-26 | accepted   | ai, router, guardrails, routing, skills, decision                                   |
 | [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | AI child leaves declare no inherits and link the floor owner                                                         | 2026-12-26 | accepted   | ai, family, inheritance, skills, guardrails, decision                               |
 | [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md)                                | AI agent architecture owns the eleven-rule AI guardrail family in the leaf                                           | 2026-12-26 | accepted   | ai, agents, guardrails, family, skills, decision                                    |
@@ -362,6 +363,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | `rule-backend` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                         | The backend router owns its HTTP floor plus routing hygiene in one place,.                                                                                                                                                      |
 | [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | `rule-ai` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                                 | The AI area has a checked router: dead links, unknown tool names, missing.                                                                                                                                                      |
 | [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | `rule-ai-context-engineering` adopts ADR 344 and the owner decision:.                                                                                                                                                           | The AI children follow the same inheritance truth as the rest of the catalog:.                                                                                                                                                  |
 | [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md)                                | The AI family has one shape:.                                                                                                                                                                                                   | The AI area gets its first deterministic floor at the leaf that explains the.                                                                                                                                                   |
@@ -716,6 +718,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
@@ -790,6 +793,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
@@ -857,6 +861,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 - [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
@@ -1122,6 +1127,33 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
+### routing
+
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
+- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
+- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
+- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
+- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
+- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
+- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
+- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
+- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
+- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
+- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
+- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
+- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
+- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
+- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
+- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
+- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
+
 ### governance
 
 - [241](241-turn-off-the-asterisk-prefix-documentation-rule.md) Turn off the asterisk-prefix documentation rule
@@ -1173,32 +1205,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
 - [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
 - [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
-
-### routing
-
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
-- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
-- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
-- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
-- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
-- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
-- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
-- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
-- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
-- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
-- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
-- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
-- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
-- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
-- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
-- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
 ### cli
 
@@ -1396,6 +1402,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### backend
 
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
 - [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
 - [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
 - [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
