@@ -210,6 +210,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-context-engineering shape phase (`a976bb2`)
 - **ai-prompting**: cross-link the context budget owner (`59850a7`)
 - **ai-context-engineering**: name rule-process-ai as the handoff owner (`e686871`)
 - **rule**: list ai-context-engineering in the dispatcher (`66595bf`)
