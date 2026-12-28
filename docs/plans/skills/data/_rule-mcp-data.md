@@ -1,6 +1,6 @@
 # rule-data - plan
 
-Status: `in-progress`
+Status: `done`
 Notes: Phase 1 red fixtures/suites for the eleven new router rules; four existing area pairs stay in guardrail-corpus (15 total for rule-data). Index row `#70`.
 
 Area: data, router, planned last in the area (`DEPENDENCIES.md`). Siblings: the
@@ -125,12 +125,12 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 4 - Verification
 
-- [ ] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`, `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites.
-- [ ] One routing prompt per leaf: eight requests that name no skill reach the
+- [x] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`, `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites.
+- [x] One routing prompt per leaf: eight requests that name no skill reach the
       eight leaves.
-- [ ] An inheritance check: every database leaf declares `inherits: [rule-data]`,
+- [x] An inheritance check: every database leaf declares `inherits: [rule-data]`,
       and a new leaf without it fails.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
       `node --check`).
 
 ## Retained area guardrail backlog
@@ -169,6 +169,16 @@ node --check on touched JS (no typecheck script)
 
 ## Open notes
 
+- Phase 4 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+  green; added `scripts/__tests__/fixtures/data-routing-corpus.mjs` with one
+  prompt per database leaf (sql, postgresql, mysql, mongodb, sqlite, duckdb,
+  indexed-db, validation) wired into `_routing-corpus.test.mjs` — routing now
+  exact 99/121 (82%) and top-or-alternative 118/121 (98%), floors hold; added
+  `skills/rule-data/guardrails/__tests__/_leaf-inheritance.test.mjs`
+  asserting the seven database leaves declare `inherits: [rule-data]`
+  (`rule-data-validation` is the business-validation leaf, not a database
+  leaf); census current, lint exit 0, no `typecheck` script (`node --check`
+  ok).
 - Phase 3 complete: `rule-data` Quick Selection gained the
   `rule-data-validation` line (clears `router-quick-selection`); dispatcher
   rows for sqlite, duckdb and indexed-db were already at
