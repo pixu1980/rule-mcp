@@ -400,7 +400,7 @@ file, so a stale row fails rather than misleads.
 | `rule-ai-agent-architecture`    | leaf   | done        | 14/14 | 9     |
 | `rule-ai-context-engineering`   | leaf   | done        | 14/14 | 9     |
 | `rule-ai-evals`                 | leaf   | done        | 14/14 | 9     |
-| `rule-ai-prompting`             | leaf   | planned     | 0/15  | 9     |
+| `rule-ai-prompting`             | leaf   | in-progress | 3/15  | 9     |
 | `rule-ai`                       | router | planned     | 0/18  | 10    |
 | `rule-backend`                  | router | planned     | 0/16  | 10    |
 | `rule-data`                     | router | planned     | 0/16  | 10    |

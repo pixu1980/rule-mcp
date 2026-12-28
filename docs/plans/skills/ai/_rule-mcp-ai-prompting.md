@@ -1,7 +1,7 @@
 # rule-ai-prompting - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#80`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions applied per ADR 344/345 — no `inherits` line; floor lives in `rule-ai-agent-architecture`. Index row `#80`.
 
 Area: ai, leaf. **159 lines**, one file, no `guardrails/`, **no dispatcher row**
 (zero occurrences in `rule/SKILL.md`), and no `inherits:` line. Siblings:
@@ -113,6 +113,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 345 correction applied (the eight `ai-*` floor rules
+  live in `rule-ai-agent-architecture`, not `rule-ai/guardrails`; this leaf
+  links the floor owner and declares NO `inherits`); ADR 344/345 family shape
+  pointers recorded (ADR 137 is the README move, authority ADR 130 as amended
+  by ADR 166 P10); gate paths corrected to `scripts/__tests__/fixtures/`,
+  `ai-prompting-corpus.mjs` and `packages/mcp/core`; frontmatter box points at
+  four ids equal to exports and no `inherits`. Four Tier B advisory rules
+  `ai-prompt-points-not-pastes`, `ai-prompt-teaching-no-code`,
+  `ai-prompt-output-reviewed`, `ai-prompt-owner-named`; no promotion step.
 - This is the one skill in the catalog whose subject is how to talk to the agent
   reading it. That makes its rules unusually easy to violate in the same session,
   which is an argument for them being advisory rather than blocking.
