@@ -1,7 +1,7 @@
 # rule-devops - plan
 
-Status: `in-progress`
-Notes: Phase 3 verified preview row present and `ROUTER_GAPS` has no devops entry (empty object); table/Quick Selection already agree and rule keeps them equal; tags trimmed to devops/index; scan 0 findings. Index row `#61`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 16/16 (13 rules; 126 routing prompts exact 104/126 83%, top 123/126 98%; leaked .env prompt routes router rule-devops exactly; catalog 0 findings). Index row `#61`.
 
 Area: devops, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-devops-testing`, `rule-devops-observability`, `rule-devops-docker`,
@@ -133,12 +133,12 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 
 ## Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One routing prompt per leaf: container setup, preview pipeline, telemetry,
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One routing prompt per leaf: container setup, preview pipeline, telemetry,
       test configuration each reach their leaf.
-- [ ] A prompt about a leaked `.env` still reaches this router, not a leaf.
-- [ ] Catalog scan with the thirteen rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+- [x] A prompt about a leaked `.env` still reaches this router, not a leaf.
+- [x] Catalog scan with the thirteen rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
       (use `node --check`).
 
 ## Retained area guardrail backlog
@@ -187,6 +187,15 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 4 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+  green; added `scripts/__tests__/fixtures/devops-routing-corpus.mjs` with
+  four leaf prompts (container/docker, preview pipeline, observability,
+  test configuration) plus the leaked `.env` prompt pinned exactly to
+  `rule-devops` (not a leaf) via the new optional `exact` flag in the routing
+  corpus test — routing now exact 104/126 (83%) and top-or-alternative
+  123/126 (98%), floors hold; catalog scan with all thirteen rules reports 0
+  findings; census current, lint exit 0, no `typecheck` script
+  (`node --check` ok).
 - Phase 3 complete: deploy-preview row already at `skills/rule-devops/SKILL.md`
   line 39 and `scripts/data/router-gaps.data.mjs` `ROUTER_GAPS` is an empty
   object with no devops entry (verified, no edit); table and Quick Selection
