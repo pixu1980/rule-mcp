@@ -212,6 +212,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the ai-prompting plan (`2333409`)
 - **plans**: tick ai-prompting cross-links phase (`266f671`)
 - **ai-prompting**: name the lifecycle owner in the stop section (`8e80402`)
 - **ai-prompting**: point the review section at code review (`c94bdac`)
