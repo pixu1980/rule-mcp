@@ -12,6 +12,14 @@ tags:
   - "web"
   - "index"
 frameworks: [all]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
+  - router-no-unsupported-platform
 ---
 
 # rule-platform - Platform Skills Index
