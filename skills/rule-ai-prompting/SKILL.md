@@ -14,6 +14,11 @@ tags:
   - tokens
   - ai
 frameworks: [all]
+guardrails:
+  - ai-prompt-points-not-pastes
+  - ai-prompt-teaching-no-code
+  - ai-prompt-output-reviewed
+  - ai-prompt-owner-named
 ---
 
 # rule-ai-prompting - Working with an agent without outsourcing the thinking
