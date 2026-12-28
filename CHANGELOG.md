@@ -213,6 +213,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai router guardrails phase (`789f4ea`)
 - **plans**: tick ai router red fixtures phase (`9e6e8de`)
 - **plans**: correct ai router progress count (`37a8520`)
 - **plans**: update ai router progress rows (`938bc7f`)
