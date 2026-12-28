@@ -40,7 +40,8 @@ const { METHOD_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__
 const { PLATFORM_MOBILE_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/platform-mobile-routing-corpus.mjs");
 const { AI_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/ai-routing-corpus.mjs");
 const { BACKEND_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/backend-routing-corpus.mjs");
-const ROUTING_CORPUS = [...CORPUS, ...METHOD_ROUTING_CORPUS, ...PLATFORM_MOBILE_ROUTING_CORPUS, ...AI_ROUTING_CORPUS, ...BACKEND_ROUTING_CORPUS];
+const { DATA_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/data-routing-corpus.mjs");
+const ROUTING_CORPUS = [...CORPUS, ...METHOD_ROUTING_CORPUS, ...PLATFORM_MOBILE_ROUTING_CORPUS, ...AI_ROUTING_CORPUS, ...BACKEND_ROUTING_CORPUS, ...DATA_ROUTING_CORPUS];
 
 /** Measured at 87% exact and 100% top-or-alt when BM25 landed (ADR 048).
  * Floors eased slightly after ADR 115 removed process-handoff/compression skills
