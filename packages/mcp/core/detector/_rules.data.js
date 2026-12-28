@@ -5,7 +5,7 @@
  * Ordered by specificity (most specific first).
  */
 export const FRAMEWORK_RULES = [
-  { deps: ["@rule-mcp/rule-mcp-core"], key: "agents" },
+  { deps: ["rule-mcp"], key: "agents" },
   { deps: ["@angular/core"], key: "angular" },
   { deps: ["expo"], key: "expo" },
   { deps: ["react-native"], key: "react-native" },
