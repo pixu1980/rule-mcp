@@ -40,7 +40,6 @@ This skill owns the framework choice for web UIs: pick one framework skill below
 | [rule-frontend-angular](../rule-frontend-angular/SKILL.md) | Angular 16+ (standalone) | signal()       | Signals         |
 | [rule-frontend-svelte](../rule-frontend-svelte/SKILL.md)   | Svelte 5                 | $state (runes) | Runes           |
 | [rule-frontend-solidjs](../rule-frontend-solidjs/SKILL.md) | SolidJS                  | createSignal   | Signals         |
-| [rule-meta-astro](../rule-meta-astro/SKILL.md)             | Astro (islands)          | Per-framework  | Per-framework   |
 
 ## Rules that hold whichever framework you route to
 
@@ -60,11 +59,8 @@ This skill owns the framework choice for web UIs: pick one framework skill below
 
 ## Meta-Frameworks
 
-| Skill                                          | Based On        | Features                                   |
-| ---------------------------------------------- | --------------- | ------------------------------------------ |
-| [rule-meta-next](../rule-meta-next/SKILL.md)   | Next.js (React) | App Router, SSR/SSG/ISR, server components |
-| [rule-meta-nuxt](../rule-meta-nuxt/SKILL.md)   | Nuxt 3 (Vue)    | File-based routing, SSR/SSG, auto-imports  |
-| [rule-meta-remix](../rule-meta-remix/SKILL.md) | Remix (React)   | Nested routing, loaders/actions, SSR       |
+Meta-framework routing for Next.js, Nuxt, Remix and Astro belongs to
+[rule-meta](../rule-meta/SKILL.md).
 
 ## When the framework is the over-engineering
 
@@ -115,12 +111,9 @@ Need SPA with Vue?                      -> rule-frontend-vue
 Need enterprise Angular?                -> rule-frontend-angular
 Need lightweight Svelte?                -> rule-frontend-svelte
 Need fine-grained reactivity?           -> rule-frontend-solidjs
-Need static + islands?                  -> rule-meta-astro
+Need a meta-framework (Next.js, Nuxt, Remix, Astro)? -> rule-meta
 Need pure vanilla (no framework)?       -> rule-styleguide-javascript
 UI freezes on heavy JS?                 -> rule-frontend-workers
-Need full-stack React (Next.js)?        -> rule-meta-next
-Need full-stack Vue (Nuxt)?             -> rule-meta-nuxt
-Need nested routing (Remix)?            -> rule-meta-remix
 ```
 
 ## See also
