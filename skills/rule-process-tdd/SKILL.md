@@ -18,7 +18,7 @@ guardrails:
   - tdd-no-mocked-subject
 ---
 
-# Test-Driven Development and Test Writing
+# rule-process-tdd - Test-first development
 
 Tests protect behavior; TDD is the discipline that makes the test the first consumer of an
 interface and a design tool, not just a net. A suite is a net, not a proof: it catches the

@@ -10,7 +10,7 @@ frameworks: [markdown, readme]
 guardrails: [readme-opening-block, readme-getting-started, readme-no-fabricated-numbers, readme-no-directory-tree, readme-no-hand-maintained-changelog]
 ---
 
-# Write a good README
+# rule-process-readme - README structure for open source and internal repos
 
 Apply the structure below when creating or improving a README. It is based on Evil Martians experience of creating and promoting some of the most popular open source projects like PostCSS, Nano ID, imgproxy, AnyCable. Companion to <https://evilmartians.com/chronicles/how-to-make-your-open-source-popular>.
 
