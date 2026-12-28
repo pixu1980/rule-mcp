@@ -21,6 +21,13 @@ tags:
   - "terse"
   - "index"
 frameworks: [all]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
 ---
 
 # rule-process - Process & Methodology Skills Index

@@ -19,3 +19,12 @@ test("router-tool-name accepts a clean sample and skips non-matching files", () 
   assert.equal(check(GOOD).pass, true);
   assert.match(rule.check(BAD, { fileName: "README.md", fileList: FILE_LIST, helpers: GUARDRAIL_HELPERS, toolNames: [] }).note, /skip/i);
 });
+
+test("router-tool-name reads injected context.toolNames and tolerates the placeholder", () => {
+  const toolNames = ["rule_tool_check"];
+  assert.equal(
+    rule.check("Use `rule_tool_check` or `rule_tool_<skill>` mode=check.", { fileName: "skills/rule-process/SKILL.md", helpers: GUARDRAIL_HELPERS, toolNames }).pass,
+    true,
+  );
+  assert.equal(rule.check("Use `rule_tool_injected` here.", { fileName: "skills/rule-process/SKILL.md", helpers: GUARDRAIL_HELPERS, toolNames }).pass, false);
+});
