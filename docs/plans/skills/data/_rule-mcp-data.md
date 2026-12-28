@@ -1,7 +1,7 @@
 # rule-data - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#70`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 329/330 pointers plus ADR 348 for the fifteen Tier B router rules (counts corrected to fifteen); gates corrected. Index row `#70`.
 
 Area: data, router, planned last in the area (`DEPENDENCIES.md`). Siblings: the
 eight leaves. `rule-data-validation` keeps the plan it already has (`#62`), which
@@ -169,6 +169,19 @@ node --check on touched JS (no typecheck script)
 
 ## Open notes
 
+- Phase 0 complete: family shape and inheritance carried by ADR 329 (amended
+  by ADR 331/333/334), Tier B design by ADR 330, no duplicate family ADR;
+  ADR 348 records the router-specific design — fifteen Tier B advisory rules
+  (four existing area rules, six shared router rules, five retained backlog
+  rules), boundary comments for `no-select-star` vs `sql-no-select-star` and
+  `migration-down` vs `migration-safety`, the Quick Selection gap for
+  `rule-data-validation`, and the `sql`/`nosql` tag overlap. Counts corrected
+  to fifteen in heading, table (five backlog rows added), Phase 1 corpus box,
+  Phase 2 boxes and notes; gate paths corrected to
+  `scripts/__tests__/fixtures/data-router/`, `data-router-corpus.mjs`,
+  `packages/mcp/core/skills/__tests__/` and
+  `scripts/__tests__/fixtures/census.json`; no `typecheck` script
+  (`node --check`).
 - The `uninherited-leaf` fixture is the rule this area needs most: six areas were
   planned before this one, and not one of them used inheritance. A leaf that
   forgets `inherits` silently loses the safety rules, which is worse than owning
