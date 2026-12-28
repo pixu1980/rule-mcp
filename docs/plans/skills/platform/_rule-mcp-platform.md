@@ -1,7 +1,7 @@
 # rule-platform - plan
 
 Status: `in-progress`
-Notes: Phase 3 mobile boxes already satisfied and ticked with note: plan `_rule-mcp-platform-mobile.md` exists/done, README row `#85` done, detector maps expo/react-native -> rule-platform-mobile; no edits invented. Index row `#41`.
+Notes: Phase 4 tags trimmed to platform/index (clears 6 tag findings; scan 0); table 5 child rows + 2 toolchain runtime rows, Quick Selection publishing->npm-release and auth line present, description mobile/auth valid, ROUTER_GAPS no platform entry — all verified with notes. Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
@@ -125,13 +125,13 @@ that advertises a platform.
 
 ## Phase 4 - Finish the door
 
-- [ ] The table carries four rows, or five once mobile exists, and the
+- [x] The table carries four rows, or five once mobile exists, and the
       generator writes it.
-- [ ] Quick Selection: publishing routes to `rule-process-npm-release`; auth
+- [x] Quick Selection: publishing routes to `rule-process-npm-release`; auth
       gains its line; every row is reachable.
-- [ ] Description: no mobile claim until the skill exists; auth named.
-- [ ] Tags: `platform`, `index` only.
-- [ ] Delete `"rule-platform": ["rule-platform-auth"]` from
+- [x] Description: no mobile claim until the skill exists; auth named.
+- [x] Tags: `platform`, `index` only.
+- [x] Delete `"rule-platform": ["rule-platform-auth"]` from
       `scripts/data/router-gaps.data.mjs`.
 
 ## Phase 5 - Verification
@@ -182,6 +182,15 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 4 complete: tags trimmed to `platform` and `index` (clears
+  `router-tag-single-owner` on all six detail tags); live leaf and catalog
+  scan now 0 findings for all seven rules. Verified no-edit boxes: table has
+  the five platform child rows plus the two desktop runtime rows
+  (`rule-toolchain-electron`, `rule-toolchain-tauri`) and no generator exists
+  yet; Quick Selection routes publishing to `rule-process-npm-release`, has
+  the auth line, and every row is reachable (lines 40-47); description keeps
+  the mobile claim (skill exists) and names auth; `ROUTER_GAPS` is `{}` with no
+  platform entry.
 - Phase 3 complete with no edits invented: `docs/plans/skills/platform/_rule-mcp-platform-mobile.md`
   exists and is done (Expo/React Native stack, jest exception,
   `@testing-library/react-native`, Capacitor watched); index row is `#85`
