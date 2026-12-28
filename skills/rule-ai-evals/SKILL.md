@@ -14,6 +14,11 @@ tags:
   - testing
   - ai
 frameworks: [all]
+guardrails:
+  - eval-error-analysis-first
+  - eval-judge-calibrated
+  - eval-binary-per-failure-mode
+  - eval-owner-named
 ---
 
 # rule-ai-evals - Measure the feature, not the model

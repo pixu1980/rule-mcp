@@ -6,12 +6,14 @@ const layered = await loadLayerGuardrails();
 const rule = (layered.get("rule-ai-evals")?.guardrails ?? []).find((entry) => entry.id === "eval-owner-named");
 assert.ok(rule, "rule not found: eval-owner-named");
 const check = (code, fileName = "skills/rule-ai-evals/SKILL.md") => rule.check(code, { fileName });
+const BAD = "## Review harness and telemetry\n\nCollect traces and review them on a schedule.\n";
+const GOOD = "## Review harness and telemetry\n\nSpans and cost are owned by rule-devops-observability; the harness points at rule-process-ai.\n";
 test("eval-owner-named rejects the violating sample", () => {
-  const report = check("## Review harness and telemetry\n\nCollect traces and review them on a schedule.\n");
+  const report = check(BAD);
   assert.equal(report.pass, false);
   assert.match(report.detail.join(" "), /owner|rule/i);
 });
 test("eval-owner-named accepts a clean sample and skips non-matching files", () => {
-  assert.equal(check("## Review harness and telemetry\n\nSpans and cost are owned by rule-devops-observability; the harness points at rule-process-ai.\n").pass, true);
-  assert.match(rule.check("## Review harness and telemetry\n\nCollect traces and review them on a schedule.\n", { fileName: "README.md" }).note, /skip/i);
+  assert.equal(check(GOOD).pass, true);
+  assert.match(rule.check(BAD, { fileName: "README.md" }).note, /skip/i);
 });
