@@ -76,6 +76,7 @@ import { BACKEND_NODE_CORPUS } from "../../../../../scripts/__tests__/fixtures/b
 import { BACKEND_SECURITY_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-security-corpus.mjs";
 import { BACKEND_WORKERS_CORPUS } from "../../../../../scripts/__tests__/fixtures/backend-workers-corpus.mjs";
 import { AI_AGENT_ARCHITECTURE_CORPUS } from "../../../../../scripts/__tests__/fixtures/ai-agent-architecture-corpus.mjs";
+import { AI_CONTEXT_ENGINEERING_CORPUS } from "../../../../../scripts/__tests__/fixtures/ai-context-engineering-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -157,6 +158,7 @@ export const CORPUS = [
   ...BACKEND_SECURITY_CORPUS,
   ...BACKEND_WORKERS_CORPUS,
   ...AI_AGENT_ARCHITECTURE_CORPUS,
+  ...AI_CONTEXT_ENGINEERING_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
