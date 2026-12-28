@@ -57,19 +57,11 @@ Budget rules - token budget, compaction threshold, retrieval over paste - live i
 [rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md), which
 owns the window; this skill keeps only the prompt-facing summary.
 
-The levers, in order of effect:
+The levers are defined there, in the order that matters: the real evidence,
+the noise removed, repeated explanation moved to the repository instruction
+file, and paths instead of pasted files.
 
-- **Put the real thing in.** A schema, a failing test, an error with its stack.
-- **Keep the noise out.** Forty files explored, three abandoned directions and a
-  debugging session all sit in the window and all compete for attention. Start a
-  fresh context for a new phase; do not carry the whole session into a task
-  that needs none of it.
-- **Write down what repeats.** Anything explained twice belongs in the repository
-  instruction file, not in the next prompt.
-- **Point, do not paste.** A path the agent can read beats a wall of pasted code,
-  and costs a fraction of the tokens.
-
-The rule-mcp tools exist for this last point: routing loads only the sections that
+The rule-mcp tools exist for that last lever: routing loads only the sections that
 match, `mode=tldr` returns ranked sections instead of a whole file, and tokensave
 answers structural questions from a code graph rather than from reading files.
 NEVER spawn subagents for research or implementation - they burn tokens. Use

@@ -57,6 +57,7 @@ Responses are compressed automatically by the server: keep them factual and free
 - [rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md) - Agent harness, tool surface, loops and MCP architecture
 - [rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md) - The context window as a budget, compaction and handoff
 - [rule-ai-evals](../rule-ai-evals/SKILL.md) - Error analysis, judges, calibration and RAG evals
+- [rule-ai-prompting](../rule-ai-prompting/SKILL.md) - What a prompt needs, learning mode and reviewing output
 - [rule-backend-graphql](../rule-backend-graphql/SKILL.md)
 - [rule-backend-workers](../rule-backend-workers/SKILL.md) - Node runtime model, event loop and server worker contract
 - [rule-data-duckdb](../rule-data-duckdb/SKILL.md) - Embedded OLAP analytics over Parquet and CSV
