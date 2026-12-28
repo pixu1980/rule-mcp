@@ -1,7 +1,7 @@
 # rule-ai-evals - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#81`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions applied per ADR 344/345 — no `inherits` line; floor lives in `rule-ai-agent-architecture`. Index row `#81`.
 
 Area: ai, leaf. **247 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-context-engineering`,
@@ -97,6 +97,15 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 345 correction applied (the eight `ai-*` floor rules
+  live in `rule-ai-agent-architecture`, not `rule-ai/guardrails`; this leaf
+  links the floor owner and declares NO `inherits`); ADR 344/345 family shape
+  pointers recorded (ADR 137 is the README move, authority ADR 130 as amended
+  by ADR 166 P10); gate paths corrected to `scripts/__tests__/fixtures/`,
+  `ai-evals-corpus.mjs` and `packages/mcp/core`; frontmatter box points at
+  four ids equal to exports and no `inherits`. Four Tier B advisory rules
+  `eval-error-analysis-first`, `eval-judge-calibrated`,
+  `eval-binary-per-failure-mode`, `eval-owner-named`; no promotion step.
 - `eval-judge-calibrated` is the rule that separates this leaf from the internet's
   eval advice: an uncalibrated judge measures the judge. It is also the only rule
   here that a reviewer can check by asking one question.
