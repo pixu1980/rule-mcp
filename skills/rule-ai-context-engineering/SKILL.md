@@ -15,6 +15,11 @@ tags:
   - delegation
   - usage-limit
 frameworks: [all]
+guardrails:
+  - context-budget-stated
+  - context-retrieval-over-paste
+  - context-compaction-at-threshold
+  - context-owner-named
 ---
 
 # rule-ai-context-engineering - The window is the product
