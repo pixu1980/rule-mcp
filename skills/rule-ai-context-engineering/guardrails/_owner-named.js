@@ -3,7 +3,8 @@
 import { isContextLeaf } from "./_ai-context-source.js";
 
 const DELEGATING = /handoff|compaction|prompting|evals/iu;
-const OWNER = /\brule-(?!mcp\b)[a-z0-9]+(?:-[a-z0-9]+)*\b|\b(?:cors-explicit|error-exposure|helmet-headers|input-validation|rate-limiting|sql-injection)\b/u;
+const OWNER =
+  /\brule-(?:ai|data|backend|devops|frontend|meta|platform|process|styleguide|toolchain|ui)-[a-z0-9]+(?:-[a-z0-9]+)*\b|\b(?:cors-explicit|error-exposure|helmet-headers|input-validation|rate-limiting|sql-injection)\b/u;
 
 export const contextOwnerNamed = {
   id: "context-owner-named",
