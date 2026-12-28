@@ -221,6 +221,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **meta**: move subject tags to the meta leaves (`3108ccf`)
 - **meta**: trim router tags to meta dispatcher set (`5e979d8`)
 - **rule**: add the rule-meta dispatcher row (`bf918e0`)
 - **plans**: tick meta router guardrails phase (`e55b725`)
