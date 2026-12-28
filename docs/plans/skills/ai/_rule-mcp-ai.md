@@ -1,7 +1,7 @@
 # rule-ai - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures and suites for seven router rules (`scripts/__tests__/fixtures/ai-router/`, `ai-router-corpus.mjs`); no inherits. Index row `#84`.
+Notes: Phase 2 seven router rules registered and green; shared core router helper added; frontmatter seven ids equal exports, no inherits; catalog scan: leaf 0, prompting 1 floor finding, detector 1 stale package (Phase 3/4). Index row `#84`.
 
 Area: ai, router, planned last in the area and last in the catalog.
 Siblings: `rule-ai-prompting`, `rule-ai-evals`, `rule-ai-context-engineering`,
@@ -128,10 +128,10 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai/guardrails/`: six router rule files plus
+- [x] `skills/rule-ai/guardrails/`: six router rule files plus
       `_router-ai-floor-reachable.js`.
-- [ ] `guardrails:` frontmatter lists all seven.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter lists all seven.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Fix the package name
 
@@ -178,6 +178,21 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ## Open notes
 
+- Phase 2 complete: seven Tier B router rules in
+  `skills/rule-ai/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-no-stale-package`, `router-ai-floor-reachable`) with
+  `_router-ai-floor-reachable.js` separate and the six generic checks calling
+  a reusable pure helper in `packages/mcp/core/guardrails/_router-shared.js`
+  exposed as `GUARDRAIL_HELPERS.router` for the other area routers;
+  frontmatter lists seven ids equal to exports with NO `inherits` line;
+  corpus all seven 1.00/1.00; all Tier B advisory, no promotion step.
+  Catalog scan: router leaf 0 findings; `router-ai-floor-reachable` reports
+  1 finding (`rule-ai-prompting` lacks the `rule-ai-agent-architecture`
+  link — left for Phase 4); `router-no-stale-package` reports 1 finding on
+  `packages/mcp/core/detector/_rules.data.js` (`@rule-mcp/rule-mcp-core`,
+  Phase 3). The plan's claim that the router description and dispatcher row
+  still carry the stale package is stale; only the detector carries it.
 - Phase 1 complete: eight fixture trees under
   `scripts/__tests__/fixtures/ai-router/` (`clean`, `dead-link`,
   `unknown-tool-name`, `unlisted-child`, `selection-without-row`,
