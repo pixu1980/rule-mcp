@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | Meta router owns eleven Tier B guardrails                                                                            | 2026-12-26 | accepted   | meta, router, guardrails, routing, skills, decision                                 |
 | [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | Frontend router owns eleven Tier B guardrails                                                                        | 2026-12-26 | accepted   | frontend, router, guardrails, routing, skills, decision                             |
 | [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | DevOps router owns thirteen Tier B guardrails                                                                        | 2026-12-26 | accepted   | devops, router, guardrails, routing, skills, decision                               |
 | [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | Data router owns fifteen Tier B guardrails                                                                           | 2026-12-26 | accepted   | data, router, guardrails, routing, inheritance, skills, decision                    |
@@ -366,6 +367,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | `rule-meta` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                              | The meta router gains a checked guardrail set for the first time: routing.                                                                                                                                                      |
 | [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | `rule-frontend` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The frontend router gains a checked guardrail set for the first time: routing.                                                                                                                                                  |
 | [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | `rule-devops` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The devops router keeps its two secret rules and gains routing hygiene plus the.                                                                                                                                                |
 | [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | `rule-data` owns fifteen Tier B advisory guardrails, no promotion:.                                                                                                                                                             | The data router keeps its inheritance floor and gains routing hygiene plus the.                                                                                                                                                 |
@@ -724,6 +726,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
@@ -802,6 +805,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
@@ -873,6 +877,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
@@ -1144,6 +1149,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### routing
 
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
 - [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
 - [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
 - [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
@@ -1725,6 +1731,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
 - [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
+### meta
+
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+
 ### agents
 
 - [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
@@ -1743,14 +1759,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
-### meta
+### router
 
-- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
-- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
-- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### tool
 
@@ -1826,14 +1842,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [102](102-close-out-review-security.md) Close out review security
 - [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
 - [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-
-### router
-
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### taxonomy
 
