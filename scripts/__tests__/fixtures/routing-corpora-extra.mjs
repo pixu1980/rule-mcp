@@ -9,4 +9,6 @@ export const EXTRA_ROUTING_CORPUS = [
   ...(await import("./devops-routing-corpus.mjs")).DEVOPS_ROUTING_CORPUS,
   ...(await import("./frontend-routing-corpus.mjs")).FRONTEND_ROUTING_CORPUS,
   ...(await import("./meta-routing-corpus.mjs")).META_ROUTING_CORPUS,
+  // Target-only skills stay out of the base-universe scoring; tested separately.
+  ...(await import("./platform-routing-corpus.mjs")).PLATFORM_ROUTING_CORPUS.filter((entry) => !entry.targetOnly),
 ];
