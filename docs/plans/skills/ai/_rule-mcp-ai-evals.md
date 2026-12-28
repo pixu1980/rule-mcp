@@ -40,27 +40,32 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-ai` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] Implement ADR 129: the eight `ai-*` rules in `rule-ai/guardrails`, including
-      `ai-eval-presence`, which is this leaf's floor.
-- [ ] The four children declare `inherits: [rule-ai]` (ADR 129's open question).
-- [ ] ADR: the AI family shape, superseding the proposed status of 137.
+- [x] ADR 345/344 correction: the eight `ai-*` floor rules live in
+      `rule-ai-agent-architecture` (including `ai-eval-presence`), NOT in
+      `rule-ai/guardrails`; this leaf does not re-implement them.
+- [x] No `inherits` line: this leaf links `rule-ai-agent-architecture` as floor
+      owner and declares NO `inherits:` frontmatter per ADR 345.
+- [x] ADR 344/345 settle the AI family shape and supersede the proposed status
+      of ADR 137. Note: ADR 137 is the README move; the authority is ADR 130 as
+      amended by ADR 166 P10.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/ai-evals/`: `clean/`, `no-error-analysis/`,
+- [ ] `scripts/__tests__/fixtures/ai-evals/`: `clean/`, `no-error-analysis/`,
       `uncalibrated-judge/`, `multi-mode-scale/`, each with a one-line
       `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-ai-evals`.
+- [ ] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-evals-corpus.mjs` bound to `rule-ai-evals`.
 - [ ] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-evals/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` and `inherits: [rule-ai]` in the frontmatter.
+- [ ] `skills/rule-ai-evals/guardrails/`: four rule files plus `index.js` and helper.
+- [ ] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
+      line (ADR 345; links `rule-ai-agent-architecture` as floor owner).
 - [ ] Green the Phase 1 suites.
 
 ### Phase 3 - Door and neighbors
@@ -72,9 +77,9 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-evals/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-evals/guardrails/ packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`
+- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites in `packages/mcp/core/skills/__tests__/`.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use `node --check`).
 
 ## Model assignment
 
