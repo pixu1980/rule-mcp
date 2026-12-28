@@ -13,6 +13,18 @@ tags:
   - "astro"
   - "index"
 frameworks: [all]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
+  - frontend-no-cross-area-rows
+  - xss-sink-sanitized
+  - fe-list-key
+  - fe-effect-cleanup
+  - ce-valid
 ---
 
 # rule-frontend - Frontend Framework Skills Index
