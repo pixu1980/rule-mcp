@@ -1,7 +1,7 @@
 # rule-backend - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#79`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 335/336 family pointers plus ADR 347 for the thirteen Tier B router rules (count corrected to thirteen); gates corrected. Index row `#79`.
 
 Area: backend, router, planned last in the area (`DEPENDENCIES.md`). Siblings:
 the eight leaves (`workers`, `security`, `node`, `nestjs`, `hono`, `graphql`,
@@ -145,6 +145,17 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: family shape carried by ADR 335 (inheritance pattern and
+  six HTTP safety-floor rules) and ADR 336 (Tier B dual detection), no
+  duplicate family ADR; ADR 347 records the router-specific design — thirteen
+  Tier B advisory rules (six existing HTTP rules, six shared router rules
+  including `router-tag-single-owner`, and `backend-no-cross-area-rows`),
+  reuse of `GUARDRAIL_HELPERS.router`, no inheritance change. Counts corrected
+  to thirteen in the heading, Phase 1 corpus box, Phase 2 frontmatter box and
+  notes; gate paths corrected to `scripts/__tests__/fixtures/backend-router/`,
+  `backend-router-corpus.mjs`, `packages/mcp/core/skills/__tests__/` and
+  `scripts/__tests__/fixtures/census.json`; no `typecheck` script
+  (`node --check`).
 - Thirteen rules on one router sounds like a lot until six of them are the
   HTTP safety floor every backend shares and four are why the area works. The metric
   that matters is statements with nothing behind them, and after this plan the

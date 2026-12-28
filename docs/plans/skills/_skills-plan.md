@@ -402,7 +402,7 @@ file, so a stale row fails rather than misleads.
 | `rule-ai-evals`                 | leaf   | done        | 14/14 | 9     |
 | `rule-ai-prompting`             | leaf   | done        | 15/15 | 9     |
 | `rule-ai`                       | router | done        | 18/18 | 10    |
-| `rule-backend`                  | router | planned     | 0/16  | 10    |
+| `rule-backend`                  | router | in-progress | 2/16  | 10    |
 | `rule-data`                     | router | planned     | 0/16  | 10    |
 | `rule-devops`                   | router | planned     | 0/16  | 10    |
 | `rule-frontend`                 | router | planned     | 1/18  | 10    |
