@@ -1,0 +1,46 @@
+/** The route table and Quick Selection come from one listing and are idempotent. */
+import { strict as assert } from "node:assert";
+import test from "node:test";
+import { gather } from "../_gather.mjs";
+import { applyRouteBlocks, orderedSkills, quickSelectionBlock, routeTableBlock } from "../_route-tables.mjs";
+
+const data = await gather();
+const children = data.catalog.filter((name) => name.startsWith("rule-process-")).sort();
+
+test("the generated route table lists every child with tool, frameworks and heading purpose", () => {
+  const block = routeTableBlock(data, "rule-process");
+  for (const child of children) assert.ok(block.includes(`../${child}/SKILL.md`), `${child} is linked`);
+  assert.match(block, /rule_tool_process_tdd/);
+  assert.match(block, /Test-first development/);
+  assert.match(block, /README structure for open source and internal repos/);
+});
+
+test("the generated Quick Selection covers every child in the explicit order", () => {
+  const block = quickSelectionBlock(data, "rule-process");
+  const ordered = orderedSkills(data, "rule-process");
+  assert.deepEqual([...ordered].sort(), children);
+  for (const child of children) assert.ok(block.includes(child), `${child} is reachable`);
+  assert.ok(ordered.indexOf("rule-process-tdd") < ordered.indexOf("rule-process-adr"));
+});
+
+test("replacing the blocks is idempotent and keeps editorial prose", () => {
+  const template = [
+    "Editorial before.",
+    "",
+    "<!-- census:begin:route-table -->",
+    "old table",
+    "<!-- census:end:route-table -->",
+    "",
+    "<!-- census:begin:quick-selection -->",
+    "old selection",
+    "<!-- census:end:quick-selection -->",
+    "",
+    "Editorial after.",
+    "",
+  ].join("\n");
+  const once = applyRouteBlocks(template, data, "rule-process");
+  const twice = applyRouteBlocks(once, data, "rule-process");
+  assert.equal(twice, once);
+  assert.match(once, /Editorial before/);
+  assert.match(once, /Editorial after/);
+});

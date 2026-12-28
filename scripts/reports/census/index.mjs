@@ -24,7 +24,9 @@ import { join } from "node:path";
 
 import { GENERATED_DOCS } from "./_docs.mjs";
 import { gather } from "./_gather.mjs";
-import { DOCS } from "./_registries.mjs";
+import { DOCS, ROOT } from "./_registries.mjs";
+import { ROUTE_TABLE_AREAS } from "./_route-tables.data.mjs";
+import { applyRouteBlocks } from "./_route-tables.mjs";
 import { SNAPSHOT, readSnapshot, snapshotText } from "./_snapshot.mjs";
 
 export { SNAPSHOT };
@@ -51,13 +53,7 @@ async function format(text) {
   return prettier.format(text, { ...options, parser: "markdown" });
 }
 
-/**
- * Every file the census owns, with the content it should hold.
- *
- * @returns {Promise<Array<{file: string, content: string}>>}
- */
-export async function censusOutputs() {
-  const data = await gather();
+async function docOutputs(data) {
   const outputs = [];
 
   for (const doc of GENERATED_DOCS) {
@@ -67,6 +63,32 @@ export async function censusOutputs() {
   return outputs;
 }
 
+async function routeTableOutputs(data) {
+  const outputs = [];
+
+  for (const area of ROUTE_TABLE_AREAS) {
+    const file = `skills/${area}/SKILL.md`;
+    const current = readFileSync(join(ROOT, file), "utf8");
+    outputs.push({ file, content: await format(applyRouteBlocks(current, data, area)) });
+  }
+
+  return outputs;
+}
+
+/**
+ * Every generated document the census owns (docs only), with the content it should hold.
+ *
+ * @returns {Promise<Array<{file: string, content: string}>>}
+ */
+export async function censusOutputs() {
+  return docOutputs(await gather());
+}
+
+/** The docs plus the generated router blocks in skill files. */
+async function allOutputs(data) {
+  return { docs: await docOutputs(data), blocks: await routeTableOutputs(data) };
+}
+
 /**
  * Write the census and its snapshot, returning the files that changed.
  *
@@ -74,9 +96,9 @@ export async function censusOutputs() {
  */
 export async function writeCensus() {
   const changed = [];
-  const outputs = await censusOutputs();
+  const { docs, blocks } = await allOutputs(await gather());
 
-  for (const output of outputs) {
+  for (const output of docs) {
     if (read(output.file) === output.content) {
       continue;
     }
@@ -85,7 +107,17 @@ export async function writeCensus() {
     changed.push(output.file);
   }
 
-  const snapshot = snapshotText(outputs);
+  for (const output of blocks) {
+    const path = join(ROOT, output.file);
+    if (readFileSync(path, "utf8") === output.content) {
+      continue;
+    }
+
+    writeFileSync(path, output.content);
+    changed.push(output.file);
+  }
+
+  const snapshot = snapshotText(docs);
 
   if (readSnapshot() !== snapshot) {
     writeFileSync(SNAPSHOT, snapshot);
@@ -97,14 +129,15 @@ export async function writeCensus() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   if (process.argv.includes("--check")) {
-    const outputs = await censusOutputs();
-    const stale = outputs.filter((output) => read(output.file) !== output.content).map((output) => `docs/${output.file}`);
-    const snapshotStale = readSnapshot() !== snapshotText(outputs);
+    const { docs, blocks } = await allOutputs(await gather());
+    const staleDocs = docs.filter((output) => read(output.file) !== output.content).map((output) => `docs/${output.file}`);
+    const staleBlocks = blocks.filter((output) => readFileSync(join(ROOT, output.file), "utf8") !== output.content).map((output) => output.file);
+    const snapshotStale = readSnapshot() !== snapshotText(docs);
 
-    if (stale.length === 0 && !snapshotStale) {
+    if (staleDocs.length === 0 && staleBlocks.length === 0 && !snapshotStale) {
       console.log("the census is current");
     } else {
-      const drifted = [...stale, ...(snapshotStale ? ["scripts/__tests__/fixtures/census.json"] : [])];
+      const drifted = [...staleDocs, ...staleBlocks, ...(snapshotStale ? ["scripts/__tests__/fixtures/census.json"] : [])];
 
       console.error(`stale, run pnpm census: ${drifted.join(", ")}`);
       process.exitCode = 1;
