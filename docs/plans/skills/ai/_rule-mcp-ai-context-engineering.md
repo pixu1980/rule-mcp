@@ -1,7 +1,7 @@
 # rule-ai-context-engineering - plan
 
 Status: `in-progress`
-Notes: Phase 2 four context rules registered and green; frontmatter four ids equal exports, no inherits; catalog scan reports owner-named on one section (handoff) for Phase 3; all Tier B advisory. Index row `#82`.
+Notes: Phase 3 dispatcher row; handoff section names rule_tool_handoff + rule-process-ai (owner-named cleared); rule-ai-prompting cross-links the budget owner; leaf 0 findings, catalog 0; no inherits. Index row `#82`.
 
 Area: ai, leaf. **195 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-evals`,
@@ -66,10 +66,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 3 - Door and neighbors
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] The handoff section names `rule_tool_handoff` and `rule-process-ai`, which
+- [x] `rule-mcp` dispatcher row.
+- [x] The handoff section names `rule_tool_handoff` and `rule-process-ai`, which
       own the artifact; the compaction advice stays here.
-- [ ] Cross-link from `rule-ai-prompting` instead of duplicating the budget idea.
+- [x] Cross-link from `rule-ai-prompting` instead of duplicating the budget idea.
 
 ### Phase 4 - Verification
 
@@ -93,6 +93,12 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 3 complete: `rule-mcp` dispatcher row added; handoff section names
+  `rule_tool_handoff` and `rule-process-ai` as artifact owners while compaction
+  advice stays here (`context-owner-named` cleared); `rule-ai-prompting`
+  cross-links `rule-ai-context-engineering` for the budget rules instead of
+  restating them; context leaf 0 findings, catalog 0; no `inherits` line
+  introduced.
 - Phase 2 complete: four Tier B rules in
   `skills/rule-ai-context-engineering/guardrails/` (`context-budget-stated`,
   `context-retrieval-over-paste`, `context-compaction-at-threshold`,
