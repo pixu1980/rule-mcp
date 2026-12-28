@@ -92,6 +92,7 @@ Need SQL fundamentals + theory?        -> rule-data-sql
 Need an embedded single-file DB?       -> rule-data-sqlite
 Need local analytics over files?       -> rule-data-duckdb
 Need persistence inside the browser?   -> rule-data-indexed-db
+Need business data validation?         -> rule-data-validation
 ```
 
 ## See also
