@@ -1,7 +1,7 @@
 # rule-frontend - plan
 
 Status: `in-progress`
-Notes: Phase 1 red fixtures/suites for eleven router rules (`scripts/__tests__/fixtures/frontend-router/`, `frontend-router-corpus.mjs`); no inherits change. Index row `#56`.
+Notes: Phase 2 eleven router rules green; frontmatter 11 ids equal exports; catalog scan flags quick-selection (4 meta lines), tag-single-owner (6 tags), cross-area (4 meta rows) as expected for Phase 3; all Tier B advisory. Index row `#56`.
 
 Area: frontend, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: the six leaves (`workers`, `vue`, `svelte`, `solidjs`, `react`,
@@ -111,11 +111,11 @@ instead of copying six lines each.
 
 ## Phase 2 - The rules
 
-- [ ] Register the six shared router rules, `frontend-no-cross-area-rows` and
+- [x] Register the six shared router rules, `frontend-no-cross-area-rows` and
       the four backlog rules beside the new guardrails folder.
-- [ ] `guardrails: [...]` frontmatter lists all eleven, ids equal to the
+- [x] `guardrails: [...]` frontmatter lists all eleven, ids equal to the
       exports.
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Open the last door
 
@@ -184,6 +184,19 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 2 complete: eleven Tier B rules in
+  `skills/rule-frontend/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `frontend-no-cross-area-rows`,
+  `xss-sink-sanitized`, `fe-list-key`, `fe-effect-cleanup`, `ce-valid`) with
+  `_frontend-source.js`, `_frontend-tag-single-owner.js`, `_router-quick-selection.js`
+  and `index.js`; frontmatter lists all eleven ids equal to exports, no
+  `inherits` line; corpus all eleven 1.00/1.00; all Tier B advisory, no
+  promotion step. Catalog scan: live `rule-frontend` leaf flags exactly three
+  expected reds — `router-quick-selection` 4 (meta Quick Selection lines
+  reachable twice), `router-tag-single-owner` 6 (framework tags),
+  `frontend-no-cross-area-rows` 4 (meta table rows); other skills 0 findings.
+  Phase 3 pays all three down.
 - Phase 1 complete: twelve fixture trees under
   `scripts/__tests__/fixtures/frontend-router/` (`clean` plus one tree per all
   eleven rules); `frontend-router-corpus.mjs` has eleven bad/good pairs bound
