@@ -160,4 +160,5 @@ This stop condition sits in the lifecycle owned by
 - `rule_tool_compress` / `/rule-compress` - sole compression engine (ADR 107)
 - [rule-process-ai](../rule-process-ai/SKILL.md) - the scope contract to hold agents to
 - [rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md) - managing the window this prompt lands in
+- [rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md) - the shared AI floor this prompt is measured against
 - [rule-ai-evals](../rule-ai-evals/SKILL.md) - measuring an AI feature rather than trusting it
