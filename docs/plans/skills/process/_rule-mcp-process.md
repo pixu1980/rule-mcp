@@ -127,23 +127,28 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR for the router shape: generated table, editorial prose limited to the
-      heading, Quick Selection derived from the same source.
-- [ ] ADR for the rule design: tier B, dual detection, registry injection.
+- [x] ADR 353 records the router shape: generated route table from the
+      directory listing with census markers, Quick Selection from the same rows
+      with explicit ordering, editorial prose limited to the heading, and the
+      two child headings to fix in Phase 3.
+- [x] ADR 354 records the rule design: six shared Tier B advisory router rules,
+      dual detection, injected `context.toolNames` registry snapshot, and the
+      placeholder-tolerant `rule_tool_<skill>` parser; no promotion step.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/router/`: `clean/`, `dead-link/`, `unknown-tool/`,
-      `missing-child/`, `quick-selection-gap/`, `stale-name/`. Each with a
-      one-line `README.md` stating what it proves.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
-      `rule-process`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [ ] `scripts/__tests__/fixtures/process-router/`: `clean/`, `dead-link/`,
+      `unknown-tool/`, `missing-child/`, `quick-selection-gap/`, `stale-name/`.
+      Each with a one-line `README.md` stating what it proves.
+- [ ] Six `CORPUS` pairs in `scripts/__tests__/fixtures/process-router-corpus.mjs`
+      bound to `rule-process` (not the ratcheted `guardrail-corpus.mjs`).
+- [ ] Suites under `skills/rule-process/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-process/guardrails/`: six rule files plus `index.js`, in the
-      `rule-process-ai` shape.
+- [ ] `skills/rule-process/guardrails/`: six rule files plus `index.js` and a
+      helper, in the `rule-process-ai` shape.
 - [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
 - [ ] Green the Phase 1 suites.
 
@@ -179,9 +184,10 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 ## Phase 6 - Verification
 
 - [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-process/guardrails/`
-- [ ] `node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs`
-- [ ] `_corpus` and `_routing-corpus` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [ ] `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`
+- [ ] `_corpus` and `_routing-corpus` suites under `packages/mcp/core/skills/__tests__/`.
+- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+      (`node --check`).
 
 ## Model assignment
 
@@ -203,11 +209,12 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-process/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Dependency graph
@@ -218,10 +225,40 @@ Depends on: `rule-process-adr` (HARD), `rule-process-ai` (HARD), `rule-method` (
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ## Open notes
 
+- Phase 0 re-measured the 2026-12-21 evidence and recorded stale corrections:
+  `skills/rule-process/SKILL.md` has nine children (`adr`, `ai`,
+  `cargo-release`, `changelog`, `code-review`, `npm-release`, `readme`, `tdd`,
+  `uv-release`); the table carries 11 rows (all nine children plus
+  `rule_tool_compress` and `rule_tool_handoff`), so `router-child-listed` is
+  clean and the missing-`tdd` finding is stale (row present). Quick Selection
+  has lines for all nine children including changelog and tdd, so
+  `router-quick-selection` is clean (plan red stale). `ROUTER_GAPS` is `{}`
+  with no `rule-process` entry. No census route-table or Quick Selection
+  generator/markers exist yet; the two headings to fix in Phase 3 are
+  `rule-process-readme` ("# Write a good README") and `rule-process-tdd`
+  ("# Test-Driven Development and Test Writing"). `skills/rule/SKILL.md` has
+  no hand-written skill table today (workflow body plus a 17-skill See also
+  list), and no `rule_tool_toolchain` rows exist in skill docs; the 64/84 row
+  count, 22 missing rows and `rule_tool_toolchain` failure in the plan are
+  stale. The table tools `rule_tool_compress` and `rule_tool_handoff` exist in
+  the registry snapshot; the literal placeholder `rule_tool_<skill>` appears
+  only in `rule-styleguide-comments` and `rule-styleguide-css` leaves, so the
+  parser must skip it. Measured tag overlaps with leaves: `process`
+  (`rule-process-code-review`, `readme`, `tdd`), `adr` (`rule-process-adr`),
+  `code-review` (`rule-process-code-review`), `documentation`
+  (`rule-process-adr`, `readme`), and `methodology` (`rule-method`);
+  `workflow`, `handoff`, `compress` and the rest have no leaf owner. BMAD
+  remains as prose in the description and See also, not as a stale skill id.
+  No `rule-process` guardrails folder exists yet. Gates corrected to
+  `scripts/__tests__/fixtures/process-router/`,
+  `process-router-corpus.mjs`, `skills/rule-process/guardrails/__tests__/`,
+  `packages/mcp/core/skills/__tests__/`, census path and no `typecheck`
+  (`node --check`). ADR 353 (router shape) and ADR 354 (rule design) record
+  the decisions; this router has no prior family ADR to point at.
 - Generating the table turns the coverage test into a tautology: if the table is
   written from the directory, `router-child-listed` can only fail on a stale
   generated block that nobody regenerated. That is still worth checking (a
