@@ -220,6 +220,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: record meta router decisions and eleven rules (`eb2a74c`)
 - **adr**: record meta router guardrail design (`d8538bb`)
 - **plans**: close the frontend router plan (`d83da3e`)
 - **plans**: tick frontend router boundary phase (`a03e2f0`)
