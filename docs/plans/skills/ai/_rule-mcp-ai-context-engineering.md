@@ -1,7 +1,7 @@
 # rule-ai-context-engineering - plan
 
 Status: `in-progress`
-Notes: Phase 0 records ADR 345 and owner decision OPTION 1: no `inherits` line; leaf links `rule-ai-agent-architecture` as floor owner and `router-ai-floor-reachable` keeps it alive; four Tier B rules owned here. Correction owed to rule-ai-evals and rule-ai-prompting plans when their nodes open. Paths corrected to `scripts/__tests__/fixtures/ai-context-engineering/` and `ai-context-engineering-corpus.mjs`. Index row `#82`.
+Notes: Phase 1 red fixtures/suites under `scripts/__tests__/fixtures/ai-context-engineering/` (five trees) and `ai-context-engineering-corpus.mjs` (four pairs) — all four suites fail 'rule not found'; no inherits line. Index row `#82`.
 
 Area: ai, leaf. **195 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-evals`,
@@ -51,10 +51,10 @@ Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/ai-context-engineering/`: `clean/`, `no-budget/`,
+- [x] `tests/fixtures/ai-context-engineering/`: `clean/`, `no-budget/`,
       `pasted-files/`, `no-compaction-point/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-ai-context-engineering`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs bound to `rule-ai-context-engineering`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
@@ -93,6 +93,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 1 complete: fixture trees `clean/`, `no-budget/`, `pasted-files/`,
+  `no-compaction-point/`, `unnamed-owner/` under
+  `scripts/__tests__/fixtures/ai-context-engineering/` with one-line READMEs;
+  four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-context-engineering-corpus.mjs`
+  spread into `_scores.fixture.mjs`; four red suites fail `rule not found`
+  (tests 4, fail 4) and `_accuracy` reports the four ids invented/missed until
+  Phase 2; no `inherits` line.
 - Phase 0 complete: ADR 345 adopts ADR 344 and records owner decision OPTION
   1 — this leaf declares no `inherits` line (`rule-ai` owns no guardrails to
   inherit); it links `rule-ai-agent-architecture` as the floor owner for the
