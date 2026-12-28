@@ -220,6 +220,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **frontend**: replace meta rows with one rule-meta pointer (`3d82529`)
 - **plans**: tick frontend router guardrails phase (`e765fb6`)
 - **plans**: tick frontend router red fixtures phase (`cd1b2de`)
 - **plans**: tick frontend router decisions phase (`2aecbf6`)
