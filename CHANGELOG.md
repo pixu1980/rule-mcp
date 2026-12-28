@@ -223,6 +223,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **process**: name the readme and tdd purposes in their headings (`e06bb5e`)
 - **plans**: tick process router guardrails phase (`80e1660`)
 - **plans**: tick process router red fixtures phase (`5df2d54`)
 - **plans**: tick process router decisions phase (`0ab4c9d`)
