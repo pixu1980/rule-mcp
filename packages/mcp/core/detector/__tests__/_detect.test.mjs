@@ -108,6 +108,17 @@ test("getFrameworkSuggestion falls back for unknown frameworks", () => {
   assert.equal(getFrameworkSuggestion("react-native").skillName, "rule-platform-mobile", "react-native maps to the mobile skill");
 });
 
+test("detectProject maps the shipped rule-mcp package to the agents key", () => {
+  const root = project({ "rule-mcp": "^0.7.0" });
+
+  try {
+    assert.equal(detectProject(root).framework, "agents", "rule-mcp dependency selects agents");
+    assert.equal(getFrameworkSuggestion("agents").skillName, "rule-ai", "agents routes to the AI router");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("hasTokensave answers from the graph directory", () => {
   const withGraph = mkdtempSync(join(tmpdir(), "rule-mcp-detect-ts-"));
   mkdirSync(join(withGraph, ".tokensave"), { recursive: true });
