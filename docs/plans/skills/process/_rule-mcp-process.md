@@ -1,7 +1,7 @@
 # rule-process - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#35`, `pending` until this file existed, now `planned`. The implementation waits for the owner.
+Status: `in-progress`
+Notes: Phase 0 decisions recorded: ADR 353 router shape (generated table and Quick Selection) and ADR 354 six shared Tier B rules (registry injection, placeholder-tolerant tool names); re-measured stale evidence recorded; gates corrected. Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
