@@ -96,11 +96,11 @@ routing corpus in Phase 4 is the closest thing to a test.
 
 ## Phase 2 - The rules
 
-- [ ] Register the six shared router rules, `router-no-unsupported-platform`
+- [x] Register the six shared router rules, `router-no-unsupported-platform`
       and the four backlog rules.
-- [ ] `guardrails: [...]` frontmatter lists all eleven, ids equal to the
+- [x] `guardrails: [...]` frontmatter lists all eleven, ids equal to the
       exports.
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Build the door
 
@@ -167,6 +167,17 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 2 complete: eleven Tier B rules in
+  `skills/rule-meta/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `router-no-unsupported-platform`,
+  `meta-public-env-secret`, `meta-server-data-leak`, `hydration-safe`,
+  `meta-route-validation`) with `_meta-source.js` and `index.js`; frontmatter
+  lists all eleven ids equal to exports, no `inherits` line; corpus all eleven
+  1.00/1.00; all Tier B advisory, no promotion step. Catalog scan: live
+  `rule-meta` leaf flags exactly `router-tag-single-owner` 4 findings (`ssr`,
+  `ssg`, `islands`, `routing`); other skills 0 findings. Phase 3 trims tags to
+  `meta`, `meta-framework`, `dispatcher` and adds the missing dispatcher row.
 - Phase 1 complete: twelve fixture trees under
   `scripts/__tests__/fixtures/meta-router/` (`clean` plus one tree per all
   eleven rules); `meta-router-corpus.mjs` has eleven bad/good pairs bound to
