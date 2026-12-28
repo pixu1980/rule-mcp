@@ -11,6 +11,18 @@ tags:
   - islands
   - routing
 frameworks: [astro, next, nuxt, remix]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
+  - router-no-unsupported-platform
+  - meta-public-env-secret
+  - meta-server-data-leak
+  - hydration-safe
+  - meta-route-validation
 ---
 
 # rule-meta - Meta-framework dispatcher
