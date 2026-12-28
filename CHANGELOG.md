@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ai-router**: add the seven router guardrails (`4767e8c`)
 - **ai-prompting**: add the four prompting guardrails (`d00d080`)
 - **ai-evals**: add the four eval guardrails (`49fd939`)
 - **ai-context-engineering**: add the four context engineering guardrails (`f31a914`)
