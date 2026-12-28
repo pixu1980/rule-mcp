@@ -212,6 +212,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: apply ADR 344-346 to the ai router plan (`24086c2`)
 - **adr**: refresh the adr index for 346 (`0cfc514`)
 - **adr**: record the ai router guardrail design (`7f64236`)
 - **plans**: close the ai-prompting plan (`2333409`)
