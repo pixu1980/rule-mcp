@@ -1,7 +1,7 @@
 # rule-frontend - plan
 
 Status: `in-progress`
-Notes: Phase 0 decisions recorded: ADR 325/326 pointers plus ADR 350 for the eleven Tier B router rules (four backlog ids `xss-sink-sanitized`, `fe-list-key`, `fe-effect-cleanup`, `ce-valid` tracked); corpus path corrected; gates fixed; 3 of 18 boxes closed. Index row `#56`.
+Notes: Phase 1 red fixtures/suites for eleven router rules (`scripts/__tests__/fixtures/frontend-router/`, `frontend-router-corpus.mjs`); no inherits change. Index row `#56`.
 
 Area: frontend, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: the six leaves (`workers`, `vue`, `svelte`, `solidjs`, `react`,
@@ -102,11 +102,11 @@ instead of copying six lines each.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `scripts/__tests__/fixtures/frontend-router/`: `clean/`, `missing-child/`,
+- [x] `scripts/__tests__/fixtures/frontend-router/`: `clean/`, `missing-child/`,
       `cross-area-rows/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Eleven `CORPUS` pairs in `scripts/__tests__/fixtures/frontend-router-corpus.mjs`
+- [x] Eleven `CORPUS` pairs in `scripts/__tests__/fixtures/frontend-router-corpus.mjs`
       bound to `rule-frontend` (not the ratcheted `guardrail-corpus.mjs`).
-- [ ] Suites under `skills/rule-frontend/guardrails/__tests__/` written and
+- [x] Suites under `skills/rule-frontend/guardrails/__tests__/` written and
       watched to fail with "rule not found".
 
 ## Phase 2 - The rules
@@ -184,6 +184,12 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ## Open notes
 
+- Phase 1 complete: twelve fixture trees under
+  `scripts/__tests__/fixtures/frontend-router/` (`clean` plus one tree per all
+  eleven rules); `frontend-router-corpus.mjs` has eleven bad/good pairs bound
+  to `rule-frontend`, spread into `_scores.fixture.mjs`; eleven red suites
+  under the new `skills/rule-frontend/guardrails/__tests__/` failing
+  "rule not found".
 - Phase 0 tracks the four retained backlog ids (`xss-sink-sanitized`,
   `fe-list-key`, `fe-effect-cleanup`, `ce-valid`) as extra Tier B rules in
   ADR 350; the corpus path moves from the ratcheted
