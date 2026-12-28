@@ -1,7 +1,7 @@
 # rule-ai - plan
 
-Status: `in-progress`
-Notes: Phase 4 verified dispatcher rows (all four present); added prompting floor link (evals/context already link); no child has `inherits`; census regenerated table; router scan 0 findings. Index row `#84`.
+Status: `done`
+Notes: Phase 5 verification green; node closed 18/18 (seven router rules; 105 routing prompts exact 83/105 79%, top 102/105 97%; detector agents test; no inherits). Index row `#84`.
 
 Area: ai, router, planned last in the area and last in the catalog.
 Siblings: `rule-ai-prompting`, `rule-ai-evals`, `rule-ai-context-engineering`,
@@ -152,13 +152,13 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 5 - Verification
 
-- [ ] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`,
+- [x] `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`,
       `_corpus.test.mjs`, `_routing-corpus.test.mjs` suites, plus the router
       guardrail suites under `skills/rule-ai/guardrails/`.
-- [ ] One routing prompt per child: prompting, evals, context, agent
+- [x] One routing prompt per child: prompting, evals, context, agent
       architecture each reach their leaf from a request that names no skill.
-- [ ] Detector test: a project depending on this server is detected as `agents`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
+- [x] Detector test: a project depending on this server is detected as `agents`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use
       `node --check`).
 
 ## Model assignment
@@ -178,6 +178,13 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ## Open notes
 
+- Phase 5 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+  green; added `scripts/__tests__/fixtures/ai-routing-corpus.mjs` with one
+  prompt per AI child (prompting, evals, context, agent architecture) wired
+  into `_routing-corpus.test.mjs` — routing now exact 83/105 (79%) and
+  top-or-alternative 102/105 (97%), floors hold; detector test asserts a
+  `rule-mcp` dependency detects `agents` and routes to `rule-ai`; census
+  current, lint exit 0, no `typecheck` script (`node --check` ok).
 - Phase 4 complete: dispatcher rows for the four AI children were already
   added during their own nodes (verified at `skills/rule/SKILL.md` lines
   57-60); the four children link `rule-ai-agent-architecture` as the floor

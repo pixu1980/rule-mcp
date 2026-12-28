@@ -401,7 +401,7 @@ file, so a stale row fails rather than misleads.
 | `rule-ai-context-engineering`   | leaf   | done        | 14/14 | 9     |
 | `rule-ai-evals`                 | leaf   | done        | 14/14 | 9     |
 | `rule-ai-prompting`             | leaf   | done        | 15/15 | 9     |
-| `rule-ai`                       | router | in-progress | 14/18 | 10    |
+| `rule-ai`                       | router | done        | 18/18 | 10    |
 | `rule-backend`                  | router | planned     | 0/16  | 10    |
 | `rule-data`                     | router | planned     | 0/16  | 10    |
 | `rule-devops`                   | router | planned     | 0/16  | 10    |
