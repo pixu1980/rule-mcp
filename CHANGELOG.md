@@ -210,6 +210,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ai-evals red fixtures phase (`5fe5259`)
 - **plans**: tick ai-evals decisions phase (`774a7f3`)
 - **plans**: apply ADR 345 to the ai-evals plan (`276e823`)
 - **plans**: close the ai-context-engineering plan (`631e952`)
