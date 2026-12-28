@@ -111,10 +111,10 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 2 - The rules
 
-- [ ] Register the six shared router rules and five backlog rules beside the
+- [x] Register the six shared router rules and five backlog rules beside the
       four existing files.
-- [ ] `guardrails:` frontmatter lists all fifteen, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter lists all fifteen, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Finish the area
 
@@ -169,6 +169,22 @@ node --check on touched JS (no typecheck script)
 
 ## Open notes
 
+- Phase 2 complete: eleven new Tier B rules in
+  `skills/rule-data/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `no-select-star`, `query-limit`, `query-timeout`,
+  `db-least-privilege`, `migration-down`) beside the four existing area rules;
+  five shared wrappers reuse `GUARDRAIL_HELPERS.router` (shared helper
+  `unreachableRows` extended to also read `## Available Skills` tables),
+  tag rule and backlog rules are data-local; boundary comments name
+  `no-select-star` vs `sql-no-select-star` and `migration-down` vs
+  `migration-safety`; frontmatter lists all fifteen ids equal to exports, no
+  `inherits` frontmatter here (leaves inherit `rule-data`); corpus all fifteen
+  1.00/1.00; all Tier B advisory, no promotion step. Catalog scan: live
+  `rule-data` leaf flags exactly the two expected reds —
+  `router-quick-selection` 1 finding (`rule-data-validation` unreachable from
+  Quick Selection) and `router-tag-single-owner` 2 findings (`sql`, `nosql`);
+  other skills 0 findings. Phase 3 pays both down.
 - Phase 1 complete: seventeen fixture trees under
   `scripts/__tests__/fixtures/data-router/` (`clean`, `uninherited-leaf`, plus
   one tree per rule for all fifteen); `data-router-corpus.mjs` has eleven
