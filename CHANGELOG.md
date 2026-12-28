@@ -162,6 +162,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ai-context-engineering**: ignore slash command ids as owners (`b7468a5`)
 - **backend-express**: recognize typed four-argument error handlers (`f35fa93`)
 - **frontend-workers**: ignore comments and strings in the worker DOM rule (`a99b51e`)
 - **ci**: update the vitest example exclusion path after the references move (`8d937ad`)
