@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **frontend-router**: add the eleven router guardrails (`10db751`)
 - **devops-router**: add the eleven new router guardrails (`e6d5f77`)
 - **data-router**: add the eleven new router guardrails (`3d6e086`)
 - **backend-router**: add the seven new router guardrails (`c6d0f15`)
