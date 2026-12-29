@@ -226,6 +226,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **styleguide**: rewrite router metadata (`9dd8fbb`)
 - **plans**: tick styleguide router metadata phase (`ec27163`)
 - **plans**: mark the styleguide router plan in progress (`b3f8a24`)
 - **plans**: re-measure the styleguide router and adopt shared rules (`c4cfadc`)
