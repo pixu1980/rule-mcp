@@ -226,6 +226,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick process router deferred-routers phase (`6acc64c`)
 - **plans**: tick process router door phase (`0332d15`)
 - **process**: drop owned subject tags from the router (`e4e72c8`)
 - **process**: move the methodology pointer out of the router description (`b49ee28`)
