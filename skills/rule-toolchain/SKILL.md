@@ -64,5 +64,7 @@ Use the [toolchain decision tree](assets/templates/toolchain-decision-tree.md) f
 
 ## See also
 
+- [rule-styleguide-configuration](../rule-styleguide-configuration/SKILL.md) - Base project configuration files
+- [rule-styleguide-git](../rule-styleguide-git/SKILL.md) - Commit and hook rules
 - [rule-devops-testing](../rule-devops-testing/SKILL.md) - Test configuration
 - [rule-mcp](../rule/SKILL.md) - Central skill index
