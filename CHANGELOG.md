@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **census**: generate the dispatcher skill table (`4d60b0b`)
 - **census**: generate the process route table and quick selection (`0137e6f`)
 - **process-router**: add the six shared router guardrails (`ee420bd`)
 - **platform-router**: add the seven router guardrails (`099c4d5`)
