@@ -1,7 +1,7 @@
 # rule-toolchain - best-practice implementation plan
 
-Status: `in-progress`
-Notes: Phase 2 six shared Tier B router rules adopted alongside five bundler rules; frontmatter 11 ids equal exports; no promotion; tag scan flagged 9 overlaps, router trimmed to build/index; local ids superseded (ADR 356); docs/19 unchanged; scan 0. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `done`
+Notes: Phase 3 verification green; node closed 18/18 (11 rules; 10-child generated route table current; decision tree links checked; docs/19 census current/0 scan). Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eleventh skill (the router).
 
@@ -159,10 +159,10 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 3 - Verification
 
-- [ ] Test that every toolchain child is reachable from the router.
-- [ ] Test that every relative link resolves.
-- [ ] Test that the generated table is current.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Test that every toolchain child is reachable from the router.
+- [x] Test that every relative link resolves.
+- [x] Test that the generated table is current.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -190,7 +190,10 @@ pnpm lint
 node --check on touched JS (no typecheck script)
 ```
 
-## Phase 2 complete: `rule-toolchain` adopted the six shared Tier B advisory
+## Open notes
+
+- Phase 3 complete: route-table/child-coverage suites cover every toolchain child reachable from the generated table; `_corpus` checks every SKILL.md relative link and new `_decision-tree.test.mjs` checks the decision tree's relative links; `_route-tables` idempotence plus `census:check` confirm the generated table is current; `pnpm census` and `census:check` confirm `docs/19-guardrails.md` current; full scan 0 findings for all eleven rules; all tests green.
+- Phase 2 complete: `rule-toolchain` adopted the six shared Tier B advisory
 
 router rules beside the five bundler family rules (`_toolchain-source.js`,
 six rule files, `index.js`, suites under `skills/rule-toolchain/guardrails/__tests__/`
