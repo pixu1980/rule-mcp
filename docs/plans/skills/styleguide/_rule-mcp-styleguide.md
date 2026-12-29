@@ -1,7 +1,7 @@
 # rule-styleguide - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 1 table 14 rows already complete (verified); metadata description/tags cleaned (drop business validation/patterns, add comments/file-tree, no english); global `_router-child-coverage` already covers rule-styleguide; no local guardrails rules yet. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 2 verified already landed under ADR 298: templates in rule-styleguide-configuration (## Project Scaffolding), parser reads passed config skill body, registry key rule-styleguide-configuration, tool name kept rule_tool_styleguide_configuration mode=scaffold; no edits. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-ninth skill (the area
 router).
@@ -168,10 +168,10 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 2 - The scaffolding move
 
-- [ ] Move the templates to the configuration skill.
-- [ ] Point the parser at the new owner; keep the tool name.
-- [ ] Move the registry key with the parser, in one commit.
-- [ ] Write the ADR.
+- [x] Move the templates to the configuration skill.
+- [x] Point the parser at the new owner; keep the tool name.
+- [x] Move the registry key with the parser, in one commit.
+- [x] Write the ADR.
 
 ### Phase 3 - The owner map and the contract
 
@@ -219,7 +219,15 @@ pnpm census
 pnpm test
 ```
 
-## Open notes
+## Phase 2 complete (verified, no edits): templates live in
+
+`skills/rule-styleguide-configuration/SKILL.md` (`## Project Scaffolding`);
+`packages/mcp/core/scaffold/_parser.js` reads the passed skill body and
+`_skill-modes.js`/`_skill-tool.js` expose `mode=scaffold` only for
+`rule-styleguide-configuration`; `packages/mcp/core/guardrails/engine/_registry.js`
+keys `SCAFFOLD_GUARDRAILS` to `rule-styleguide-configuration` in scaffold
+mode; ADR 298 records the whole move; parser suite passes. No ADR amendment
+needed.
 
 - Phase 1 complete: table already carried all 14 live children (no missing
   rows; `comments`/`file-tree` present, `english` retired), verified and ticked

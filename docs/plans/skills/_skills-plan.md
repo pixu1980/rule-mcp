@@ -409,7 +409,7 @@ file, so a stale row fails rather than misleads.
 | `rule-meta`                     | router | done        | 16/16 | 10    |
 | `rule-platform`                 | router | done        | 20/20 | 10    |
 | `rule-process`                  | router | done        | 25/25 | 10    |
-| `rule-styleguide`               | router | in-progress | 7/19  | 10    |
+| `rule-styleguide`               | router | in-progress | 11/19 | 10    |
 | `rule-toolchain`                | router | in-progress | 5/18  | 10    |
 | `rule-ui`                       | router | in-progress | 4/19  | 10    |
 
