@@ -1,7 +1,7 @@
 # rule-styleguide - best-practice implementation plan
 
 Status: `planned`
-Notes:`planned` Notes: plan only. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 0 re-measure and ADR 355 recorded: six shared Tier B router rules adopted in Phase 4 (four proposed ids superseded); stale evidence corrections and path fixes recorded in Open notes; Phases 1-3 remain. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-ninth skill (the area
 router).
@@ -13,11 +13,11 @@ Read in this session:
 - `skills/rule-styleguide/SKILL.md`: 248 lines, of which 151 are a Project
   Scaffolding section that reproduces eight configuration files.
 - `skills/`: 16 styleguide children plus this router.
-- `src/tools/ai/_rank-skills.js`: BM25 over section text, plus name affinity,
+- `packages/mcp/tools/ai/_rank-skills.js`: BM25 over section text, plus name affinity,
   tag affinity, a graph bonus, framework bias and two hard-coded domain boosts.
-- `src/core/guardrails/engine/_registry.js`: `SCAFFOLD_GUARDRAILS` apply when the
+- `packages/mcp/core/guardrails/engine/_registry.js`: `SCAFFOLD_GUARDRAILS` apply when the
   skill is `rule-styleguide` and the mode is `scaffold`.
-- `src/core/scaffold/_parser.js`: the scaffold mode reads the section from this
+- `packages/mcp/core/scaffold/_parser.js`: the scaffold mode reads the section from this
   skill's text, so moving the templates is a code change, not a copy.
 
 Public sources: nothing external applies; this is repository structure. Local
@@ -37,16 +37,16 @@ Problems found:
 
 ## Decisions
 
-| Question     | Decision                                                                       |
-| ------------ | ------------------------------------------------------------------------------ |
-| Table        | One row per child, with a test that fails when the filesystem disagrees        |
-| Metadata     | Drop the ghost terms, name the three new areas                                 |
-| Scaffolding  | Templates move to `rule-styleguide-configuration`; the parser reads there      |
-| Shared rules | A rule-to-owner table, no copied descriptions                                  |
-| Content      | Purpose, routing contract, owner map, load order, one See also                 |
-| Routing text | Verified against the ranker, then written as a contract                        |
-| Router rules | The four `router-*` rules, owned by `rule-mcp`, inherited here, advisory first |
-| Delivery     | Plan only                                                                      |
+| Question     | Decision                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Table        | One row per child, with a test that fails when the filesystem disagrees                                             |
+| Metadata     | Drop the ghost terms, name the three new areas                                                                      |
+| Scaffolding  | Templates move to `rule-styleguide-configuration`; the parser reads there                                           |
+| Shared rules | A rule-to-owner table, no copied descriptions                                                                       |
+| Content      | Purpose, routing contract, owner map, load order, one See also                                                      |
+| Routing text | Verified against the ranker, then written as a contract                                                             |
+| Router rules | The six shared router rules, Tier B advisory and no promotion; the four proposed local ids are superseded (ADR 355) |
+| Delivery     | Plan only                                                                                                           |
 
 ## Workstream A - The table and the children
 
@@ -74,7 +74,7 @@ wrong association, which is worse than a dead link: it misroutes silently.
 The eight file templates move to `rule-styleguide-configuration`, which already
 claims them. Three things follow:
 
-1. `src/core/scaffold/_parser.js` reads the section from the configuration skill.
+1. `packages/mcp/core/scaffold/_parser.js` reads the section from the configuration skill.
    The tool name stays `rule_tool_styleguide mode=scaffold`, so the references in
    the frontend skills keep working.
 2. `SCAFFOLD_GUARDRAILS` stay keyed to `rule-styleguide` and `mode: scaffold`
@@ -115,16 +115,20 @@ A short load-order table answers the second question a router exists for: which
 skills to load together. CSS with a11y and baseline, html with a11y and i18n,
 javascript with typescript and comments, naming with file-tree.
 
-## Proposed guardrails
+## Adopted router guardrails
 
-Owned by `rule-mcp`, inherited here; advisory first, blocking after the corpus gate.
+Phase 4 adopts the six shared Tier B advisory router rules owned by
+`rule-process` (ADR 355): `router-dead-link`, `router-tool-name`,
+`router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+`router-tag-single-owner`. Fixtures live under
+`scripts/__tests__/fixtures/styleguide-router/` and corpus pairs in
+`scripts/__tests__/fixtures/styleguide-router-corpus.mjs`; no promotion step.
 
-| Rule id                 | Rejects                                       | Tier | Source    |
-| ----------------------- | --------------------------------------------- | ---- | --------- |
-| `router-child-coverage` | a child directory missing from the table      | A    | This plan |
-| `router-link-resolves`  | a link to a file that does not exist          | A    | This plan |
-| `router-use-when`       | a row whose "when to use" is empty or generic | B    | This plan |
-| `router-no-dup-rules`   | a router restating a rule its child owns      | B    | ADR 071   |
+The four ids originally proposed here are superseded by the shared set:
+`router-child-coverage` -> `router-child-listed`, `router-link-resolves` ->
+`router-dead-link`, and `router-use-when` / `router-no-dup-rules` -> the shared
+router contract. They are not implemented as separate ids and no rule is
+promoted to Tier A.
 
 ## Verification
 
@@ -147,7 +151,7 @@ Depends on: `rule-styleguide-a11y` (HARD), `rule-styleguide-baseline` (HARD), `r
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions and scaffolding
 
@@ -179,10 +183,15 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 
 ### Phase 4 - The router rules
 
-- [ ] Implement the four rules with fixtures and a unit test each.
-- [ ] Apply them to every area router, not only this one.
-- [ ] Promote Tier A after the corpus gate reports 100%.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Adopt the six shared router rules in `rule-styleguide`: fixtures under
+      `scripts/__tests__/fixtures/styleguide-router/`, six corpus pairs in
+      `scripts/__tests__/fixtures/styleguide-router-corpus.mjs` and unit suites
+      under `skills/rule-styleguide/guardrails/__tests__/`.
+- [ ] `guardrails:` frontmatter lists all six ids, equal to the exports; Tier B
+      advisory, no promotion step.
+- [ ] Verify the shared rules across the catalog; the four proposed local ids
+      stay superseded per ADR 355.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -201,10 +210,10 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_content.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/docs/link-integrity.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/scaffold/__tests__/_parser.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_content.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/link-integrity.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/scaffold/__tests__/_parser.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -212,11 +221,39 @@ pnpm test
 
 ## Open notes
 
+- Phase 0 re-measure (2026-12-26) corrected stale evidence:
+  - Children: 14 `rule-styleguide-*` directories exist (no
+    `rule-styleguide-english`; it was retired). The table already carries 14
+    rows and links all 14 children (including a11y and i18n); the plan's "16
+    children", "13 rows" and "three missing rows (comments, english,
+    file-tree)" are stale — comments and file-tree are already rows and no row
+    is missing.
+  - Metadata: the description still mentions business validation; tags still
+    carry `patterns` and do not carry `comments`/`file-tree` (no `english`
+    leaf exists). Phase 1 metadata cleanup is still needed, minus english.
+  - Scaffolding move: already landed under ADR 298. `rule-styleguide/SKILL.md`
+    is 94 lines with no `## Project Scaffolding`; the block is in
+    `rule-styleguide-configuration/SKILL.md`; `packages/mcp/core/scaffold/_parser.js`
+    reads the passed skill body; `packages/mcp/core/guardrails/engine/_registry.js`
+    keys `SCAFFOLD_GUARDRAILS` to `rule-styleguide-configuration` in scaffold
+    mode; `rule_tool_styleguide_configuration mode=scaffold` owns it. The Phase
+    2 boxes are already satisfied and will be ticked with that note when Phase
+    2 runs.
+  - Owner map/routing: `## Shared Guardrails` still lists 10 bullets (not an
+    owner table); `## How routing works` still says keyword matching with no
+    load-order table; See also has three links. Phase 3 remains pending.
+  - Router guardrails: no `skills/rule-styleguide/guardrails/` folder exists;
+    Phase 4 adopts the six shared rules per ADR 355.
+  - `ROUTER_GAPS` is `{}` with no styleguide entry; the 14 existing rows
+    satisfy `_router-child-coverage` today.
+  - Paths corrected to `packages/mcp/...`, `scripts/__tests__/...`,
+    `scripts/__tests__/fixtures/styleguide-router/`,
+    `styleguide-router-corpus.mjs`, and `docs/19-guardrails.md` (old `docs/15`
+    and `src/core`/`tests/fixtures` paths are stale).
+- The four original `router-*` proposals are superseded by the shared router
+  rules (ADR 355); the six shared ids are Tier B advisory with no promotion.
 - The table is hand-maintained; no generator exists, so the test is the guard,
   not a build step.
-- The four `router-*` rules belong to `rule-mcp` and are inherited here; implementing
-  them once and applying them to every area router is the point, not a
-  convenience.
-- The scaffold move touches code, not only prose: the parser, the registry key
-  and the census contract move in one commit with the ADR.
+- The scaffold move touches code, not only prose: its ADR is ADR 298 and the
+  move already landed; Phase 2 verifies and ticks it.
 - Local articles were rechecked; nothing applies.
