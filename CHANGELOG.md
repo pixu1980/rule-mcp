@@ -228,6 +228,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: adopt shared router rules for toolchain (`53d82b6`)
 - **plans**: close the styleguide router plan (`3120b5e`)
 - **styleguide**: trim router tags to the single-owner set (`cc98c0d`)
 - **plans**: tick styleguide router contract phase (`24b175e`)
