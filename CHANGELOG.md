@@ -226,6 +226,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the process router plan (`2e75b81`)
 - **rule**: keep the dispatcher see also cross-references (`f7a2f6d`)
 - **plans**: tick process router deferred-routers phase (`6acc64c`)
 - **plans**: tick process router door phase (`0332d15`)
