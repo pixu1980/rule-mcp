@@ -50,35 +50,13 @@ Need Git hooks?                         -> rule-toolchain-husky
 Need a desktop runtime?                 -> rule-toolchain-electron or rule-toolchain-tauri
 ```
 
-## Choosing a formatter and a linter: Prettier, Biome, ESLint, dprint, oxfmt
+## Choosing a formatter and a linter
 
-Two different jobs that get confused. A **formatter** rewrites layout and never
-changes meaning. A **linter** finds problems, and only some are about layout.
+A **formatter** rewrites layout and never changes meaning; a **linter** finds problems, and only some are layout. The tool-specific rules live in [rule-toolchain-biome](../rule-toolchain-biome/SKILL.md) and [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md); do not repeat them here.
 
-| Tool                   | Job                          | When it fits                                                       |
-| ---------------------- | ---------------------------- | ------------------------------------------------------------------ |
-| Prettier               | Formatter                    | The default answer. Widest ecosystem and editor support            |
-| Biome                  | Formatter + linter           | One fast Rust binary instead of two tools; smaller rule set        |
-| ESLint                 | Linter                       | The rules that catch bugs, not layout. Plugins for every framework |
-| eslint-config-prettier | Peacekeeper                  | Turns off ESLint's layout rules so the two stop fighting           |
-| ESLint Stylistic       | Formatting inside the linter | If you want one tool and already run ESLint                        |
-| dprint                 | Formatter                    | Pluggable and configurable, Rust, smaller community                |
-| oxfmt                  | Formatter                    | Very fast newcomer, part of the Oxc toolchain                      |
-| Standard               | Formatter + linter           | Zero configuration, and no configuration                           |
-| EditorConfig           | The layer underneath         | Indentation and line endings for editors that read nothing else    |
-| husky + lint-staged    | Automation                   | Run both on staged files, at commit time                           |
-
-**The rule-mcp default: Prettier for formatting, ESLint 10 flat config with
-`eslint-plugin-unicorn` for linting, `eslint-config-prettier` between them, and
-husky plus lint-staged to run them.** See ADR 018 and ADR 019 for why.
-
-One gotcha worth knowing: line endings. Set `end_of_line` in `.editorconfig` and
-`* text=auto eol=lf` in `.gitattributes`, or every Windows checkout produces a
-diff nobody wrote.
-
-The choice matters less than making it once and enforcing it in CI. A formatter
-argument settled by a config file costs nothing; one settled per pull request
-costs a review every time.
+- **New project:** pick one formatter and one linter, and enforce both in CI.
+- **Large ESLint ecosystem:** keep ESLint, and pair it with one formatter.
+- **Willing to take the one-time formatting diff:** use Biome for both.
 
 ## See also
 
