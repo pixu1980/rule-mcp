@@ -1,7 +1,7 @@
 # rule-ui - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 0 re-measure and ADR 357 recorded: six shared Tier B router rules adopted in Phase 3, four local proposals superseded; generated table uses census `_route-tables`; stale evidence corrections and path fixes in Open notes. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 1 constraints become owner index; decision tree asset with prompt examples and rule_tool_detect step linked; use-when description tightened; meta area added to See also; body 83 lines. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, second skill.
 
@@ -143,11 +143,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 1 - Content
 
-- [ ] Replace the nine restated constraints with the index of owners.
-- [ ] Write the decision tree, the `rule_tool_detect` step and the prompt
+- [x] Replace the nine restated constraints with the index of owners.
+- [x] Write the decision tree, the `rule_tool_detect` step and the prompt
       examples.
-- [ ] Rewrite the frontmatter description around "use when".
-- [ ] Add the "See also" to the meta area without copying its tables.
+- [x] Rewrite the frontmatter description around "use when".
+- [x] Add the "See also" to the meta area without copying its tables.
 
 ### Phase 2 - Generated table
 
@@ -203,7 +203,17 @@ pnpm lint
 node --check on touched JS (no typecheck script)
 ```
 
-## Open notes
+## Phase 1 complete: `## Non-negotiable UI constraints` replaced by
+
+`## UI constraints and their owners` table pointing at
+`rule-styleguide-css`, `-html`, `-a11y`, `-file-tree`, `-naming` and
+`rule-ui-design-system`; decision tree added at
+`skills/rule-ui/assets/templates/routing-decision-tree.md` with ordered path,
+`rule_tool_detect` step and prompt-example table, linked from
+`## Decision tree and prompt examples`; frontmatter description tightened
+around "Use when..."; See also adds `rule-meta` without copying its tables.
+Body 83 lines; tag overlaps (`ui`, `frontend`, `design-system`,
+`accessibility`) remain for Phase 3.
 
 - Phase 0 re-measure (2026-12-26) corrected stale evidence:
   - Constraints: the nine UI constraints are still restated in
