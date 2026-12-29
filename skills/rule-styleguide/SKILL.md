@@ -6,21 +6,10 @@ description: >-
   Routes to the correct sub-skill based on topic: HTML semantics, CSS architecture, JS/TS conventions, JSON structure,
   Markdown formatting, naming, file-tree layout, comments and JSDoc, accessibility (WCAG/a11y), or internationalization (i18n/l10n).
 tags:
-  - "styleguide"
   - "index"
-  - "html"
-  - "css"
-  - "javascript"
-  - "a11y"
-  - "i18n"
-  - "naming"
-  - "comments"
-  - "file-tree"
-  - "conventions"
   - "best-practices"
   - "guidelines"
   - "standards"
-  - "formatting"
   - "code-style"
   - "code-quality"
 frameworks: [all]
