@@ -169,10 +169,10 @@ So the catalog has 89 skills and `skills/` has 90 directories.
 
 ### ui
 
-| Skill                   | Tool                         | Frameworks | Reviewed | Description                                                                                                                                                                                                                 |
-| ----------------------- | ---------------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `rule-ui`               | `rule_tool_ui`               | all        | -        | Use when designing or implementing user interfaces to route to the correct UI skill. Covers design systems, component patterns, accessibility, and styling tactics.                                                         |
-| `rule-ui-design-system` | `rule_tool_ui_design_system` | all        | -        | Use when creating production-grade UI components and design systems. Covers component composition, interaction design, accessibility states, external CSS, and design critique of a generated interface one axis at a time. |
+| Skill                   | Tool                         | Frameworks | Reviewed | Description                                                                                                                                                                                                                                        |
+| ----------------------- | ---------------------------- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rule-ui`               | `rule_tool_ui`               | all        | -        | Use when a request asks to design, redesign, polish, review or validate a visible interface, and route to the right UI, design-system, frontend or styleguide skill. Covers design systems, component patterns, accessibility and styling tactics. |
+| `rule-ui-design-system` | `rule_tool_ui_design_system` | all        | -        | Use when creating production-grade UI components and design systems. Covers component composition, interaction design, accessibility states, external CSS, and design critique of a generated interface one axis at a time.                        |
 
 ## Related pages
 

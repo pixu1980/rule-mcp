@@ -1,7 +1,7 @@
 ---
 name: rule-ui
 description: >-
-  Use when designing or implementing user interfaces to route to the correct UI skill. Covers design systems, component patterns, accessibility, and styling tactics.
+  Use when a request asks to design, redesign, polish, review or validate a visible interface, and route to the right UI, design-system, frontend or styleguide skill. Covers design systems, component patterns, accessibility and styling tactics.
 tags:
   - ui
   - frontend
