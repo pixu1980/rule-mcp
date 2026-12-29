@@ -229,6 +229,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick toolchain router content phase (`b1d02fa`)
 - **toolchain**: cross-reference the two styleguide skills (`0ce6042`)
 - **toolchain**: add the decision tree (`1047fb7`)
 - **toolchain**: shrink the comparison and replace the default (`7cd35a3`)
