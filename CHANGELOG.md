@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **toolchain-router**: adopt the six shared router guardrails (`d289f2a`)
 - **census**: generate the toolchain route table (`5592209`)
 - **styleguide-router**: adopt the six shared router guardrails (`6d0e51f`)
 - **styleguide**: generate the owner map and rewrite the routing contract (`e89e0c1`)
