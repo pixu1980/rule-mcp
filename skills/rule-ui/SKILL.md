@@ -80,3 +80,4 @@ Use the [routing decision tree](assets/templates/routing-decision-tree.md) for t
 - [rule-ui-design-system](../rule-ui-design-system/SKILL.md) - Visual design direction
 - [rule-frontend](../rule-frontend/SKILL.md) - Frontend framework routing
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Shared implementation standards
+- [rule-meta](../rule-meta/SKILL.md) - Meta-framework dispatcher: rendering, routing and data loading; its tables stay there
