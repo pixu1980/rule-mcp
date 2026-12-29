@@ -1,7 +1,7 @@
 # rule-styleguide - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 0 re-measure and ADR 355 recorded: six shared Tier B router rules adopted in Phase 4 (four proposed ids superseded); stale evidence corrections and path fixes recorded in Open notes; Phases 1-3 remain. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 1 table 14 rows already complete (verified); metadata description/tags cleaned (drop business validation/patterns, add comments/file-tree, no english); global `_router-child-coverage` already covers rule-styleguide; no local guardrails rules yet. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-ninth skill (the area
 router).
@@ -162,9 +162,9 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 1 - The table and the metadata
 
-- [ ] Add the three missing rows.
-- [ ] Rewrite the description and the tags.
-- [ ] Add the coverage test.
+- [x] Add the three missing rows.
+- [x] Rewrite the description and the tags.
+- [x] Add the coverage test.
 
 ### Phase 2 - The scaffolding move
 
@@ -221,6 +221,15 @@ pnpm test
 
 ## Open notes
 
+- Phase 1 complete: table already carried all 14 live children (no missing
+  rows; `comments`/`file-tree` present, `english` retired), verified and ticked
+  with note; description drops business validation and names file-tree and
+  comments; tags drop `patterns`, add `comments` and `file-tree` (no english
+  leaf/tag); coverage is already enforced by
+  `packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs` (global
+  area test passes), so no new test file was needed; `skills/rule-styleguide`
+  has no `guardrails/` folder and therefore no local styleguide rules to rerun
+  yet (adoption is Phase 4).
 - Phase 0 re-measure (2026-12-26) corrected stale evidence:
   - Children: 14 `rule-styleguide-*` directories exist (no
     `rule-styleguide-english`; it was retired). The table already carries 14
