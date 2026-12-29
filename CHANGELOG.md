@@ -227,6 +227,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick styleguide router contract phase (`24b175e`)
 - **plans**: tick styleguide router scaffolding phase (`f2146ea`)
 - **styleguide**: rewrite router metadata (`9dd8fbb`)
 - **plans**: tick styleguide router metadata phase (`ec27163`)
