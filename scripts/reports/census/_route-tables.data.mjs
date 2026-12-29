@@ -5,6 +5,7 @@ export const ROUTE_TABLE_TARGETS = [
   { key: "rule", file: "skills/rule/SKILL.md", prefix: "rule-", blocks: ["route-table"], quickSelection: false },
   { key: "rule-styleguide", file: "skills/rule-styleguide/SKILL.md", prefix: "rule-styleguide-", blocks: ["owner-map"], quickSelection: false },
   { key: "rule-toolchain", file: "skills/rule-toolchain/SKILL.md", prefix: "rule-toolchain-", blocks: ["route-table"], quickSelection: false },
+  { key: "rule-ui", file: "skills/rule-ui/SKILL.md", prefix: "rule-ui-", blocks: ["route-table"], quickSelection: false },
 ];
 
 /** Explicit Quick Selection order per area; skills absent here append alphabetically. */

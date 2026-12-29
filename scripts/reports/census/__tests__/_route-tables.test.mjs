@@ -88,3 +88,14 @@ test("the toolchain route table lists every child from the directory listing", (
   const once = applyRouteBlocks(template, data, "rule-toolchain");
   assert.equal(applyRouteBlocks(once, data, "rule-toolchain"), once);
 });
+
+test("the ui route table lists its child from the directory listing", () => {
+  const children = data.catalog.filter((name) => name.startsWith("rule-ui-")).sort();
+  assert.deepEqual(children, ["rule-ui-design-system"], "ui has one child");
+  const block = routeTableBlock(data, "rule-ui");
+  assert.ok(block.includes("../rule-ui-design-system/SKILL.md"));
+  assert.match(block, /rule_tool_ui_design_system/);
+  const template = "Editorial.\n\n<!-- census:begin:route-table -->\nold\n<!-- census:end:route-table -->\n";
+  const once = applyRouteBlocks(template, data, "rule-ui");
+  assert.equal(applyRouteBlocks(once, data, "rule-ui"), once);
+});

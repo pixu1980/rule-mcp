@@ -64,7 +64,7 @@ git add docs/13-skills.md docs/14-tools.md docs/15-prompts.md docs/16-instructio
   docs/17-cli.md docs/18-personas.md docs/19-guardrails.md docs/20-resources.md \
   docs/21-surface-map.md docs/22-install-targets.md docs/23-env-readers.md \
   skills/rule/SKILL.md skills/rule-process/SKILL.md skills/rule-styleguide/SKILL.md \
-  skills/rule-toolchain/SKILL.md \
+  skills/rule-toolchain/SKILL.md skills/rule-ui/SKILL.md \
   scripts/__tests__/fixtures/census.json
 
 # Only the paths in the index are read and staged again. `git add -u` would

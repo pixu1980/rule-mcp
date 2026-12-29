@@ -24,14 +24,13 @@ validate any visible interface.
 
 ## Routing contract
 
-| User intent                             | Primary skill                                                   | Required companions                                                                                        |
-| --------------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Visual direction, aesthetics, UI polish | [rule-ui-design-system](../rule-ui-design-system/SKILL.md)      | [rule-styleguide](../rule-styleguide/SKILL.md)                                                             |
-| Framework component implementation      | [rule-frontend](../rule-frontend/SKILL.md) or a framework skill | [rule-ui-design-system](../rule-ui-design-system/SKILL.md), [rule-styleguide](../rule-styleguide/SKILL.md) |
-| Component template generation           | the `rule://templates` resource                                 | `rule_tool_check`                                                                                          |
-| Accessibility review                    | [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md)        | `rule_tool_check`                                                                                          |
-| CSS architecture                        | [rule-styleguide-css](../rule-styleguide-css/SKILL.md)          | [rule-styleguide-naming](../rule-styleguide-naming/SKILL.md)                                               |
-| File tree and naming                    | [rule-styleguide-naming](../rule-styleguide-naming/SKILL.md)    | `rule_tool_check` with `rule-styleguide-file-tree`                                                         |
+<!-- census:begin:route-table -->
+
+| Skill                                                      | Tool                         | Frameworks | Purpose                                     |
+| ---------------------------------------------------------- | ---------------------------- | ---------- | ------------------------------------------- |
+| [rule-ui-design-system](../rule-ui-design-system/SKILL.md) | `rule_tool_ui_design_system` | all        | Distinctive UI design within rule-mcp rules |
+
+<!-- census:end:route-table -->
 
 ## Required workflow
 
