@@ -3,7 +3,7 @@
 - **Date**: 2026-12-26
 - **Status**: accepted
 - **Tags**: ui, router, guardrails, routing, census, skills, decision
-- **Author**: Emilian Pisu <pisuemiliano.1980@gmail.com>
+- **Author**: Emiliano Pisu <pisuemiliano.1980@gmail.com>
 
 ## Context
 
