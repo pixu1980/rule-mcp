@@ -28,7 +28,7 @@ inside a skill plan records the status at registration.
 | #   | Skill                           | Area       | Plan path                                                            | Status      | Guardrails |
 | --- | ------------------------------- | ---------- | -------------------------------------------------------------------- | ----------- | ---------- |
 | 1   | `rule-ui-design-system`         | ui         | `docs/plans/skills/ui/_rule-mcp-ui-design-system.md`                 | planned     | none       |
-| 2   | `rule-ui`                       | ui         | `docs/plans/skills/ui/_rule-mcp-ui.md`                               | planned     | none       |
+| 2   | `rule-ui`                       | ui         | `docs/plans/skills/ui/_rule-mcp-ui.md`                               | in-progress | none       |
 | 3   | `rule-toolchain-vite`           | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-vite.md`            | planned     | none       |
 | 4   | `rule-toolchain-turborepo`      | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-turborepo.md`       | planned     | none       |
 | 5   | `rule-toolchain-rspack`         | toolchain  | `docs/plans/skills/toolchain/_rule-mcp-toolchain-rspack.md`          | planned     | none       |

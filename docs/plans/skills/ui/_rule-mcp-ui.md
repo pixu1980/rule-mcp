@@ -1,6 +1,6 @@
 # rule-ui - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes: Phase 0 re-measure and ADR 357 recorded: six shared Tier B router rules adopted in Phase 3, four local proposals superseded; generated table uses census `_route-tables`; stale evidence corrections and path fixes in Open notes. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, second skill.
