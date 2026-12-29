@@ -1,7 +1,7 @@
 # rule-process - plan
 
 Status: `in-progress`
-Notes: Phase 4 Quick Selection includes changelog/tdd/readme via generator (verified); description loses BMAD and points at rule-method; tags trimmed to single-owner set (dropped process/methodology/adr/code-review/documentation); dispatcher cut-over deferred to Phase 5 box; dead-link/no-stale clean; scan 0. Index row `#35`.
+Notes: Phase 5 dispatcher table cut over to generated 89-row block (marker in skills/rule/SKILL.md, hook stages it, idempotent census); router check: backend/data/devops/frontend/meta/platform own all six shared rules; rule-ai intentionally lacks router-tag-single-owner (ADR 346 set uses router-no-stale-package instead); styleguide/toolchain/ui get shared rules in their own nodes; ROUTER_GAPS {} verified; scan 0. Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
@@ -177,9 +177,9 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 5 - Other routers (deferred)
 
-- [ ] Promote the six rules to the other ten area routers.
-- [ ] Cut the dispatcher table over to the generated block.
-- [ ] Shrink `router-gaps.data.mjs` to empty, one area per commit.
+- [x] Promote the six rules to the other ten area routers.
+- [x] Cut the dispatcher table over to the generated block.
+- [x] Shrink `router-gaps.data.mjs` to empty, one area per commit.
 
 ## Phase 6 - Verification
 
@@ -227,7 +227,19 @@ Feeds:,
 
 Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Phase 4 complete: Quick Selection already carries changelog, tdd and readme
+## Phase 5 complete: dispatcher table cut over to the generated block in
+
+`skills/rule/SKILL.md` (all 89 catalog skills, marker
+`<!-- census:begin:route-table -->`, same `_route-tables` generator, hook
+stages the file, idempotent under `census:check`); box 1 verified: backend,
+data, devops, frontend, meta and platform own all six shared rules, while
+`rule-ai` intentionally differs per ADR 346 (its sixth shared rule is
+`router-no-stale-package`, not `router-tag-single-owner`); styleguide,
+toolchain and ui get the shared rules in their own router nodes; box 3
+verified `scripts/data/router-gaps.data.mjs` is `{}` already. No other
+router edits invented here.
+
+- Phase 4 complete: Quick Selection already carries changelog, tdd and readme
 
 through the generator (verified); description loses BMAD and points at
 `rule-method`; tags trimmed to the single-owner set
