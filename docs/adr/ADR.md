@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | Ui router adopts the six shared router rules and the generated table                                                 | 2026-12-26 | accepted   | ui, router, guardrails, routing, census, skills, decision                           |
 | [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | Toolchain router adopts the six shared router rules and supersedes its local proposals                               | 2026-12-26 | accepted   | toolchain, router, guardrails, routing, bundler, skills, decision                   |
 | [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | Styleguide router adopts the six shared router rules and supersedes four local proposals                             | 2026-12-26 | accepted   | styleguide, router, guardrails, routing, skills, decision                           |
 | [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | Process router owns six shared Tier B router rules                                                                   | 2026-12-26 | accepted   | process, router, guardrails, routing, registry, skills, decision                    |
@@ -372,6 +373,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | `rule-ui` follows the same router solution:.                                                                                                                                                                                    | The last area router adopts the same six shared Tier B router rules as the rest.                                                                                                                                                |
 | [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | The owner's standing decision for toolchain and ui is the styleguide solution.                                                                                                                                                  | The toolchain router adopts the same six shared router rules as the other.                                                                                                                                                      |
 | [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | The owner chose Option 1: re-measure Phase 0 and adopt the shared set in Phase.                                                                                                                                                 | The styleguide router gains the same six shared router rules as the other.                                                                                                                                                      |
 | [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | `rule-process` owns six shared Tier B advisory router rules, no promotion:.                                                                                                                                                     | The process router gets the first complete implementation of the shared router.                                                                                                                                                 |
@@ -736,6 +738,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
@@ -819,6 +822,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
@@ -896,6 +900,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
@@ -1107,6 +1112,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### routing
 
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
@@ -1549,6 +1555,21 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
 
+### router
+
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+
 ### testing
 
 - [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
@@ -1619,20 +1640,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
-
-### router
-
-- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
-- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
-- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
-- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
-- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
-- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### data
 
@@ -1936,6 +1943,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [111](111-close-out-audit-ui.md) Close out audit ui
 - [103](103-close-out-audit-security.md) Close out audit security
 
+### census
+
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [244](244-the-documentation-holds-no-html-and-the-census-writes-whole-files.md) The documentation holds no HTML and the census writes whole files
+- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
+
 ### codex
 
 - [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
@@ -2079,12 +2093,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
 - [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
 - [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-
-### census
-
-- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
-- [244](244-the-documentation-holds-no-html-and-the-census-writes-whole-files.md) The documentation holds no HTML and the census writes whole files
-- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
 
 ### code-graph
 
@@ -2235,6 +2243,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
 - [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
 - [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+
+### ui
+
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
 
 ### unicorn
 
