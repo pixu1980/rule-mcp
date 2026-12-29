@@ -1,7 +1,7 @@
 # rule-ui - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 2 census `_route-tables` target for rule-ui; one-child table generated between markers replacing hand intent rows; pre-commit stages skill; generator lives in census no prebuild needed; census/docs/tests green. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 3 six shared Tier B router rules adopted (fixtures/corpus/suites/frontmatter; no promotion); tag scan flagged 5 overlaps (ui/frontend/design-system/accessibility/components), router trimmed to interaction-design; local proposals superseded (ADR 357); scan 0. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, second skill.
 
@@ -157,17 +157,17 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 3 - Guardrails and tests
 
-- [ ] Adopt the six shared router rules in `rule-ui`: fixtures under
+- [x] Adopt the six shared router rules in `rule-ui`: fixtures under
       `scripts/__tests__/fixtures/ui-router/`, six corpus pairs in
       `scripts/__tests__/fixtures/ui-router-corpus.mjs`, six unit suites under
       `skills/rule-ui/guardrails/__tests__/`.
-- [ ] `guardrails:` frontmatter lists all six ids equal to the exports; Tier B
+- [x] `guardrails:` frontmatter lists all six ids equal to the exports; Tier B
       advisory, no promotion.
-- [ ] Verify the shared rules locally and catalog-wide; the local proposed ids
+- [x] Verify the shared rules locally and catalog-wide; the local proposed ids
       stay superseded per ADR 357.
-- [ ] Trim router tags to the single-owner set after the tag rule reports
+- [x] Trim router tags to the single-owner set after the tag rule reports
       overlaps.
-- [ ] Record the ADR pointers: ADR 357 for shared rule adoption and the census
+- [x] Record the ADR pointers: ADR 357 for shared rule adoption and the census
       generated table; no separate router-integrity family ADR.
 
 ### Phase 4 - Verification
@@ -203,7 +203,19 @@ pnpm lint
 node --check on touched JS (no typecheck script)
 ```
 
-## Open notes
+## Phase 3 complete: `rule-ui` adopted the six shared Tier B advisory router
+
+rules in `skills/rule-ui/guardrails/` (`_ui-source.js`, six rule files,
+`index.js`, suites under `skills/rule-ui/guardrails/__tests__/`, corpus
+`ui-router-corpus.mjs`, fixtures `scripts/__tests__/fixtures/ui-router/`);
+frontmatter lists all six ids equal to exports; Tier B advisory, no
+promotion; local proposal ids remain superseded per ADR 357.
+`router-tag-single-owner` flagged 5 overlaps (`ui`, `frontend`,
+`design-system`, `accessibility`, `components` — the last also claimed by
+`rule-styleguide-file-tree`); router tags trimmed to `interaction-design`;
+live leaf and catalog scan now 0 findings. ADR pointers recorded: ADR 357
+covers shared rule adoption and the generated table; no separate
+router-integrity ADR.
 
 - Phase 2 complete: added `rule-ui` target to census `_route-tables`
   (prefix `rule-ui-`, one row `rule-ui-design-system`); replaced the hand-written
