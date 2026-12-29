@@ -1,7 +1,7 @@
 # rule-styleguide - best-practice implementation plan
 
-Status: `in-progress`
-Notes: Phase 3 owner map generated from guardrail loader in census block + test; routing section rewritten from `_rank-skills`; load-order table added; See also trimmed to rule-mcp; skill 99 lines. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `done`
+Notes: Phase 4 six shared Tier B router rules adopted (fixtures/corpus/suites/frontmatter, no promotion); router tags trimmed to single-owner set (11 overlaps cleared); docs/19 census regenerated; four local proposals superseded (ADR 355); node closed 19/19. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-ninth skill (the area
 router).
@@ -183,15 +183,15 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 4 - The router rules
 
-- [ ] Adopt the six shared router rules in `rule-styleguide`: fixtures under
+- [x] Adopt the six shared router rules in `rule-styleguide`: fixtures under
       `scripts/__tests__/fixtures/styleguide-router/`, six corpus pairs in
       `scripts/__tests__/fixtures/styleguide-router-corpus.mjs` and unit suites
       under `skills/rule-styleguide/guardrails/__tests__/`.
-- [ ] `guardrails:` frontmatter lists all six ids, equal to the exports; Tier B
+- [x] `guardrails:` frontmatter lists all six ids, equal to the exports; Tier B
       advisory, no promotion step.
-- [ ] Verify the shared rules across the catalog; the four proposed local ids
+- [x] Verify the shared rules across the catalog; the four proposed local ids
       stay superseded per ADR 355.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -221,6 +221,19 @@ pnpm test
 
 ## Open notes
 
+- Phase 4 complete: `rule-styleguide` adopted the six shared Tier B advisory
+  router rules (`router-dead-link`, `router-tool-name`, `router-child-listed`,
+  `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`) with fixtures under
+  `scripts/__tests__/fixtures/styleguide-router/`, six corpus pairs in
+  `scripts/__tests__/fixtures/styleguide-router-corpus.mjs`, suites under
+  `skills/rule-styleguide/guardrails/__tests__/`, `_styleguide-source.js`,
+  `index.js` and frontmatter listing all six ids equal to exports; Tier B
+  advisory, no promotion; four local proposal ids remain superseded per ADR 355. Tag scan flagged 11 leaf-owned overlap tags (`styleguide`, `html`,
+  `css`, `javascript`, `a11y`, `i18n`, `naming`, `comments`, `file-tree`,
+  `conventions`, `formatting`); router trimmed to the single-owner set
+  (`index`, `best-practices`, `guidelines`, `standards`, `code-style`,
+  `code-quality`), scan now 0; `docs/19-guardrails.md` regenerated via census.
 - Phase 3 complete: `## Shared Guardrails` now carries the
   `<!-- census:begin:owner-map -->` block generated from the guardrail loader
   families by census (`_route-tables.mjs`), one row per owning styleguide leaf
