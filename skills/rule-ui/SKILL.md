@@ -3,13 +3,15 @@ name: rule-ui
 description: >-
   Use when a request asks to design, redesign, polish, review or validate a visible interface, and route to the right UI, design-system, frontend or styleguide skill. Covers design systems, component patterns, accessibility and styling tactics.
 tags:
-  - ui
-  - frontend
-  - design-system
-  - accessibility
-  - components
   - interaction-design
 frameworks: [all]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
 ---
 
 # rule-ui - UI umbrella and routing layer
