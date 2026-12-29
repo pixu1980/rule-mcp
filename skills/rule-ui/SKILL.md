@@ -43,17 +43,21 @@ validate any visible interface.
 5. Read the template you need from the `rule://templates` resource.
 6. Validate with `rule_tool_check` before final handoff.
 
-## Non-negotiable UI constraints
+## UI constraints and their owners
 
-- Zero CSS classes.
-- Zero inline styles.
-- Semantic HTML before generic containers.
-- External CSS or adoptedStyleSheets only.
-- `data-part` and state attributes for selectors.
-- WCAG 2.2 AA accessibility baseline.
-- Visible focus and keyboard support.
-- Reduced-motion behavior for animated UI.
-- Barrel file tree and naming conventions.
+The owning skill defines each constraint; this router only points at it.
+
+| Constraint                                     | Owner                                                                                                                               |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Zero CSS classes                               | [rule-styleguide-css](../rule-styleguide-css/SKILL.md)                                                                              |
+| Zero inline styles                             | [rule-styleguide-css](../rule-styleguide-css/SKILL.md)                                                                              |
+| Semantic HTML before generic containers        | [rule-styleguide-html](../rule-styleguide-html/SKILL.md)                                                                            |
+| External CSS or adoptedStyleSheets only        | [rule-styleguide-css](../rule-styleguide-css/SKILL.md)                                                                              |
+| `data-part` and state attributes for selectors | [rule-styleguide-html](../rule-styleguide-html/SKILL.md)                                                                            |
+| WCAG 2.2 AA accessibility baseline             | [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md)                                                                            |
+| Visible focus and keyboard support             | [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md)                                                                            |
+| Reduced-motion behavior for animated UI        | [rule-ui-design-system](../rule-ui-design-system/SKILL.md)                                                                          |
+| Barrel file tree and naming conventions        | [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) and [rule-styleguide-naming](../rule-styleguide-naming/SKILL.md) |
 
 ## UI architecture checklist
 
