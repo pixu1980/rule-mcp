@@ -230,6 +230,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: re-measure the ui router and adopt shared rules (`78102b5`)
 - **adr**: fix the ui router adr author line (`51aedc6`)
 - **adr**: adopt shared router rules and census table for ui (`ba7f595`)
 - **plans**: close the toolchain router plan (`cbe6106`)
