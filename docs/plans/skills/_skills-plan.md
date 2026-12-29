@@ -410,7 +410,7 @@ file, so a stale row fails rather than misleads.
 | `rule-platform`                 | router | done        | 20/20 | 10    |
 | `rule-process`                  | router | done        | 25/25 | 10    |
 | `rule-styleguide`               | router | done        | 19/19 | 10    |
-| `rule-toolchain`                | router | in-progress | 5/18  | 10    |
+| `rule-toolchain`                | router | in-progress | 10/18 | 10    |
 | `rule-ui`                       | router | in-progress | 4/19  | 10    |
 
 ### Plans outside the catalog graph

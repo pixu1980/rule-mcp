@@ -1,7 +1,7 @@
 # rule-toolchain - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 0 re-measure and ADR 356 recorded: six shared Tier B router rules adopted in Phase 2, six local proposals superseded; stale evidence corrections and path fixes in Open notes; bundler family rules per ADR 269. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 1 generated route-table block with markers + test/hook extended; comparison shrunk and Prettier default replaced by decision rule; decision tree asset added; styleguide cross-references added; webpack mention removed (table regenerated, tree rephrased); body compact. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eleventh skill (the router).
 
@@ -136,11 +136,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 1 - Content
 
-- [ ] Replace the four tables with the generated block.
-- [ ] Shrink the comparison section and remove the stale default.
-- [ ] Add the decision rule and the decision tree.
-- [ ] Add the cross-references to the two styleguide skills that left.
-- [ ] Remove the webpack reference.
+- [x] Replace the four tables with the generated block.
+- [x] Shrink the comparison section and remove the stale default.
+- [x] Add the decision rule and the decision tree.
+- [x] Add the cross-references to the two styleguide skills that left.
+- [x] Remove the webpack reference.
 
 ### Phase 2 - Family contract and guardrails
 
@@ -192,6 +192,18 @@ node --check on touched JS (no typecheck script)
 
 ## Open notes
 
+- Phase 1 complete: `skills/rule-toolchain/SKILL.md` route table now generated
+  by census `_route-tables` between markers (10 children; five old hand tables
+  replaced; pre-commit stages the file; test/idempotence added); comparison
+  section shrunk and stale Prettier/ESLint default replaced by the decision
+  rule linking Biome/ESLint; decision tree added at
+  `skills/rule-toolchain/assets/templates/toolchain-decision-tree.md` and
+  linked from the body; See also cross-references added to
+  `rule-styleguide-configuration` and `rule-styleguide-git`; webpack reference
+  removed: the generated table replaced the old Rspack row that carried
+  `webpack-compatible`, and the new decision tree says "Existing bundler
+  configuration: Rspack" without naming webpack; no rule invented (ADR 356
+  supersedes `toolchain-no-webpack`).
 - Phase 0 re-measure (2026-12-26) corrected stale evidence:
   - Children/tables: 10 `rule-toolchain-*` children exist (biome, electron,
     eslint, husky, parcel, pnpm, rspack, tauri, turborepo, vite) and all 10 are
