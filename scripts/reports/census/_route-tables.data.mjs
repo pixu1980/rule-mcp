@@ -1,6 +1,9 @@
 /** Areas whose route table and Quick Selection are rendered by the census. */
 
-export const ROUTE_TABLE_AREAS = ["rule-process"];
+export const ROUTE_TABLE_TARGETS = [
+  { key: "rule-process", file: "skills/rule-process/SKILL.md", prefix: "rule-process-", quickSelection: true },
+  { key: "rule", file: "skills/rule/SKILL.md", prefix: "rule-", quickSelection: false },
+];
 
 /** Explicit Quick Selection order per area; skills absent here append alphabetically. */
 export const ROUTE_TABLE_ORDER = {

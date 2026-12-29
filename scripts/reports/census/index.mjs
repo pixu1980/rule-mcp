@@ -25,7 +25,7 @@ import { join } from "node:path";
 import { GENERATED_DOCS } from "./_docs.mjs";
 import { gather } from "./_gather.mjs";
 import { DOCS, ROOT } from "./_registries.mjs";
-import { ROUTE_TABLE_AREAS } from "./_route-tables.data.mjs";
+import { ROUTE_TABLE_TARGETS } from "./_route-tables.data.mjs";
 import { applyRouteBlocks } from "./_route-tables.mjs";
 import { SNAPSHOT, readSnapshot, snapshotText } from "./_snapshot.mjs";
 
@@ -66,10 +66,9 @@ async function docOutputs(data) {
 async function routeTableOutputs(data) {
   const outputs = [];
 
-  for (const area of ROUTE_TABLE_AREAS) {
-    const file = `skills/${area}/SKILL.md`;
-    const current = readFileSync(join(ROOT, file), "utf8");
-    outputs.push({ file, content: await format(applyRouteBlocks(current, data, area)) });
+  for (const target of ROUTE_TABLE_TARGETS) {
+    const current = readFileSync(join(ROOT, target.file), "utf8");
+    outputs.push({ file: target.file, content: await format(applyRouteBlocks(current, data, target.key)) });
   }
 
   return outputs;

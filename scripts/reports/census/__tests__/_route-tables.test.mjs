@@ -45,3 +45,17 @@ test("replacing the blocks is idempotent and keeps editorial prose", () => {
   assert.match(once, /Editorial before/);
   assert.match(once, /Editorial after/);
 });
+
+test("the dispatcher table lists every catalog skill with tool, frameworks and heading purpose", () => {
+  const block = routeTableBlock(data, "rule");
+  for (const skill of data.catalog) assert.ok(block.includes(`../${skill}/SKILL.md`), `${skill} is linked`);
+  assert.match(block, /rule_tool_toolchain/);
+});
+
+test("the dispatcher block replaces only the route table and is idempotent", () => {
+  const template = "Editorial.\n\n<!-- census:begin:route-table -->\nold\n<!-- census:end:route-table -->\n";
+  const once = applyRouteBlocks(template, data, "rule");
+  const twice = applyRouteBlocks(once, data, "rule");
+  assert.equal(twice, once);
+  assert.match(once, /Editorial\./);
+});

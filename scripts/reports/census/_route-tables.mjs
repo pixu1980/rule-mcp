@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { table, toolOf } from "./_format.mjs";
 import { ROOT, getSkillMetadata } from "./_registries.mjs";
-import { ROUTE_TABLE_ORDER, ROUTE_TABLE_QUICK } from "./_route-tables.data.mjs";
+import { ROUTE_TABLE_ORDER, ROUTE_TABLE_QUICK, ROUTE_TABLE_TARGETS } from "./_route-tables.data.mjs";
 
 function headingPurpose(name) {
   const content = readFileSync(join(ROOT, "skills", name, "SKILL.md"), "utf8");
@@ -15,7 +15,9 @@ function headingPurpose(name) {
 }
 
 function areaSkills(data, area) {
-  return data.catalog.filter((name) => name.startsWith(`${area}-`)).sort((a, b) => a.localeCompare(b));
+  const target = ROUTE_TABLE_TARGETS.find((entry) => entry.key === area);
+  const prefix = target?.prefix ?? `${area}-`;
+  return data.catalog.filter((name) => name.startsWith(prefix)).sort((a, b) => a.localeCompare(b));
 }
 
 /** Route table rows: link, tool, frameworks and purpose from the skill heading. */
@@ -50,7 +52,9 @@ function replaceBlock(content, kind, block) {
   return content.replace(pattern, block);
 }
 
-/** Replace both generated blocks, leaving every other byte to the editor. */
+/** Replace the generated blocks the target carries, leaving every other byte to the editor. */
 export function applyRouteBlocks(content, data, area) {
-  return replaceBlock(replaceBlock(content, "route-table", routeTableBlock(data, area)), "quick-selection", quickSelectionBlock(data, area));
+  const target = ROUTE_TABLE_TARGETS.find((entry) => entry.key === area);
+  const withTable = replaceBlock(content, "route-table", routeTableBlock(data, area));
+  return target?.quickSelection ? replaceBlock(withTable, "quick-selection", quickSelectionBlock(data, area)) : withTable;
 }
