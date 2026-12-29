@@ -1,6 +1,6 @@
 # rule-toolchain - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes: Phase 0 re-measure and ADR 356 recorded: six shared Tier B router rules adopted in Phase 2, six local proposals superseded; stale evidence corrections and path fixes in Open notes; bundler family rules per ADR 269. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eleventh skill (the router).
