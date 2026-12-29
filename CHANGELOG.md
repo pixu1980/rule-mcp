@@ -231,6 +231,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ui router generated-table phase (`f438969`)
 - **plans**: tick ui router content phase (`153c441`)
 - **ui**: link the meta area in see also (`7bf23fb`)
 - **ui**: add the routing decision tree and prompt examples (`e8c8f49`)
