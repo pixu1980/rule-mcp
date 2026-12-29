@@ -231,6 +231,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick ui router guardrails phase (`a82e2ed`)
 - **ui**: trim router tags to the single-owner set (`398e5ee`)
 - **plans**: tick ui router generated-table phase (`f438969`)
 - **plans**: tick ui router content phase (`153c441`)
