@@ -149,7 +149,7 @@ export const STYLEGUIDE_ROUTER_CORPUS = [
     label: "good",
     fileName: "skills/rule-styleguide/SKILL.md",
     why: "the Quick Selection reaches every table row",
-    code: "## Available Skills\n\n| Skill | Purpose |\n| --- | --- |\n| [css](../rule-styleguide-css/SKILL.md) | CSS |\n| [html](../rule-styleguide-html/SKILL.md) | HTML |\n\n## Quick Selection Guide\n\n- rule-styleguide-css\n- html\n",
+    code: "## Available Skills\n\n| Skill | Purpose |\n| --- | --- |\n| [css](../rule-styleguide-css/SKILL.md) | CSS |\n| [html](../rule-styleguide-html/SKILL.md) | HTML |\n\n## Quick Selection Guide\n\n- rule-styleguide-css\n- rule-styleguide-html\n",
     fileList: [
       "skills/rule-styleguide/SKILL.md",
       "skills/rule-styleguide-a11y/SKILL.md",

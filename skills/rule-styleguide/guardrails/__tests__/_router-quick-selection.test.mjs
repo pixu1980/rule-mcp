@@ -26,7 +26,7 @@ const FILE_LIST = [
 const BAD =
   "## Available Skills\n\n| Skill | Purpose |\n| --- | --- |\n| [css](../rule-styleguide-css/SKILL.md) | CSS |\n| [html](../rule-styleguide-html/SKILL.md) | HTML |\n\n## Quick Selection Guide\n\n- rule-styleguide-css\n";
 const GOOD =
-  "## Available Skills\n\n| Skill | Purpose |\n| --- | --- |\n| [css](../rule-styleguide-css/SKILL.md) | CSS |\n| [html](../rule-styleguide-html/SKILL.md) | HTML |\n\n## Quick Selection Guide\n\n- rule-styleguide-css\n- html\n";
+  "## Available Skills\n\n| Skill | Purpose |\n| --- | --- |\n| [css](../rule-styleguide-css/SKILL.md) | CSS |\n| [html](../rule-styleguide-html/SKILL.md) | HTML |\n\n## Quick Selection Guide\n\n- rule-styleguide-css\n- rule-styleguide-html\n";
 const check = (code, fileName = "skills/rule-styleguide/SKILL.md", fileList = FILE_LIST) => rule.check(code, { fileName, fileList, helpers: GUARDRAIL_HELPERS });
 test("router-quick-selection rejects the violating sample", () => {
   const report = check(BAD);

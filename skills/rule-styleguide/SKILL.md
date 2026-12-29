@@ -24,6 +24,13 @@ tags:
   - "code-style"
   - "code-quality"
 frameworks: [all]
+guardrails:
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
 ---
 
 # rule-styleguide - Style Guides Index
