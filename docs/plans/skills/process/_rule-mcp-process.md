@@ -1,7 +1,7 @@
 # rule-process - plan
 
-Status: `in-progress`
-Notes: Phase 5 dispatcher table cut over to generated 89-row block (marker in skills/rule/SKILL.md, hook stages it, idempotent census); router check: backend/data/devops/frontend/meta/platform own all six shared rules; rule-ai intentionally lacks router-tag-single-owner (ADR 346 set uses router-no-stale-package instead); styleguide/toolchain/ui get shared rules in their own nodes; ROUTER_GAPS {} verified; scan 0. Index row `#35`.
+Status: `done`
+Notes: Phase 6 verification green; node closed 25/25 (6 shared rules; census generator + dispatcher table generated; 141 base routing prompts exact 119/141 84%, top 138/141 98%; scan 0; ROUTER_GAPS empty). Index row `#35`.
 
 Area: process, and the router is the last thing planned in its area
 (`docs/plans/skills/DEPENDENCIES.md`). Sibling plans: `rule-process-ai` (prose
@@ -183,10 +183,10 @@ repairs. Promoting them to the other ten routers is Phase 5, one row each.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-process/guardrails/`
-- [ ] `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`
-- [ ] `_corpus` and `_routing-corpus` suites under `packages/mcp/core/skills/__tests__/`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-process/guardrails/`
+- [x] `node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs`
+- [x] `_corpus` and `_routing-corpus` suites under `packages/mcp/core/skills/__tests__/`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
       (`node --check`).
 
 ## Model assignment
@@ -227,7 +227,14 @@ Feeds:,
 
 Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Phase 5 complete: dispatcher table cut over to the generated block in
+## Phase 6 complete: process guardrail suite 17/17; `_router-child-coverage`
+
+4/4; `_corpus` + `_routing-corpus` green; routing exact 119/141 (84%) and
+top-or-alternative 138/141 (98%); catalog scan 0 findings for the six
+rules; `pnpm census` and `census:check` current/idempotent; lint exit 0;
+`node --check` ok (no typecheck script). Phase 5 box notes retained.
+
+- Phase 5 complete: dispatcher table cut over to the generated block in
 
 `skills/rule/SKILL.md` (all 89 catalog skills, marker
 `<!-- census:begin:route-table -->`, same `_route-tables` generator, hook
