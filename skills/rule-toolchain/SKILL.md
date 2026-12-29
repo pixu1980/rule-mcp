@@ -58,6 +58,10 @@ A **formatter** rewrites layout and never changes meaning; a **linter** finds pr
 - **Large ESLint ecosystem:** keep ESLint, and pair it with one formatter.
 - **Willing to take the one-time formatting diff:** use Biome for both.
 
+## Decision tree
+
+Use the [toolchain decision tree](assets/templates/toolchain-decision-tree.md) for build tool, lint and format, package manager, monorepo, hooks and repository configuration.
+
 ## See also
 
 - [rule-devops-testing](../rule-devops-testing/SKILL.md) - Test configuration
