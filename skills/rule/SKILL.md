@@ -149,3 +149,20 @@ Responses are compressed automatically by the server: keep them factual and free
 | [rule-ui-design-system](../rule-ui-design-system/SKILL.md)                 | `rule_tool_ui_design_system`         | all                                  | Distinctive UI design within rule-mcp rules              |
 
 <!-- census:end:route-table -->
+
+## See also
+
+- [rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md) - Agent harness, tool surface, loops and MCP architecture
+- [rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md) - The context window as a budget, compaction and handoff
+- [rule-ai-evals](../rule-ai-evals/SKILL.md) - Error analysis, judges, calibration and RAG evals
+- [rule-ai-prompting](../rule-ai-prompting/SKILL.md) - What a prompt needs, learning mode and reviewing output
+- [rule-backend-graphql](../rule-backend-graphql/SKILL.md)
+- [rule-backend-workers](../rule-backend-workers/SKILL.md) - Node runtime model, event loop and server worker contract
+- [rule-data-duckdb](../rule-data-duckdb/SKILL.md) - Embedded OLAP analytics over Parquet and CSV
+- [rule-data-indexed-db](../rule-data-indexed-db/SKILL.md) - Browser IndexedDB persistence, File System Access and client storage
+- [rule-data-sqlite](../rule-data-sqlite/SKILL.md) - Embedded single-file SQLite with WAL and per-connection pragmas
+- [rule-devops-observability](../rule-devops-observability/SKILL.md)
+- [rule-devops-deploy-preview](../rule-devops-deploy-preview/SKILL.md) - Ephemeral per-MR preview environments on DigitalOcean App Platform
+- [rule-frontend-workers](../rule-frontend-workers/SKILL.md) - Off-main-thread workers, worker pools and measurement
+- [rule-meta](../rule-meta/SKILL.md) - Meta-framework dispatcher for Astro, Next.js, Nuxt and Remix
+- [rule-process-code-review](../rule-process-code-review/SKILL.md)
