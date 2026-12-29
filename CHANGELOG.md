@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **styleguide**: generate the owner map and rewrite the routing contract (`e89e0c1`)
 - **census**: generate the dispatcher skill table (`4d60b0b`)
 - **census**: generate the process route table and quick selection (`0137e6f`)
 - **process-router**: add the six shared router guardrails (`ee420bd`)
