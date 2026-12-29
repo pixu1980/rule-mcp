@@ -89,6 +89,7 @@ import { PLATFORM_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixture
 import { PROCESS_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixtures/process-router-corpus.mjs";
 import { STYLEGUIDE_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixtures/styleguide-router-corpus.mjs";
 import { TOOLCHAIN_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixtures/toolchain-router-corpus.mjs";
+import { UI_ROUTER_CORPUS } from "../../../../../scripts/__tests__/fixtures/ui-router-corpus.mjs";
 import { checkCode, setSkillGuardrails } from "../index.js";
 import * as DEFS from "../index.js";
 import { loadLayerGuardrails } from "../../layers/_guardrails.js";
@@ -183,6 +184,7 @@ export const CORPUS = [
   ...PROCESS_ROUTER_CORPUS,
   ...STYLEGUIDE_ROUTER_CORPUS,
   ...TOOLCHAIN_ROUTER_CORPUS,
+  ...UI_ROUTER_CORPUS,
 ];
 
 /** Every rule id the checker knows about, across every group. */
