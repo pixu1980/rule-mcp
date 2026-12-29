@@ -59,6 +59,10 @@ The owning skill defines each constraint; this router only points at it.
 | Reduced-motion behavior for animated UI        | [rule-ui-design-system](../rule-ui-design-system/SKILL.md)                                                                          |
 | Barrel file tree and naming conventions        | [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) and [rule-styleguide-naming](../rule-styleguide-naming/SKILL.md) |
 
+## Decision tree and prompt examples
+
+Use the [routing decision tree](assets/templates/routing-decision-tree.md) for the ordered path, the `rule_tool_detect` step when the framework is unknown, and the prompt-example table.
+
 ## UI architecture checklist
 
 - [ ] Purpose and primary user are stated.
