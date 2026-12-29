@@ -228,6 +228,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **styleguide**: trim router tags to the single-owner set (`cc98c0d`)
 - **plans**: tick styleguide router contract phase (`24b175e`)
 - **plans**: tick styleguide router scaffolding phase (`f2146ea`)
 - **styleguide**: rewrite router metadata (`9dd8fbb`)
