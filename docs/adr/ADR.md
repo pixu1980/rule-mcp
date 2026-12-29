@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | Styleguide router adopts the six shared router rules and supersedes four local proposals                             | 2026-12-26 | accepted   | styleguide, router, guardrails, routing, skills, decision                           |
 | [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | Process router owns six shared Tier B router rules                                                                   | 2026-12-26 | accepted   | process, router, guardrails, routing, registry, skills, decision                    |
 | [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router table and Quick Selection are generated from one listing                                          | 2026-12-26 | accepted   | process, router, census, generator, routing, skills, decision                       |
 | [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | Platform router closes the platform area with seven Tier B guardrails                                                | 2026-12-26 | accepted   | platform, router, guardrails, routing, skills, decision                             |
@@ -370,6 +371,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | The owner chose Option 1: re-measure Phase 0 and adopt the shared set in Phase.                                                                                                                                                 | The styleguide router gains the same six shared router rules as the other.                                                                                                                                                      |
 | [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | `rule-process` owns six shared Tier B advisory router rules, no promotion:.                                                                                                                                                     | The process router gets the first complete implementation of the shared router.                                                                                                                                                 |
 | [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router's route table and Quick Selection come from one directory.                                                                                                                                                   | The process router table and Quick Selection can no longer drift apart, and.                                                                                                                                                    |
 | [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | `rule-platform` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                           | The platform area gets a checked closing router: coverage, tags and platform.                                                                                                                                                   |
@@ -732,6 +734,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
 - [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
@@ -813,6 +816,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
@@ -888,6 +892,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
 - [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
 - [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
 - [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
@@ -1095,6 +1100,41 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
+### routing
+
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
+- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
+- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
+- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
+- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
+- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
+- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
+- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
+- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
+- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
+- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
+- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
+- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
+- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
+- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
+- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
+- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
+
 ### plan
 
 - [285](285-close-out-plan-oss.md) Close out plan oss
@@ -1128,40 +1168,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
 - [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
-
-### routing
-
-- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
-- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
-- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
-- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
-- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
-- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
-- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
-- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
-- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
-- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
-- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
-- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
-- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
-- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
-- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
-- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
-- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
-- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
-- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
-- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
-- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
 ### architecture
 
@@ -1321,6 +1327,29 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 - [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
 
+### styleguide
+
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
 ### commands
 
 - [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
@@ -1342,28 +1371,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
-
-### styleguide
-
-- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
-- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
-- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
-- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
-- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
-- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
-- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
-- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
-- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
-- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### ci
 
@@ -1645,6 +1652,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
 
+### router
+
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+
 ### naming
 
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
@@ -1656,18 +1676,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
 - [076](076-keep-the-name-with-a-written-posture-no-npm-placeholder-yet.md) Keep the name with a written posture, no npm placeholder yet
 - [001](001-thematic-skill-rename.md) Thematic Skill Taxonomy Rename
-
-### router
-
-- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
-- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
-- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
-- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
-- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
-- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
-- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
-- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
-- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### tokensave
 
