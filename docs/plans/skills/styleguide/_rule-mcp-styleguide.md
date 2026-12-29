@@ -1,7 +1,7 @@
 # rule-styleguide - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 2 verified already landed under ADR 298: templates in rule-styleguide-configuration (## Project Scaffolding), parser reads passed config skill body, registry key rule-styleguide-configuration, tool name kept rule_tool_styleguide_configuration mode=scaffold; no edits. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 3 owner map generated from guardrail loader in census block + test; routing section rewritten from `_rank-skills`; load-order table added; See also trimmed to rule-mcp; skill 99 lines. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-ninth skill (the area
 router).
@@ -175,11 +175,11 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 3 - The owner map and the contract
 
-- [ ] Replace the shared list with the owner table, generated from the loader in
+- [x] Replace the shared list with the owner table, generated from the loader in
       the test.
-- [ ] Verify and rewrite the routing section.
-- [ ] Add the load-order table.
-- [ ] Clean See also.
+- [x] Verify and rewrite the routing section.
+- [x] Add the load-order table.
+- [x] Clean See also.
 
 ### Phase 4 - The router rules
 
@@ -219,16 +219,25 @@ pnpm census
 pnpm test
 ```
 
-## Phase 2 complete (verified, no edits): templates live in
+## Open notes
 
-`skills/rule-styleguide-configuration/SKILL.md` (`## Project Scaffolding`);
-`packages/mcp/core/scaffold/_parser.js` reads the passed skill body and
-`_skill-modes.js`/`_skill-tool.js` expose `mode=scaffold` only for
-`rule-styleguide-configuration`; `packages/mcp/core/guardrails/engine/_registry.js`
-keys `SCAFFOLD_GUARDRAILS` to `rule-styleguide-configuration` in scaffold
-mode; ADR 298 records the whole move; parser suite passes. No ADR amendment
-needed.
-
+- Phase 3 complete: `## Shared Guardrails` now carries the
+  `<!-- census:begin:owner-map -->` block generated from the guardrail loader
+  families by census (`_route-tables.mjs`), one row per owning styleguide leaf
+  with every rule id; test asserts CSS/comments owners and idempotence; census
+  current. `## How routing works` rewritten from
+  `packages/mcp/tools/ai/_rank-skills.js` (BM25 + name/tag/graph/framework bias
+  - git and scope overrides); `## Load order` table added; `## See also`
+    trimmed to `rule-mcp`; skill body 99 lines; pre-commit hook stages
+    `skills/rule-styleguide/SKILL.md`.
+- Phase 2 complete (verified, no edits): templates live in
+  `skills/rule-styleguide-configuration/SKILL.md` (`## Project Scaffolding`);
+  `packages/mcp/core/scaffold/_parser.js` reads the passed skill body and
+  `_skill-modes.js`/`_skill-tool.js` expose `mode=scaffold` only for
+  `rule-styleguide-configuration`; `packages/mcp/core/guardrails/engine/_registry.js`
+  keys `SCAFFOLD_GUARDRAILS` to `rule-styleguide-configuration` in scaffold
+  mode; ADR 298 records the whole move; parser suite passes. No ADR amendment
+  needed.
 - Phase 1 complete: table already carried all 14 live children (no missing
   rows; `comments`/`file-tree` present, `english` retired), verified and ticked
   with note; description drops business validation and names file-tree and
@@ -254,11 +263,10 @@ needed.
     reads the passed skill body; `packages/mcp/core/guardrails/engine/_registry.js`
     keys `SCAFFOLD_GUARDRAILS` to `rule-styleguide-configuration` in scaffold
     mode; `rule_tool_styleguide_configuration mode=scaffold` owns it. The Phase
-    2 boxes are already satisfied and will be ticked with that note when Phase
-    2 runs.
-  - Owner map/routing: `## Shared Guardrails` still lists 10 bullets (not an
-    owner table); `## How routing works` still says keyword matching with no
-    load-order table; See also has three links. Phase 3 remains pending.
+    2 boxes were already satisfied and ticked with that note.
+  - Owner map/routing: `## Shared Guardrails` still listed 10 bullets (not an
+    owner table); `## How routing works` still said keyword matching with no
+    load-order table; See also had three links; Phase 3 fixed all three.
   - Router guardrails: no `skills/rule-styleguide/guardrails/` folder exists;
     Phase 4 adopts the six shared rules per ADR 355.
   - `ROUTER_GAPS` is `{}` with no styleguide entry; the 14 existing rows
@@ -272,5 +280,5 @@ needed.
 - The table is hand-maintained; no generator exists, so the test is the guard,
   not a build step.
 - The scaffold move touches code, not only prose: its ADR is ADR 298 and the
-  move already landed; Phase 2 verifies and ticks it.
+  move already landed; Phase 2 verified and ticked it.
 - Local articles were rechecked; nothing applies.
