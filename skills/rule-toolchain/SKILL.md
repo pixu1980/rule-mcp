@@ -20,40 +20,24 @@ guardrails: [bundler-no-public-secret, bundler-dev-not-exposed, bundler-target-d
 
 # rule-toolchain - Toolchain Skills Index
 
-## Build Tools
+## Available Skills
 
-| Skill                                                      | Tool   | Best For                                            |
-| ---------------------------------------------------------- | ------ | --------------------------------------------------- |
-| [rule-toolchain-vite](../rule-toolchain-vite/SKILL.md)     | Vite   | Modern frontend (default choice, Vite 8 + Rolldown) |
-| [rule-toolchain-rspack](../rule-toolchain-rspack/SKILL.md) | Rspack | Rust-based webpack-compatible bundler, fast HMR     |
-| [rule-toolchain-parcel](../rule-toolchain-parcel/SKILL.md) | Parcel | Zero-config bundler, rapid prototyping              |
+<!-- census:begin:route-table -->
 
-## Desktop Runtimes
+| Skill                                                            | Tool                            | Frameworks        | Purpose                          |
+| ---------------------------------------------------------------- | ------------------------------- | ----------------- | -------------------------------- |
+| [rule-toolchain-biome](../rule-toolchain-biome/SKILL.md)         | `rule_tool_toolchain_biome`     | all               | Biome Linter & Formatter         |
+| [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md)   | `rule_tool_toolchain_electron`  | electron, desktop | Electron Desktop Runtime         |
+| [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md)       | `rule_tool_toolchain_eslint`    | all               | ESLint Configuration             |
+| [rule-toolchain-husky](../rule-toolchain-husky/SKILL.md)         | `rule_tool_toolchain_husky`     | all               | Git Hooks & Commit Quality       |
+| [rule-toolchain-parcel](../rule-toolchain-parcel/SKILL.md)       | `rule_tool_toolchain_parcel`    | all               | Parcel Bundler                   |
+| [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md)           | `rule_tool_toolchain_pnpm`      | all               | pnpm Package Manager             |
+| [rule-toolchain-rspack](../rule-toolchain-rspack/SKILL.md)       | `rule_tool_toolchain_rspack`    | all               | Rspack Build Toolchain           |
+| [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)         | `rule_tool_toolchain_tauri`     | tauri, desktop    | Tauri Desktop Runtime            |
+| [rule-toolchain-turborepo](../rule-toolchain-turborepo/SKILL.md) | `rule_tool_toolchain_turborepo` | all               | Turborepo Monorepo Orchestration |
+| [rule-toolchain-vite](../rule-toolchain-vite/SKILL.md)           | `rule_tool_toolchain_vite`      | all               | Vite Build Toolchain             |
 
-| Skill                                                          | Runtime  | Best For                                                   |
-| -------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
-| [rule-toolchain-electron](../rule-toolchain-electron/SKILL.md) | Electron | Main/preload/IPC, native APIs, packaging, signing, updates |
-| [rule-toolchain-tauri](../rule-toolchain-tauri/SKILL.md)       | Tauri    | Rust commands, config, updater, deep links                 |
-
-## Linting & Formatting
-
-| Skill                                                      | Tool   | Best For                                                         |
-| ---------------------------------------------------------- | ------ | ---------------------------------------------------------------- |
-| [rule-toolchain-biome](../rule-toolchain-biome/SKILL.md)   | Biome  | Fast, unified linter+formatter (Rust, recommended)               |
-| [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md) | ESLint | ESLint 10 flat config, eslint-plugin-unicorn, type-aware linting |
-
-## Package Management & Monorepo
-
-| Skill                                                            | Tool      | Best For                                         |
-| ---------------------------------------------------------------- | --------- | ------------------------------------------------ |
-| [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md)           | pnpm      | Package management, workspace, monorepo          |
-| [rule-toolchain-turborepo](../rule-toolchain-turborepo/SKILL.md) | Turborepo | Monorepo orchestration, parallel builds, caching |
-
-## Configuration & Hooks
-
-| Skill                                                    | Tool  | Best For                           |
-| -------------------------------------------------------- | ----- | ---------------------------------- |
-| [rule-toolchain-husky](../rule-toolchain-husky/SKILL.md) | Husky | Git hooks, lint-staged, commitlint |
+<!-- census:end:route-table -->
 
 ## Quick Selection Guide
 

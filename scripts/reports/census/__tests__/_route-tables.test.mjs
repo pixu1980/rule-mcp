@@ -77,3 +77,14 @@ test("the styleguide owner map is generated from the guardrail loader", () => {
   assert.equal(applyRouteBlocks(once, data, "rule-styleguide"), once);
   assert.match(once, /no-css-classes/);
 });
+
+test("the toolchain route table lists every child from the directory listing", () => {
+  const children = data.catalog.filter((name) => name.startsWith("rule-toolchain-")).sort();
+  const block = routeTableBlock(data, "rule-toolchain");
+  assert.equal(children.length, 10, "toolchain has ten children");
+  for (const child of children) assert.ok(block.includes(`../${child}/SKILL.md`), `${child} is linked`);
+  assert.match(block, /rule_tool_toolchain_vite/);
+  const template = "Editorial.\n\n<!-- census:begin:route-table -->\nold\n<!-- census:end:route-table -->\n";
+  const once = applyRouteBlocks(template, data, "rule-toolchain");
+  assert.equal(applyRouteBlocks(once, data, "rule-toolchain"), once);
+});
