@@ -1,7 +1,7 @@
 # rule-toolchain - best-practice implementation plan
 
 Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 0 re-measure and ADR 356 recorded: six shared Tier B router rules adopted in Phase 2, six local proposals superseded; stale evidence corrections and path fixes in Open notes; bundler family rules per ADR 269. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eleventh skill (the router).
 
@@ -40,7 +40,7 @@ stays context only; the plan anchors to the tool documentation.
 | Family guardrails      | Public-variable secrets, dev-server exposure, declared target, declared IO, sourcemap policy |
 | Routing table          | Generated from the registry                                                                  |
 | Routing quality        | Verified quick guide, a decision tree, cross-references to the styleguides                   |
-| Router-integrity rules | Owned by the central `rule-mcp` router, inherited by every area router                       |
+| Router-integrity rules | Adopt the six shared Tier B advisory router rules (ADR 356); local proposals superseded      |
 | Delivery               | Plan only now                                                                                |
 | ADR                    | Only when a decision is structural                                                           |
 
@@ -67,9 +67,11 @@ stays context only; the plan anchors to the tool documentation.
 
 ## Workstream C - Generated routing table
 
-The four tables become one generated block, written between census markers
-from the skill registry and the area map, the same mechanism proposed for
-`rule-ui`. A child added to the area appears without an edit here.
+The five tables become one generated block, written between census markers
+from the skill registry and the area map through the existing
+`scripts/reports/census/_route-tables` generator (already used by
+`rule-process`, `rule`, and the styleguide owner map). A child added to the area
+appears without an edit here.
 
 ## Workstream D - Routing quality
 
@@ -79,30 +81,35 @@ from the skill registry and the area map, the same mechanism proposed for
 3. Cross-references point at `rule-styleguide-configuration` and
    `rule-styleguide-git`, which left the area and are easy to mis-route.
 
-## Workstream E - Router-integrity rules live in rule-mcp
+## Workstream E - Shared router rules
 
-The four integrity rules are owned by the central `rule-mcp` router and inherited
-by every area router, so `rule-mcp`, `rule-ui` and `rule-toolchain` share one
-definition: links resolve, every child is reachable, no rule is duplicated, and
-the description states a use case.
+`rule-toolchain` adopts the six shared Tier B advisory router rules owned by
+`rule-process` under ADR 356: `router-dead-link`, `router-tool-name`,
+`router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+`router-tag-single-owner`. The four local integrity proposals are superseded,
+and no Tier A promotion exists.
 
-## Proposed guardrails
+## Adopted guardrails
 
-Advisory first, then blocking after 100% precision and recall.
+Tier B advisory, no promotion.
 
-| Rule id                           | Rejects                                                | Tier | Source                    |
-| --------------------------------- | ------------------------------------------------------ | ---- | ------------------------- |
-| `bundler-no-public-secret`        | a public prefix on a secret-looking build variable     | A    | Vite, Rspack, Parcel docs |
-| `bundler-dev-not-exposed`         | a dev server on all interfaces with no allowlist       | A    | Bundler dev-server docs   |
-| `bundler-target-declared`         | a build with no declared browser target                | B    | Bundler target docs       |
-| `bundler-io-declared`             | a build with no explicit entry or output               | B    | Bundler docs              |
-| `bundler-sourcemap-policy`        | source maps on in production with no explicit decision | B    | Bundler docs              |
-| `toolchain-no-webpack`            | a webpack reference in the toolchain area              | A    | Family decision           |
-| `toolchain-no-prescribed-default` | a formatter or linter named as the global default      | B    | This plan                 |
+**Bundler family (already shipped under ADR 269):**
+`bundler-no-public-secret`, `bundler-dev-not-exposed`,
+`bundler-target-declared`, `bundler-io-declared`,
+`bundler-sourcemap-policy`, inherited by Vite, Rspack and Parcel.
 
-The router-integrity rules (`router-link-resolves`, `router-child-coverage`,
-`router-no-dup-rules`, `router-use-when`) are owned by `rule-mcp`; this skill
-inherits them.
+**Shared router rules (adopted in Phase 2 under ADR 356):**
+`router-dead-link`, `router-tool-name`, `router-child-listed`,
+`router-quick-selection`, `router-no-stale-name`, `router-tag-single-owner`.
+Fixtures live under `scripts/__tests__/fixtures/toolchain-router/` and corpus
+pairs in `scripts/__tests__/fixtures/toolchain-router-corpus.mjs`.
+
+**Superseded local proposals:** `router-link-resolves` ->
+`router-dead-link`; `router-child-coverage` -> `router-child-listed`;
+`router-use-when` and `router-no-dup-rules` -> the shared router contract;
+`toolchain-no-webpack` and `toolchain-no-prescribed-default` are not
+implemented as separate ids (the stale webpack mention and default are removed
+as prose in Phase 1).
 
 ## Assets and templates to ship
 
@@ -119,7 +126,7 @@ Depends on: `rule-toolchain-biome` (HARD), `rule-toolchain-eslint` (HARD), `rule
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions and scaffolding
 
@@ -139,18 +146,23 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 
 - [x] Add `guardrails/index.js` with the five bundler-family rules. Landed 2026-11-06: `skills/rule-toolchain/guardrails/` exports `bundler-no-public-secret`, `bundler-dev-not-exposed`, `bundler-target-declared`, `bundler-io-declared` and `bundler-sourcemap-policy`, each with a labeled corpus pair.
 - [x] Add `inherits: [rule-toolchain]` to vite, rspack and parcel. Landed 2026-11-06 in the three SKILL.md frontmatter blocks.
-- [ ] Implement `toolchain-no-webpack` and `toolchain-no-prescribed-default`.
-- [ ] Move the four integrity rules to `rule-mcp` and inherit them here.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%. The engine has no `severity` field yet, so the three Tier B rules currently block on bundler config files only.
-- [ ] Write the ADR for the family ownership and the generated router table,
-      since both are structural decisions.
+- [ ] Adopt the six shared router rules in `rule-toolchain`: fixtures under
+      `scripts/__tests__/fixtures/toolchain-router/`, six corpus pairs in
+      `scripts/__tests__/fixtures/toolchain-router-corpus.mjs`, six unit suites.
+- [ ] Update `guardrails:` frontmatter to list all eleven ids equal to the
+      exports (five bundler + six shared); Tier B advisory, no promotion.
+- [ ] Verify the shared rules locally and catalog-wide; the bundler family
+      rules stay; local proposal ids remain superseded (ADR 356).
+- [ ] Record the ADR pointers: ADR 269 (bundler family ownership), ADR 356
+      (shared router adoption and superseded ids), census `_route-tables`
+      generator for the routing table.
 
 ### Phase 3 - Verification
 
 - [ ] Test that every toolchain child is reachable from the router.
 - [ ] Test that every relative link resolves.
 - [ ] Test that the generated table is current.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -168,18 +180,51 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/docs/router-integrity.test.mjs
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain/guardrails/
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+pnpm census && pnpm census:check
 pnpm lint
-pnpm census
-pnpm test
+node --check on touched JS (no typecheck script)
 ```
 
 ## Open notes
 
-- The `rule-ui` plan proposed the router-integrity rules with `ui-router-*` ids
-  owned by `rule-ui`. The decision here supersedes that: the ids become
-  `router-*` and the owner is `rule-mcp`. The sibling plan needs the same update
-  when it is implemented.
-- The family rules move from the retired bundler-family design note into this
-  skill's guardrails; ADR 269 keeps the explanation, not a second copy.
+- Phase 0 re-measure (2026-12-26) corrected stale evidence:
+  - Children/tables: 10 `rule-toolchain-*` children exist (biome, electron,
+    eslint, husky, parcel, pnpm, rspack, tauri, turborepo, vite) and all 10 are
+    linked across five hand-written tables (Build Tools, Desktop Runtimes,
+    Linting & Formatting, Package Management & Monorepo, Configuration & Hooks);
+    the plan's "nine children/four tables" is stale. No census route-table
+    block exists for this skill yet; the `_route-tables` generator exists and
+    Workstream C will add the target in Phase 1.
+  - Comparison/default: `## Choosing a formatter and a linter` still carries
+    the ten-row comparison table, the prescribed "rule-mcp default: Prettier +
+    ESLint" and ADR 018/019 references; Phase 1 still rewrites it to the
+    decision rule (Biome/ESLint links, one formatter + one linter in CI).
+  - Webpack: one `webpack-compatible` mention remains in the Rspack row; the
+    rest of the toolchain references are clean.
+  - Cross-references: no link to `rule-styleguide-configuration` or
+    `rule-styleguide-git` exists in this router yet; Phase 1 adds them.
+  - Bundler family: `skills/rule-toolchain/guardrails/` already exports the
+    five `bundler-*` rules with `bundler-corpus.mjs` and unit/corpus suites;
+    vite, rspack and parcel carry `inherits: [rule-toolchain]`; ADR 269 records
+    the family ownership; ROUTER_GAPS is `{}` with no toolchain entry.
+  - Local proposals: the two `toolchain-*` ids and four router-integrity ids
+    are superseded by the shared six per ADR 356 (standing owner decision same
+    as styleguide); Tier A promotion/severity prerequisite retired.
+  - Tags: current router tags overlap leaf tags on `toolchain`, `vite`,
+    `rspack`, `parcel`, `biome`, `eslint`, `pnpm`, `turborepo`, `husky` (single
+    remaining `build`, `index`); the Phase 2 router-tag rule will flag them
+    until trimmed.
+  - Paths corrected: docs/15 -> docs/19, verification gates to
+    `packages/mcp/...` and `scripts/__tests__/...`, census fixture path,
+    fixture/corpus paths `scripts/__tests__/fixtures/toolchain-router/` and
+    `toolchain-router-corpus.mjs` (not the ratcheted `guardrail-corpus.mjs`).
+- The `rule-ui` plan proposed `ui-router-*` ids owned by `rule-ui`; the shared
+  six plus this ADR supersede that proposal; the sibling plan gets the same
+  correction when it opens.
+- The bundler family rules stay owned by `rule-toolchain` (ADR 269); the shared
+  six are adopted under ADR 356 with no promotion.
