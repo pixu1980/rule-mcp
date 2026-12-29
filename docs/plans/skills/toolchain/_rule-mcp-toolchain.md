@@ -1,7 +1,7 @@
 # rule-toolchain - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 1 generated route-table block with markers + test/hook extended; comparison shrunk and Prettier default replaced by decision rule; decision tree asset added; styleguide cross-references added; webpack mention removed (table regenerated, tree rephrased); body compact. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 2 six shared Tier B router rules adopted alongside five bundler rules; frontmatter 11 ids equal exports; no promotion; tag scan flagged 9 overlaps, router trimmed to build/index; local ids superseded (ADR 356); docs/19 unchanged; scan 0. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eleventh skill (the router).
 
@@ -146,14 +146,14 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 - [x] Add `guardrails/index.js` with the five bundler-family rules. Landed 2026-11-06: `skills/rule-toolchain/guardrails/` exports `bundler-no-public-secret`, `bundler-dev-not-exposed`, `bundler-target-declared`, `bundler-io-declared` and `bundler-sourcemap-policy`, each with a labeled corpus pair.
 - [x] Add `inherits: [rule-toolchain]` to vite, rspack and parcel. Landed 2026-11-06 in the three SKILL.md frontmatter blocks.
-- [ ] Adopt the six shared router rules in `rule-toolchain`: fixtures under
+- [x] Adopt the six shared router rules in `rule-toolchain`: fixtures under
       `scripts/__tests__/fixtures/toolchain-router/`, six corpus pairs in
       `scripts/__tests__/fixtures/toolchain-router-corpus.mjs`, six unit suites.
-- [ ] Update `guardrails:` frontmatter to list all eleven ids equal to the
+- [x] Update `guardrails:` frontmatter to list all eleven ids equal to the
       exports (five bundler + six shared); Tier B advisory, no promotion.
-- [ ] Verify the shared rules locally and catalog-wide; the bundler family
+- [x] Verify the shared rules locally and catalog-wide; the bundler family
       rules stay; local proposal ids remain superseded (ADR 356).
-- [ ] Record the ADR pointers: ADR 269 (bundler family ownership), ADR 356
+- [x] Record the ADR pointers: ADR 269 (bundler family ownership), ADR 356
       (shared router adoption and superseded ids), census `_route-tables`
       generator for the routing table.
 
@@ -190,7 +190,15 @@ pnpm lint
 node --check on touched JS (no typecheck script)
 ```
 
-## Open notes
+## Phase 2 complete: `rule-toolchain` adopted the six shared Tier B advisory
+
+router rules beside the five bundler family rules (`_toolchain-source.js`,
+six rule files, `index.js`, suites under `skills/rule-toolchain/guardrails/__tests__/`
+and corpus `toolchain-router-corpus.mjs`); frontmatter lists 11 ids equal to
+exports; no promotion. `router-tag-single-owner` flagged 9 leaf-owned tag
+overlaps (`toolchain`, `vite`, `rspack`, `parcel`, `biome`, `eslint`, `pnpm`,
+`turborepo`, `husky`); router tags trimmed to `build` and `index`; live scan
+now 0 findings. Additional local proposals remain superseded per ADR 356.
 
 - Phase 1 complete: `skills/rule-toolchain/SKILL.md` route table now generated
   by census `_route-tables` between markers (10 children; five old hand tables
