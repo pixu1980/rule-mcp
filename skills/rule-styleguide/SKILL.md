@@ -59,37 +59,41 @@ Once routed here, consult the table below and load the specific sub-skill's SKIL
 
 ## How routing works
 
-1. The `rule-mcp` tool receives your prompt and scores all skills by keyword matching
-2. Generic queries ("style rules", "best practices", "guidelines", "conventions") match **this index** first
-3. Topic-specific queries ("CSS selectors", "HTML semantics", "JS naming") match the **sub-skill** directly
-4. Either way, the relevant sub-skill's SKILL.md is where the detailed rules live
-
-**Example:** User says "CSS best practices" -> router scores `rule-styleguide-css` highest -> load its SKILL.md directly.
-User says "what are the coding standards" -> router scores `rule-styleguide` (this index) -> then browse the table above.
-
----
+`rule_tool` scores skills with BM25 over section text, then adds skill-name and tag affinity, a graph bonus for related skills, and framework bias from the project. Two domain overrides apply: commit prompts route to `rule-styleguide-git`, and scope-reduction prompts route to `rule-process-ai`. Generic style prompts can land on this index; named topics land on the leaf.
 
 ## Shared Guardrails
 
-Run `rule_tool_check skill=rule-styleguide code="..."` to validate code.
+Run `rule_tool_check skill=rule-styleguide code="..."` to validate code. Every rule family belongs to the leaf that owns it; the map below is generated from the guardrail loader.
 
-Key guardrails enforced across all styleguides:
+<!-- census:begin:owner-map -->
 
-- **no-css-classes**: Zero `.class` selectors - use element + `[data-part]` only
-- **no-inline-styles**: Zero `style="..."` attributes
-- **semantic-html**: Zero `<div>` where semantic element exists
-- **external-css**: CSS via `adoptedStyleSheets` or framework-native import
-- **barrel-file-tree**: Every folder has `index.js` barrel
-- **file-naming**: `_PascalCase.ext` for components
-- **data-part-naming**: Child elements use `data-part="role"`
-- **jsdoc-required**: JSDoc on every exported symbol
-- **css-comments-required**: Comments on every CSS file
-- **a11y-test-required**: Playwright + axe-core a11y tests
+| Owner                        | Rules                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rule-styleguide-a11y`       | `a11y-aria-hidden-focusable`, `a11y-aria-ref`, `a11y-aria-required`, `a11y-aria-valid`, `a11y-button-name`, `a11y-focus-visible`, `a11y-form-label`, `a11y-heading-order`, `a11y-html-lang`, `a11y-iframe-title`, `a11y-img-alt`, `a11y-landmark-unique`, `a11y-no-autoplay`, `a11y-positive-tabindex`, `a11y-redundant-role`, `a11y-role-button-focusable`, `a11y-test-required`, `a11y-video-captions` |
+| `rule-styleguide-baseline`   | `baseline-no-date`, `baseline-state-annotation`, `baseline-vague`                                                                                                                                                                                                                                                                                                                                        |
+| `rule-styleguide-comments`   | `comment-deprecated-successor`, `comment-license-header`, `comment-no-bare-marker`, `comment-suppression-reason`, `js-comment-no-history`, `jsdoc-required`, `no-commented-out-code`, `no-future-use-code`                                                                                                                                                                                               |
+| `rule-styleguide-css`        | `css-comments-required`, `css-flex-first`, `css-layer-order`, `css-nesting-depth`, `css-no-ellipsis`, `css-no-important`, `css-unit-system`, `external-css`, `no-css-classes`, `no-inline-styles`                                                                                                                                                                                                        |
+| `rule-styleguide-file-tree`  | `barrel-exports-match-files`, `barrel-file-tree`, `component-export-check`, `component-file-prefix`, `component-folder-barrel`, `file-tree-depth`, `file-tree-dist-untouched`, `file-tree-orphan-stylesheet`, `file-tree-single-html-entry`, `file-tree-test-placement`                                                                                                                                  |
+| `rule-styleguide-git`        | `commit-body-wrap`, `commit-dco-trailer`, `commit-no-wip`, `commit-scope-required`, `commit-subject-length`, `commit-subject-pattern`                                                                                                                                                                                                                                                                    |
+| `rule-styleguide-html`       | `data-part-naming`, `html-boilerplate`, `html-img-dimensions`, `html-landmarks`, `html-no-obsolete-elements`, `html-valid-nesting`, `semantic-html`                                                                                                                                                                                                                                                      |
+| `rule-styleguide-i18n`       | `i18n-key-convention`, `i18n-no-hardcoded-strings`, `i18n-no-string-concat`, `i18n-rtl-logical-properties`, `i18n-use-intl-date`, `i18n-use-intl-number`                                                                                                                                                                                                                                                 |
+| `rule-styleguide-javascript` | `js-array-flat-map`, `js-blank-line-before-return`, `js-blank-line-between-methods`, `js-blank-lines-blocks`, `js-const-top`, `js-for-loop-braces`, `js-if-braces`, `js-new-for-builtins`, `js-no-array-for-each`, `js-no-blank-lines-in-blocks`, `js-no-inline-blocks`, `js-node-protocol`, `js-prefer-replace-all`, `js-prefer-set-has`, `js-single-line-method`, `js-throw-new-error`                 |
+| `rule-styleguide-json`       | `json-date-iso8601`, `json-no-comments`, `json-no-trailing-comma`, `json-schema-present`, `json-valid`                                                                                                                                                                                                                                                                                                   |
+| `rule-styleguide-markdown`   | `md-fence-language`, `md-final-newline`, `md-heading-order`, `md-no-trailing-spaces`, `md-relative-links`, `md-single-h1`                                                                                                                                                                                                                                                                                |
+| `rule-styleguide-naming`     | `file-naming`, `naming-boolean-prefix`, `naming-constants-upper-snake`, `naming-file-suffix`, `naming-no-type-prefix`                                                                                                                                                                                                                                                                                    |
+| `rule-styleguide-typescript` | `ts-catch-unknown`, `ts-no-double-assertion`, `ts-no-explicit-any`, `ts-no-inline-type-gymnastics`, `ts-no-non-null-assertion`, `ts-no-record-string-unknown`, `ts-no-unchecked-suppression`, `ts-union-over-enum`                                                                                                                                                                                       |
 
----
+<!-- census:end:owner-map -->
+
+## Load order
+
+| Start with                   | Load together                                            |
+| ---------------------------- | -------------------------------------------------------- |
+| `rule-styleguide-css`        | `rule-styleguide-a11y`, `rule-styleguide-baseline`       |
+| `rule-styleguide-html`       | `rule-styleguide-a11y`, `rule-styleguide-i18n`           |
+| `rule-styleguide-javascript` | `rule-styleguide-typescript`, `rule-styleguide-comments` |
+| `rule-styleguide-naming`     | `rule-styleguide-file-tree`                              |
 
 ## See also
 
-- [rule-styleguide-configuration](../rule-styleguide-configuration/SKILL.md) - Project config files (.gitignore, .editorconfig, etc.)
-- [rule-ui-design-system](../rule-ui-design-system/SKILL.md) - Design system component patterns
 - [rule-mcp](../rule/SKILL.md) - Central skill index

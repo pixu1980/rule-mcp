@@ -52,9 +52,30 @@ function replaceBlock(content, kind, block) {
   return content.replace(pattern, block);
 }
 
+/** Owner -> rule ids from the guardrail loader families for one area prefix. */
+export function ownerMapRows(data, prefix = "rule-styleguide-") {
+  return (data.families ?? [])
+    .filter(([owner, rules]) => owner.startsWith(prefix) && rules.length > 0)
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([owner, rules]) => [
+      `\`${owner}\``,
+      rules
+        .map((rule) => `\`${rule.id}\``)
+        .sort((a, b) => a.localeCompare(b))
+        .join(", "),
+    ]);
+}
+
+export function ownerMapBlock(data, prefix = "rule-styleguide-") {
+  return ["<!-- census:begin:owner-map -->", ...table(["Owner", "Rules"], ownerMapRows(data, prefix)), "<!-- census:end:owner-map -->"].join("\n");
+}
+
 /** Replace the generated blocks the target carries, leaving every other byte to the editor. */
 export function applyRouteBlocks(content, data, area) {
   const target = ROUTE_TABLE_TARGETS.find((entry) => entry.key === area);
-  const withTable = replaceBlock(content, "route-table", routeTableBlock(data, area));
-  return target?.quickSelection ? replaceBlock(withTable, "quick-selection", quickSelectionBlock(data, area)) : withTable;
+  let next = content;
+  if (!target || target.blocks?.includes("route-table")) next = replaceBlock(next, "route-table", routeTableBlock(data, area));
+  if (target?.quickSelection) next = replaceBlock(next, "quick-selection", quickSelectionBlock(data, area));
+  if (target?.blocks?.includes("owner-map")) next = replaceBlock(next, "owner-map", ownerMapBlock(data, target.prefix));
+  return next;
 }

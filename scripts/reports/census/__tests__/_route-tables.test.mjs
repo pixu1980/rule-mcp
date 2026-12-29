@@ -2,7 +2,7 @@
 import { strict as assert } from "node:assert";
 import test from "node:test";
 import { gather } from "../_gather.mjs";
-import { applyRouteBlocks, orderedSkills, quickSelectionBlock, routeTableBlock } from "../_route-tables.mjs";
+import { applyRouteBlocks, orderedSkills, ownerMapBlock, ownerMapRows, quickSelectionBlock, routeTableBlock } from "../_route-tables.mjs";
 
 const data = await gather();
 const children = data.catalog.filter((name) => name.startsWith("rule-process-")).sort();
@@ -58,4 +58,22 @@ test("the dispatcher block replaces only the route table and is idempotent", () 
   const twice = applyRouteBlocks(once, data, "rule");
   assert.equal(twice, once);
   assert.match(once, /Editorial\./);
+});
+
+test("the styleguide owner map is generated from the guardrail loader", () => {
+  const rows = ownerMapRows(data, "rule-styleguide-");
+  const block = ownerMapBlock(data, "rule-styleguide-");
+  assert.ok(
+    rows.some(([owner, rules]) => owner === "`rule-styleguide-css`" && rules.includes("`no-css-classes`")),
+    "CSS owner carries its rules",
+  );
+  assert.ok(
+    rows.some(([owner]) => owner === "`rule-styleguide-comments`"),
+    "comments owner is listed",
+  );
+  assert.match(block, /<!-- census:begin:owner-map -->/);
+  const template = "Editorial.\n\n<!-- census:begin:owner-map -->\nold\n<!-- census:end:owner-map -->\n";
+  const once = applyRouteBlocks(template, data, "rule-styleguide");
+  assert.equal(applyRouteBlocks(once, data, "rule-styleguide"), once);
+  assert.match(once, /no-css-classes/);
 });
