@@ -3,16 +3,7 @@ name: rule-toolchain
 description: >-
   Use when configuring build tools, linters, or package managers to route to the correct toolchain skill. Covers Vite, Rspack, Parcel, Biome, ESLint, pnpm, Turborepo, Husky, Electron and Tauri.
 tags:
-  - "toolchain"
   - "build"
-  - "vite"
-  - "rspack"
-  - "parcel"
-  - "biome"
-  - "eslint"
-  - "pnpm"
-  - "turborepo"
-  - "husky"
   - "index"
 frameworks: [all]
 guardrails:
