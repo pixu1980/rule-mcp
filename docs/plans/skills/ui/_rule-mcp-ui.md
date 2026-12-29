@@ -1,7 +1,7 @@
 # rule-ui - best-practice implementation plan
 
 Status: `in-progress`
-Notes: Phase 1 constraints become owner index; decision tree asset with prompt examples and rule_tool_detect step linked; use-when description tightened; meta area added to See also; body 83 lines. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 2 census `_route-tables` target for rule-ui; one-child table generated between markers replacing hand intent rows; pre-commit stages skill; generator lives in census no prebuild needed; census/docs/tests green. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, second skill.
 
@@ -151,9 +151,9 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 2 - Generated table
 
-- [ ] Write the routing-table generator and wire it into `prebuild`.
-- [ ] Add the census markers around the table.
-- [ ] Confirm `pnpm census` and the docs tests stay green.
+- [x] Write the routing-table generator and wire it into `prebuild`.
+- [x] Add the census markers around the table.
+- [x] Confirm `pnpm census` and the docs tests stay green.
 
 ### Phase 3 - Guardrails and tests
 
@@ -203,7 +203,16 @@ pnpm lint
 node --check on touched JS (no typecheck script)
 ```
 
-## Phase 1 complete: `## Non-negotiable UI constraints` replaced by
+## Open notes
+
+- Phase 2 complete: added `rule-ui` target to census `_route-tables`
+  (prefix `rule-ui-`, one row `rule-ui-design-system`); replaced the hand-written
+  six intent rows with the `census:begin:route-table` generated block;
+  pre-commit stages `skills/rule-ui/SKILL.md`; generator already lives in census,
+  no new generator/prebuild wiring; route-table test extended; census and
+  docs/tests green/idempotent. Intent guidance lives in the decision tree asset.
+  Tag overlaps remain for Phase 3.
+- Phase 1 complete: `## Non-negotiable UI constraints` replaced by
 
 `## UI constraints and their owners` table pointing at
 `rule-styleguide-css`, `-html`, `-a11y`, `-file-tree`, `-naming` and

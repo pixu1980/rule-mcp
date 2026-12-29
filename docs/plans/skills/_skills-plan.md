@@ -411,7 +411,7 @@ file, so a stale row fails rather than misleads.
 | `rule-process`                  | router | done        | 25/25 | 10    |
 | `rule-styleguide`               | router | done        | 19/19 | 10    |
 | `rule-toolchain`                | router | done        | 18/18 | 10    |
-| `rule-ui`                       | router | in-progress | 8/19  | 10    |
+| `rule-ui`                       | router | in-progress | 11/19 | 10    |
 
 ### Plans outside the catalog graph
 
