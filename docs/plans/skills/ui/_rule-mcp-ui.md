@@ -1,7 +1,7 @@
 # rule-ui - best-practice implementation plan
 
-Status: `in-progress`
-Notes: Phase 3 six shared Tier B router rules adopted (fixtures/corpus/suites/frontmatter; no promotion); tag scan flagged 5 overlaps (ui/frontend/design-system/accessibility/components), router trimmed to interaction-design; local proposals superseded (ADR 357); scan 0. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `done`
+Notes: Phase 4 verification green; node closed 19/19 (6 shared rules; UI-bearing fixture/coverage and broken-link/dead-link tests present; docs/19 census current; scan 0); six shared Tier B router rules adopted (fixtures/corpus/suites/frontmatter; no promotion); tag scan flagged 5 overlaps (ui/frontend/design-system/accessibility/components), router trimmed to interaction-design; local proposals superseded (ADR 357). Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, second skill.
 
@@ -172,9 +172,9 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/*
 
 ### Phase 4 - Verification
 
-- [ ] Add a UI-bearing skill in a fixture and confirm coverage fires.
-- [ ] Break a relative link in a fixture and confirm the rule fires.
-- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Add a UI-bearing skill in a fixture and confirm coverage fires.
+- [x] Break a relative link in a fixture and confirm the rule fires.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -203,39 +203,42 @@ pnpm lint
 node --check on touched JS (no typecheck script)
 ```
 
-## Phase 3 complete: `rule-ui` adopted the six shared Tier B advisory router
+## Open notes
 
-rules in `skills/rule-ui/guardrails/` (`_ui-source.js`, six rule files,
-`index.js`, suites under `skills/rule-ui/guardrails/__tests__/`, corpus
-`ui-router-corpus.mjs`, fixtures `scripts/__tests__/fixtures/ui-router/`);
-frontmatter lists all six ids equal to exports; Tier B advisory, no
-promotion; local proposal ids remain superseded per ADR 357.
-`router-tag-single-owner` flagged 5 overlaps (`ui`, `frontend`,
-`design-system`, `accessibility`, `components` — the last also claimed by
-`rule-styleguide-file-tree`); router tags trimmed to `interaction-design`;
-live leaf and catalog scan now 0 findings. ADR pointers recorded: ADR 357
-covers shared rule adoption and the generated table; no separate
-router-integrity ADR.
-
+- Phase 4 complete: fixture tree `scripts/__tests__/fixtures/ui-router/missing-child/`
+  plus `_router-child-listed.test.mjs` and its corpus pair confirm a missing UI
+  child fires `router-child-listed`; fixture tree `dead-link/` plus
+  `_router-dead-link.test.mjs` and its corpus pair confirm a broken relative
+  link fires `router-dead-link`; `pnpm census`/`census:check` confirm
+  `docs/19-guardrails.md` current; no new tests needed beyond the existing
+  coverage. Node closed 19/19.
+- Phase 3 complete: `rule-ui` adopted the six shared Tier B advisory router
+  rules in `skills/rule-ui/guardrails/` (`_ui-source.js`, six rule files,
+  `index.js`, suites under `skills/rule-ui/guardrails/__tests__/`, corpus
+  `ui-router-corpus.mjs`, fixtures `scripts/__tests__/fixtures/ui-router/`);
+  frontmatter lists all six ids equal to exports; Tier B advisory, no
+  promotion; local proposal ids remain superseded per ADR 357.
+  `router-tag-single-owner` flagged 5 overlaps (`ui`, `frontend`,
+  `design-system`, `accessibility`, `components` — the last also claimed by
+  `rule-styleguide-file-tree`); router tags trimmed to `interaction-design`;
+  live leaf and catalog scan now 0 findings. ADR pointers recorded: ADR 357
+  covers shared rule adoption and the generated table; no separate
+  router-integrity ADR.
 - Phase 2 complete: added `rule-ui` target to census `_route-tables`
   (prefix `rule-ui-`, one row `rule-ui-design-system`); replaced the hand-written
   six intent rows with the `census:begin:route-table` generated block;
   pre-commit stages `skills/rule-ui/SKILL.md`; generator already lives in census,
   no new generator/prebuild wiring; route-table test extended; census and
   docs/tests green/idempotent. Intent guidance lives in the decision tree asset.
-  Tag overlaps remain for Phase 3.
 - Phase 1 complete: `## Non-negotiable UI constraints` replaced by
-
-`## UI constraints and their owners` table pointing at
-`rule-styleguide-css`, `-html`, `-a11y`, `-file-tree`, `-naming` and
-`rule-ui-design-system`; decision tree added at
-`skills/rule-ui/assets/templates/routing-decision-tree.md` with ordered path,
-`rule_tool_detect` step and prompt-example table, linked from
-`## Decision tree and prompt examples`; frontmatter description tightened
-around "Use when..."; See also adds `rule-meta` without copying its tables.
-Body 83 lines; tag overlaps (`ui`, `frontend`, `design-system`,
-`accessibility`) remain for Phase 3.
-
+  `## UI constraints and their owners` table pointing at
+  `rule-styleguide-css`, `-html`, `-a11y`, `-file-tree`, `-naming` and
+  `rule-ui-design-system`; decision tree added at
+  `skills/rule-ui/assets/templates/routing-decision-tree.md` with ordered path,
+  `rule_tool_detect` step and prompt-example table, linked from
+  `## Decision tree and prompt examples`; frontmatter description tightened
+  around "Use when..."; See also adds `rule-meta` without copying its tables.
+  Body 83 lines.
 - Phase 0 re-measure (2026-12-26) corrected stale evidence:
   - Constraints: the nine UI constraints are still restated in
     `## Non-negotiable UI constraints`; owners are spread across
