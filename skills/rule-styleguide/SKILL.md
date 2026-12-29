@@ -4,7 +4,7 @@ description: >-
   Style guides index - entry point for all coding style, conventions, best practices, guidelines, naming, and formatting rules.
   Use when the prompt mentions styleguides, coding standards, best practices, guidelines, conventions, or code formatting.
   Routes to the correct sub-skill based on topic: HTML semantics, CSS architecture, JS/TS conventions, JSON structure,
-  Markdown formatting, naming/file-tree, accessibility (WCAG/a11y), internationalization (i18n/l10n), or business validation.
+  Markdown formatting, naming, file-tree layout, comments and JSDoc, accessibility (WCAG/a11y), or internationalization (i18n/l10n).
 tags:
   - "styleguide"
   - "index"
@@ -14,6 +14,8 @@ tags:
   - "a11y"
   - "i18n"
   - "naming"
+  - "comments"
+  - "file-tree"
   - "conventions"
   - "best-practices"
   - "guidelines"
@@ -21,7 +23,6 @@ tags:
   - "formatting"
   - "code-style"
   - "code-quality"
-  - "patterns"
 frameworks: [all]
 ---
 
