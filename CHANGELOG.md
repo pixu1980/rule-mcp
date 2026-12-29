@@ -226,6 +226,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: re-measure the styleguide router and adopt shared rules (`c4cfadc`)
 - **adr**: adopt shared router rules for styleguide (`8b985f6`)
 - **plans**: close the process router plan (`2e75b81`)
 - **rule**: keep the dispatcher see also cross-references (`f7a2f6d`)
