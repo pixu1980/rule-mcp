@@ -1,6 +1,6 @@
 # rule-styleguide - best-practice implementation plan
 
-Status: `planned`
+Status: `in-progress`
 Notes: Phase 0 re-measure and ADR 355 recorded: six shared Tier B router rules adopted in Phase 4 (four proposed ids superseded); stale evidence corrections and path fixes recorded in Open notes; Phases 1-3 remain. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-ninth skill (the area
