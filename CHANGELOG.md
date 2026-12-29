@@ -230,6 +230,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: adopt shared router rules and census table for ui (`ba7f595`)
 - **plans**: close the toolchain router plan (`cbe6106`)
 - **plans**: tick toolchain router guardrails phase (`c89d11c`)
 - **toolchain**: trim router tags to the single-owner set (`80057fe`)
