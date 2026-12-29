@@ -230,6 +230,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **ui**: tighten the use-when description (`ec0ec76`)
 - **ui**: point the constraint list at its owners (`125d216`)
 - **plans**: mark the ui router plan in progress (`fff735d`)
 - **plans**: re-measure the ui router and adopt shared rules (`78102b5`)
