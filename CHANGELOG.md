@@ -229,6 +229,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **toolchain**: shrink the comparison and replace the default (`7cd35a3`)
 - **plans**: mark the toolchain router plan in progress (`8a7ab6c`)
 - **plans**: re-measure the toolchain router and adopt shared rules (`bea7a08`)
 - **adr**: adopt shared router rules for toolchain (`53d82b6`)
