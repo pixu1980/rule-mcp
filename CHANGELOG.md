@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **ui-router**: adopt the six shared router guardrails (`7de8848`)
 - **census**: generate the ui route table (`45d9a40`)
 - **toolchain-router**: adopt the six shared router guardrails (`d289f2a`)
 - **census**: generate the toolchain route table (`5592209`)
