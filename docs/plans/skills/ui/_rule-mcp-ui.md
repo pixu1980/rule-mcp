@@ -1,7 +1,7 @@
 # rule-ui - best-practice implementation plan
 
 Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Notes: Phase 0 re-measure and ADR 357 recorded: six shared Tier B router rules adopted in Phase 3, four local proposals superseded; generated table uses census `_route-tables`; stale evidence corrections and path fixes in Open notes. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, second skill.
 
@@ -45,9 +45,9 @@ skill):
 | Routing quality   | Explicit "use when" description and tags, a decision tree, `rule_tool_detect`, prompt examples |
 | Reach             | Broad, with a "See also" to the meta area without duplicating its tables                       |
 | Verification      | Links resolve, every UI-bearing child is reachable, no rule duplication                        |
-| Guardrails        | The four router-integrity rules below                                                          |
-| Guardrail trigger | The SKILL.md and the generated index                                                           |
-| Assets            | Decision tree template, registry-backed table generator, repository tests                      |
+| Guardrails        | The six shared Tier B router rules adopted under ADR 357; local proposals superseded           |
+| Guardrail trigger | The router SKILL.md and the generated route-table block                                        |
+| Assets            | Decision tree template plus the existing census `_route-tables` generator (ADR 357)            |
 | Delivery          | Plan only now                                                                                  |
 | ADR               | Only when a decision is structural                                                             |
 
@@ -57,22 +57,26 @@ skill):
    restates today become an index of links: each points at the owning skill
    (`rule-styleguide-css`, `-html`, `-a11y`, `-naming`, `rule-ui-design-system`).
    A rule lives in one place.
-2. **Own the shared guardrails.** The four router-integrity rules below are
-   owned by `rule-ui` and inherited by any skill that declares
-   `inherits: [rule-ui]`. No content rule moves here.
+2. **Own the shared router rules.** `rule-ui` adopts the six shared Tier B
+   advisory router rules owned by `rule-process` (ADR 357): `router-dead-link`,
+   `router-tool-name`, `router-child-listed`, `router-quick-selection`,
+   `router-no-stale-name`, `router-tag-single-owner`. No content rule moves here
+   and no Tier A promotion exists.
 3. **Broad reach.** The routing contract covers the design system, the frontend
    frameworks, the meta-frameworks under "See also" (their tables stay in
    `rule-frontend` and `rule-meta`), the UI styleguides and `rule-platform-web`.
 
 ## Workstream B - Generated routing table
 
-1. A generator reads the skill registry and the area map, then writes the
-   routing table between census markers in the SKILL.md, the way the numbered
-   docs are generated today.
-2. The table carries, per skill: intent, primary skill, required companions,
-   and the standard the skill anchors to.
-3. The generator runs in `prebuild` next to `pnpm census`, so a new UI-bearing
-   skill cannot be forgotten.
+1. The existing `scripts/reports/census/_route-tables` generator writes the
+   route table between census markers in the SKILL.md (ADR 357), the same
+   mechanism used by `rule-process`, `rule`, `rule-styleguide` and
+   `rule-toolchain`.
+2. The generated block carries, per skill: link, tool (`toolOf`), frameworks
+   from frontmatter and purpose from the heading suffix; the intent and
+   companion guidance stays editorial prose outside the block.
+3. `pnpm census` and `census:check` own freshness; no second `prebuild`
+   generator is added.
 
 ## Workstream C - Unambiguous routing
 
@@ -96,29 +100,27 @@ The router cites the standard, it does not restate it:
 | Open UI and Custom Elements Everywhere | removed with ADR 144: neither skill exists any more |
 | MDN, `<dialog>` and Popover            | `rule-styleguide-html`                              |
 
-## Proposed guardrails
+## Adopted guardrails
 
-Advisory first, then blocking after 100% precision and recall, as in the area
-plans. These read markdown, not code, which is a new shape for the engine and is
-called out in the phases.
+Tier B advisory, no promotion (ADR 357). `rule-ui` adopts the six shared router
+rules owned by `rule-process`: `router-dead-link`, `router-tool-name`,
+`router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+`router-tag-single-owner`. Fixtures live under
+`scripts/__tests__/fixtures/ui-router/` and corpus pairs in
+`scripts/__tests__/fixtures/ui-router-corpus.mjs`.
 
-| Rule id                    | Rejects                                                   | Tier | Source                 |
-| -------------------------- | --------------------------------------------------------- | ---- | ---------------------- |
-| `ui-router-link-resolves`  | a relative `../<skill>/SKILL.md` link that does not exist | A    | Repository contract    |
-| `ui-router-child-coverage` | a UI-bearing skill that the routing table does not reach  | A    | Skill registry         |
-| `ui-router-no-dup-rules`   | a constraint restated from an owning skill                | B    | Single source of truth |
-| `ui-router-use-when`       | a frontmatter description with no "use when" case         | B    | Search index quality   |
-
-Trigger: the SKILL.md plus the generated index block. `ui-router-child-coverage`
-reads the area map from the skill registry, so it needs the registry in the
-check context; if that is not available, the rule ships as a repository test
-instead.
+Superseded local proposals: `ui-router-link-resolves` -> `router-dead-link`;
+`ui-router-child-coverage` -> `router-child-listed`; `ui-router-no-dup-rules`
+and `ui-router-use-when` -> the shared router contract (not separate ids). The
+Tier A promotion and repository-integrity fallback test are retired.
 
 ## Assets and templates to ship
 
 - `assets/templates/routing-decision-tree.md`.
-- `scripts/reports/routing-table/index.mjs` (registry-backed generator).
-- `tests/docs/router-integrity.test.mjs` (links, coverage, duplication).
+- The existing `scripts/reports/census/_route-tables` generator (no new
+  `scripts/reports/routing-table`).
+- Unit suites and corpus pairs for the six shared rules (no separate
+  `tests/docs/router-integrity.test.mjs`).
 
 ## Phases
 
@@ -130,7 +132,7 @@ Depends on: `rule-ui-design-system` (HARD), `rule-process#2` (CONTRACT), `rule-p
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions and scaffolding
 
@@ -155,19 +157,24 @@ Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fix
 
 ### Phase 3 - Guardrails and tests
 
-- [ ] Implement `ui-router-link-resolves` and `ui-router-child-coverage`.
-- [ ] Implement `ui-router-no-dup-rules` and `ui-router-use-when` as Tier B.
-- [ ] Add the repository integrity test as the fallback when the registry is
-      not in the check context.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the generated router table and the router-integrity
-      guardrail family, since the generated surface is a structural decision.
+- [ ] Adopt the six shared router rules in `rule-ui`: fixtures under
+      `scripts/__tests__/fixtures/ui-router/`, six corpus pairs in
+      `scripts/__tests__/fixtures/ui-router-corpus.mjs`, six unit suites under
+      `skills/rule-ui/guardrails/__tests__/`.
+- [ ] `guardrails:` frontmatter lists all six ids equal to the exports; Tier B
+      advisory, no promotion.
+- [ ] Verify the shared rules locally and catalog-wide; the local proposed ids
+      stay superseded per ADR 357.
+- [ ] Trim router tags to the single-owner set after the tag rule reports
+      overlaps.
+- [ ] Record the ADR pointers: ADR 357 for shared rule adoption and the census
+      generated table; no separate router-integrity family ADR.
 
 ### Phase 4 - Verification
 
 - [ ] Add a UI-bearing skill in a fixture and confirm coverage fires.
 - [ ] Break a relative link in a fixture and confirm the rule fires.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [ ] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -186,17 +193,50 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-pnpm test tests/docs/router-integrity.test.mjs
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-ui/guardrails/
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+pnpm census && pnpm census:check
 pnpm lint
-pnpm census
-pnpm test
+node --check on touched JS (no typecheck script)
 ```
 
 ## Open notes
 
-- Markdown guardrails are new: the engine currently checks code. The four rules
-  can live as repository tests first and move into the engine once the check
-  context exposes the skill registry.
-- The routing table generator must read the same area map the census uses, so
-  "UI-bearing" has exactly one definition.
+- Phase 0 re-measure (2026-12-26) corrected stale evidence:
+  - Constraints: the nine UI constraints are still restated in
+    `## Non-negotiable UI constraints`; owners are spread across
+    `rule-styleguide-css` (`no-css-classes`, `no-inline-styles`,
+    `external-css`), `rule-styleguide-html` (`semantic-html`,
+    `data-part-naming`), `rule-styleguide-a11y` (`a11y-test-required`,
+    `a11y-focus-visible`), `rule-ui-design-system` (`ui-reduced-motion`),
+    `rule-styleguide-file-tree` (`barrel-file-tree`) and
+    `rule-styleguide-naming` (`file-naming`). Phase 1 replaces them with the
+    owner index.
+  - Routing quality: no decision tree asset, no `rule_tool_detect` step and no
+    prompt-example table exist yet; description already starts with "Use when
+    designing or implementing user interfaces..." and keeps UI vocabulary;
+    See also has no `rule-meta` link (only rule-mcp, ui-design-system,
+    frontend, styleguide).
+  - Table/generator: `## Routing contract` is hand-written with six intent
+    rows and no census markers; the `_route-tables` generator exists but has no
+    `rule-ui` target yet; `rule-ui` has one prefix child
+    (`rule-ui-design-system`) already linked in the table; `ROUTER_GAPS` is
+    `{}` with no ui entry.
+  - Tags: router tags `ui`, `frontend`, `design-system`, `accessibility`
+    overlap `rule-ui-design-system`; single-owner candidates are
+    `components`, `interaction-design`.
+  - Guardrails: `skills/rule-ui/` has only `SKILL.md` (no `guardrails/`);
+    Phase 3 adopts the six shared rules per ADR 357.
+  - Local proposals: all four `ui-router-*` ids are superseded per ADR 357;
+    Tier A promotion and repository-integrity fallback test retired.
+  - Paths corrected: docs/15 -> docs/19, verification gates to
+    `packages/mcp/...`/`scripts/__tests__/...`, fixture/corpus paths
+    `scripts/__tests__/fixtures/ui-router/` and `ui-router-corpus.mjs` (not the
+    ratcheted `guardrail-corpus.mjs`).
+- Markdown guardrails are now the shared six router rules (ADR 357), reading the
+  router SKILL.md; no separate markdown engine shape is added.
+- The generated table uses the census `_route-tables` mechanism, so "UI-bearing"
+  is read from the same area listing as the rest of the catalog.
