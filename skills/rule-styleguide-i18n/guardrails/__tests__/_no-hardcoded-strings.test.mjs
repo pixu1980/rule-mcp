@@ -27,3 +27,7 @@ test("i18n-no-hardcoded-strings rejects literal text in markup", () => {
     assert.match(result.suggestion, /t\(|key|translation/iu);
   }
 });
+
+test("i18n-no-hardcoded-strings ignores script blocks whose closing tag has trailing whitespace", () => {
+  assert.equal(check('<script>const label = "Hello";</script ><button type="button">{t("submit")}</button>').pass, true);
+});

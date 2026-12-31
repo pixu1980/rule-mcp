@@ -1,6 +1,6 @@
 /** Guardrail `html-boilerplate`: a page carries doctype, charset, viewport and title. */
 
-import { hasAttr, isHtmlDocument, withoutComments } from "./_html.js";
+import { hasAttr, isHtmlDocument, stripTags, withoutComments } from "./_html.js";
 
 export const htmlBoilerplate = {
   id: "html-boilerplate",
@@ -29,7 +29,7 @@ export const htmlBoilerplate = {
       missing.push("viewport");
     }
 
-    if (!title || title[1].replaceAll(/<[^>]*>/gu, "").trim() === "") {
+    if (!title || stripTags(title[1]).trim() === "") {
       missing.push("title");
     }
 

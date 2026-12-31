@@ -3,6 +3,7 @@ import { strict as assert } from "node:assert";
 import test from "node:test";
 
 import { htmlBoilerplate } from "../_boilerplate.js";
+import { withoutComments } from "../_html.js";
 
 const DOC = `<!DOCTYPE html>
 <html lang="en">
@@ -40,4 +41,9 @@ test("html-boilerplate rejects a page missing doctype, charset, viewport or titl
     assert.match(result.detail.join(" "), new RegExp(label === "empty title" ? "title" : label, "iu"));
     assert.match(result.suggestion, /doctype|charset|viewport|title/iu);
   }
+});
+
+test("withoutComments removes nested and reconstructed comment openers", () => {
+  assert.equal(withoutComments("<!<!-- -->--text"), "text");
+  assert.doesNotMatch(withoutComments("<!--<!-- inner --> --> visible"), /<!--/u);
 });

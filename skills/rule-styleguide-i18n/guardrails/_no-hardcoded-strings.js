@@ -6,8 +6,8 @@ const EXPRESSION = /\{\{[^{}]*\}\}|\{[^{}]*\}/gu;
 
 function hardcodedTexts(code) {
   const text = withoutComments(code)
-    .replaceAll(/<script\b[^>]*>[\s\S]*?<\/script>/giu, " ")
-    .replaceAll(/<style\b[^>]*>[\s\S]*?<\/style>/giu, " ")
+    .replaceAll(/<script\b[^>]*>[\s\S]*?<\/script\s*>/giu, " ")
+    .replaceAll(/<style\b[^>]*>[\s\S]*?<\/style\s*>/giu, " ")
     .replaceAll(EXPRESSION, " ");
   const hits = [];
 

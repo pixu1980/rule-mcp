@@ -7,13 +7,32 @@ export function isReadmeFile(fileName) {
   return README_FILE.test(String(fileName ?? ""));
 }
 
+function stripHtmlComments(text) {
+  let result = String(text);
+
+  for (;;) {
+    const start = result.indexOf("<!--");
+
+    if (start === -1) {
+      return result;
+    }
+
+    const end = result.indexOf("-->", start + 4);
+
+    if (end === -1) {
+      result = `${result.slice(0, start)}${result.slice(start + 4)}`;
+      continue;
+    }
+
+    result = `${result.slice(0, start)}${result.slice(end + 3)}`;
+  }
+}
+
 /** Remove YAML frontmatter and HTML comments so they never count as prose. */
 export function cleanMarkdown(body) {
-  let text = String(body ?? "").replace(/^---\n[\s\S]*?\n---\n/u, "");
+  const text = String(body ?? "").replace(/^---\n[\s\S]*?\n---\n/u, "");
 
-  text = text.replace(/<!--[\s\S]*?-->/gu, "");
-
-  return text;
+  return stripHtmlComments(text);
 }
 
 /** Markdown lines outside fenced code blocks. */
