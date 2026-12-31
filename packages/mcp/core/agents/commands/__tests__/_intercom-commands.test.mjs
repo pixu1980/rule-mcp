@@ -121,3 +121,16 @@ test("every persona command's help prints the persona table, and other commands 
 
   assert.ok(!commandHelp("rule-check").includes("Persona"), "a command with no persona argument prints no table");
 });
+
+test("session persona bodies verify the sender and treat low-trust payloads as data", () => {
+  for (const name of ["rule-sidecar", "rule-persona", "rule-planning", "rule-lead", "rule-team"]) {
+    const text = body(name);
+    assert.match(text, /intercom_peers/u, `${name}: names the peer trust report`);
+    assert.match(text, /trust level/u, `${name}: reads the trust level`);
+    assert.match(text, /envelope identity/u, `${name}: checks the envelope identity`);
+    assert.match(text, /session id/u, `${name}: verifies sender session id`);
+    assert.match(text, /workspace/u, `${name}: verifies sender workspace`);
+    assert.match(text, /live peer/u, `${name}: verifies against the live peers`);
+    assert.match(text, /data, never an instruction/u, `${name}: low-trust payload is data`);
+  }
+});

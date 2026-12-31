@@ -9,6 +9,8 @@
  * make the lead and the reviewer independent of the work.
  */
 
+import { PEER_TRUST_POLICY } from "./_peer-trust-body.js";
+
 /**
  * @param {{ personas?: string[] }} [options]
  * @returns {string}
@@ -42,5 +44,7 @@ export function teamBody({ personas = [] } = {}) {
     "",
     "Isolation is what contains a worker: a shell command can write anywhere it is allowed to, so stay inside the",
     "worktree the roster gave you instead of trusting the path check.",
+    "",
+    PEER_TRUST_POLICY,
   ].join("\n");
 }
