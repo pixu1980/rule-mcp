@@ -1,7 +1,7 @@
 # rule-platform-library - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#37`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 6 complete: library suite, corpora, catalog scan, owner coherence, census, lint and node --check green. Index row `#37`.
 
 Area: platform. Sibling plans: `rule-platform-web` (same thin-umbrella model),
 `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -93,70 +93,70 @@ The last line is the correct boundary, and the neighbor already states it.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the boundary. Release and changelog move out; the API contract,
+- [x] ADR: the boundary. Release and changelog move out; the API contract,
       dual build, exports map and tree-shaking stay.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-library/`: `clean/`, `local-publish/`,
+- [x] `tests/fixtures/platform-library/`: `clean/`, `local-publish/`,
       `hand-written-changelog/`, `unnamed-owner/`, `duplicate-file-tree/`, each
       with a one-line `README.md` stating what it proves.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-library`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-library/guardrails/`: six rule files plus
+- [x] `skills/rule-platform-library/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Resolve the contradictions
 
-- [ ] Delete the Publishing section; one line points at
+- [x] Delete the Publishing section; one line points at
       `rule-process-npm-release`.
-- [ ] Delete the Changelog Format block; one line points at
+- [x] Delete the Changelog Format block; one line points at
       `rule-process-changelog`. The rule keeps the hand-written form from coming
       back.
-- [ ] Delete the File Tree Convention section; one line points at
+- [x] Delete the File Tree Convention section; one line points at
       `rule-styleguide-file-tree`, which already explains the underscore.
-- [ ] Testing section points at `rule-process-tdd`; JSDoc requirements point at
+- [x] Testing section points at `rule-process-tdd`; JSDoc requirements point at
       `rule-styleguide-typescript`.
-- [ ] Core Rules collapse to what this skill actually owns, with the rest named
+- [x] Core Rules collapse to what this skill actually owns, with the rest named
       by owner.
 
 ## Phase 4 - Keep the library-specific core
 
-- [ ] Public API contract: deliberate exports, deprecation policy, breaking
+- [x] Public API contract: deliberate exports, deprecation policy, breaking
       change rules.
-- [ ] Dual ESM/CJS build: the real config, not a sketch.
-- [ ] `exports` map and sub-path exports, with the condition order that makes
+- [x] Dual ESM/CJS build: the real config, not a sketch.
+- [x] `exports` map and sub-path exports, with the condition order that makes
       them work.
-- [ ] Tree-shaking: `sideEffects: false`, the barrel trade-off above ~50
+- [x] Tree-shaking: `sideEffects: false`, the barrel trade-off above ~50
       exports.
-- [ ] Monorepo consumption note, pointing at `rule-toolchain-pnpm` for
+- [x] Monorepo consumption note, pointing at `rule-toolchain-pnpm` for
       workspaces.
-- [ ] Target: ~90 lines of kept content plus pointers.
+- [x] Target: ~90 lines of kept content plus pointers.
 
 ## Phase 5 - Router and reach
 
-- [ ] `rule-platform` row becomes "npm package structure, public API, dual
+- [x] `rule-platform` row becomes "npm package structure, public API, dual
       ESM/CJS".
-- [ ] `rule-platform` Quick Selection: publishing routes to
+- [x] `rule-platform` Quick Selection: publishing routes to
       `rule-process-npm-release`, package shape routes here.
-- [ ] Dispatcher row regenerated from the new description.
-- [ ] `rule-process-npm-release` See also keeps its line and gains the reverse
+- [x] Dispatcher row regenerated from the new description.
+- [x] `rule-process-npm-release` See also keeps its line and gains the reverse
       link here.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-library/guardrails/`
-- [ ] `_corpus` and `_routing-corpus` suites.
-- [ ] Catalog scan with the six rules: only the documented duplication remains.
-- [ ] Owner coherence: every owner named here says the thing it is cited for.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-library/guardrails/`
+- [x] `_corpus` and `_routing-corpus` suites.
+- [x] Catalog scan with the six rules: only the documented duplication remains.
+- [x] Owner coherence: every owner named here says the thing it is cited for.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -178,8 +178,8 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-library/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -196,6 +196,43 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 312 fixes the boundary between
+  `rule-platform-library` (public API contract, dual build, exports map,
+  tree-shaking, monorepo consumer note) and the release/changelog/file-tree/
+  pnpm/testing/typing owners; ADR 313 fixes the six Tier B advisory rules with
+  section parsing plus `fileList` detection.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-library/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/platform-library-corpus.mjs` (spread into the
+  scores fixture), not in the plan's stale `tests/fixtures/...` paths or the
+  ratcheted `guardrail-corpus.mjs` (ADR 313).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are
+  green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no
+  promotion step.
+- Phase 3 complete: the Publishing, Changelog Format and File Tree Convention
+  sections are deleted and replaced by owner pointers; Testing points at
+  `rule-process-tdd`, JSDoc at `rule-styleguide-typescript`, and Core Rules
+  collapses to library-owned rules plus the owner list. The library SKILL scans
+  clean on all six library guardrails.
+- Phase 4 complete: the body keeps the public API contract with deprecation
+  and breaking-change rules, the real dual ESM/CJS `esbuild` build, the `exports`
+  map with `types` before `default` and sub-path exports, tree-shaking with
+  `sideEffects: false` and the barrel trade-off, and the monorepo consumer note;
+  the file is 136 lines including frontmatter and pointers.
+- Phase 5 complete: `rule-platform` row says "npm package structure, public
+  API, dual ESM/CJS", Quick Selection routes package shape to
+  `rule-platform-library` and publishing to `rule-process-npm-release`, the
+  library description names the package-shape surface, and census regenerated
+  dispatcher rows; `rule-process-npm-release` keeps its See also line and the
+  library has the reverse link.
+- Phase 6 complete: library guardrails 14/14; corpus/routing 9/9 with routing
+  exact 80/100; catalog scan with the six rules leaves only the documented
+  `library-no-local-publish` hits in `rule-process-npm-release` (3 lines, plan
+  says fixing them is outside this scope); owner coherence fixed by pointing
+  JSDoc at `rule-styleguide-comments` and declarations at
+  `rule-styleguide-typescript`; census, lint and `node --check` green; no
+  `typecheck` script.
 - The publishing contradiction is the one item here with a security
   consequence: a library skill that teaches `pnpm publish --access public` from
   a laptop routes around trusted publishing. Even at Tier B the rule earns its

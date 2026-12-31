@@ -1,6 +1,6 @@
 # rule-styleguide-git - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twentieth skill.
@@ -151,27 +151,27 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Remove the merge artifact.
-- [ ] Cite the standard behind each section.
-- [ ] Correct the commitlint example to a free but required scope.
-- [ ] Add signing, `fixup!` and autosquash, worktree, bisect, MR templates and
+- [x] Remove the merge artifact.
+- [x] Cite the standard behind each section.
+- [x] Correct the commitlint example to a free but required scope.
+- [x] Add signing, `fixup!` and autosquash, worktree, bisect, MR templates and
       CODEOWNERS.
-- [ ] State the branch strategy and the merge queue behavior.
+- [x] State the branch strategy and the merge queue behavior.
 
 ### Phase 2 - Guardrails
 
-- [ ] Implement the six message rules and wire them into the `commit-msg` hook.
-- [ ] Add the fixtures and the hook test.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the free-scope rule and the hook ownership, since both
+- [x] Implement the six message rules and wire them into the `commit-msg` hook.
+- [x] Add the fixtures and the hook test.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the free-scope rule and the hook ownership, since both
       decide where a future commit rule lives.
 
 ### Phase 3 - Verification
 
-- [ ] Run the message fixtures.
-- [ ] Run the hook against the temporary repository.
-- [ ] Compare the documented rule with `_rule.js`.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the message fixtures.
+- [x] Run the hook against the temporary repository.
+- [x] Compare the documented rule with `_rule.js`.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -189,8 +189,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
-pnpm test tests/docs/commit-gates.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/commit-gates.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -198,6 +198,8 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the 12-pair message corpus runs green (`_accuracy` 4/4, `_coverage` 5/5, all six rules precision 1.00 recall 1.00); the temporary-repository hook test passes with `commit-msg-rules.test.mjs`; the documented types, commitlint enum, subject shape and free scope match `packages/mcp/core/commit/_rule.js` via `_document.test.mjs`; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the git rules.
+- Phase 2 verified: six message guardrails added (`commit-subject-pattern`, `commit-scope-required`, `commit-dco-trailer` Tier A; `commit-subject-length`, `commit-body-wrap`, `commit-no-wip` Tier B), registered in the skill index and frontmatter, with a unit suite, corpus pairs and a temporary-repository hook test. Corpus gate: `commit-body-wrap` bad 1 good 1 precision 1.00 recall 1.00; `commit-dco-trailer` bad 1 good 1 precision 1.00 recall 1.00; `commit-no-wip` bad 1 good 1 precision 1.00 recall 1.00; `commit-scope-required` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-length` bad 1 good 1 precision 1.00 recall 1.00; `commit-subject-pattern` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. ADR 301 records free scope and message-guardrail ownership; ADR 164 is superseded by ADR 301 and the DCO trailer is now enforced.
 - The commit guardrails are a new kind of rule: they judge a message, not a
   source file. If the engine cannot carry them, the hook keeps them and the
   corpus gains message fixtures anyway.

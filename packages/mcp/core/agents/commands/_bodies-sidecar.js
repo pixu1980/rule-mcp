@@ -9,10 +9,11 @@
  * with: with nothing enforcing "one chat at a time", both sessions execute at
  * once and the verification finds a tree that is still moving.
  *
- * @see skills/rule-process-bmad/SKILL.md - the review-before-plan sequence
+ * @see skills/rule-method-bmad/SKILL.md - the review-before-plan sequence
  */
 
 import { CHANNELS, OUTBOX } from "../_intercom-hosts.js";
+import { PEER_TRUST_POLICY } from "./_peer-trust-body.js";
 
 /** The one line that decides whether the coordination works. */
 const ONE_AT_A_TIME = [
@@ -95,6 +96,8 @@ export function sidecarBody({ personas = [], hosts } = {}) {
     "   Then stop and wait for the human's word. Never open the next workstream on your own.",
     "",
     ONE_AT_A_TIME,
+    "",
+    PEER_TRUST_POLICY,
     "",
     `When the tool answers \`unsupported\` for that host, coordinate through \`${OUTBOX}\`, one line per message, and say that you did. Hosts with no documented channel${withoutChannel(hosts)} use the same file.`,
     "",

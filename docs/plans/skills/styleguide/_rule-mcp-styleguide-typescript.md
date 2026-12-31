@@ -1,7 +1,7 @@
 # rule-styleguide-typescript - best-practice implementation plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `done`
+Notes: plan implemented through Phase 4; all verification gates passed. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twelfth skill.
 
@@ -152,28 +152,28 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fix the contradictions
 
-- [ ] Make the enum rule single and add the waiver marker to the guardrail.
-- [ ] Rewrite the final summary without the nested heading or duplicated rules.
-- [ ] Update `COMPILER.md` for 7.0, the dual install and the 6.0 breaking changes.
+- [x] Make the enum rule single and add the waiver marker to the guardrail.
+- [x] Rewrite the final summary without the nested heading or duplicated rules.
+- [x] Update `COMPILER.md` for 7.0, the dual install and the 6.0 breaking changes.
 
 ### Phase 2 - Content
 
-- [ ] Add the six missing patterns.
-- [ ] Add the adoption section.
-- [ ] State the ESLint boundary and link the skill.
+- [x] Add the six missing patterns.
+- [x] Add the adoption section.
+- [x] State the ESLint boundary and link the skill.
 
 ### Phase 3 - Guardrails
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the guardrail-versus-ESLint split, since it decides
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the guardrail-versus-ESLint split, since it decides
       where a future TypeScript rule goes.
 
 ### Phase 4 - Verification
 
-- [ ] Compile the fixture with `tsc --noEmit`.
-- [ ] Run the corpus gate.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Compile the fixture with `tsc --noEmit`.
+- [x] Run the corpus gate.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -192,7 +192,7 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -200,6 +200,7 @@ pnpm test
 
 ## Open notes
 
+- Phases 1-3 verified: Phase 3 adds the four guardrails with unit suites and corpus pairs (ts-no-non-null-assertion and ts-no-unchecked-suppression Tier A at 1.00/1.00; ts-no-record-string-unknown and ts-no-inline-type-gymnastics Tier B), and ADR 307 records the guardrail-versus-ESLint boundary. Phase 4 compiles the positive `example.ts` fixture with TypeScript 7.0.2 `tsc --noEmit`, runs the corpus gate and regenerates the census. Earlier enum rule is single with a reasoned `rule-mcp-allow: ts-union-over-enum -- <reason>` waiver on the declaration line or above (guardrail updated with unit test); the final duplicate conventions section is a plain Summary; COMPILER.md covers TypeScript 7.0, the dual install (7.x native tsc plus 6.x API package) and 6.0 breaking changes (`rootDir`, deprecated flags, `stableTypeOrdering`); Result, template literal types, domain/transport split, utility types, non-null assertions, `@ts-expect-error` discipline, adoption path and the ESLint boundary were added with `rule-toolchain-eslint` link.
 - The waiver marker is a deliberate exception path; the corpus needs one good
   snippet without it and one bad declaration with it.
 - The TypeScript 7 dual-install detail belongs in `COMPILER.md`, not in the

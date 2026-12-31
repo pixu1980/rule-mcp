@@ -13,6 +13,8 @@
  */
 
 import { readTurn } from "../session/_turns.js";
+import { peerTrustReport } from "./_intercom-gate.js";
+import { loadTrustStore } from "./_intercom-trust.js";
 import { CHANNELS, OUTBOX } from "./_intercom-hosts.js";
 import { adapterFor, defaultAdapterRegistry } from "./peers/index.js";
 
@@ -96,11 +98,17 @@ export async function peerScreen(name, options = {}) {
   const turn = session.lastText ?? session.lastTurn?.answer ?? "none";
   // A Codex session carries no name; the session id is the one label it has.
   const label = session.name || session.sessionId;
+  const workspace = projectDir ?? session.projectDir ?? "";
+  const [trustRow] = peerTrustReport({
+    store: loadTrustStore(workspace),
+    peers: [{ name: label, sessionId: session.sessionId, workspace }],
+  });
 
   return [
     `# Peer: ${label}`,
     "",
     `- host: \`${adapter.host}\``,
+    `- trust: level ${trustRow.level}`,
     `- state: \`${state.state}\` (proof: \`${state.proof}\`)`,
     ...(state.batchId ? [`- batch: \`${state.batchId}\``] : []),
     ...(record?.commit ? [`- commit: \`${record.commit}\``] : []),

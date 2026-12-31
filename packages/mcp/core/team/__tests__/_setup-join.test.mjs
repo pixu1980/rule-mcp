@@ -11,6 +11,15 @@ process.env.RULE_MCP_HOME = home;
 delete process.env.RULE_MCP_STATE_DIR;
 const { runTeamAction } = await import("../../../tools/team/_actions.js");
 const { readTeam, underPrefix } = await import("../index.js");
+const { grantTrust, loadTrustStore, saveTrustStore } = await import("../../agents/_intercom-trust.js");
+
+function fund(repository, ...sessionIds) {
+  let store = loadTrustStore(repository);
+  for (const sessionId of sessionIds) {
+    store = grantTrust(store, { name: sessionId, sessionId, workspace: repository, level: 3, days: 30, now: Date.now() });
+  }
+  saveTrustStore(repository, store);
+}
 
 after(() => {
   for (const [key, value] of Object.entries(saved)) {
@@ -28,11 +37,13 @@ function selection(name) {
   const repository = join(home, name);
   mkdirSync(repository);
   mkdirSync(join(repository, "w-pi"), { recursive: true });
+  fund(repository, "setup-lead");
 
   return {
     action: "setup",
     repository,
     teamId: name,
+    caller: "setup-lead",
     lead: { host: "codex", runtime: "local" },
     members: [{ name: "architect-pi", role: "architect", host: "pi", isolation: "worktree", worktree: "w-pi" }],
   };
@@ -70,6 +81,7 @@ test("setup reserves an unbound lead and defaults role scope to the repository",
 
 test("the lead joins with its real native identity before it may assign", () => {
   const args = reserve("binding");
+  fund(args.repository, "native-codex-session");
   const assign = { action: "assign", repository: args.repository, teamId: args.teamId, member: "architect-pi", plan: "feature", step: "WS1-T1" };
   assert.equal(runTeamAction({ ...assign, caller: "" }).isError, true);
   const joined = runTeamAction({ action: "join", repository: args.repository, teamId: args.teamId, host: "codex", runtime: "local", sessionId: "native-codex-session" });
@@ -82,6 +94,7 @@ test("the lead joins with its real native identity before it may assign", () => 
 
 test("joining cannot replace a bound lead or claim another reserved host", () => {
   const args = reserve("namespace");
+  fund(args.repository, "wrong-host", "real-lead", "other-lead");
   const base = { action: "join", repository: args.repository, teamId: args.teamId, runtime: "local" };
 
   assert.equal(runTeamAction({ ...base, host: "pi", sessionId: "wrong-host" }).isError, true);

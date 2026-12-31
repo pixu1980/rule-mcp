@@ -1,41 +1,31 @@
 /**
  * The dependency audit as a gate that blocks on findings, not on weather.
  *
- * `pnpm audit` exits non-zero for a vulnerability AND for a network error, so
- * wiring it straight into ci makes an unreachable advisories endpoint look
- * exactly like a compromised dependency. One of those should stop a build and
- * the other should not: a registry outage that blocks every build teaches
- * people to bypass the gate, which costs more than the outage.
- *
- * So: a parseable report with advisories fails, a parseable clean report
- * passes, and an audit that could not run at all warns and passes - loudly,
- * naming the reason, so nobody mistakes it for a clean result.
- *
- * The audit covers **every** dependency, not only production ones. A dev tree is
- * still code that runs on a maintainer's machine and in CI (`vite`, `undici` and
- * `source-map-js` all carry advisories through dev paths), and a gate that looks
- * at half the lockfile reports "clean" about a tree it never read.
+ * A parseable report with advisories fails unless every advisory matches a
+ * reviewed allowlist entry (module + version or vulnerable range); accepted
+ * entries print as accepted-by-decision. An unrunnable audit warns and passes
+ * loudly, so a registry outage never looks like a clean result. Every
+ * dependency counts, production and development.
  */
 
 import { spawnSync } from "node:child_process";
 
+import { AUDIT_ALLOWLIST } from "./_allowlist.data.mjs";
+import { decideAudit } from "./_decide.js";
+
 const result = spawnSync("pnpm", ["audit", "--json"], { encoding: "utf8" });
 const output = `${result.stdout ?? ""}`.trim();
+let report;
 
-/** The advisories block of a pnpm audit report, or nothing when unparseable. */
-function advisoriesOf(raw) {
-  try {
-    const report = JSON.parse(raw);
-
-    return report?.advisories ?? {};
-  } catch {
-    return;
-  }
+try {
+  report = JSON.parse(output);
+} catch {
+  report = undefined;
 }
 
-const advisories = advisoriesOf(output);
+const decision = decideAudit(report, AUDIT_ALLOWLIST);
 
-if (advisories === undefined) {
+if (decision.status === "unavailable") {
   const reason = `${result.stderr ?? ""}`.trim().split("\n").slice(0, 3).join(" ") || "no parseable report";
   process.stderr.write(
     `[audit-gate] WARNING: the dependency audit could not run (${reason}).\n[audit-gate] This is NOT a clean result. Re-run \`pnpm audit --prod\` before trusting the build.\n`,
@@ -43,21 +33,25 @@ if (advisories === undefined) {
   process.exit(0);
 }
 
-const entries = Object.values(advisories);
+for (const { advisory, entry } of decision.accepted) {
+  process.stdout.write(
+    `[audit-gate] accepted by decision: ${advisory.severity ?? "unknown"}: ${advisory.module_name} ${entry.version} - ${advisory.title} (fix ${entry.fixedIn}; reviewed ${entry.reviewed}; review by ${entry.reviewBy}) - ${entry.rationale}\n`,
+  );
+}
 
-if (entries.length === 0) {
+if (decision.status === "clean") {
   process.stdout.write("[audit-gate] No known vulnerabilities in any dependency, production or development.\n");
   process.exit(0);
 }
 
-const bySeverity = new Map();
-
-for (const advisory of entries) {
-  const severity = advisory.severity ?? "unknown";
-  bySeverity.set(severity, (bySeverity.get(severity) ?? 0) + 1);
-  process.stderr.write(`[audit-gate] ${severity}: ${advisory.module_name} - ${advisory.title}\n`);
+if (decision.status === "accepted") {
+  process.stdout.write(`[audit-gate] ${decision.accepted.length} vulnerability(ies) accepted by decision; no unlisted advisories.\n`);
+  process.exit(0);
 }
 
-const summary = [...bySeverity].map(([severity, count]) => `${count} ${severity}`).join(", ");
-process.stderr.write(`[audit-gate] ${entries.length} vulnerability(ies) across the lockfile (${summary}).\n`);
+for (const advisory of decision.unlisted) {
+  process.stderr.write(`[audit-gate] unlisted ${advisory.severity ?? "unknown"}: ${advisory.module_name} - ${advisory.title}\n`);
+}
+
+process.stderr.write(`[audit-gate] ${decision.unlisted.length} unlisted vulnerability(ies) across the lockfile; the allowlist does not cover them.\n`);
 process.exit(1);

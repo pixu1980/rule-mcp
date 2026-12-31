@@ -15,6 +15,13 @@ tags:
   - "migration"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - sql-no-select-star
+  - sql-migration-reversible
+  - sql-index-foreign-key
+  - sql-version-single-source
+  - sql-owner-named
+  - sql-no-stale-skill-id
 ---
 
 # rule-data-sql - SQL Best Practices & Scripts
@@ -593,6 +600,10 @@ LEFT JOIN (SELECT user_id, COUNT(*) as order_count FROM orders GROUP BY user_id)
 
 ## 5. Transaction Management
 
+The transaction contract - atomicity, short transactions, isolation, retry on
+serialization failure - is owned by the inherited `transaction-safety` rule;
+the examples below show SQL forms only.
+
 ```sql
 -- Standard transaction
 BEGIN;
@@ -640,6 +651,9 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;     -- Strongest, slowest
 
 ## 6. Migration Patterns
 
+Reversibility, locking and rollback verification are owned by the inherited
+`migration-safety` rule; the examples below show naming and DDL forms only.
+
 ```sql
 -- File naming: YYYYMMDD_HHMMSS_description.sql
 
@@ -683,6 +697,9 @@ DROP TABLE IF EXISTS orders;
 ---
 
 ### Migration Verification and Rollback Tests
+
+Rollback verification is owned by the inherited `migration-safety` and
+`transaction-safety` rules; the queries below are test shapes only.
 
 ```sql
 -- Apply the migration in an isolated database, then verify the constraints exist.

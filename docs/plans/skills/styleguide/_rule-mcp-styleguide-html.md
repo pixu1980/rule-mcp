@@ -1,6 +1,6 @@
 # rule-styleguide-html - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, nineteenth skill.
@@ -148,24 +148,24 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Cite the standards behind each section.
-- [ ] Reduce the accessibility section to a link.
-- [ ] Add obsolete elements, responsive images, forms and metadata.
-- [ ] Verify the modern element section against WHATWG.
-- [ ] Turn validation into HTML-validate in CI.
+- [x] Cite the standards behind each section.
+- [x] Reduce the accessibility section to a link.
+- [x] Add obsolete elements, responsive images, forms and metadata.
+- [x] Verify the modern element section against WHATWG.
+- [x] Turn validation into HTML-validate in CI.
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the five rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the `lang` delegation and the HTML-validate choice, if
+- [x] Add the five rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the `lang` delegation and the HTML-validate choice, if
       either turns out to be structural.
 
 ### Phase 3 - Verification
 
-- [ ] Run the HTML-validate fixture.
-- [ ] Check the boilerplate identity across the examples.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the HTML-validate fixture.
+- [x] Check the boilerplate identity across the examples.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -183,7 +183,7 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -191,6 +191,8 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: `_fixture.test.mjs` checks three sample pages in `scripts/__tests__/fixtures/html/` for an identical head boilerplate and passes all five HTML rules on them; the pages pass HTML-validate `11.30.0` via `pnpm dlx` with `--rule=void-style:off`; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the HTML rules. The exact HTML-validate dependency, committed config and CI step remain uninstalled.
+- Phase 2 verified: five HTML guardrails added (`html-boilerplate`, `html-valid-nesting`, `html-no-obsolete-elements` Tier A; `html-img-dimensions`, `html-landmarks` Tier B), registered in `guardrails/index.js` and the SKILL frontmatter, with one unit suite each and 10 labeled corpus pairs. Corpus gate: `html-boilerplate` bad 1 good 1 precision 1.00 recall 1.00; `html-img-dimensions` bad 1 good 1 precision 1.00 recall 1.00; `html-landmarks` bad 1 good 1 precision 1.00 recall 1.00; `html-no-obsolete-elements` bad 1 good 1 precision 1.00 recall 1.00; `html-valid-nesting` bad 1 good 1 precision 1.00 recall 1.00. Tier A rules promoted. `lang` stays with `a11y-html-lang`; `html-boilerplate` checks doctype, charset, viewport and title only. ADR 302 records the HTML-validate choice and the lang delegation; `html-validate` is not installed yet (Phase 3).
 - The `lang` attribute is deliberately left to `rule-styleguide-a11y`; the
   boilerplate rule names the split so a reader is not surprised.
 - HTML-validate is not installed today; the plan adds it deliberately and

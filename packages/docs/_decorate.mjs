@@ -72,6 +72,33 @@ export function decorateRequestPath(html) {
   });
 }
 
+function stripTags(text) {
+  const input = String(text);
+  let output = "";
+  let index = 0;
+
+  while (index < input.length) {
+    const open = input.indexOf("<", index);
+
+    if (open === -1) {
+      output += input.slice(index);
+      break;
+    }
+
+    output += input.slice(index, open);
+    const close = input.indexOf(">", open + 1);
+
+    if (close === -1) {
+      output += input.slice(open);
+      break;
+    }
+
+    index = close + 1;
+  }
+
+  return output;
+}
+
 /**
  * A slug per heading, the way GitHub makes them, so one in-page link works in
  * both places. A repeated heading takes a numeric suffix.
@@ -83,8 +110,7 @@ export function addHeadingIds(html) {
   const seen = new Map();
 
   return html.replaceAll(/<h([2-4])>([\s\S]*?)<\/h\1>/gu, (_, level, inner) => {
-    const base = inner
-      .replaceAll(/<[^>]+>/gu, "")
+    const base = stripTags(inner)
       .replaceAll(/&[a-z]+;|&#\d+;/gu, "")
       .toLowerCase()
       .replaceAll(/[^\w\- ]/gu, "")

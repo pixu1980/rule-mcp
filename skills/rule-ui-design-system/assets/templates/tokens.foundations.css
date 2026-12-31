@@ -1,0 +1,42 @@
+/**
+ * FILE: tokens.foundations.css
+ * USAGE: Foundation primitives and semantic roles for every theme.
+ * SCOPE: :root custom properties and prefers-color-scheme/prefers-contrast remaps.
+ */
+@layer tokens, components;
+
+@layer tokens {
+  /* ─── Semantic roles ─── */
+  :root {
+    --foundation-color-ink-900: #12141c;
+    --foundation-color-paper-50: #f4f1ea;
+    --foundation-color-accent-500: #d9480f;
+    --space-sm: 0.8rem;
+    --space-md: 1.2rem;
+    --radius-md: 0.4rem;
+
+    --color-surface: var(--foundation-color-paper-50);
+    --color-text: var(--foundation-color-ink-900);
+    --color-primary: var(--foundation-color-accent-500);
+    --color-on-primary: var(--foundation-color-paper-50);
+  }
+
+  /* ─── Theme remaps ─── */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-surface: var(--foundation-color-ink-900);
+      --color-text: var(--foundation-color-paper-50);
+      --color-primary: var(--foundation-color-accent-500);
+      --color-on-primary: var(--foundation-color-ink-900);
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --color-surface: #000000;
+      --color-text: #ffffff;
+      --color-primary: #ffb000;
+      --color-on-primary: #000000;
+    }
+  }
+}

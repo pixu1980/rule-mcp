@@ -11,6 +11,7 @@ tags:
   - "toolchain"
   - "quality"
 frameworks: [all]
+guardrails: [husky-commitlint-scope, husky-lint-staged-scope, husky-hooks-present]
 ---
 
 # rule-toolchain-husky - Git Hooks & Commit Quality
@@ -19,6 +20,16 @@ frameworks: [all]
 
 Husky manages Git hooks for your project. Combined with lint-staged and commitlint, it enforces code quality and commit conventions before code reaches CI.
 
+## Choosing the hook mechanism
+
+| Project shape                                                           | Mechanism                                                                   |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Repository that wants no hook dependency, hooks versioned with the code | Tracked `.githooks/` plus an installer that writes shims into `.git/hooks/` |
+| Project that already uses the Husky ecosystem                           | Husky v9 plus lint-staged                                                   |
+| Hooks that must be fast across many languages                           | lefthook, as an alternative with a config file                              |
+
+`core.hooksPath` is the option this skill does not take: git honors exactly one hooks path, so setting it per repository silences a global one. The tracked `.githooks/` path installs shims into `.git/hooks/` instead; this repository runs that installer from `prepare`.
+
 ## Installation
 
 ```bash
@@ -26,11 +37,13 @@ pnpm add -D husky lint-staged @commitlint/cli @commitlint/config-conventional
 pnpm exec husky init
 ```
 
-This creates `.husky/` directory with a sample `pre-commit` hook.
+`husky init` creates `.husky/` with a sample `pre-commit` hook and sets `"prepare": "husky"` in `package.json`, so every install wires the hooks. In v9 a hook file is plain POSIX shell commands: no shebang and no sourcing `_/husky.sh`, which is the v8 shape v9 dropped.
 
 ## Configuration
 
 ### lint-staged
+
+lint-staged hands the hook only staged files, which is what keeps a commit fast. Use the linter the project already runs, and `--fix` only where the tool rewrites the file.
 
 ```json
 // package.json
@@ -45,30 +58,51 @@ This creates `.husky/` directory with a sample `pre-commit` hook.
 
 ### commitlint
 
+The repository rule is `type(scope): subject` with a mandatory scope (see [rule-styleguide-git](../rule-styleguide-git/SKILL.md)). `scope-empty` at `[2, "never"]` rejects a bare `fix:` message, and `type-enum` carries the same eleven accepted types.
+
 ```javascript
 // commitlint.config.js
 export default {
   extends: ["@commitlint/config-conventional"],
   rules: {
-    "type-enum": [2, "always", ["feat", "fix", "docs", "style", "refactor", "perf", "test", "chore", "ci", "revert"]],
+    "scope-empty": [2, "never"],
+    "type-enum": [2, "always", ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "ci", "chore", "revert"]],
     "subject-case": [2, "never", ["start-case", "pascal-case"]],
+    "header-max-length": [2, "always", 72],
   },
 };
 ```
 
-### .husky/pre-commit
+commitlint does not check the DCO trailer. A project that requires `Signed-off-by` adds its own `commit-msg` step or commits with `git commit -s`.
+
+### Hook files
 
 ```bash
-#!/usr/bin/env sh
+# .husky/pre-commit
 pnpm exec lint-staged
 ```
 
-### .husky/commit-msg
+```bash
+# .husky/commit-msg
+pnpm exec commitlint --edit "$1"
+```
 
 ```bash
-#!/usr/bin/env sh
-pnpm exec commitlint --edit $1
+# .husky/pre-push
+pnpm lint
+git diff --check
+pnpm test
 ```
+
+The split keeps commits quick and pays the full suite once per push: `pre-commit` runs lint-staged on staged files, `commit-msg` checks the message, and `pre-push` runs the linter, `git diff --check` and the tests. Add other hooks only when a project needs them.
+
+## Skipping hooks (HUSKY=0)
+
+`HUSKY=0 git commit ...` disables the hooks for one command; `export HUSKY=0` disables them until `unset HUSKY`. Set `HUSKY: 0` in CI or containers so `prepare` installs nothing there. When production installs skip devDependencies, use `"prepare": "husky || true"` or a `.husky/install.mjs` guard that exits on `NODE_ENV=production` or `CI=true`.
+
+## CI parity
+
+Hooks are a local convenience. Run the same checks in CI as the authoritative gate, so `--no-verify` or `HUSKY=0` skips convenience and never the real gate.
 
 ## Alternative: lefthook (faster, Rust-based)
 
@@ -90,22 +124,9 @@ commit-msg:
       run: pnpm exec commitlint --edit {1}
 ```
 
-## Conventional Commits Reference
-
-```
-feat: add user authentication
-fix: resolve race condition in WebSocket handler
-docs: update API reference
-refactor: extract validation logic
-perf: memoize expensive computation
-test: add edge cases for pagination
-chore: upgrade dependencies
-ci: parallelize test matrix
-revert: rollback to v1.2.0
-```
-
 ## See also
 
+- [rule-styleguide-git](../rule-styleguide-git/SKILL.md) - The commit rule: `type(scope): subject`, scope mandatory
 - [rule-toolchain-biome](../rule-toolchain-biome/SKILL.md) - Linting & formatting
 - [rule-styleguide-configuration](../rule-styleguide-configuration/SKILL.md) - Repo conventions
 - [rule-mcp](../rule/SKILL.md) - Central skill index

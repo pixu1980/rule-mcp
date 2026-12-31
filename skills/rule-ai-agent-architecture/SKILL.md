@@ -14,6 +14,18 @@ tags:
   - architecture
   - protocol
 frameworks: [all]
+guardrails:
+  - ai-tool-schema
+  - ai-call-timeout
+  - ai-max-tokens
+  - ai-output-validated
+  - ai-no-secrets-in-prompt
+  - ai-trace-span
+  - ai-eval-presence
+  - ai-mcp-token-validation
+  - agent-loop-has-exit
+  - agent-loop-before-graph
+  - agent-owner-named
 ---
 
 # rule-ai-agent-architecture - The harness is the product
@@ -151,6 +163,10 @@ deterministic should be, and the ones that cannot should say so.
 
 ## Agents in the browser: an application as a tool surface
 
+Browser delivery and the web platform contract are owned by
+[rule-platform-web](../rule-platform-web/SKILL.md); this section keeps only the
+tool-surface argument.
+
 A page can expose its own capability to an agent instead of being driven through
 its interface. It is worth understanding why that is better than automation, and
 where it goes wrong.
@@ -171,6 +187,10 @@ Two rules carry most of it:
   the caller's claim about who they are.
 
 ## Judging an agent framework
+
+Evaluation strategy belongs to [rule-ai-evals](../rule-ai-evals/SKILL.md);
+telemetry, traces and production metrics belong to
+[rule-devops-observability](../rule-devops-observability/SKILL.md).
 
 Frameworks are converging on the same loop, so the differences that matter are
 not features:

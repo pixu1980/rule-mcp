@@ -1,7 +1,7 @@
 # rule-ai-evals - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#81`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (four eval rules; leaf 0 findings, catalog 0; no inherits). Index row `#81`.
 
 Area: ai, leaf. **247 lines**, one file, no `guardrails/`, **no dispatcher row**,
 no `inherits:`. Siblings: `rule-ai-prompting`, `rule-ai-context-engineering`,
@@ -40,41 +40,46 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-ai` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] Implement ADR 129: the eight `ai-*` rules in `rule-ai/guardrails`, including
-      `ai-eval-presence`, which is this leaf's floor.
-- [ ] The four children declare `inherits: [rule-ai]` (ADR 129's open question).
-- [ ] ADR: the AI family shape, superseding the proposed status of 137.
+- [x] ADR 345/344 correction: the eight `ai-*` floor rules live in
+      `rule-ai-agent-architecture` (including `ai-eval-presence`), NOT in
+      `rule-ai/guardrails`; this leaf does not re-implement them.
+- [x] No `inherits` line: this leaf links `rule-ai-agent-architecture` as floor
+      owner and declares NO `inherits:` frontmatter per ADR 345.
+- [x] ADR 344/345 settle the AI family shape and supersede the proposed status
+      of ADR 137. Note: ADR 137 is the README move; the authority is ADR 130 as
+      amended by ADR 166 P10.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/ai-evals/`: `clean/`, `no-error-analysis/`,
+- [x] `scripts/__tests__/fixtures/ai-evals/`: `clean/`, `no-error-analysis/`,
       `uncalibrated-judge/`, `multi-mode-scale/`, each with a one-line
       `README.md`.
-- [ ] Four `CORPUS` pairs bound to `rule-ai-evals`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs in `scripts/__tests__/fixtures/ai-evals-corpus.mjs` bound to `rule-ai-evals`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-ai-evals/guardrails/`: four rule files plus `index.js`.
-- [ ] `guardrails:` and `inherits: [rule-ai]` in the frontmatter.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-ai-evals/guardrails/`: four rule files plus `index.js` and helper.
+- [x] `guardrails:` frontmatter lists four ids equal to exports; NO `inherits:`
+      line (ADR 345; links `rule-ai-agent-architecture` as floor owner).
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Door and neighbors
 
-- [ ] `rule-mcp` dispatcher row.
-- [ ] The telemetry it assumes points at `rule-devops-observability`, which owns
+- [x] `rule-mcp` dispatcher row.
+- [x] The telemetry it assumes points at `rule-devops-observability`, which owns
       spans and cost per session: the two skills describe the same trace from
       different ends and neither links the other.
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-evals/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-ai-evals/guardrails/ packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites in `packages/mcp/core/skills/__tests__/`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script (use `node --check`).
 
 ## Model assignment
 
@@ -92,6 +97,40 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: eval guardrail suite 12/12; corpus/routing/router-child
+  11/11 (routing exact 79/101 / 78%, top-or-alternative 98/101 / 97%);
+  eval leaf 0 findings and catalog 0 for the four rules; no `inherits` line;
+  census current, lint exit 0 and `node --check` ok; no `typecheck` script.
+- Phase 3 complete: `rule-mcp` dispatcher row added; telemetry links both
+  ways with `rule-devops-observability` (evals names it for spans and cost
+  per session; observability already points at `rule-ai-evals` in the
+  tracing section); both `eval-owner-named` sections now name owners
+  (review process -> `rule-process-ai`; CI/telemetry -> `rule-devops-observability`
+  and `rule-devops-testing`); leaf 0 findings, catalog 0; no `inherits` line.
+- Phase 2 complete: four Tier B rules in `skills/rule-ai-evals/guardrails/`
+  (`eval-error-analysis-first`, `eval-judge-calibrated`,
+  `eval-binary-per-failure-mode`, `eval-owner-named`) with
+  `_ai-evals-source.js`, `index.js` and frontmatter listing four ids equal to
+  exports with NO `inherits` line per ADR 345; corpus all four 1.00/1.00;
+  all Tier B advisory, no promotion step. Catalog scan: leaf 2 sections
+  `eval-owner-named` (`A review interface pays for itself in the first hour`,
+  `Evaluate continuously: evals in CI, including for the agent
+configuration`); all other skills 0 findings. Phase 3 clears them.
+- Phase 1 complete: five fixture trees under `scripts/__tests__/fixtures/ai-evals/`
+  (`clean`, `no-error-analysis`, `uncalibrated-judge`, `multi-mode-scale`,
+  `unnamed-owner`), four corpus pairs in `ai-evals-corpus.mjs` spread into
+  `_scores.fixture.mjs`, four red suites under
+  `skills/rule-ai-evals/guardrails/__tests__/` failing "rule not found";
+  no `inherits` line.
+- Phase 0 complete: ADR 345 correction applied (the eight `ai-*` floor rules
+  live in `rule-ai-agent-architecture`, not `rule-ai/guardrails`; this leaf
+  links the floor owner and declares NO `inherits`); ADR 344/345 family shape
+  pointers recorded (ADR 137 is the README move, authority ADR 130 as amended
+  by ADR 166 P10); gate paths corrected to `scripts/__tests__/fixtures/`,
+  `ai-evals-corpus.mjs` and `packages/mcp/core`; frontmatter box points at
+  four ids equal to exports and no `inherits`. Four Tier B advisory rules
+  `eval-error-analysis-first`, `eval-judge-calibrated`,
+  `eval-binary-per-failure-mode`, `eval-owner-named`; no promotion step.
 - `eval-judge-calibrated` is the rule that separates this leaf from the internet's
   eval advice: an uncalibrated judge measures the judge. It is also the only rule
   here that a reviewer can check by asking one question.

@@ -4,7 +4,9 @@ This chapter tells you how to install RuleMCP and connect your agent.
 
 ## What RuleMCP does
 
-RuleMCP is an [MCP](https://modelcontextprotocol.io) server. It does three things:
+An MCP server for multi-agent orchestration: intercom channels between live agents, a team roster with trust thresholds, planning, impersonation and handoff. It also serves deterministic skills, styleguides and guardrails to any AI coding agent, and routes a free-text request without calling an LLM.
+
+It is an [MCP](https://modelcontextprotocol.io) server that does three things:
 
 1. It routes a free-text request to the skill that owns it.
 2. It serves skills as MCP tools, resources, and prompts.

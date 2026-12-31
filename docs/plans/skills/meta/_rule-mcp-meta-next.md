@@ -1,7 +1,7 @@
 # rule-meta-next - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#44`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 complete: verification green; meta-next tree 0 findings on all six rules. Index row `#44`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-nuxt`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -80,37 +80,37 @@ around 120 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape, shared with the other three leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the meta family shape, shared with the other three leaves (pointer ADR 320).
+- [x] ADR (area): the rule design, Tier B, dual detection (pointer ADR 320).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-next/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-next/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-next`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-meta-next`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-next/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-next/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Trim and wire
 
-- [ ] File Tree Convention: keep `app/`, link `rule-styleguide-file-tree`.
-- [ ] Images: keep the `next/image` API, link `rule-platform-web` for budgets.
-- [ ] Environment: one line naming `rule-styleguide-configuration`.
-- [ ] Deployment: one line plus `rule-platform-web`.
-- [ ] See also gains `rule-meta` and `rule-platform-web`.
+- [x] File Tree Convention: keep `app/`, link `rule-styleguide-file-tree`.
+- [x] Images: keep the `next/image` API, link `rule-platform-web` for budgets.
+- [x] Environment: one line naming `rule-styleguide-configuration`.
+- [x] Deployment: one line plus `rule-platform-web`.
+- [x] See also gains `rule-meta` and `rule-platform-web`.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-next/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-next/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -138,8 +138,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-next/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -156,6 +156,31 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADRs 318 and 319 already decide the meta family shape and
+  the six Tier B dual-detection rules; ADR 320 is the pointer record for this
+  leaf, noting its kept sections, its named owners, the absence of a scaffold
+  block today, the absence of auxiliary files, and the fixture/corpus path
+  correction. No area decision is duplicated.
+- Phase 1 path correction: fixture trees live under
+  `scripts/__tests__/fixtures/meta-next/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-next-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 320).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; suites and corpus green
+  (1.00/1.00 on all six); all Tier B so no promotion step. Catalog scan leaves
+  `meta-owner-named` + `meta-router-linked` on meta-next, meta-nuxt and
+  meta-remix; duplicate-core, stale-file-ref and scaffold-termination findings
+  are 0.
+- Phase 3 complete: the Next leaf keeps App Router, server/client split, data
+  fetching/caching, API routes, middleware, static export and the `next/image`
+  API; File Tree, Images, Environment and Deployment point at their owners;
+  See also links rule-meta, rule-platform-web and the owner skills; body is 152
+  lines; the six meta rules scan 0 findings on meta-next.
+- Phase 4 complete: meta-next guardrail suite 14/14; corpus/routing/
+  router-child 11/11; catalog scan leaves only meta-nuxt and meta-remix
+  owner-named/router-linked; census, lint and `node --check` green; no
+  `typecheck` script.
 - The server/client split is the section a reader actually comes for, and it is
   also the one most likely to be copied into `rule-frontend-react`. It stays
   here because it is a property of this framework's compiler, not of React.

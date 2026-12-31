@@ -2,6 +2,10 @@
 
 > **Scope:** AI Generation & Auditing | **See also:** SKILL.md §0.1
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 Accessibility is not a monolith. While **WCAG 2.2 AA** is the industry and legal standard, different stages of a project demand different levels of rigor.
 
 > **Normative vs House Rules.** Each profile mixes two layers:

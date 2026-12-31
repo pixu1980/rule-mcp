@@ -31,7 +31,7 @@ skills:
   - "partner economics"
   - "joint go-to-market"
 evidenceSkills:
-  - "rule-process-bmad"
+  - "rule-method-bmad"
   - "rule-process-readme"
   - "rule-styleguide-markdown"
   - "rule-ai-prompting"

@@ -65,6 +65,12 @@ test("exposeTool parses as a boolean", () => {
   assert.equal(parseSkillFrontmatter(skill(["name: my-rules", "exposeTool: no"].join("\n"))).exposeTool, false);
 });
 
+test("reviewed parses as the review date string", () => {
+  assert.equal(parseSkillFrontmatter(skill(["name: rule-platform-auth", "reviewed: 2026-12-25"].join("\n"))).reviewed, "2026-12-25");
+  assert.equal(parseSkillFrontmatter(skill(["name: rule-platform-auth", 'reviewed: "2026-12-25"'].join("\n"))).reviewed, "2026-12-25");
+  assert.equal(parseSkillFrontmatter(skill("name: rule-platform-auth")).reviewed, undefined, "an absent date is undefined");
+});
+
 test("quoted list entries lose their quotes", () => {
   const meta = parseSkillFrontmatter(skill(["guardrails: [\"a-rule\", 'b-rule']", "inherits:", '  - "rule-backend"'].join("\n")));
 

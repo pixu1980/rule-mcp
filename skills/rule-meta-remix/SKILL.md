@@ -6,7 +6,16 @@ tags:
   - "frontend"
   - "meta"
   - "remix"
+  - "ssr"
+  - "routing"
 frameworks: [remix, react]
+guardrails:
+  - meta-no-duplicate-core-rules
+  - meta-no-stale-file-ref
+  - meta-no-stale-skill-id
+  - meta-owner-named
+  - meta-router-linked
+  - meta-scaffold-terminated
 ---
 
 # rule-meta-remix - Remix / React Router Apps with rule-mcp Principles
@@ -28,25 +37,11 @@ zero CSS classes, zero inline styles, semantic HTML, barrel file tree.
 
 ## File Tree Convention
 
-```
-project/
-├── app/
-│   ├── root.jsx               <- Root layout (html, head, body)
-│   ├── routes/
-│   │   ├── _index.jsx          <- Home page
-│   │   ├── _layout.jsx         <- Layout with outlet for children
-│   │   ├── about.jsx
-│   │   ├── blog.jsx
-│   │   ├── blog.$slug.jsx      <- Dynamic route: /blog/hello-world
-│   │   ├── dashboard._layout.jsx
-│   │   └── dashboard.settings.jsx
-│   └── styles/
-│       └── app.css
-├── public/
-├── remix.config.js
-├── package.json
-└── tsconfig.json
-```
+The Remix shape keeps `app/root.jsx` for the root layout, `app/routes/` with
+`_index`, `_layout`, dotted segments (`blog.$slug.jsx`, `dashboard.settings.jsx`)
+and `app/styles/app.css`, plus `public/`, `package.json`, `tsconfig.json` and
+the framework config at the root. Tree rules live in
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md).
 
 ## Key Patterns
 
@@ -142,6 +137,9 @@ export default function DashboardLayout() {
 
 ### Sessions & Cookies
 
+Session semantics and cookie hardening belong to
+[rule-backend-security](../rule-backend-security/SKILL.md); the Remix API stays:
+
 ```js
 // app/sessions.js
 import { createCookieSessionStorage } from "react-router";
@@ -188,33 +186,29 @@ export async function loader({ request }) {
 
 ## Deployment
 
-| Target                 | Adapter                    | Config           |
-| ---------------------- | -------------------------- | ---------------- |
-| **Node.js**            | `@remix-run/node`          | `pnpm run start` |
-| **Cloudflare Workers** | `@remix-run/cloudflare`    | `wrangler.toml`  |
-| **Vercel**             | `@vercel/remix`            | Auto-detect      |
-| **Netlify**            | `@netlify/remix-adapter`   | `netlify.toml`   |
-| **Fly.io**             | `@remix-run/node` + Docker | Dockerfile       |
+Deployment targets, adapters and hosting operations live with
+[rule-platform-web](../rule-platform-web/SKILL.md) and
+[rule-devops](../rule-devops/SKILL.md).
 
 ## Quick Reference
 
 ```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│  rule-meta-remix - Remix / React Router (React Meta-framework)                   |
-│                                                                                  │
-│  Routing:   app/routes/, nested with _layout.jsx                                 │
-│  Data:      loader() -> useLoaderData()                                           │
-│  Mutations: action() -> useActionData()                                           │
-│  Forms:     <Form method="post"> - works without JS                              │
-│  Sessions:  createCookieSessionStorage + cookie                                  │
-│  Deploy:    Node, Cloudflare Workers, Vercel, Netlify                            │
-└──────────────────────────────────────────────────────────────────────────────────┘
+Routing:    app/routes/, nested with _layout.jsx
+Data:       loader() -> useLoaderData()
+Mutations:  action() -> useActionData()
+Forms:      <Form method="post"> - works without JS
+Sessions:   createCookieSessionStorage + cookie
 ```
-
----
 
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
+- [rule-meta](../rule-meta/SKILL.md) - Meta-framework dispatcher
 - [rule-frontend](../rule-frontend/SKILL.md) - Frontend skill index
+- [rule-frontend-react](../rule-frontend-react/SKILL.md) - React component model
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Shared frontend standards
+- [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) - File tree
+- [rule-backend-security](../rule-backend-security/SKILL.md) - Session semantics
+- [rule-platform-web](../rule-platform-web/SKILL.md) - Deployment targets
+- [rule-devops](../rule-devops/SKILL.md) - Deployment operations
+- [rule-devops-testing](../rule-devops-testing/SKILL.md) - Test runner

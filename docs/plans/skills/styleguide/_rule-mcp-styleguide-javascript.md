@@ -1,6 +1,6 @@
 # rule-styleguide-javascript - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, seventeenth skill.
@@ -143,25 +143,25 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Remove the duplication
 
-- [ ] Remove the testing section and link `rule-styleguide-a11y`.
-- [ ] Reduce the idiom table to a link.
-- [ ] Remove the DOM and custom element section and link the owners.
-- [ ] Move JSDoc to `rule-styleguide-comments` and leave the one-line rule.
+- [x] Remove the testing section and link `rule-styleguide-a11y`.
+- [x] Reduce the idiom table to a link.
+- [x] Remove the DOM and custom element section and link the owners.
+- [x] Move JSDoc to `rule-styleguide-comments` and leave the one-line rule.
 
 ### Phase 2 - Content
 
-- [ ] Expand the async section and verify its claims.
-- [ ] Add modules, errors, iterators, `structuredClone`, `AbortController` and
+- [x] Expand the async section and verify its claims.
+- [x] Add modules, errors, iterators, `structuredClone`, `AbortController` and
       memory.
-- [ ] Verify the language rules against MDN and ECMAScript.
+- [x] Verify the language rules against MDN and ECMAScript.
 
 ### Phase 3 - Guardrails and verification
 
-- [ ] Confirm the seventeen formatting guardrails still hold.
-- [ ] Enable the six ESLint core rules as errors in `rule-toolchain-eslint`.
-- [ ] Add the Vitest fixture for the async examples.
-- [ ] Add the TC39 stage check.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Confirm the seventeen formatting guardrails still hold.
+- [x] Enable the six ESLint core rules as errors in `rule-toolchain-eslint`.
+- [x] Add the Vitest fixture for the async examples.
+- [x] Add the TC39 stage check.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -179,7 +179,7 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -187,6 +187,8 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the formatting guardrail registry holds the sixteen current rules (`jsdoc-required` is the seventeenth and moved to `rule-styleguide-comments` in ADR 297); the six ESLint core rules (`no-var`, `no-with`, `no-eval`, `no-new-wrappers`, `prefer-rest-params`, `no-extend-native`) are errors in `eslint.config.mjs`, documented in `rule-toolchain-eslint`, and locked by the ESLint config test; the async Vitest fixture runs with Vitest `5.1.2` via `pnpm dlx` (6 tests passing); the TC39 stage fixture and test lock Decorators Stage 2.7, Temporal finished, Signals Stage 1 and the finished built-ins; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the JS rules.
+- Phases 1-2 verified: testing moved to `rule-styleguide-a11y`/`rule-devops-testing`, idiom table reduced to a `rule-toolchain-eslint` link, DOM/custom-element section reduced to owner links, JSDoc left as one line pointing at `rule-styleguide-comments`; added Modules, Errors, Iterators/generators, `structuredClone`, `AbortController`/`AbortSignal`, Memory and async verification/citations; language rules now cite MDN and ECMAScript; TC39 statuses updated (Decorators Stage 2.7, Temporal finished, Signals Stage 1; Math.sumPrecise/Upsert/Array.fromAsync finished).
 - The JSDoc move is an inference from the runtime-only boundary; the
   `rule-styleguide-comments` plan receives it when its turn comes.
 - The six semantic rules are documented here but owned by ESLint; this keeps

@@ -1,7 +1,7 @@
 # rule-frontend-workers - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#47`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 6 verification green; plan closed 21/21 including the two backlog rules (worker-no-dom, worker-transferable). Index row `#47`.
 
 Area: frontend, leaf. Sibling plans: the rest of the frontend area, planned in
 the same series; the served-references surface this plan needs comes from
@@ -104,62 +104,62 @@ security, anti-patterns, and pointers. Around 200 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape. Framework leaves own the component
+- [x] ADR (area): the frontend family shape. Framework leaves own the component
       model; cross-framework concerns (workers, custom elements, template
       engine) own their subject and nothing else; budgets stay in
-      `rule-platform-web`.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the
-      example-code rule this leaf motivated.
+      `rule-platform-web` (ADR 325 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection, and the
+      example-code rule this leaf motivated (ADR 326 amended 2026-12-25).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-workers/`: `clean/`, `example-fails-guardrail/`,
+- [x] `tests/fixtures/frontend-workers/`: `clean/`, `example-fails-guardrail/`,
       `unserved-aux/`, `dispatcher-unlisted/`, `duplicate-budget/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-workers`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-frontend-workers`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-frontend-workers/guardrails/`: six rule files plus
+- [x] `skills/rule-frontend-workers/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Check the examples
 
-- [ ] Add `skills/**/examples/**/*.js` to a lint scope, or to a dedicated
+- [x] Add `skills/**/examples/**/*.js` to a lint scope, or to a dedicated
       example-lint script the `skills` suite runs.
-- [ ] Fix the three failing files: `jsdoc-required` twice,
+- [x] Fix the three failing files: `jsdoc-required` twice,
       `js-blank-lines-blocks` once.
-- [ ] Decide the fate of the two exclusions in
+- [x] Decide the fate of the two exclusions in
       `scripts/ci/run-tests/_suites.data.mjs`: `demo.test.js` is a Playwright
       spec and stays out; `_parse-csv.test.js` is a vitest example and stays
       out, but its exclusion gets a comment pointing at this plan.
-- [ ] Wire the `skills` suite into `all`, so skill-local tests and example
+- [x] Wire the `skills` suite into `all`, so skill-local tests and example
       checks run in CI. This is the item with the widest blast radius in the
       plan and the reason it carries an ADR line.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move `patterns.md` and `examples/` under `references/`; add the two new
+- [x] Move `patterns.md` and `examples/` under `references/`; add the two new
       references.
-- [ ] Body trimmed to the model plus pointers; `See also` keeps its ten
+- [x] Body trimmed to the model plus pointers; `See also` keeps its ten
       entries, which are already correct.
-- [ ] Consume the served-references surface from `rule-platform-desktop`; if it
+- [x] Consume the served-references surface from `rule-platform-desktop`; if it
       is dropped, declare the files in the body instead.
 
 ## Phase 5 - Open the door
 
-- [ ] Dispatcher row for `rule-frontend-workers`.
-- [ ] Keep the `rule-frontend` area row and Quick Selection line as they are.
+- [x] Dispatcher row for `rule-frontend-workers`.
+- [x] Keep the `rule-frontend` area row and Quick Selection line as they are.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-workers/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Example checks: lint and guardrails over `skills/**/examples/**`.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-workers/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Example checks: lint and guardrails over `skills/**/examples/**`.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -189,8 +189,8 @@ Plan default: `T5-bulk` - `minimax-m3.1-flash`. Fallback: `step-5-preview` for a
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-workers/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -207,6 +207,78 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 325 amended 2026-12-25 for cross-framework leaves
+  (framework leaves own the component model; workers/custom elements/template
+  engines own their subject only; budgets stay `rule-platform-web`); ADR 326
+  amended 2026-12-25 for the Tier B example-code rule
+  (`workers-examples-pass-guardrails`) and the example lint + `skills` suite
+  gates that remain Phase 3 work. No new ADR written.
+- Phase 6 complete: workers guardrail suite 16/16 (eight rules incl backlog);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); example-lint
+  12 example files pass; example guardrail test 1/1; workers leaf 0 findings,
+  examples extra 0 of 12; catalog findings 11 all from `workers-aux-served` on
+  other skills (documented pre-migration gaps outside this leaf); census
+  current, lint exit 0 and `node --check` ok; no `typecheck` script exists.
+- Owner decision + backlog: after Phase 4 the owner decided to implement the
+  retained area guardrail backlog before closing: `worker-no-dom` and
+  `worker-transferable` added as two extra Tier B rules with fixtures
+  (`worker-dom/`, `untransferred-buffer/`), corpus pairs, red suites and green
+  implementations. `worker-no-dom` is leaf-file-scoped to worker JS files and
+  ignores comments/strings; `worker-transferable` rejects a transferable posted
+  without the transfer list. Workers leaf scan 0 findings; examples scan 0.
+- Phase 5 complete: added the `rule-frontend-workers` link row to
+  `skills/rule/SKILL.md` See also; `rule-frontend` area row and Quick
+  Selection line untouched; dispatcher rule finding cleared (0).
+- Phase 4 complete: `patterns.md` and `examples/` moved under `references/`
+  (12 example files); new served `references/diagnose.md` (diagnosis +
+  measurement + runtime capabilities/shared workers) and
+  `references/anti-patterns.md` (wrong tool + anti-patterns + third-party +
+  quick reference + checklist); `patterns.md` keeps the runtime contract
+  details appended (creating, protocol, pool, transferables, OffscreenCanvas,
+  framework wiring) with SKILL link fixed to `../SKILL.md`; body trimmed to
+  model plus pointers, 203 lines (target ~200), line map: When to activate 13,
+  Mental model 27, Diagnose 7, Core rules 25, Creating 6, Message protocol 6,
+  Worker pool 7, Capabilities 7, Shared workers 6, Transferables 6,
+  OffscreenCanvas 5, Wrong tool 6, Measurement 6, Framework 6, Third-party 5,
+  Security 12, Anti-patterns 6, Quick/checklist 5, See also 12. See also keeps
+  its ten entries; resource count 203 -> 204 for
+  `rule://rule-frontend-workers/references`. Owner rule excludes own Core rules
+  heading; aux rule ignores skill-local tests; workers leaf scan 0 findings;
+  dispatcher finding remains for Phase 5.
+- Phase 3 complete: `scripts/ci/example-lint/index.mjs` runs the catalog
+  JavaScript guardrails over every non-test example JS file (12 files pass);
+  `skills/rule-frontend-workers/tests/_examples-guardrails.test.js` (node:test)
+  guards it; `skills` suite now runs that step + test and is included in `all`
+  (all files 1160 incl new test; 1 skills-suite file; suite test passes).
+  Fixed the three failing example files (`_pool-internal.js` and
+  `_worker-pool.js` JSDoc; `_task-envelope.js` blank line before if). Exclusion
+  note in `_suites.data.mjs`: demo.test.js stays out as Playwright spec (no
+  such file in current tree), `_parse-csv.test.js` stays out as vitest example
+  with comment pointing at this plan. ADR 326 amendment `bc0051bf` already
+  records the example lint + skills suite gate, so no new ADR.
+- Phase 2 complete: six Tier B advisory rules under
+  `skills/rule-frontend-workers/guardrails/`
+  (`workers-examples-pass-guardrails`, `workers-aux-served`,
+  `workers-listed-in-dispatcher`, `workers-no-duplicate-budget-numbers`,
+  `workers-owner-named`, `workers-no-stale-skill-id`) with `_workers-source.js`
+  helper, `index.js` and matching frontmatter; id check catalog-wide, dispatcher
+  check flags `skills/rule/SKILL.md` until Phase 5, owner check leaf-scoped;
+  corpus all six 1.00/1.00; no promotion step exists. Catalog scan: workers
+  leaf 2 findings (7 unserved aux/examples, 1 unnamed Core rules section);
+  catalog-wide: aux-served 12, dispatcher-unlisted 1 (`rule/SKILL.md`),
+  owner-named 1 (workers only), budget-numbers 0, stale-skill-id 0; examples
+  scan: 12 example JS files, 3 failing with the catalog rules (`_pool-internal`,
+  `_worker-pool`, `_task-envelope`) for Phase 3. Census 309 rules in 58 dirs.
+- Phase 1 complete: five fixture trees, `frontend-workers-corpus.mjs` with six
+  CORPUS pairs (twelve entries) spread into the scores fixture, and six red
+  suites failing with `rule not found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-workers/`; shared pairs live in
+  `frontend-workers-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`. Re-measured state: body 564 lines, `patterns.md`
+  247 lines, twelve files under `examples/` (plan says thirteen), no
+  `guardrails/` or `references/`.
 - The unchecked-examples finding is bigger than this skill: 79 example JS files
   and 10 skill-local test files sit outside every gate. This plan fixes the
   workers ones and wires the suite; the other six skills with `examples/` or

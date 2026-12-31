@@ -10,6 +10,17 @@ tags:
   - monitoring
 frameworks: [all]
 inherits: [rule-devops]
+guardrails:
+  - observability-redaction-at-emission
+  - observability-behavior-versions
+  - observability-no-pii-logged
+  - observability-slo-defined
+  - observability-owner-named
+  - observability-no-stale-skill-id
+  - obs-health-endpoint
+  - obs-structured-logs
+  - obs-no-pii-in-logs
+  - obs-span-versioning
 ---
 
 # Production Observability and Reliability
@@ -54,7 +65,8 @@ addresses, or raw URLs.
 
 Propagate a correlation/trace ID through inbound requests, jobs, queues, and
 downstream calls. Sample deliberately: retain errors and slow traces, then use
-a representative baseline rate for healthy traffic.
+a representative baseline rate for healthy traffic. For agent runs this rule has
+an owned exception: [keep every agent trace](#where-this-contradicts-section-2-and-why).
 
 ## 3. Make deployments observable and reversible
 
@@ -82,6 +94,12 @@ Measure delivery health over time with deployment frequency, lead time for
 changes, change failure rate, and mean time to restore.
 
 ## 5. Tracing an agent: spans, cost per session, replay
+
+The telemetry contract in this section belongs to this leaf. The agent harness
+and runtime architecture belong to
+[rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md); evaluation
+datasets, graders and eval runs belong to
+[rule-ai-evals](../rule-ai-evals/SKILL.md).
 
 An agent breaks the assumptions the four sections above are built on:
 
@@ -168,8 +186,9 @@ failing tool with small variations. **A small share of tasks can eat a third of
 the budget while every average looks fine.** If you keep one cost chart, keep a
 percentile chart.
 
-The defense is a harness feature, not an instruction to the model: a token
-budget and a turn cap per task, enforced. Exceeding it is a first-class outcome:
+The defense is a harness feature (owned by
+[rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md)), not an
+instruction to the model: a token budget and a turn cap per task, enforced. Exceeding it is a first-class outcome:
 stop, checkpoint, degrade or hand to a human. Then roll cost up by task, tool,
 model and feature, and alert on the trend rather than the total.
 
@@ -208,4 +227,4 @@ answered each call recorded so a hit rate is explainable rather than merely repo
 
 - [rule-devops](../rule-devops/SKILL.md) - DevOps skill index
 - [rule-backend-security](../rule-backend-security/SKILL.md) - Safe secrets, input, and transport handling
-- [rule-platform-web](../rule-platform-web/SKILL.md) - Web performance budgets and client error handling
+- [rule-platform-web](../rule-platform-web/SKILL.md) - Web performance budgets and browser-API catalog

@@ -21,7 +21,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const META = '$(touch INJECTED);"quoted" spaced';
 
 test("tryExecFile passes a metacharacter argument literally", () => {
-  const out = tryExecFile(process.execPath, ["-e", "process.stdout.write(process.argv[1])", META]);
+  const out = tryExecFile("node", ["-e", "process.stdout.write(process.argv[1])", META]);
 
   assert.equal(out, META, "the argument arrives whole, with nothing expanded");
 });

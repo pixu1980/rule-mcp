@@ -8,6 +8,79 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | Intercom zero trust model and defaults                                                                               | 2026-12-27 | accepted   | intercom, security, trust, decision                                                 |
+| [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | Ui router adopts the six shared router rules and the generated table                                                 | 2026-12-26 | accepted   | ui, router, guardrails, routing, census, skills, decision                           |
+| [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | Toolchain router adopts the six shared router rules and supersedes its local proposals                               | 2026-12-26 | accepted   | toolchain, router, guardrails, routing, bundler, skills, decision                   |
+| [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | Styleguide router adopts the six shared router rules and supersedes four local proposals                             | 2026-12-26 | accepted   | styleguide, router, guardrails, routing, skills, decision                           |
+| [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | Process router owns six shared Tier B router rules                                                                   | 2026-12-26 | accepted   | process, router, guardrails, routing, registry, skills, decision                    |
+| [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router table and Quick Selection are generated from one listing                                          | 2026-12-26 | accepted   | process, router, census, generator, routing, skills, decision                       |
+| [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | Platform router closes the platform area with seven Tier B guardrails                                                | 2026-12-26 | accepted   | platform, router, guardrails, routing, skills, decision                             |
+| [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | Meta router owns eleven Tier B guardrails                                                                            | 2026-12-26 | accepted   | meta, router, guardrails, routing, skills, decision                                 |
+| [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | Frontend router owns eleven Tier B guardrails                                                                        | 2026-12-26 | accepted   | frontend, router, guardrails, routing, skills, decision                             |
+| [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | DevOps router owns thirteen Tier B guardrails                                                                        | 2026-12-26 | accepted   | devops, router, guardrails, routing, skills, decision                               |
+| [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | Data router owns fifteen Tier B guardrails                                                                           | 2026-12-26 | accepted   | data, router, guardrails, routing, inheritance, skills, decision                    |
+| [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | Backend router owns thirteen Tier B guardrails                                                                       | 2026-12-26 | accepted   | backend, router, guardrails, routing, inheritance, skills, decision                 |
+| [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | AI router owns seven Tier B routing guardrails                                                                       | 2026-12-26 | accepted   | ai, router, guardrails, routing, skills, decision                                   |
+| [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | AI child leaves declare no inherits and link the floor owner                                                         | 2026-12-26 | accepted   | ai, family, inheritance, skills, guardrails, decision                               |
+| [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md)                                | AI agent architecture owns the eleven-rule AI guardrail family in the leaf                                           | 2026-12-26 | accepted   | ai, agents, guardrails, family, skills, decision                                    |
+| [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md)                                             | Server workers and browser workers are two counterpart leaves                                                        | 2026-12-26 | accepted   | backend, workers, node, runtime, family, skills, guardrails, decision               |
+| [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | Backend security guardrails are Tier B advisory with sixteen rules                                                   | 2026-12-26 | accepted   | backend, security, guardrails, corpus, decision                                     |
+| [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md)                                | Backend security owns the auth lifecycle while platform-auth owns strategy                                           | 2026-12-26 | accepted   | backend, security, authentication, lifecycle, family, skills, guardrails, decision  |
+| [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | A scaffolding runbook must produce code the framework leaf accepts                                                   | 2026-12-26 | accepted   | backend, node, express, scaffolding, family, skills, guardrails, decision           |
+| [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md)                              | NestJS owns the layering contract and delegates HTTP hardening to the router                                         | 2026-12-26 | accepted   | backend, nestjs, layering, validation, family, skills, guardrails, decision         |
+| [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | Hono translates the six backend area rules for multi-runtime edge deployment                                         | 2026-12-26 | accepted   | backend, hono, edge, workers, family, skills, guardrails, decision                  |
+| [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | GraphQL leaf owns the query contract and boundary authorization                                                      | 2026-12-26 | accepted   | backend, graphql, authorization, family, skills, guardrails, decision               |
+| [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | Backend guardrails are Tier B advisory with dual detection                                                           | 2026-12-26 | accepted   | backend, express, guardrails, corpus, decision                                      |
+| [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | Backend family shape: one router, framework leaves inherit area guardrails                                           | 2026-12-26 | accepted   | backend, express, family, skills, guardrails, routing, decision                     |
+| [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | SQLite adopts the data family shape with per-connection pragmas and single-writer limits                             | 2026-12-26 | accepted   | data, sqlite, embedded, wal, skills, guardrails, family, decision                   |
+| [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md)                                | MongoDB applies the data family shape to a document store with eight rules                                           | 2026-12-26 | accepted   | data, mongodb, document, nosql, skills, guardrails, family, decision                |
+| [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md)                      | IndexedDB leaf owns client persistence with File System Access and the WASM boundary                                 | 2026-12-26 | accepted   | data, indexeddb, filesystem, storage, wasm, skills, guardrails, family, decision    |
+| [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md)                               | DuckDB adopts the data family shape with analytical-engine area rule limits                                          | 2026-12-26 | accepted   | data, duckdb, analytics, skills, guardrails, family, decision                       |
+| [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md)                                               | Data SQL guardrails are Tier B advisory with dual detection                                                          | 2026-12-25 | accepted   | data, sql, guardrails, corpus, decision                                             |
+| [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md)                          | Data family shape: area rules live in rule-data and leaves own engine differences                                    | 2026-12-25 | accepted   | data, sql, family, skills, guardrails, decision                                     |
+| [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog                           | 2026-12-25 | accepted   | devops, deploy-preview, guardrails, corpus, decision                                |
+| [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md)                         | DevOps family shape: the preview pipeline is its own leaf with served parsed templates                               | 2026-12-25 | accepted   | devops, deploy-preview, gitlab, digitalocean, skills, family, decision              |
+| [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md)                     | Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract                | 2026-12-25 | accepted   | frontend, angular, react, vue, svelte, solidjs, guardrails, corpus, decision        |
+| [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md)                                   | Frontend family shape: thin leaves with served references and one router                                             | 2026-12-25 | accepted   | frontend, angular, react, vue, svelte, solidjs, skills, family, decision            |
+| [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md)                          | Toolchain-tauri adopts the desktop family boundary with its own runtime contract                                     | 2026-12-25 | accepted   | desktop, tauri, rust, toolchain, skills, family, decision                           |
+| [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md)                    | Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract                             | 2026-12-25 | accepted   | desktop, electron, tauri, toolchain, skills, family, decision                       |
+| [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                           | Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319                                      | 2026-12-25 | accepted   | meta, remix, guardrails, family, decision                                           |
+| [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319                                       | 2026-12-25 | accepted   | meta, nuxt, guardrails, family, decision                                            |
+| [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319                                       | 2026-12-25 | accepted   | meta, next, guardrails, family, decision                                            |
+| [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md)       | Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator             | 2026-12-25 | accepted   | meta, astro, guardrails, scaffold, corpus, decision                                 |
+| [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md)                             | Meta leaves share a thin body with served references and named outside owners                                        | 2026-12-25 | accepted   | meta, astro, next, nuxt, remix, family, skills, decision                            |
+| [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                     | Web umbrella guardrails are Tier B advisory with section, table and fileList detection                               | 2026-12-25 | accepted   | platform, web, guardrails, corpus, decision                                         |
+| [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md)   | Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners            | 2026-12-25 | accepted   | platform, web, umbrella, frontend, boundary, decision                               |
+| [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                 | Mobile guardrails are Tier B advisory with section and fileList detection                                            | 2026-12-25 | accepted   | platform, mobile, guardrails, corpus, decision                                      |
+| [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md)                               | Expo and React Native are the supported mobile stack with Capacitor watched                                          | 2026-12-25 | accepted   | platform, mobile, expo, react-native, capacitor, decision                           |
+| [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | Library guardrails are Tier B advisory with section and fileList detection                                           | 2026-12-25 | accepted   | platform, library, guardrails, corpus, decision                                     |
+| [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md)                   | Library keeps package and API contract while release and changelog move to their owners                              | 2026-12-25 | accepted   | platform, library, npm, release, changelog, boundary, decision                      |
+| [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                             | Auth guardrails are Tier B advisory with section, table and fileList detection                                       | 2026-12-25 | accepted   | platform, auth, guardrails, corpus, decision                                        |
+| [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md)             | Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security                        | 2026-12-25 | accepted   | platform, auth, security, boundary, skills, decision                                |
+| [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | Desktop guardrails are Tier B advisory with section and fileList detection                                           | 2026-12-25 | accepted   | platform, desktop, guardrails, corpus, decision                                     |
+| [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md)                      | Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills                                 | 2026-12-25 | accepted   | platform, desktop, electron, tauri, skills, references, decision                    |
+| [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md)                | Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules                           | 2026-12-26 | accepted   | styleguide, typescript, guardrails, eslint, decision                                |
+| [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md)                   | Component file names and suffixes stay with naming guardrails and the rest with unicorn                              | 2026-12-25 | accepted   | styleguide, naming, file-tree, guardrails, unicorn, decision                        |
+| [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md)                     | Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only                              | 2026-12-25 | accepted   | styleguide, markdown, guardrails, trigger, prettier, markdownlint, decision         |
+| [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The JSON rules split .json and .jsonc with comments scoped to .json                                                  | 2026-12-25 | accepted   | styleguide, json, jsonc, guardrails, trigger, decision                              |
+| [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md)                                                 | The i18n guardrails trigger on UI files and skip Markdown                                                            | 2026-12-25 | accepted   | styleguide, i18n, guardrails, trigger, markdown, decision                           |
+| [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md)                                                 | HTML-validate is the HTML linter and lang stays with a11y                                                            | 2026-12-25 | accepted   | styleguide, html, validation, a11y, guardrails, decision                            |
+| [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md)                                           | Free commit scope and message guardrails owned by the git skill                                                      | 2026-12-25 | accepted   | styleguide, git, guardrails, commit-msg, hook, decision                             |
+| [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md)                                           | The file-tree fix renames and creates barrels, and never deletes                                                     | 2026-12-25 | accepted   | styleguide, file-tree, guardrails, fix, decision                                    |
+| [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md)                                               | Stylelint and lightningcss own CSS linting and minification                                                          | 2026-12-24 | accepted   | styleguide, css, tooling, stylelint, lightningcss, decision                         |
+| [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md)                                                      | Scaffold mode moves to rule-styleguide-configuration                                                                 | 2026-12-24 | accepted   | styleguide, configuration, scaffold, tool-surface, decision                         |
+| [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md)                                                      | rule-styleguide-comments owns JSDoc and comment form                                                                 | 2026-12-24 | accepted   | styleguide, comments, jsdoc, guardrails, ownership, decision                        |
+| [296](296-baseline-guardrails-read-markdown-prose.md)                                                                   | Baseline guardrails read Markdown prose as sentences                                                                 | 2026-12-24 | accepted   | baseline, styleguide, guardrails, markdown, decision                                |
+| [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md)                                                      | Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails                                                             | 2026-12-24 | accepted   | a11y, aria, guardrails, data, decision                                              |
+| [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md)                                            | Design-system tokens use two levels and file-scoped guardrails                                                       | 2026-12-24 | accepted   | ui, design-system, tokens, guardrails, decision                                     |
+| [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md)                                  | Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults                                             | 2026-12-24 | accepted   | toolchain, vite, bundler, frontend, decision                                        |
+| [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md)                                                    | Turborepo 2.x baseline fixes tasks and cache integrity                                                               | 2026-12-24 | accepted   | toolchain, turborepo, monorepo, caching, decision                                   |
+| [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md)                                        | Rspack 2.x baseline drops removed options and uses pure ESM config                                                   | 2026-12-24 | accepted   | toolchain, rspack, bundler, config, decision                                        |
+| [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md)                                               | Supply-chain policy pins build approvals, cooldown and trust                                                         | 2026-12-24 | accepted   | toolchain, pnpm, supply-chain, security, decision                                   |
+| [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md)                               | Parcel inlining policy puts an allowlist over every static process.env read                                          | 2026-12-24 | accepted   | toolchain, parcel, bundler, environment, decision                                   |
+| [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md)                                          | Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook                                                   | 2026-12-24 | accepted   | toolchain, husky, git-hooks, commitlint, decision                                   |
+| [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md)                                              | ESLint 10 flat config only and no formatting rules in ESLint                                                         | 2026-12-24 | accepted   | toolchain, eslint, config, guardrails, decision                                     |
+| [286](286-biome-2-x-policy-fixes-the-config-shape.md)                                                                   | Biome 2.x policy fixes the config shape                                                                              | 2026-12-24 | accepted   | toolchain, biome, config, guardrails, decision                                      |
 | [285](285-close-out-plan-oss.md)                                                                                        | Close out plan oss                                                                                                   | 2026-12-22 | accepted   | docs, closeout, plan                                                                |
 | [284](284-close-out-plan-privacy.md)                                                                                    | Close out plan privacy                                                                                               | 2026-12-22 | accepted   | docs, closeout, plan                                                                |
 | [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Live impersonated peers use connection process evidence                                                              | 2026-12-21 | accepted   | sessions, peers, personas                                                           |
@@ -129,7 +202,7 @@ this directory are the source of truth; this index is generated from them by
 | [167](167-drop-the-spdx-file-headers.md)                                                                                | Drop the SPDX file headers                                                                                           | 2026-10-24 | accepted   | legal, governance, process                                                          |
 | [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md)                                               | Orchestrate the plan catalog with a staged dependency graph                                                          | 2026-10-21 | accepted   | plans, orchestration, dependency-graph, process, governance                         |
 | [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md)                                               | Retire the CodeQL workflow until code scanning is available                                                          | 2026-10-24 | accepted   | ci, security, governance                                                            |
-| [164](164-drop-the-dco-sign-off-requirement.md)                                                                         | Drop the DCO sign-off requirement                                                                                    | 2026-10-24 | accepted   | governance, ci, process                                                             |
+| [164](164-drop-the-dco-sign-off-requirement.md)                                                                         | Drop the DCO sign-off requirement                                                                                    | 2026-10-24 | superseded | governance, ci, process                                                             |
 | [163](163-retire-closed-plans-into-adrs-and-one-handoff.md)                                                             | Retire closed plans into ADRs and one handoff                                                                        | 2026-10-24 | accepted   | plans, process, governance, docs                                                    |
 | [162](162-retire-the-plan-graph-audit-reference-into-an-adr-and-a-handoff.md)                                           | Retire the plan-graph audit reference into an ADR and a handoff                                                      | 2026-10-24 | accepted   | plans, audit, governance                                                            |
 | [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md)                                                        | Retire the plan-of-plans into an ADR and a handoff                                                                   | 2026-10-24 | accepted   | plans, orchestration, release, governance                                           |
@@ -301,6 +374,79 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | - **Levels per peer 0-3.** 0 unknown/revoked clears nothing; 1 verified.                                                                                                                                                        | Every envelope verifies sender identity; a denied send names the missing level.                                                                                                                                                 |
+| [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | `rule-ui` follows the same router solution:.                                                                                                                                                                                    | The last area router adopts the same six shared Tier B router rules as the rest.                                                                                                                                                |
+| [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | The owner's standing decision for toolchain and ui is the styleguide solution.                                                                                                                                                  | The toolchain router adopts the same six shared router rules as the other.                                                                                                                                                      |
+| [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | The owner chose Option 1: re-measure Phase 0 and adopt the shared set in Phase.                                                                                                                                                 | The styleguide router gains the same six shared router rules as the other.                                                                                                                                                      |
+| [354](354-process-router-owns-six-shared-tier-b-router-rules.md)                                                        | `rule-process` owns six shared Tier B advisory router rules, no promotion:.                                                                                                                                                     | The process router gets the first complete implementation of the shared router.                                                                                                                                                 |
+| [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md)                               | The process router's route table and Quick Selection come from one directory.                                                                                                                                                   | The process router table and Quick Selection can no longer drift apart, and.                                                                                                                                                    |
+| [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md)                                     | `rule-platform` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                           | The platform area gets a checked closing router: coverage, tags and platform.                                                                                                                                                   |
+| [351](351-meta-router-owns-eleven-tier-b-guardrails.md)                                                                 | `rule-meta` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                              | The meta router gains a checked guardrail set for the first time: routing.                                                                                                                                                      |
+| [350](350-frontend-router-owns-eleven-tier-b-guardrails.md)                                                             | `rule-frontend` owns eleven Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The frontend router gains a checked guardrail set for the first time: routing.                                                                                                                                                  |
+| [349](349-devops-router-owns-thirteen-tier-b-guardrails.md)                                                             | `rule-devops` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                          | The devops router keeps its two secret rules and gains routing hygiene plus the.                                                                                                                                                |
+| [348](348-data-router-owns-fifteen-tier-b-guardrails.md)                                                                | `rule-data` owns fifteen Tier B advisory guardrails, no promotion:.                                                                                                                                                             | The data router keeps its inheritance floor and gains routing hygiene plus the.                                                                                                                                                 |
+| [347](347-backend-router-owns-thirteen-tier-b-guardrails.md)                                                            | `rule-backend` owns thirteen Tier B advisory guardrails, no promotion:.                                                                                                                                                         | The backend router owns its HTTP floor plus routing hygiene in one place,.                                                                                                                                                      |
+| [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md)                                                            | `rule-ai` owns seven Tier B advisory guardrails, no promotion:.                                                                                                                                                                 | The AI area has a checked router: dead links, unknown tool names, missing.                                                                                                                                                      |
+| [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md)                                              | `rule-ai-context-engineering` adopts ADR 344 and the owner decision:.                                                                                                                                                           | The AI children follow the same inheritance truth as the rest of the catalog:.                                                                                                                                                  |
+| [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md)                                | The AI family has one shape:.                                                                                                                                                                                                   | The AI area gets its first deterministic floor at the leaf that explains the.                                                                                                                                                   |
+| [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md)                                             | `rule-backend-workers` adopts ADR 335 and ADR 336 and records the two-leaf.                                                                                                                                                     | Server and browser worker guidance have one owner each and point at each other.                                                                                                                                                 |
+| [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md)                                        | `rule-backend-security` owns sixteen Tier B advisory rules with dual detection.                                                                                                                                                 | The security leaf gains sixteen deterministic checks around its six inherited.                                                                                                                                                  |
+| [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md)                                | `rule-backend-security` adopts ADR 335 and applies the auth boundary:.                                                                                                                                                          | One home per fact: lifecycle invariants here, strategy choice in.                                                                                                                                                               |
+| [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md)                                        | `rule-backend-node` adopts ADR 335 and ADR 336 and amends the family shape with.                                                                                                                                                | The runbook and the framework leaf can no longer drift silently: their.                                                                                                                                                         |
+| [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md)                              | `rule-backend-nestjs` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                 | The NestJS leaf keeps its strongest framework contract under one owner while the.                                                                                                                                               |
+| [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md)                              | `rule-backend-hono` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                   | The multi-runtime leaf inherits the same six area rules with the edge.                                                                                                                                                          |
+| [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md)                                           | `rule-backend-graphql` adopts ADR 335 and ADR 336 and amends the family reading.                                                                                                                                                | The GraphQL leaf gains nine deterministic checks around its six inherited area.                                                                                                                                                 |
+| [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md)                                                | `rule-backend-express` owns six Tier B advisory rules with dual detection.                                                                                                                                                      | The Express leaf gains six deterministic checks around its six inherited area.                                                                                                                                                  |
+| [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md)                              | The backend family has one shape:.                                                                                                                                                                                              | The first backend leaf gains framework rules without duplicating the six.                                                                                                                                                       |
+| [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md)                  | `rule-data-sqlite` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The local-first leaf inherits the same four area rules with embedded.                                                                                                                                                           |
+| [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md)                                | `rule-data-mongodb` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                      | The document-store leaf inherits the same four area rules with its engine.                                                                                                                                                      |
+| [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md)                      | `rule-data-indexed-db` adopts ADR 329 and ADR 330 and records its side of the.                                                                                                                                                  | One client-storage leaf keeps both browser APIs and states the same boundary.                                                                                                                                                   |
+| [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md)                               | `rule-data-duckdb` adopts ADR 329 and ADR 330 and amends ADR 329 for the.                                                                                                                                                       | The second data leaf inherits the four area rules untouched and gains four.                                                                                                                                                     |
+| [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md)                                               | `rule-data-sql` owns six Tier B advisory guardrails with dual detection.                                                                                                                                                        | The dialect-neutral leaf gains six deterministic checks around its existing.                                                                                                                                                    |
+| [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md)                          | The data family has one shape:.                                                                                                                                                                                                 | Four area rules reach nine data leaves from one owner with zero copies.                                                                                                                                                         |
+| [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md)                             | The preview leaf owns ten Tier B advisory guardrails, all with dual detection.                                                                                                                                                  | The preview leaf gains a deterministic guardrail family covering its doors,.                                                                                                                                                    |
+| [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md)                         | The devops family has one shape across its leaves:.                                                                                                                                                                             | The preview runbook remains a compact procedural leaf while its two templates.                                                                                                                                                  |
+| [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md)                     | Frontend leaves adopt one rule design, all Tier B advisory with dual detection:.                                                                                                                                                | Invented rule ids fail the catalog check instead of surviving as checklist.                                                                                                                                                     |
+| [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md)                                   | The frontend family shares one shape across the five framework leaves:.                                                                                                                                                         | Every frontend leaf becomes navigable with a bounded body and served references.                                                                                                                                                |
+| [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md)                          | `rule-toolchain-tauri` adopts ADR 323 and points at it for the family boundary:.                                                                                                                                                | One home per fact: runtime choice in the umbrella, Tauri runtime details in the.                                                                                                                                                |
+| [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md)                    | The desktop family has one boundary: `rule-platform-desktop` owns the framework.                                                                                                                                                | One home per fact: choice in the umbrella, Electron runtime in the leaf, both.                                                                                                                                                  |
+| [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                           | `rule-meta-remix` adopts ADR 318 and ADR 319 without restating them.                                                                                                                                                            | No duplicate area ADR is written; the plan points at the existing family.                                                                                                                                                       |
+| [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | `rule-meta-nuxt` adopts ADR 318 and ADR 319 without restating them.                                                                                                                                                             | No duplicate area ADR is written; the plan points at the existing family.                                                                                                                                                       |
+| [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md)                            | `rule-meta-next` adopts ADR 318 and ADR 319 without restating their decisions.                                                                                                                                                  | No duplicate area ADR is written; the next-node plan points at the existing.                                                                                                                                                    |
+| [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md)       | The meta family owns six guardrails, all Tier B advisory:.                                                                                                                                                                      | `rule-meta-astro` adds six owned guardrails and does not change the baseline.                                                                                                                                                   |
+| [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md)                             | All four meta leaves share one family shape:.                                                                                                                                                                                   | The four meta leaves become navigable thin bodies backed by served references,.                                                                                                                                                 |
+| [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                     | `rule-platform-web` owns six guardrails, all Tier B advisory:.                                                                                                                                                                  | The web umbrella adds six owned guardrails and does not change the baseline rule.                                                                                                                                               |
+| [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md)   | `rule-platform-web` becomes a thin umbrella of roughly 80 lines.                                                                                                                                                                | The umbrella shrinks from 281 to about 80 lines without losing unique material:.                                                                                                                                                |
+| [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                 | `rule-platform-mobile` owns four guardrails, all Tier B advisory:.                                                                                                                                                              | The new mobile skill owns four guardrails and does not change the baseline rule.                                                                                                                                                |
+| [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md)                               | `rule-platform-mobile` is created as the platform leaf for **Expo and React.                                                                                                                                                    | `rule-platform` regains its mobile claim only after this skill lands and the.                                                                                                                                                   |
+| [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | `rule-platform-library` owns six guardrails, all Tier B advisory:.                                                                                                                                                              | The library skill adds six owned guardrails and does not change the baseline rule.                                                                                                                                              |
+| [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md)                   | `rule-platform-library` keeps the package surface and the library-specific core:.                                                                                                                                               | Two contradictions with real consequences disappear: no library advice teaches a.                                                                                                                                               |
+| [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md)                             | `rule-platform-auth` owns six guardrails, all Tier B advisory:.                                                                                                                                                                 | The auth skill adds six owned guardrails and does not change the baseline rule.                                                                                                                                                 |
+| [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md)             | `rule-platform-auth` owns **strategy and protocols**. It decides which.                                                                                                                                                         | The two skills lose duplicated paragraphs and gain a link, and the owner of a.                                                                                                                                                  |
+| [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md)                                | `rule-platform-desktop` owns six guardrails, all Tier B advisory:.                                                                                                                                                              | The desktop skill adds six owned guardrails and does not change the baseline.                                                                                                                                                   |
+| [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md)                      | `rule-platform-desktop` becomes a thin navigable umbrella.                                                                                                                                                                      | The desktop skill becomes readable as an entry point instead of a monolith, and.                                                                                                                                                |
+| [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md)                | The TypeScript skill owns deterministic patterns that a single file can judge.                                                                                                                                                  | The four new guardrails add 4 baseline rules (104 total) and raise the owned.                                                                                                                                                   |
+| [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md)                   | `rule-styleguide-naming` owns component file names and suffixes: `file-naming` checks the `_PascalCase.ext` component file name, and `naming-file-suffix` checks that a component file uses no suffix or one of `.consts`,...   | Component file names have one check for prefix and one for suffix, both in the naming skill; general file casing stays in ESLint and is tuned in one place.                                                                     |
+| [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md)                     | Prettier is the Markdown formatter and keeps the repository `.prettierrc` settings. markdownlint is the rule linter for the rules Prettier does not cover; `.markdownlint.json` commits the selected rule set (`MD001`,...      | Formatters and rule linters do not fight: Prettier writes bytes and markdownlint reports semantic rule failures.                                                                                                                |
+| [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md)                                          | The five JSON guardrails trigger only on `.json` and `.jsonc`; every other extension skips with a note.                                                                                                                         | A configuration file with comments is accepted only under `.jsonc`; a `.json` file with comments fails both `json-no-comments` and `json-valid`. The validity rule never contradicts the comment rule because each dialect...   |
+| [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md)                                                 | The i18n guardrails trigger only when `context.fileName` carries one of the UI extensions `.js`, `.jsx`, `.ts`, `.tsx`, `.vue`, `.svelte`, `.html` or `.css`. They skip every other file, and `.md`/`.mdx` are always...        | Plans, READMEs and audits can quote broken i18n code without a finding.                                                                                                                                                         |
+| [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md)                                                 | HTML-validate is the static HTML linter.                                                                                                                                                                                        | A page with missing `lang` gets one finding from the a11y family, not two from two skills.                                                                                                                                      |
+| [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md)                                           | The scope is mandatory and free-form: `scope-empty: never`, with no closed `scope-enum`. A scope uses lowercase letters, digits, dots, underscores, or hyphens, and the eleven types stay in the shared core rule.              | Commit scopes stay free, so a new module or area needs no enum edit.                                                                                                                                                            |
+| [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md)                                           | The file-tree fix may rename an unprefixed component file, create a missing barrel and fill an empty barrel from the components beside it.                                                                                      | The fix is idempotent: a second run over the same tree changes nothing.                                                                                                                                                         |
+| [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md)                                               | Stylelint is the CSS linter, with `stylelint-order`'s `order/properties-order` rule encoding the nine property groups documented in `skills/rule-styleguide-css/SKILL.md`: custom properties, positioning, layout/display,...   | A declaration out of order is a lint failure rather than a review comment, and Prettier stays the single formatter.                                                                                                             |
+| [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md)                                                      | `rule_tool_styleguide_configuration` owns `mode=scaffold` (all templates and `file=<name>`).                                                                                                                                    | One skill owns the base-file description, the templates it returns and the rules that check them.                                                                                                                               |
+| [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md)                                                      | `rule-styleguide-comments` owns JSDoc form and content together with comment policy.                                                                                                                                            | One skill owns comment form and content: JSDoc, comment history, license headers, pending markers, suppressions and deprecation.                                                                                                |
+| [296](296-baseline-guardrails-read-markdown-prose.md)                                                                   | Treat the Baseline rules as a Markdown-reading guardrail family under `skills/rule-styleguide-baseline/guardrails`. A local `_markdown.js` helper strips frontmatter, fenced code and comments, joins wrapped lines per...      | Markdown documents can be checked sentence by sentence without adding a Markdown parser dependency, and code fences and frontmatter cannot fake a support claim.                                                                |
+| [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md)                                                      | Extend the existing wcag-data updater to fetch the WAI-ARIA 1.2 Recommendation and write `packages/mcp/core/wcag-data/_aria.data.js` beside `_criteria.data.js`. The snapshot records 82 concrete roles, 12 abstract roles,...  | The ARIA guardrails stay deterministic and offline, and refreshing the snapshot is one deliberate `pnpm wcag:update` run that updates both the WCAG and ARIA data files with their generation date.                             |
+| [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md)                                            | Keep tokens in two categories, foundations (primitives plus semantic roles) and components; semantic roles describe purpose and only they change for a theme, and component tokens reference semantic roles.                    | A raw value where a token exists fails the guardrail, and an exception carries a reason in the diff.                                                                                                                            |
+| [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md)                                  | Base the skill on Vite 8 with build.rolldownOptions.output.codeSplitting.groups, the default baseline-widely-available target and Oxc minifier, sourcemap false unless maps are protected, server.host localhost with an...     | A secret VITE_ variable fails the guardrail before it lands in the client bundle.                                                                                                                                               |
+| [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md)                                                    | Base the skill on turbo.jsonc with tasks, globalDependencies for extra root inputs, env/globalEnv for hashed environment names, explicit outputs on cacheable tasks (an empty array for log-only tasks), cache false beside...  | A 1.x pipeline config fails the guardrail with the codemod command named.                                                                                                                                                       |
+| [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md)                                        | Base the skill on rspack.config.mjs in pure ESM with HtmlRspackPlugin, module.rules CSS types (css, css/auto, css/module, css/global), devtool as the source-map option, assets, splitChunks with idHint and documented...      | A copied template works on Rspack 2.x and fails on a removed option before the build does.                                                                                                                                      |
+| [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md)                                               | Set strictDepBuilds: true and list every approved package in allowBuilds (true or false); never set dangerouslyAllowAllBuilds.                                                                                                  | An install fails on an unreviewed package build script until allowBuilds names it.                                                                                                                                              |
+| [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md)                               | Require a Parcel project to declare @parcel/transformer-js.inlineEnvironment in package.json, either a glob allowlist such as ["SENTRY_*"] or false to disable inlining.                                                        | A Parcel manifest without an allowlist fails the rule with the config shape named.                                                                                                                                              |
+| [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md)                                          | State a decision rule per project shape, not one mandatory tool.                                                                                                                                                                | A repository picks the mechanism that matches its shape and keeps hooks versioned or installed accordingly.                                                                                                                     |
+| [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md)                                              | Require flat config in eslint.config.mjs on ESLint 10.16 with eslint-plugin-unicorn 80 and typescript-eslint 8. Migrate legacy configs with @eslint/migrate-config; keep FlatCompat from @eslint/eslintrc only for plugins...   | A legacy .eslintrc file fails the guardrail with the migrator command named.                                                                                                                                                    |
+| [286](286-biome-2-x-policy-fixes-the-config-shape.md)                                                                   | Pin the policy to the 2.x line, schema 2.5.15 matching the install.                                                                                                                                                             | A copied template passes on Biome 2.5.x.                                                                                                                                                                                        |
 | [285](285-close-out-plan-oss.md)                                                                                        | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/oss.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                                             |
 | [284](284-close-out-plan-privacy.md)                                                                                    | Fold the record into this ADR and the session handoff, then delete the source file.                                                                                                                                             | docs/plans/privacy.md is gone from the tree; this ADR keeps what it delivered and the handoff of this session names it.                                                                                                         |
 | [283](283-live-impersonated-peers-use-connection-process-evidence.md)                                                   | Register the native session ID and host after successful persona selection through an MCP connection.                                                                                                                           | Idle connections do not expire because of turn age.                                                                                                                                                                             |
@@ -592,6 +738,237 @@ file. Where a line stops short the rest is in the ADR.
 Tags carried by 3 or more decisions. A decision appears under every
 theme it carries, and the early ADRs that predate the tag field are listed last.
 
+### guardrails
+
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+- [237](237-retire-area-guardrail-plans-after-assigning-every-retained-rule.md) Retire area guardrail plans after assigning every retained rule
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
+- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
+- [114](114-the-fix-tool-and-command-apply-the-deterministic-guardrails-not-the-file-tree.md) The fix tool and command apply the deterministic guardrails, not the file tree
+- [108](108-fold-check-slash-siblings-into-parent-via-keyword-intent.md) Fold check slash siblings into the parent via keyword intent
+- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+- [098](098-check-runs-per-area-and-the-general-check-auto-detects-it.md) Check runs per area, and the general check auto-detects it
+- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [050](050-one-file-per-rule-with-underscore-barrel-folders-and-a-size-ratchet.md) One file per rule with underscore-barrel folders and a size ratchet
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
+### decision
+
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
+
+### skills
+
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+- [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
+- [259](259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md) Codex reads flat custom prompts again, and no command set lands in a skill directory
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
+- [211](211-backend-framework-skills.md) backend framework skills
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [143](143-open-a-rule-mcp-method-area-with-one-skill-per-methodology-framework.md) Open a rule-mcp-method area with one skill per methodology framework
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [113](113-the-install-reconciles-the-bundled-skills-when-the-step-is-not-selected.md) The install reconciles the bundled skills when the step is not selected
+- [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
+- [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
+- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
+- [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
+- [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
+- [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
+- [009](009-database-skills.md) Database Skills
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+- [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
+
 ### docs
 
 - [285](285-close-out-plan-oss.md) Close out plan oss
@@ -736,40 +1113,42 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
-### skills
+### routing
 
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
-- [267](267-expose-codex-commands-as-native-skills-and-hide-the-catalog-in-codex.md) Expose Codex commands as native skills and hide the catalog in Codex
-- [259](259-codex-reads-flat-custom-prompts-again-and-no-command-set-lands-in-a-skill-direct.md) Codex reads flat custom prompts again, and no command set lands in a skill directory
-- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
-- [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
-- [211](211-backend-framework-skills.md) backend framework skills
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [143](143-open-a-rule-mcp-method-area-with-one-skill-per-methodology-framework.md) Open a rule-mcp-method area with one skill per methodology framework
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [113](113-the-install-reconciles-the-bundled-skills-when-the-step-is-not-selected.md) The install reconciles the bundled skills when the step is not selected
-- [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
-- [104](104-extend-the-file-size-cap-to-the-shipped-skill-trees.md) Extend the file-size cap to the shipped skill trees
-- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
+- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
+- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
+- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
+- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
+- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
+- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
+- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
+- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
+- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
+- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
 - [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
-- [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
-- [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
-- [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 - [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-- [009](009-database-skills.md) Database Skills
-- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
-- [005](005-backend-framework-skills.md) Backend Framework Skills
-- [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
+- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
+- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
+- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
+- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
+- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
+- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
 ### plan
 
@@ -837,37 +1216,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
-### guardrails
-
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
-- [237](237-retire-area-guardrail-plans-after-assigning-every-retained-rule.md) Retire area guardrail plans after assigning every retained rule
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
-- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
-- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
-- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
-- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-- [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-- [114](114-the-fix-tool-and-command-apply-the-deterministic-guardrails-not-the-file-tree.md) The fix tool and command apply the deterministic guardrails, not the file tree
-- [108](108-fold-check-slash-siblings-into-parent-via-keyword-intent.md) Fold check slash siblings into the parent via keyword intent
-- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
-- [098](098-check-runs-per-area-and-the-general-check-auto-detects-it.md) Check runs per area, and the general check auto-detects it
-- [081](081-skills-own-their-guardrails-and-three-layers-resolve-both-skills-and-personas.md) Skills own their guardrails, and three layers resolve both skills and personas
-- [050](050-one-file-per-rule-with-underscore-barrel-folders-and-a-size-ratchet.md) One file per rule with underscore-barrel folders and a size ratchet
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
-
 ### governance
 
 - [241](241-turn-off-the-asterisk-prefix-documentation-rule.md) Turn off the asterisk-prefix documentation rule
@@ -894,6 +1242,32 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [071](071-add-the-oss-architect-review-persona.md) Add the OSS Architect review persona
 - [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
 
+### release
+
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
+- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
+- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
+- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
+- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
+- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
+- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
+- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
+- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
+- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
+- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
+- [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
+- [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
+- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
+- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
+- [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
+
 ### cli
 
 - [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
@@ -919,54 +1293,78 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [038](038-installer-self-heals-global-shim-surfaces-failures-gates-tui-rendering.md) Installer self-heals its global shim, surfaces failures, and gates TUI rendering
 - [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
 
-### release
+### family
 
-- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
-- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
-- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
-- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
-- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
-- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
-- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
-- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
-- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
-- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
-- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
-- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-- [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
-- [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
-- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
-- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
-- [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
 
-### routing
+### toolchain
 
-- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
-- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
-- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
-- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
-- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
-- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
-- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
-- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
-- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
-- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
-- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [067](067-meta-frameworks-get-their-own-namespace-and-a-narrow-dispatcher.md) Meta-frameworks get their own namespace and a narrow dispatcher
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [292](292-turborepo-2-x-baseline-fixes-tasks-and-cache-integrity.md) Turborepo 2.x baseline fixes tasks and cache integrity
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [288](288-hook-mechanism-choice-uses-tracked-githooks-husky-v9-or-lefthook.md) Hook mechanism choice uses tracked .githooks, Husky v9 or lefthook
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-- [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
-- [016](016-skill-routing-parcel-bundler-zero-config-build-tool.md) Skill routing: Parcel bundler zero config build tool
-- [015](015-skill-routing-husky-git-hooks-pre-commit-lint-staged-commit.md) Skill routing: Husky git hooks pre-commit lint-staged commitlint
-- [014](014-skill-routing-turborepo-monorepo-pipeline-caching-parallel.md) Skill routing: Turborepo monorepo pipeline caching parallel builds
-- [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
-- [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
+
+### styleguide
+
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [298](298-scaffold-mode-moves-to-rule-styleguide-configuration.md) Scaffold mode moves to rule-styleguide-configuration
+- [297](297-rule-styleguide-comments-owns-jsdoc-and-comment-form.md) rule-styleguide-comments owns JSDoc and comment form
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
+- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 
 ### commands
 
@@ -1010,6 +1408,26 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 - [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
+### security
+
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
 ### breaking
 
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
@@ -1031,6 +1449,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### git
 
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
 - [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
 - [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
 - [185](185-follow-only-real-renames-when-dating-a-numbered-document.md) Follow only real renames when dating a numbered document
@@ -1045,6 +1464,40 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+
+### backend
+
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [338](338-hono-translates-the-six-backend-area-rules-for-multi-runtime-edge-deployment.md) Hono translates the six backend area rules for multi-runtime edge deployment
+- [337](337-graphql-leaf-owns-the-query-contract-and-boundary-authorization.md) GraphQL leaf owns the query contract and boundary authorization
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+- [211](211-backend-framework-skills.md) backend framework skills
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
+- [005](005-backend-framework-skills.md) Backend Framework Skills
+
+### process
+
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
+- [167](167-drop-the-spdx-file-headers.md) Drop the SPDX file headers
+- [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
+- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
+- [163](163-retire-closed-plans-into-adrs-and-one-handoff.md) Retire closed plans into ADRs and one handoff
+- [159](159-insert-a-quick-start-chapter-and-shift-the-handbook-numbering.md) Insert a quick-start chapter and shift the handbook numbering
+- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
+- [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
+- [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
+- [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
 
 ### decision-models
 
@@ -1076,20 +1529,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 
-### process
+### platform
 
-- [251](251-signal-a-dev-server-only-against-a-record-it-can-prove.md) Signal a dev server only against a record it can prove
-- [167](167-drop-the-spdx-file-headers.md) Drop the SPDX file headers
-- [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
-- [164](164-drop-the-dco-sign-off-requirement.md) Drop the DCO sign-off requirement
-- [163](163-retire-closed-plans-into-adrs-and-one-handoff.md) Retire closed plans into ADRs and one handoff
-- [159](159-insert-a-quick-start-chapter-and-shift-the-handbook-numbering.md) Insert a quick-start chapter and shift the handbook numbering
-- [141](141-choose-one-sdd-framework-per-repository-instead-of-peer-methodology-skills.md) Choose one SDD framework per repository instead of peer methodology skills
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
-- [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
-- [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [314](314-expo-and-react-native-are-the-supported-mobile-stack-with-capacitor-watched.md) Expo and React Native are the supported mobile stack with Capacitor watched
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
 
 ### prompts
 
@@ -1106,20 +1559,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
 
-### security
+### router
 
-- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [352](352-platform-router-closes-the-platform-area-with-seven-tier-b-guardrails.md) Platform router closes the platform area with seven Tier B guardrails
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
 
 ### testing
 
@@ -1150,6 +1603,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 
+### corpus
+
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [317](317-web-umbrella-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Web umbrella guardrails are Tier B advisory with section, table and fileList detection
+- [315](315-mobile-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Mobile guardrails are Tier B advisory with section and fileList detection
+- [313](313-library-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Library guardrails are Tier B advisory with section and fileList detection
+- [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+
 ### observability
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1178,19 +1645,31 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 
-### toolchain
+### data
 
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
-- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
-- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [334](334-sqlite-adopts-the-data-family-shape-with-per-connection-pragmas-and-single-writer-limits.md) SQLite adopts the data family shape with per-connection pragmas and single-writer limits
+- [333](333-mongodb-applies-the-data-family-shape-to-a-document-store-with-eight-rules.md) MongoDB applies the data family shape to a document store with eight rules
+- [332](332-indexeddb-leaf-owns-client-persistence-with-file-system-access-and-the-wasm-boundary.md) IndexedDB leaf owns client persistence with File System Access and the WASM boundary
+- [331](331-duckdb-adopts-the-data-family-shape-with-analytical-engine-area-rule-limits.md) DuckDB adopts the data family shape with analytical-engine area rule limits
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+- [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
+
+### frontend
+
+- [350](350-frontend-router-owns-eleven-tier-b-guardrails.md) Frontend router owns eleven Tier B guardrails
+- [326](326-frontend-rule-design-tier-b-dual-detection-rule-ids-css-modules-and-scaffold-contract.md) Frontend rule design: Tier B dual detection, rule-id check, CSS Modules verdict and scaffold contract
+- [325](325-frontend-family-shape-thin-leaves-with-served-references-and-one-router.md) Frontend family shape: thin leaves with served references and one router
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
+- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
 ### hooks
 
@@ -1204,6 +1683,18 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
+
+### naming
+
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
+- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
+- [216](216-thematic-skill-taxonomy-rename.md) thematic skill taxonomy rename
+- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
+- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
+- [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
+- [076](076-keep-the-name-with-a-written-posture-no-npm-placeholder-yet.md) Keep the name with a written posture, no npm placeholder yet
+- [001](001-thematic-skill-rename.md) Thematic Skill Taxonomy Rename
 
 ### tokensave
 
@@ -1228,16 +1719,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
 - [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
 
-### naming
+### intercom
 
-- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
-- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
-- [216](216-thematic-skill-taxonomy-rename.md) thematic skill taxonomy rename
-- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
-- [140](140-merge-simplicity-english-and-fingerprint-into-rule-mcp-process-ai.md) Merge simplicity, English and fingerprint into rule-process-ai
-- [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
-- [076](076-keep-the-name-with-a-written-posture-no-npm-placeholder-yet.md) Keep the name with a written posture, no npm placeholder yet
-- [001](001-thematic-skill-rename.md) Thematic Skill Taxonomy Rename
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
+- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
+- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
+- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
 ### quality-gate
 
@@ -1259,6 +1750,16 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [187](187-number-pending-adrs-when-they-land-on-the-trunk.md) Number pending ADRs when they land on the trunk
 - [186](186-write-adrs-when-a-policy-says-so-at-handoff-by-default.md) Write ADRs when a policy says so at handoff by default
 - [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
+
+### ai
+
+- [346](346-ai-router-owns-seven-tier-b-routing-guardrails.md) AI router owns seven Tier B routing guardrails
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
+- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
+- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
+- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
 
 ### coverage
 
@@ -1290,25 +1791,24 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [084](084-surface-selection-amends-the-install-stack-freeze-with-an-additive-loader-filter.md) Surface selection amends the install stack freeze with an additive loader filter
 - [083](083-install-uninstall-rework-keeps-current-stack-steps-and-contents-only.md) Install/uninstall rework keeps current stack, steps and contents only
 
-### intercom
+### meta
 
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
-- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
-- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
-- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
-- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+- [351](351-meta-router-owns-eleven-tier-b-guardrails.md) Meta router owns eleven Tier B guardrails
+- [322](322-meta-remix-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-remix adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [321](321-meta-nuxt-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-nuxt adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [320](320-meta-next-adopts-the-meta-family-shape-and-guardrail-set-from-adrs-318-and-319.md) Meta-next adopts the meta family shape and guardrail set from ADRs 318 and 319
+- [319](319-meta-guardrails-are-tier-b-advisory-with-section-table-filelist-detection-and-a-scaffold-terminator.md) Meta guardrails are Tier B advisory with section, table and fileList detection and a scaffold terminator
+- [318](318-meta-leaves-share-a-thin-body-with-served-references-and-named-outside-owners.md) Meta leaves share a thin body with served references and named outside owners
+- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
 
-### styleguide
+### agents
 
-- [142](142-remove-the-rule-mcp-styleguide-patterns-cheat-sheet.md) Remove the rule-styleguide-patterns cheat sheet
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
-- [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
-- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [134](134-rename-rule-mcp-toolchain-project-to-rule-mcp-styleguide-configuration.md) Rename rule-toolchain-project to rule-styleguide-configuration
-- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md) AI agent architecture owns the eleven-rule AI guardrail family in the leaf
+- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
+- [220](220-attribution-is-one-table-row-per-agent-and-an-undocumented-agent-is-left-alone.md) Attribution is one table row per agent, and an undocumented agent is left alone
+- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
+- [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### auto-log
 
@@ -1346,13 +1846,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
 - [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
 
-### agents
+### bundler
 
-- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
-- [220](220-attribution-is-one-table-row-per-agent-and-an-undocumented-agent-is-left-alone.md) Attribution is one table row per agent, and an undocumented agent is left alone
-- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
-- [025](025-registry-driven-clean-slash-commands-for-every-agent-and-ide.md) Registry-driven clean slash commands for every agent and IDE
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+- [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [289](289-parcel-inlining-policy-puts-an-allowlist-over-every-static-process-env-read.md) Parcel inlining policy puts an allowlist over every static process.env read
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
 
 ### compression
 
@@ -1362,13 +1862,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 
-### frontend
+### devops
 
-- [213](213-forms-per-framework-merger-and-distribution.md) forms per framework merger and distribution
-- [144](144-retire-rule-mcp-frontend-vanilla-reactive-and-rule-mcp-frontend-custom-element.md) Retire rule-frontend-vanilla-reactive and rule-frontend-custom-element
-- [133](133-give-the-meta-framework-area-its-first-server-and-client-boundary-guardrails.md) Give the meta-framework area its first server and client boundary guardrails
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
+- [349](349-devops-router-owns-thirteen-tier-b-guardrails.md) DevOps router owns thirteen Tier B guardrails
+- [328](328-devops-preview-guardrails-are-tier-b-advisory-with-dual-detection-and-backlog.md) DevOps preview guardrails are Tier B advisory with dual detection and the retained backlog
+- [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
+- [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
+- [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 
 ### mcp
 
@@ -1393,6 +1893,14 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [057](057-coverage-floor-raised-to-90.md) Coverage floor raised to 90
 - [056](056-coverage-floor-raised-to-89-toward-the-95-endpoint.md) Coverage floor raised to 89 toward the 95 endpoint
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
+
+### registry
+
+- [354](354-process-router-owns-six-shared-tier-b-router-rules.md) Process router owns six shared Tier B router rules
+- [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
+- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
+- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
+- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
 
 ### review
 
@@ -1433,13 +1941,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [093](093-accept-a-comma-separated-agent-list-in-agent-commands.md) Accept a comma-separated agent list in agent-commands
 - [070](070-compress-agent-command-files-at-write-time.md) Compress agent command files at write time
 
-### ai
-
-- [234](234-the-adr-guardrails-are-advisory-with-dual-detection-and-a-shrinking-legacy-list.md) The ADR guardrails are advisory with dual detection and a shrinking legacy list
-- [232](232-cap-prose-sentences-at-25-words-and-keep-identifiers-dictionary-driven.md) Cap prose sentences at 25 words and keep identifiers dictionary-driven
-- [130](130-give-the-ai-area-its-first-source-cited-guardrail-family.md) Give the AI area its first source-cited guardrail family
-- [018](018-rename-rule-mcp-agents-to-rule-mcp-ai-agents-and-add-rule-mcp-ai-collector-skill.md) Rename rule-mcp-agents to rule-ai-agents and add rule-ai collector skill
-
 ### audit
 
 - [194](194-close-out-audit-export.md) Close out audit export
@@ -1447,12 +1948,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [111](111-close-out-audit-ui.md) Close out audit ui
 - [103](103-close-out-audit-security.md) Close out audit security
 
-### backend
+### census
 
-- [211](211-backend-framework-skills.md) backend framework skills
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [045](045-gateway-as-the-single-entrypoint-with-server-side-receipts-backend-data-devops-g.md) Gateway as the single entrypoint with server-side receipts; backend/data/devops guardrail families
-- [005](005-backend-framework-skills.md) Backend Framework Skills
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [353](353-the-process-router-table-and-quick-selection-are-generated-from-one-listing.md) The process router table and Quick Selection are generated from one listing
+- [244](244-the-documentation-holds-no-html-and-the-census-writes-whole-files.md) The documentation holds no HTML and the census writes whole files
+- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
 
 ### codex
 
@@ -1468,12 +1969,33 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
 - [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
 
+### desktop
+
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+
 ### documentation
 
 - [230](230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md) MCP-authored Markdown uses ASD-STE100 at about 80 percent
 - [137](137-move-the-readme-skill-from-styleguide-to-process.md) Move the README skill from styleguide to process
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
+
+### eslint
+
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+
+### file-tree
+
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [300](300-the-file-tree-fix-renames-and-creates-barrels-and-never-deletes.md) The file-tree fix renames and creates barrels, and never deletes
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [223](223-split-the-files-the-size-ratchet-named-and-baseline-the-eight-that-were-never-re.md) Split the files the size ratchet named, and baseline the eight that were never recorded
 
 ### history
 
@@ -1503,6 +2025,13 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
 - [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
 
+### pnpm
+
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [206](206-the-uninstall-drops-the-pnpm-global-link-and-the-launcher-deploys-one-project.md) The uninstall drops the pnpm global link, and the launcher deploys one project
+- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
+- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+
 ### refactor
 
 - [050](050-one-file-per-rule-with-underscore-barrel-folders-and-a-size-ratchet.md) One file per rule with underscore-barrel folders and a size ratchet
@@ -1510,12 +2039,33 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [042](042-round-two-hardening-cycles-daemon-cleanup-diagnostics.md) Round-2 hardening - cycles, daemon/commands split, diagnostics, HTTP verification
 - [041](041-split-hotspot-modules.md) Split the hotspot modules (guardrails + installer)
 
-### registry
+### runtime
 
-- [270](270-server-json-names-no-npm-package-until-one-is-published.md) server.json names no npm package until one is published
-- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
-- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
-- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
+- [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
+- [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
+
+### sql
+
+- [330](330-data-sql-guardrails-are-tier-b-advisory-with-dual-detection.md) Data SQL guardrails are Tier B advisory with dual detection
+- [329](329-data-family-shape-area-rules-live-in-rule-data-and-leaves-own-engine-differences.md) Data family shape: area rules live in rule-data and leaves own engine differences
+- [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
+- [009](009-database-skills.md) Database Skills
+
+### tooling
+
+- [299](299-stylelint-and-lightningcss-own-css-linting-and-minification.md) Stylelint and lightningcss own CSS linting and minification
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
+- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
+
+### typescript
+
+- [307](307-guardrails-own-deterministic-per-file-typescript-patterns-and-eslint-owns-type-aware-rules.md) Guardrails own deterministic per-file TypeScript patterns and ESLint owns type-aware rules
+- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
+- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 
 ### uninstall
 
@@ -1531,11 +2081,23 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
 - [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
 
+### a11y
+
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [295](295-vendor-the-wai-aria-1-2-snapshot-for-aria-guardrails.md) Vendor the WAI-ARIA 1.2 snapshot for the ARIA guardrails
+- [044](044-pre-packaged-mcp-prompt-registry-26-prompts-strict-schemas-commit-scope-closer.md) Pre-packaged MCP prompt registry (26 prompts, strict schemas, commit-scope closer)
+
 ### attribution
 
 - [262](262-the-installer-writes-no-commit-attribution-and-every-agent-keeps-its-own-default.md) The installer writes no commit attribution, and every agent keeps its own default
 - [220](220-attribution-is-one-table-row-per-agent-and-an-undocumented-agent-is-left-alone.md) Attribution is one table row per agent, and an undocumented agent is left alone
 - [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
+
+### boundary
+
+- [316](316-web-umbrella-owns-performance-pwa-browser-apis-and-seo-while-framework-and-shell-rules-stay-with-owners.md) Web umbrella owns performance, PWA, browser APIs and SEO while framework and shell rules stay with owners
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
 
 ### code-graph
 
@@ -1543,17 +2105,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
 - [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
 
+### config
+
+- [291](291-rspack-2-x-baseline-drops-removed-options-and-uses-pure-esm-config.md) Rspack 2.x baseline drops removed options and uses pure ESM config
+- [287](287-eslint-10-flat-config-only-and-no-formatting-rules-in-eslint.md) ESLint 10 flat config only and no formatting rules in ESLint
+- [286](286-biome-2-x-policy-fixes-the-config-shape.md) Biome 2.x policy fixes the config shape
+
 ### database
 
 - [131](131-extend-the-data-guardrail-family-with-shared-and-per-engine-rules.md) Extend the data guardrail family with shared and per-engine rules
 - [034](034-strengthen-database-relational-constraint-skills.md) Strengthen database relational constraint skills
 - [009](009-database-skills.md) Database Skills
-
-### decision
-
-- [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [274](274-purge-stays-state-only-and-uninstall-sweeps-the-hosts.md) Purge stays state-only and uninstall sweeps the hosts
 
 ### determinism
 
@@ -1567,6 +2129,24 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [064](064-the-installer-asks-before-copying-bundled-skills-to-the-central-agents-directory.md) The installer asks before copying bundled skills to the central agents directory
 - [062](062-installer-mode-step-replaces-the-agent-picker-instead-of-stacking-under-it.md) Installer mode step replaces the agent picker instead of stacking under it
 
+### electron
+
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
+
+### express
+
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [336](336-backend-guardrails-are-tier-b-advisory-with-dual-detection.md) Backend guardrails are Tier B advisory with dual detection
+- [335](335-backend-family-shape-one-router-per-framework-leaves-inherit-area-guardrails.md) Backend family shape: one router, framework leaves inherit area guardrails
+
+### inheritance
+
+- [348](348-data-router-owns-fifteen-tier-b-guardrails.md) Data router owns fifteen Tier B guardrails
+- [347](347-backend-router-owns-thirteen-tier-b-guardrails.md) Backend router owns thirteen Tier B guardrails
+- [345](345-ai-child-leaves-declare-no-inherits-and-link-the-floor-owner.md) AI child leaves declare no inherits and link the floor owner
+
 ### legal
 
 - [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
@@ -1578,6 +2158,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [183](183-project-scope-host-table-and-manifest-written-paths.md) Project-scope host table and manifest written paths
 - [175](175-the-install-manifest-records-a-level-per-host.md) The install manifest records a level per host
 - [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
+
+### markdown
+
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+- [296](296-baseline-guardrails-read-markdown-prose.md) Baseline guardrails read Markdown prose as sentences
 
 ### merge
 
@@ -1591,17 +2177,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [009](009-database-skills.md) Database Skills
 - [005](005-backend-framework-skills.md) Backend Framework Skills
 
+### node
+
+- [343](343-server-workers-and-browser-workers-are-two-counterpart-leaves.md) Server workers and browser workers are two counterpart leaves
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
+
 ### orchestration
 
 - [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
 - [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
 - [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
-
-### pnpm
-
-- [206](206-the-uninstall-drops-the-pnpm-global-link-and-the-launcher-deploys-one-project.md) The uninstall drops the pnpm global link, and the launcher deploys one project
-- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
-- [101](101-no-corepack-activation-and-no-engines-field-in-a-generated-package-json.md) No corepack activation and no engines field in a generated package.json
 
 ### policy
 
@@ -1615,11 +2201,11 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
 - [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 
-### runtime
+### scaffolding
 
-- [277](277-every-distribution-channel-requires-node-24-and-refuses-older-with-one-sentence.md) Every distribution channel requires Node 24 and refuses older with one sentence
-- [247](247-the-wizard-asks-its-questions-as-prompts-when-the-renderer-cannot-run.md) The wizard asks its questions as prompts when the renderer cannot run
-- [246](246-the-server-floor-is-node-24-and-the-wizard-floor-stays-26-4.md) The server floor is Node 24, and the wizard floor stays 26.4
+- [340](340-a-scaffolding-runbook-must-produce-code-the-framework-leaf-accepts.md) A scaffolding runbook must produce code the framework leaf accepts
+- [214](214-scaffold-skill-consolidation.md) scaffold skill consolidation
+- [004](004-scaffold-consolidation.md) Scaffold Skill Consolidation
 
 ### structure
 
@@ -1633,6 +2219,12 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [047](047-restructure-the-command-surface-rule-mcp-router-rule-mcp-area-compression-implicit-rule-mcp-process.md) Restructure the command surface: /rule router, rule-area-*, compression implicit, rule-process-tdd skill
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 
+### tauri
+
+- [324](324-toolchain-tauri-adopts-the-desktop-family-boundary-with-its-own-runtime-contract.md) Toolchain-tauri adopts the desktop family boundary with its own runtime contract
+- [323](323-desktop-family-shape-umbrella-chooses-and-the-toolchain-leaf-owns-the-runtime-contract.md) Desktop family shape: the umbrella chooses, the toolchain leaf owns the runtime contract
+- [308](308-desktop-skill-is-a-thin-umbrella-and-electron-and-tauri-become-real-toolchain-skills.md) Desktop skill is a thin umbrella and Electron and Tauri become real toolchain skills
+
 ### team
 
 - [266](266-guided-team-setup-shares-one-interview-across-cli-and-tool.md) Guided team setup shares one interview across CLI and tool
@@ -1645,23 +2237,47 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [069](069-compress-every-server-model-list-surface-prompts-list-tools-list-resources-list.md) Compress every server->model list surface (prompts/list, tools/list, resources/list)
 - [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
-### tooling
+### tokens
 
-- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
-- [115](115-start-the-six-case-study-apps-with-one-port-allocating-command.md) Start the six case-study apps with one port-allocating command
-- [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [086](086-rename-the-compression-subsystem-and-apply-it-to-every-model-facing-surface.md) Rename the compression subsystem and apply it to every model-facing surface
+- [065](065-compression-has-four-levels-and-no-llm-in-the-output-path.md) Compression has four levels and no LLM in the output path
 
-### typescript
+### trigger
 
-- [138](138-merge-the-typescript-compiler-skill-into-rule-mcp-styleguide-typescript.md) Merge the TypeScript compiler skill into rule-styleguide-typescript
+- [305](305-prettier-formats-markdown-markdownlint-checks-rules-and-guardrails-trigger-on-md-only.md) Prettier formats Markdown, markdownlint checks rules and guardrails trigger on .md only
+- [304](304-the-json-rules-split-json-and-jsonc-with-comments-scoped-to-json.md) The JSON rules split .json and .jsonc with comments scoped to .json
+- [303](303-the-i18n-guardrails-trigger-on-ui-files-and-skip-markdown.md) The i18n guardrails trigger on UI files and skip Markdown
+
+### ui
+
+- [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
+- [294](294-design-system-tokens-use-two-levels-and-file-scoped-guardrails.md) Design-system tokens use two levels and file-scoped guardrails
+- [099](099-the-design-system-persona-becomes-the-ui-ux-lead.md) The design-system persona becomes the UI/UX lead
+
+### unicorn
+
+- [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
 - [036](036-adopt-eslint-plugin-unicorn-for-js-ts-quality.md) Adopt eslint-plugin-unicorn for JS/TS quality
-- [035](035-strengthen-typescript-discipline-for-large-codebases.md) Strengthen TypeScript discipline for large codebases
 
 ### update
 
 - [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
 - [224](224-project-membership-is-a-command-and-an-update-re-applies-what-it-moved.md) Project membership is a command, and an update re-applies what it moved
 - [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
+
+### validation
+
+- [339](339-nestjs-owns-the-layering-contract-and-delegates-http-hardening-to-the-router.md) NestJS owns the layering contract and delegates HTTP hardening to the router
+- [302](302-html-validate-is-the-html-linter-and-lang-stays-with-a11y.md) HTML-validate is the HTML linter and lang stays with a11y
+- [136](136-move-the-validation-skill-from-styleguide-to-data.md) Move the validation skill from styleguide to data
+
+### vite
+
+- [293](293-vite-8-baseline-uses-rolldown-codesplitting-and-restrictive-dev-defaults.md) Vite 8 baseline uses Rolldown codeSplitting and restrictive dev defaults
+- [217](217-toolchain-skill-isolation-vite.md) toolchain skill isolation vite
+- [007](007-toolchain-vite.md) Toolchain Skill Isolation (Vite)
 
 ### vscode
 

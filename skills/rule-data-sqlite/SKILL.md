@@ -16,9 +16,16 @@ tags:
   - "offline"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - sqlite-foreign-keys-on
+  - sqlite-busy-timeout
+  - sqlite-wal-mode
+  - sqlite-version-single-source
+  - sqlite-owner-named
+  - sqlite-wal
 ---
 
-# rule-data-sqlite - SQLite 3.x Best Practices & Scripts
+# rule-data-sqlite - SQLite 3.45+ Best Practices & Scripts
 
 ## Table of Contents
 
@@ -36,6 +43,10 @@ inherits: [rule-data]
 ---
 
 ## 1. DDL Scripts: CREATE / ALTER / DROP
+
+Generic DDL, ALTER/DROP patterns and column design theory belong to
+[rule-data-sql](../rule-data-sql/SKILL.md); SQLite-specific schema rules follow
+the inherited `migration-safety` rule and the rebuild pattern below.
 
 ### Creating a table with constraints
 
@@ -75,6 +86,11 @@ ALTER TABLE items_new RENAME TO items;
 ```
 
 ## 2. Journal Modes & Transaction Control
+
+Transaction boundaries and isolation guidance are owned by
+[rule-data-sql](../rule-data-sql/SKILL.md) and the inherited
+`transaction-safety` rule; SQLite takes the single writer lock early with
+`BEGIN IMMEDIATE`.
 
 ### Journal mode comparison
 
@@ -182,6 +198,10 @@ PRAGMA foreign_keys = ON;         -- Enforce FK constraints
 - Connection pooling is not typical for SQLite - use a single WAL connection.
 
 ## 8. Backup & Migration
+
+Generic migration flow, rollback strategy and schema verification are owned by
+[rule-data-sql](../rule-data-sql/SKILL.md) and the inherited `migration-safety`
+rule; SQLite-specific backup and table-rebuild notes stay here.
 
 ```sql
 -- Online backup via .backup CLI or API

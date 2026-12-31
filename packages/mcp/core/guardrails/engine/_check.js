@@ -4,6 +4,7 @@ import { belowSince } from "./_since.js";
 import { jsSkipResult } from "rule-mcp-shared";
 import { getGuardrails } from "./_registry.js";
 import { GUARDRAIL_HELPERS } from "../_helpers.js";
+import { getSkillMetadata } from "../../../tools/router/index.js";
 
 /**
  * Hard cap on the input handed to guardrail regexes. Above it the check is
@@ -24,7 +25,7 @@ export const MAX_CHECK_INPUT_BYTES = 256 * 1024;
 export function checkCode(skillName, code, context = {}) {
   // A rule imports nothing: what it needs arrives here (ADR 081). The caller's
   // own context wins, so a test can hand a rule a different bag on purpose.
-  const withHelpers = { helpers: GUARDRAIL_HELPERS, ...context };
+  const withHelpers = { helpers: GUARDRAIL_HELPERS, metadata: getSkillMetadata(skillName) ?? {}, ...context };
 
   // Refuse oversize input fast instead of scanning it (hardening 0.1).
   if (typeof code === "string" && Buffer.byteLength(code, "utf8") > MAX_CHECK_INPUT_BYTES) {

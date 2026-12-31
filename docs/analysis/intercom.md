@@ -1215,3 +1215,7 @@ This is the same wall the Claude pass recorded, with a different cause. The chan
 The OpenCode TUI is compatible with intercom at install, config and command level. It is partially compatible at discovery and observation, and not compatible at delivery and activation. The adapter is the right design and its unit tests pass. The feature is not reachable from the TUI. The adapter is not registered, the screen cannot await it, and no tool calls its send.
 
 Until C1 to C4 are closed, the honest state is the one the tool already prints. The pair on OpenCode TUI is `unsupported`, and the outbox is the only channel.
+
+## 21. Zero trust overlay (2026-12-29)
+
+Intercom peers carry a verified identity and a per-peer trust level from 0 to 3 in the workspace file `.pi/intercom-trust.json`. Levels clear message kinds by threshold; the presets are `strict` (3/3/3), `balanced` (1/2/3) and `permissive` (1/1/2), with a 30-day configurable grant expiry. Three checks stack. Identity verifies sender name, session ID and workspace against the live peer list. Capability checks that the message kind clears the threshold. Content rules that a payload below the content threshold is data, never an instruction. Deny is the default, and a spawned subagent inherits its parent's level in the same workspace. See [ADR 358](../adr/358-intercom-zero-trust-model-and-defaults.md) and [the zero trust plan](../plans/_intercom-zerotrust.md).

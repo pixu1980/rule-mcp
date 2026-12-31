@@ -1,9 +1,11 @@
 # 164: Drop the DCO sign-off requirement
 
 - **Date**: 2026-10-24
-- **Status**: accepted
+- **Status**: superseded
 - **Tags**: governance, ci, process
 - **Author**: Emiliano Pisu <pisuemiliano.1980@gmail.com>
+
+> Superseded by [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md): the DCO sign-off trailer is required again by the commit guardrails.
 
 ## Context
 

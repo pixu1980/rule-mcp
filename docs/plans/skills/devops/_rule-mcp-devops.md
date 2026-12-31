@@ -1,7 +1,7 @@
 # rule-devops - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#61`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 16/16 (13 rules; 126 routing prompts exact 104/126 83%, top 123/126 98%; leaked .env prompt routes router rule-devops exactly; catalog 0 findings). Index row `#61`.
 
 Area: devops, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-devops-testing`, `rule-devops-observability`, `rule-devops-docker`,
@@ -76,12 +76,17 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 | `rule-mcp` dispatcher | listed                                                    |
 | Inbound links         | the four leaves, the toolchain skills, the backend leaves |
 
-## The eight rules
+## The thirteen rules
 
 | id                        | Rejects                                                       | Tier | Today                                              |
 | ------------------------- | ------------------------------------------------------------- | ---- | -------------------------------------------------- |
 | `env-gitignore`           | A committed `.env` that git does not ignore                   | B    | existing, keep                                     |
 | `secret-detection`        | A literal secret in a tracked file                            | B    | existing, keep                                     |
+| `ci-image-digest-pinned`  | A CI container image pinned by tag rather than digest         | B    | backlog, new                                       |
+| `ci-no-secret-echo`       | A CI job echoing a secret to logs or output                   | B    | backlog, new                                       |
+| `ci-no-allow-failure`     | A failing CI gate hidden behind `allow_failure: true`         | B    | backlog, new                                       |
+| `ci-protected-deploy`     | A deploy job allowed on an unprotected ref                    | B    | backlog, new                                       |
+| `ci-provenance`           | A build with no provenance or attestation metadata            | B    | backlog, new                                       |
 | `router-dead-link`        | A relative link resolving to no `SKILL.md`                    | B    | clean                                              |
 | `router-tool-name`        | A tool name the registry does not know                        | B    | clean                                              |
 | `router-child-listed`     | A skill under the area with no row                            | B    | **red**: deploy-preview                            |
@@ -91,53 +96,58 @@ equally. The same pruning `rule-platform`, `rule-meta` and `rule-frontend` neede
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape. Testing owns the runner and coverage;
-      observability owns SLOs and telemetry; docker owns the image contract;
-      preview owns the pipeline; the router owns the two secret rules and the
-      routing.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the
-      table-versus-Quick-Selection rule this router motivated.
+- [x] ADR 327 (with Docker and observability amendments) carries the devops
+      family shape: testing owns runners and coverage, observability SLOs and
+      telemetry, Docker the image contract, deploy-preview the pipeline, and
+      the router owns the two secret rules and routing; no duplicate family
+      ADR.
+- [x] ADR 328 carries Tier B dual detection; ADR 349 records the
+      router-specific decisions: thirteen Tier B advisory rules (two secret
+      rules, six shared router rules, five retained `ci-*` backlog rules), the
+      table-versus-Quick-Selection rule, the deploy-preview drift and the
+      seven-tag overlap.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-router/`: `clean/`, `missing-child/`,
-      `selection-without-row/`, `tag-overlap/`, each with a one-line
-      `README.md`.
-- [ ] Eight `CORPUS` pairs bound to `rule-devops`, two of them for the rules it
-      already owns.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] `scripts/__tests__/fixtures/devops-router/`: `clean/`, `missing-child/`,
+      `selection-without-row/`, `tag-overlap/`, each with a one-line `README.md`.
+- [x] Thirteen `CORPUS` pairs in `scripts/__tests__/fixtures/devops-router-corpus.mjs`
+      bound to `rule-devops`, two of them for the rules it already owns.
+- [x] Suites under `skills/rule-devops/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Register the shared six beside `_env-gitignore.js` and
-      `_secret-detection.js`.
-- [ ] `guardrails:` frontmatter lists all eight ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Register the six shared router rules and five backlog `ci-*` rules beside
+      `_env-gitignore.js` and `_secret-detection.js`.
+- [x] `guardrails:` frontmatter lists all thirteen ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Close the drift
 
-- [ ] The table gains the deploy-preview row and the gap entry is deleted.
-- [ ] Table and Quick Selection are generated from one source once the census
+- [x] The table gains the deploy-preview row and the gap entry is deleted.
+- [x] Table and Quick Selection are generated from one source once the census
       generator exists; until then, both are edited in the same commit and the
       rule keeps them equal.
-- [ ] Tags reduced to `devops` and `index`.
+- [x] Tags reduced to `devops` and `index`.
 
 ## Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One routing prompt per leaf: container setup, preview pipeline, telemetry,
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One routing prompt per leaf: container setup, preview pipeline, telemetry,
       test configuration each reach their leaf.
-- [ ] A prompt about a leaked `.env` still reaches this router, not a leaf.
-- [ ] Catalog scan with the eight rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] A prompt about a leaked `.env` still reaches this router, not a leaf.
+- [x] Catalog scan with the thirteen rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+      (use `node --check`).
 
 ## Retained area guardrail backlog
 
 ADR 128 proposed this rule set before ADR 166 moved area work into skill plans.
 This plan owns: `ci-image-digest-pinned`, `ci-no-secret-echo`, `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance`.
 
-The fixtures-first, implementation, and verification phases above include these
-rules. They remain planned until those phase checkboxes close.
+All five are implemented as extra Tier B advisory rules in Phase 2 alongside
+the shared router rules (ADR 349); none is promoted.
 
 ## Model assignment
 
@@ -156,11 +166,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-devops/guardrails/__tests__/
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Dependency graph
@@ -171,10 +183,66 @@ Depends on: `rule-devops-deploy-preview` (HARD), `rule-devops-docker` (HARD), `r
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ## Open notes
 
+- Phase 4 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
+  green; added `scripts/__tests__/fixtures/devops-routing-corpus.mjs` with
+  four leaf prompts (container/docker, preview pipeline, observability,
+  test configuration) plus the leaked `.env` prompt pinned exactly to
+  `rule-devops` (not a leaf) via the new optional `exact` flag in the routing
+  corpus test — routing now exact 104/126 (83%) and top-or-alternative
+  123/126 (98%), floors hold; catalog scan with all thirteen rules reports 0
+  findings; census current, lint exit 0, no `typecheck` script
+  (`node --check` ok).
+- Phase 3 complete: deploy-preview row already at `skills/rule-devops/SKILL.md`
+  line 39 and `scripts/data/router-gaps.data.mjs` `ROUTER_GAPS` is an empty
+  object with no devops entry (verified, no edit); table and Quick Selection
+  already agree on all four leaves and the bidirectional
+  `router-quick-selection` rule keeps them equal (no census generator yet);
+  tags trimmed to `devops` and `index`, clearing
+  `router-tag-single-owner` on all seven findings; live leaf and catalog scan
+  now 0 findings for the eleven rules.
+- Phase 2 complete: eleven new Tier B rules in
+  `skills/rule-devops/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `ci-image-digest-pinned`, `ci-no-secret-echo`,
+  `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance`) beside the two
+  existing secret rules; four shared wrappers reuse `GUARDRAIL_HELPERS.router`
+  while the devops `router-quick-selection` checks both directions (row
+  without line and line without row), `router-tag-single-owner` and the CI
+  rules are devops-local; frontmatter lists all thirteen ids equal to exports,
+  no `inherits` change; corpus all thirteen 1.00/1.00; helper files stay under
+  the 150-line cap; all Tier B advisory, no promotion step. Catalog scan:
+  live `rule-devops` leaf flags only `router-tag-single-owner` with 7
+  findings (`ci`, `cd`, `docker`, `preview`, `testing`, `observability`,
+  `version`); `router-child-listed` and `router-quick-selection` are clean
+  because the table and Quick Selection already carry deploy-preview (plan
+  evidence stale); other skills 0 findings. Phase 3 trims tags to `devops`
+  and `index`.
+- Phase 1 complete: fourteen fixture trees under
+  `scripts/__tests__/fixtures/devops-router/` (`clean` plus one tree per all
+  thirteen rules); `devops-router-corpus.mjs` has eleven bad/good pairs for
+  the new rules (the two existing secret rules keep their pairs in
+  `guardrail-corpus.mjs` and `secret-corpus.mjs`, no duplicates — thirteen
+  total for `rule-devops`), spread into `_scores.fixture.mjs`; eleven red
+  suites under `skills/rule-devops/guardrails/__tests__/` failing
+  "rule not found".
+- Phase 0 complete: family shape carried by ADR 327 (with Docker and
+  observability amendments), Tier B dual detection by ADR 328, no duplicate
+  family ADR; ADR 349 records the router-specific design — thirteen Tier B
+  advisory rules (two existing secret rules, six shared router rules, five
+  retained backlog rules `ci-image-digest-pinned`, `ci-no-secret-echo`,
+  `ci-no-allow-failure`, `ci-protected-deploy`, `ci-provenance`), the
+  table-versus-Quick-Selection drift and the seven-tag overlap. Counts
+  corrected to thirteen in heading, table (five backlog rows added), Phase 1
+  corpus box, Phase 2 boxes, Phase 4 catalog box and notes; gate paths
+  corrected to `scripts/__tests__/fixtures/devops-router/`,
+  `devops-router-corpus.mjs`, `skills/rule-devops/guardrails/__tests__/`,
+  `packages/mcp/core/skills/__tests__/` and
+  `scripts/__tests__/fixtures/census.json`; no `typecheck` script
+  (`node --check`).
 - The table and the Quick Selection contradicting each other is not a typo: it
   is what two hand-written surfaces do. The fix is one source, and until that
   source exists the rule is the only thing keeping them equal.

@@ -1,0 +1,118 @@
+/** Labeled pairs for the six rule-platform-auth guardrails. */
+
+const AUTH = "rule-platform-auth";
+const AUTH_FILE = "skills/rule-platform-auth/SKILL.md";
+const PLATFORM_ROUTER = "skills/rule-platform/SKILL.md";
+const SECURITY_FILE = "skills/rule-backend-security/SKILL.md";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, why: string, code: string, fileList?: string[]}>} */
+export const PLATFORM_AUTH_CORPUS = [
+  {
+    rule: "auth-reachable",
+    skill: AUTH,
+    label: "bad",
+    fileName: PLATFORM_ROUTER,
+    fileList: [PLATFORM_ROUTER, AUTH_FILE, "skills/rule-platform-web/SKILL.md"],
+    why: "the area router table does not link the auth skill",
+    code: "## Available Skills\n\n| Skill | Platform |\n| --- | --- |\n| [rule-platform-web](../rule-platform-web/SKILL.md) | Web |\n",
+  },
+  {
+    rule: "auth-reachable",
+    skill: AUTH,
+    label: "good",
+    fileName: PLATFORM_ROUTER,
+    fileList: [PLATFORM_ROUTER, AUTH_FILE, "skills/rule-platform-web/SKILL.md"],
+    why: "the area router table lists the auth skill",
+    code: "## Available Skills\n\n| Skill | Platform |\n| --- | --- |\n| [rule-platform-auth](../rule-platform-auth/SKILL.md) | Auth |\n| [rule-platform-web](../rule-platform-web/SKILL.md) | Web |\n",
+  },
+  {
+    rule: "auth-no-duplicate-security-rules",
+    skill: AUTH,
+    label: "bad",
+    fileName: SECURITY_FILE,
+    fileList: [SECURITY_FILE, AUTH_FILE],
+    why: "the backend skill restates auth strategy, cookie flags and the CSRF pattern",
+    code: "## Authentication lifecycle\n\nCompare sessions versus JWTs, set HttpOnly and SameSite cookies, and use double-submit CSRF.\n",
+  },
+  {
+    rule: "auth-no-duplicate-security-rules",
+    skill: AUTH,
+    label: "good",
+    fileName: SECURITY_FILE,
+    fileList: [SECURITY_FILE, AUTH_FILE],
+    why: "the backend skill links the auth owner and keeps the lifecycle",
+    code: "## Authentication lifecycle\n\nUse rule-platform-auth for the protocol choice; this skill owns verification, revocation and logout.\n",
+  },
+  {
+    rule: "auth-owner-named",
+    skill: AUTH,
+    label: "bad",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE],
+    why: "the delegating section names no owner skill",
+    code: "## See also\n\n- [backend guide](../backend/SKILL.md)\n",
+  },
+  {
+    rule: "auth-owner-named",
+    skill: AUTH,
+    label: "good",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE],
+    why: "the delegating section names the lifecycle owner",
+    code: "## See also\n\n- [rule-backend-security](../rule-backend-security/SKILL.md) - lifecycle\n",
+  },
+  {
+    rule: "auth-no-stale-skill-id",
+    skill: AUTH,
+    label: "bad",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE],
+    why: "a skill id names no skill directory",
+    code: "Use rule-platform-missing for auth.\n",
+  },
+  {
+    rule: "auth-no-stale-skill-id",
+    skill: AUTH,
+    label: "good",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE, SECURITY_FILE],
+    why: "every skill id has a matching directory",
+    code: "Use rule-backend-security for lifecycle.\n",
+  },
+  {
+    rule: "auth-dated-claims",
+    skill: AUTH,
+    label: "bad",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE],
+    why: "a year-stamped claim has no nearby source",
+    code: "The most defensible 2026 default is a managed provider.\n",
+  },
+  {
+    rule: "auth-dated-claims",
+    skill: AUTH,
+    label: "good",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE],
+    why: "the year carries a named source on the same line",
+    code: "RFC 9700 (January 2025) sets the session baseline.\n",
+  },
+  {
+    rule: "auth-matrix-single-source",
+    skill: AUTH,
+    label: "bad",
+    fileName: "skills/rule-platform-auth/references/sessions.md",
+    fileList: [AUTH_FILE],
+    why: "the archetype matrix is copied into a reference file",
+    code: "| Archetype | Recommendation |\n| --- | --- |\n| SPA | Sessions in HttpOnly cookie |\n",
+  },
+  {
+    rule: "auth-matrix-single-source",
+    skill: AUTH,
+    label: "good",
+    fileName: AUTH_FILE,
+    fileList: [AUTH_FILE],
+    why: "the archetype matrix lives once in the body",
+    code: "| Archetype | Recommendation |\n| --- | --- |\n| SPA | Sessions in HttpOnly cookie |\n",
+  },
+];

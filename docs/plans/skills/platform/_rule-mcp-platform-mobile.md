@@ -1,7 +1,7 @@
 # rule-platform-mobile - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. New skill: the catalog has no mobile skill, and this plan is opened from `rule-platform` Phase 3. No index row existed for it until now; it appends as `#85`.
+Status: `done`
+Notes: Phase 6? no; Phase 4 complete: verification green, Expo prompt reaches the mobile skill. Index row `#85`.
 
 Area: platform, fifth leaf. Sibling plans: `rule-platform` (the router that
 promised this platform), `rule-platform-web` (whose web rules still apply),
@@ -89,40 +89,40 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR: Expo and React Native as the supported stack, Capacitor watched and
+- [x] ADR: Expo and React Native as the supported stack, Capacitor watched and
       not covered, and why the testing exception is a rule rather than a note.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-mobile/`: `clean/`, `vitest-in-native/`,
+- [x] `tests/fixtures/platform-mobile/`: `clean/`, `vitest-in-native/`,
       `web-only-api/`, `unnamed-owner/`, each with a one-line `README.md`.
-- [ ] Four `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Four `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The skill
 
-- [ ] `skills/rule-platform-mobile/SKILL.md` with the six owned topics above.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-platform-mobile/SKILL.md` with the six owned topics above.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Wire it in
 
-- [ ] `rule-platform` router: row and Quick Selection line; the description
+- [x] `rule-platform` router: row and Quick Selection line; the description
       regains the mobile claim and the tags come back only if the routing
       corpus asks for them.
-- [ ] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native`.
-- [ ] `rule-process-tdd:85` names `mobile-test-runner` instead of the missing
+- [x] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native`.
+- [x] `rule-process-tdd:85` names `mobile-test-runner` instead of the missing
       `expo` rule.
-- [ ] `rule-devops-testing` links here instead of explaining the exception
+- [x] `rule-devops-testing` links here instead of explaining the exception
       alone.
-- [ ] `pnpm census && pnpm census:check`, README counts move together.
+- [x] `pnpm census && pnpm census:check`, README counts move together.
 
 ### Phase 4 - Verification
 
-- [ ] Skill suite, `_corpus`, `_routing-corpus`, `_router-child-coverage`.
-- [ ] One prompt for an Expo project reaches this skill without naming it.
-- [ ] `pnpm lint`, typecheck.
+- [x] Skill suite, `_corpus`, `_routing-corpus`, `_router-child-coverage`.
+- [x] One prompt for an Expo project reaches this skill without naming it.
+- [x] `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -142,14 +142,39 @@ Plan default: `T4-tests` - `deepseek-v4.1-flash`. Fallback: `step-5-preview` for
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-mobile/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 314 fixes Expo and React Native as the
+  supported stack with Capacitor watched, and turns the testing exception into
+  `mobile-test-runner`; ADR 315 fixes the four Tier B advisory rules with
+  section parsing plus `fileList` detection.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-mobile/` and the four corpus pairs live
+  in `scripts/__tests__/fixtures/platform-mobile-corpus.mjs` (spread into the
+  scores fixture), not in the plan's stale `tests/fixtures/...` paths or the
+  ratcheted `guardrail-corpus.mjs` (ADR 315).
+- Phase 2 complete: `skills/rule-platform-mobile/SKILL.md` created with the six
+  owned topics (project shape, navigation, native boundaries, testing, store
+  delivery, shared web rules); four Tier B advisory rules in `guardrails/` with
+  `index.js` and matching frontmatter; suites and corpus green (1.00/1.00 on all
+  four); all Tier B so no promotion step.
+- Phase 3 complete: `rule-platform` row, Quick Selection and description name
+  the mobile leaf; `rule-platform` tags were not re-added because the routing
+  corpus asks for no mobile tag; `FRAMEWORK_SKILL_MAP` and framework detection
+  gain `expo` and `react-native`; `rule-process-tdd` names `mobile-test-runner`
+  instead of the missing `expo` rule; `rule-devops-testing` links to
+  `rule-platform-mobile`; census, README and plan index counts are current.
+- Phase 4 complete: skill suite, `_corpus`, `_routing-corpus`,
+  `_router-child-coverage` and detector checks pass; an Expo prompt was added to
+  the routing corpus and reaches `rule-platform-mobile` without naming it
+  (routing exact 81/101, top-or-alternative 97/101); lint and `node --check`
+  green; no `typecheck` script.
 - This plan is opened on a promise and two testing exceptions, not on measured
   demand. If the owner wants the demand measured first, the honest version is
   to leave the router without the mobile claim and revisit when a real project

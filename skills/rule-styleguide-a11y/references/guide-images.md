@@ -2,6 +2,10 @@
 
 > **Scope:** Alt text strategy, decorative images, complex images (charts/diagrams), SVG | **WCAG:** 1.1.1, 1.4.5
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 ## Core Rules
 
 1. **Informative images:** `alt` must convey the **conclusion**, not describe the file.

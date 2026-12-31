@@ -5,6 +5,8 @@
 - **Tags**: guardrails, ai, agents, quality-gate
 - **Author**: Emiliano Pisu <pisuemiliano.1980@gmail.com>
 
+> Amended by [344](344-ai-agent-architecture-owns-the-eleven-rule-ai-guardrail-family-in-the-leaf.md): the rules moved to `rule-ai-agent-architecture` and the family grew to eleven rules.
+
 ## Context
 
 Five rule-ai skills exist and none owns guardrail: rule-ai, rule-ai-agent-architecture, rule-ai-context-engineering, rule-ai-evals and rule-ai-prompting are narrative only, and none declares inherits. code area describes is real agent code, where checkable claims are tool schema, model call timeout, output cap, output validation, prompt secrecy and generation span. OWASP Top 10 for LLM Applications, MCP Security Best Practices, NIST AI RMF and OpenTelemetry GenAI conventions publish supporting practice.

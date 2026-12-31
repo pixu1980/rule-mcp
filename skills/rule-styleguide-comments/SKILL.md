@@ -9,7 +9,17 @@ tags:
   - dead-code
   - history
 frameworks: [all]
-guardrails: [no-commented-out-code, no-future-use-code, js-comment-no-history, jsdoc-required]
+guardrails:
+  [
+    comment-license-header,
+    comment-no-bare-marker,
+    comment-suppression-reason,
+    comment-deprecated-successor,
+    no-commented-out-code,
+    no-future-use-code,
+    js-comment-no-history,
+    jsdoc-required,
+  ]
 ---
 
 # rule-styleguide-comments - A comment states a constraint the code cannot
@@ -20,6 +30,28 @@ does, never to say where the code came from, never to argue that the change is
 correct. That last one is the author talking to the reviewer, and it is noise
 the moment the change merges. Prefer STE100~80 prose: short sentences, active
 voice, one idea per sentence (`src/core/directive/_ste100.js`).
+
+## License header
+
+A project can make its license machine-readable in one of two ways. Per-file
+headers put two comment lines at the top of every source file with the copyright
+holder and the SPDX identifier; a central `REUSE.toml` maps the repository to
+the same terms without repeating them. Follow the project's declared grant.
+
+When the project uses per-file headers, the two lines are:
+
+```js
+// SPDX-FileCopyrightText: 2025-2026 pixu1980
+// SPDX-License-Identifier: MIT
+```
+
+Use the holder and identifier from `LICENSE` exactly; the header, `LICENSE` and
+the REUSE metadata must agree. This repository uses the central form from
+ADR 167 (`LICENSE` + `REUSE.toml`), so its tracked files start with their first
+meaningful line rather than repeating the header.
+
+Standards: [SPDX](https://spdx.dev/) for the identifier and
+[REUSE](https://reuse.software/) for the header fields and metadata.
 
 ## What never ships
 
@@ -43,12 +75,71 @@ State the constraint and the cost of breaking it:
 ```
 
 A comment like that survives a rewrite of the lines beneath it, which is the
-test of whether it was worth writing.
+test of whether it was worth writing. The
+[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html#comments)
+holds the same line: comment when the code cannot say it, not to restate it.
+
+## Pending markers
+
+A pending marker promises work that is not done: `TODO`, `FIXME`, `XXX` or
+`HACK`. A marker is allowed only when the same comment names the issue or ADR
+that will close it:
+
+```js
+// TODO(#142): remove the legacy endpoint once the mobile client ships.
+```
+
+A bare `// TODO: clean this up` is a promise nobody tracks. Either attach the
+tracking reference or delete the marker and open the work item.
+
+Standards: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html#comments)
+for comment purpose; the issue-reference rule is this repository's policy.
+
+## Suppressions
+
+A lint, type or guardrail suppression MUST carry a reason on the same line:
+`// eslint-disable-next-line no-console -- banner runs before the logger exists`,
+`// @ts-expect-error -- the upstream type omits the field`, or
+`// rule-mcp-allow: rule-id -- reason`. Prefer the checked, line-scoped form
+(`eslint-disable-next-line`, `@ts-expect-error`) over the silent file-wide one
+(`eslint-disable`, `@ts-ignore`) so a fixed problem cannot hide under the
+suppression.
+
+Standards: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html#comments)
+for checked suppressions; the reason requirement is this skill's policy.
+
+## Deprecation
+
+A deprecated export names its successor in the same JSDoc block as
+`@deprecated`, so the migration is mechanical:
+
+```js
+/**
+ * @deprecated Use {@link renderPanel} instead.
+ */
+export function renderCard() {
+  // ...
+}
+```
+
+Standards: [TSDoc](https://tsdoc.org/) `@deprecated` tag.
+
+## Section comments
+
+In a long file, a comment that names the next section is navigation, not
+narration. It follows the same rule: it says where the reader is when the code
+alone cannot. Keep it to one short line per section; delete it if it only
+restates the heading or repeats the function name.
+
+Standards: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html#comments)
+for when a comment earns its place.
 
 ## Documentation - JSDoc (MANDATORY)
 
 > **Every JS/TS file MUST have complete JSDoc.** No exceptions.
 > This rule is enforced by rule-mcp guardrails (`rule_tool_check` includes `jsdoc-required`).
+> Block syntax follows [JSDoc](https://jsdoc.app/) for JavaScript and
+> [TSDoc](https://tsdoc.org/) for TypeScript.
 
 ### Rules
 

@@ -1,6 +1,6 @@
 # rule-ui-design-system - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: ui. Order: reverse alphabetical, started from this skill.
@@ -33,6 +33,22 @@ Local articles consulted (inspiration only, see the numeric-claims note):
 
 Public standards verified in this session:
 
+- Repository check: no design-token library or Storybook package is installed
+  locally (no style-dictionary, tokens or storybook package in node_modules).
+- Verified live on 2026-12-24: DTCG Format Module 2025.10 is a Draft Community
+  Group Report (08 Sep 2026) marked preview; its schema URL
+  https://www.designtokens.org/schemas/2025.10/format.json returns 200 and the
+  tokens.json template validates against it with ajv 8.20.0; color is an object
+  with colorSpace/components/alpha/hex, dimension is {value, unit} with px/rem,
+  aliases use {group.token}, and token names cannot contain . { }.
+- WCAG 2.2 is a W3C Recommendation dated 12 December 2024; quickref criteria
+  1.4.3, 1.4.1, 2.1.1, 2.4.7, 2.5.8, 2.3.3, 3.3.1, 3.3.2, 4.1.2, 4.1.3 and
+  2.4.11 were confirmed by name. ARIA APG, Open UI, Custom Elements Everywhere,
+  MDN CSSStyleSheet and @layer, and SemVer 2.0.0 pages return 200.
+- Framework CSS mechanisms confirmed against the framework skills and the
+  external-css guardrail: vanilla adoptedStyleSheets; React/Solid external CSS
+  import or adoptedStyleSheets; Vue external CSS at module scope (no scoped
+  style block); Angular styleUrl; Svelte style block or external CSS import.
 - W3C Design Tokens Format Module 2025.10, https://tr.designtokens.org/format/
 - ARIA Authoring Practices Guide, https://www.w3.org/WAI/ARIA/apg/
 - WCAG 2.2 and Quickref, https://www.w3.org/TR/WCAG22/ and https://www.w3.org/WAI/WCAG22/quickref/
@@ -176,39 +192,39 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Tokens
 
-- [ ] Write the token guidance and the naming rules into the SKILL.md.
-- [ ] Ship the DTCG template and the two CSS partials.
-- [ ] Add the decision rule for when the build step appears.
-- [ ] Add a token fixture to the corpus if `ui-token-two-level` ships.
+- [x] Write the token guidance and the naming rules into the SKILL.md.
+- [x] Ship the DTCG template and the two CSS partials.
+- [x] Add the decision rule for when the build step appears.
+- [x] Add a token fixture to the corpus if `ui-token-two-level` ships.
 
 ### Phase 2 - Component contract
 
-- [ ] Write the API rules (compound, Rule of Three, no prop explosion, reuse).
-- [ ] Ship the states matrix.
-- [ ] Add per-framework CSS mechanism examples and the matrix.
+- [x] Write the API rules (compound, Rule of Three, no prop explosion, reuse).
+- [x] Ship the states matrix.
+- [x] Add per-framework CSS mechanism examples and the matrix.
 
 ### Phase 3 - Critique and documentation
 
-- [ ] Fold the criteria report and the exclusion line into the critique passes.
-- [ ] Ship the documentation decision rule and the `design-system.html` template.
+- [x] Fold the criteria report and the exclusion line into the critique passes.
+- [x] Ship the documentation decision rule and the `design-system.html` template.
 
 ### Phase 4 - Versioning
 
-- [ ] Write the SemVer and deprecation rules for tokens and components.
+- [x] Write the SemVer and deprecation rules for tokens and components.
 
 ### Phase 5 - Guardrails
 
-- [ ] Implement the six rules with the file-scoped trigger and the escape hatch.
-- [ ] Add good and bad fixtures per rule and a unit test per rule.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the token model and the guardrail family, since both
+- [x] Implement the six rules with the file-scoped trigger and the escape hatch.
+- [x] Add good and bad fixtures per rule and a unit test per rule.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the token model and the guardrail family, since both
       are structural decisions.
 
 ### Phase 6 - Verification
 
-- [ ] Build the case-study fixture and confirm the matrix renders every state.
-- [ ] Run the a11y criteria report on the fixture as the Pass 1 sample.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the case-study fixture and confirm the matrix renders every state.
+- [x] Run the a11y criteria report on the fixture as the Pass 1 sample.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -245,3 +261,8 @@ pnpm test
 - The `ui-token-no-hardcoded` rule needs the token set to know that a value is
   replaceable; the plan reads the token file from the project, and skips the
   rule when no token file exists.
+
+- Verification note: the `case-studies/` fixture renders all ten states
+  (jsdom check, zero classes and inline styles); the a11y guardrails passed on
+  `index.html` and `fixture.css` and the Pass 1 report is in
+  `case-studies/a11y-criteria-report.md`.

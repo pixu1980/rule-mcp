@@ -1,0 +1,156 @@
+/** Labeled pairs for the nine rule-backend-graphql guardrails. */
+
+const SKILL = "rule-backend-graphql";
+const RESOLVER = "src/resolvers/orders.ts";
+const SERVER = "src/server.ts";
+const LOADER = "src/loaders/user.ts";
+const SDL = "src/schema.graphql";
+const BODY = "skills/rule-backend-graphql/SKILL.md";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, fileList?: string[], why: string, code: string}>} */
+export const BACKEND_GRAPHQL_CORPUS = [
+  {
+    rule: "graphql-no-n-plus-one",
+    skill: SKILL,
+    label: "bad",
+    fileName: RESOLVER,
+    why: "the resolver queries the user per order with no batching",
+    code: "Query: {\n  orders: async (_, args, ctx) => {\n    const orders = await ctx.db.order.findMany();\n    return Promise.all(orders.map((order) => ctx.db.user.findUnique({ where: { id: order.userId } })));\n  },\n};\n",
+  },
+  {
+    rule: "graphql-no-n-plus-one",
+    skill: SKILL,
+    label: "good",
+    fileName: RESOLVER,
+    why: "the resolver loads users through a request-scoped DataLoader",
+    code: "Query: {\n  orders: async (_, args, ctx) => {\n    const orders = await ctx.services.orders.list();\n    return Promise.all(orders.map((order) => ctx.loaders.user.load(order.userId)));\n  },\n};\n",
+  },
+  {
+    rule: "graphql-authz-at-boundary",
+    skill: SKILL,
+    label: "bad",
+    fileName: RESOLVER,
+    why: "the role check sits inside a field resolver, not the operation boundary",
+    code: 'Post: {\n  email: (post, args, ctx) => {\n    if (ctx.user.role !== "admin") throw new Error("Forbidden");\n    return post.email;\n  },\n};\n',
+  },
+  {
+    rule: "graphql-authz-at-boundary",
+    skill: SKILL,
+    label: "good",
+    fileName: RESOLVER,
+    why: "authorization wraps the operation at the resolver boundary",
+    code: 'const requireUser = (next) => (root, args, ctx, info) => {\n  if (!ctx.user) throw new Error("Unauthenticated");\n  return next(root, args, ctx, info);\n};\nconst resolvers = { Query: { orders: requireUser((root, args, ctx) => ctx.services.orders.list()) } };\n',
+  },
+  {
+    rule: "graphql-query-complexity-limit",
+    skill: SKILL,
+    label: "bad",
+    fileName: SERVER,
+    why: "the GraphQL server has no depth or complexity limit",
+    code: "const server = new ApolloServer({ typeDefs, resolvers });\n",
+  },
+  {
+    rule: "graphql-query-complexity-limit",
+    skill: SKILL,
+    label: "good",
+    fileName: SERVER,
+    why: "the server configures depth and cost limits",
+    code: "const server = new ApolloServer({ typeDefs, resolvers, validationRules: [depthLimit(10), costLimit({ maxCost: 1000 })] });\n",
+  },
+  {
+    rule: "graphql-owner-named",
+    skill: SKILL,
+    label: "bad",
+    fileName: BODY,
+    why: "the authorization section delegates without naming the owner",
+    code: "## 2. Keep resolvers thin and authorize at the boundary\n\nCheck roles inside every resolver.\n",
+  },
+  {
+    rule: "graphql-owner-named",
+    skill: SKILL,
+    label: "good",
+    fileName: BODY,
+    why: "the section names the security owner and the boundary contract",
+    code: "## 2. Keep resolvers thin and authorize at the boundary\n\nBoundary authorization contract is owned here; transport hardening stays with rule-backend-security.\n",
+  },
+  {
+    rule: "gql-depth-limit",
+    skill: SKILL,
+    label: "bad",
+    fileName: SERVER,
+    why: "the server has a cost limit but no depth limit",
+    code: "const server = new ApolloServer({ typeDefs, resolvers, validationRules: [costLimit({ maxCost: 1000 })] });\n",
+  },
+  {
+    rule: "gql-depth-limit",
+    skill: SKILL,
+    label: "good",
+    fileName: SERVER,
+    why: "the server configures a depth limit",
+    code: "const server = new ApolloServer({ typeDefs, resolvers, validationRules: [depthLimit(10)] });\n",
+  },
+  {
+    rule: "gql-introspection-prod",
+    skill: SKILL,
+    label: "bad",
+    fileName: SERVER,
+    why: "introspection is enabled in the server configuration",
+    code: "const server = new ApolloServer({ typeDefs, resolvers, introspection: true });\n",
+  },
+  {
+    rule: "gql-introspection-prod",
+    skill: SKILL,
+    label: "good",
+    fileName: SERVER,
+    why: "introspection is disabled in production",
+    code: 'const server = new ApolloServer({ typeDefs, resolvers, introspection: process.env.NODE_ENV !== "production" });\n',
+  },
+  {
+    rule: "gql-batching-limit",
+    skill: SKILL,
+    label: "bad",
+    fileName: LOADER,
+    why: "the DataLoader has no maxBatchSize cap",
+    code: "const userLoader = new DataLoader(async (ids) => db.user.findManyByIds(ids));\n",
+  },
+  {
+    rule: "gql-batching-limit",
+    skill: SKILL,
+    label: "good",
+    fileName: LOADER,
+    why: "the DataLoader caps the batch size",
+    code: "const userLoader = new DataLoader(async (ids) => db.user.findManyByIds(ids), { maxBatchSize: 100 });\n",
+  },
+  {
+    rule: "gql-pagination",
+    skill: SKILL,
+    label: "bad",
+    fileName: SDL,
+    why: "the list field exposes no pagination arguments",
+    code: "type Query {\n  orders: [Order!]!\n}\n",
+  },
+  {
+    rule: "gql-pagination",
+    skill: SKILL,
+    label: "good",
+    fileName: SDL,
+    why: "the connection field has pagination arguments",
+    code: "type Query {\n  orders(first: Int = 20, after: String): OrderConnection!\n}\n",
+  },
+  {
+    rule: "gql-authz-edges-nodes",
+    skill: SKILL,
+    label: "bad",
+    fileName: RESOLVER,
+    why: "the nested edge/node resolver has no authorization guard",
+    code: "Order: {\n  items: (order, args, ctx) => ctx.services.items.list(order.id),\n};\n",
+  },
+  {
+    rule: "gql-authz-edges-nodes",
+    skill: SKILL,
+    label: "good",
+    fileName: RESOLVER,
+    why: "the nested edge/node resolver carries an authorization guard",
+    code: "Order: {\n  items: requireOwner((order, args, ctx) => ctx.services.items.list(order.id)),\n};\n",
+  },
+];

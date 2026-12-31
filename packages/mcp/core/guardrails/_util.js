@@ -1,4 +1,5 @@
 // ─── CSS extraction helpers ───
+import { stripTags } from "./_strip-tags.js";
 /**
  * Helpers shared by the CSS guardrails (extraction + stylesheet detection).
  *
@@ -29,10 +30,10 @@ export function extractRealCSS(code, context = {}) {
     cssBlocks.push(...sheetCss.map((c) => c.match(/`([\s\S]*?)`/)?.[1] || "").filter(Boolean));
   }
 
-  const styleBlocks = code.match(/<style[^>]*>([\s\S]*?)<\/style>/g);
+  const styleBlocks = [...code.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/giu)].map((match) => stripTags(match[1]).trim());
 
-  if (styleBlocks) {
-    cssBlocks.push(...styleBlocks.map((c) => c.replaceAll(/<style[^>]*>|<\/style>/g, "").trim()));
+  if (styleBlocks.length > 0) {
+    cssBlocks.push(...styleBlocks);
   }
 
   // A stylesheet handed over with no file name and no fence is still a

@@ -60,11 +60,11 @@ export function skillCatalogSection(data) {
       `### ${area}`,
       "",
       ...table(
-        ["Skill", "Tool", "Frameworks", "Description"],
+        ["Skill", "Tool", "Frameworks", "Reviewed", "Description"],
         names.map((name) => {
           const meta = getSkillMetadata(name) ?? {};
 
-          return [`\`${name}\``, `\`${toolOf(name)}\``, (meta.frameworks ?? []).join(", ") || "-", meta.description ?? ""];
+          return [`\`${name}\``, `\`${toolOf(name)}\``, (meta.frameworks ?? []).join(", ") || "-", meta.reviewed ?? "-", meta.description ?? ""];
         }),
       ),
       "",

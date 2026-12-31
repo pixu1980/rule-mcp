@@ -1,5 +1,7 @@
 /** @module scripts/data/wcag/render - the generated _criteria.data.js source text */
 
+const SOURCE = "https://www.w3.org/WAI/WCAG22/wcag.json";
+
 /** Render the module. Sorted by criterion number so the diff is readable. */
 export function render(criteria, generatedOn) {
   const entries = Object.values(criteria)

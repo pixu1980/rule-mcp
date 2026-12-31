@@ -1,6 +1,6 @@
 # rule-toolchain-pnpm - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, sixth skill.
@@ -17,6 +17,13 @@ Read in this session:
 
 Public sources verified in this session:
 
+- Installed CLI on this repository machine: pnpm 12.30.1 (`/opt/homebrew/bin/pnpm`);
+  repository CI workflow pins PNPM_VERSION 11.25.0.
+- Verified with pnpm 12 docs (settings, build, supply-chain-security, workspaces,
+  catalogs, cli fetch and deploy) and a local probe: `.npmrc` `save-exact=true`
+  is ignored in 12.30.1 (`pnpm add -D is-number` wrote `^7.0.0`);
+  `saveExact: true` in `pnpm-workspace.yaml` answers. `minimumReleaseAge` is in
+  minutes, default 1440 (correcting the Phase 2 hand-off note that says seconds).
 - pnpm settings, https://pnpm.io/settings
 - Build settings, https://pnpm.io/settings/build
 - Supply-chain security, https://pnpm.io/supply-chain-security
@@ -156,40 +163,41 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Update the version references and add the 11 to 12 migration note.
-- [ ] Add the supply-chain section with `allowBuilds` and `strictDepBuilds`.
-- [ ] Move the settings into `pnpm-workspace.yaml` and reduce `.npmrc`.
-- [ ] Extend the exact-version rule to `overrides` and catalogs.
-- [ ] Add the catalogs section as optional.
-- [ ] Rewrite the CI and Docker sections with `fetch`, `deploy` and
+- [x] Update the version references and add the 11 to 12 migration note.
+- [x] Add the supply-chain section with `allowBuilds` and `strictDepBuilds`.
+- [x] Move the settings into `pnpm-workspace.yaml` and reduce `.npmrc`.
+- [x] Extend the exact-version rule to `overrides` and catalogs.
+- [x] Add the catalogs section as optional.
+- [x] Rewrite the CI and Docker sections with `fetch`, `deploy` and
       `--frozen-lockfile`.
-- [ ] Remove the `auto-install-peers=true` advice, which is the default.
-- [ ] Add the audit, dedupe and licenses hygiene section.
+- [x] Remove the `auto-install-peers=true` advice, which is the default.
+- [x] Add the audit, dedupe and licenses hygiene section.
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement `pkg-allow-builds`, `pkg-minimum-release-age` and
+- [x] Implement `pkg-allow-builds`, `pkg-minimum-release-age` and
       `pkg-catalog-range` with fixtures and a unit test each.
-- [ ] **Handed from the release plans (2026-10-25):** the cooldown the three release skills
+- [x] **Handed from the release plans (2026-10-25):** the cooldown the three release skills
       ask for has no owner of its own - `rule-process-npm-release`, `rule-process-uv-release`
       and `rule-process-cargo-release` each point here instead of checking it themselves. The
-      rule is `pkg-minimum-release-age`: a project with a lockfile sets the cooldown for the
-      manager it uses (`.npmrc` `min-release-age`, pnpm `minimumReleaseAge` in seconds, yarn
-      `npmMinimalAgeGate`, bun `minimumReleaseAge` in `bunfig.toml`) and the value is at least
-      the documented floor. The Python and Rust spellings (`exclude-newer` / `UV_EXCLUDE_NEWER`,
-      and whatever cargo adopts) stay unowned until an area skill claims them; this plan records
-      the hand-off so they are not forgotten mid-implementation.
-- [ ] Ship the workspace, npmrc, CI, Docker and upgrade templates.
-- [ ] Promote the Tier A rule after the corpus gate reports 100%.
-- [ ] Write the ADR for the supply-chain policy, since it changes what an
+      rule is `pkg-minimum-release-age`. Corrected 2026-12-24: pnpm measures `minimumReleaseAge`
+      in minutes with a 1440 minute default, not seconds. As implemented, the guardrail checks
+      `pnpm-workspace.yaml` `minimumReleaseAge` against the 1440 minute floor. The npm, yarn and
+      bun spellings (`.npmrc` `min-release-age`, yarn `npmMinimalAgeGate`, bun
+      `minimumReleaseAge` in `bunfig.toml`) and the Python and Rust spellings (`exclude-newer` /
+      `UV_EXCLUDE_NEWER`, and whatever cargo adopts) stay unowned until an area skill claims
+      them; this plan records the hand-off so they are not forgotten mid-implementation.
+- [x] Ship the workspace, npmrc, CI, Docker and upgrade templates.
+- [x] Promote the Tier A rule after the corpus gate reports 100%.
+- [x] Write the ADR for the supply-chain policy, since it changes what an
       install is allowed to do.
 
 ### Phase 3 - Verification
 
-- [ ] Build the two-package fixture and run a frozen install.
-- [ ] Run the Docker snippet with `pnpm fetch` and an offline install.
-- [ ] Validate the reference settings against pnpm 12.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the two-package fixture and run a frozen install.
+- [x] Run the Docker snippet with `pnpm fetch` and an offline install.
+- [x] Validate the reference settings against pnpm 12.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -223,3 +231,8 @@ pnpm test
   might never promote: a project can reasonably decide its own freshness window.
 - No local article covers pnpm, so the plan anchors only to the official
   documentation.
+
+- `pkg-catalog-range` checks that `catalog` and `catalogs` entries are exact
+  versions. A single-file guardrail cannot compare a separate `package.json`
+  against the workspace catalog, so the "range in another file" reading is
+  dropped and recorded in the skill text.

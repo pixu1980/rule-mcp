@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { detectProject, detectProjectGraph, getFrameworkSuggestion, hasTokensave } from "../index.js";
+import { FRAMEWORK_SKILL_FALLBACK_MAP } from "../_rules.data.js";
 
 const dir = mkdtempSync(join(tmpdir(), "rule-mcp-detect-"));
 
@@ -16,6 +17,16 @@ const project = (deps = {}, devDeps = {}, extra = {}) => {
   writeFileSync(join(root, "package.json"), JSON.stringify({ name: "p", dependencies: deps, devDependencies: devDeps, ...extra }, null, 2));
   return root;
 };
+
+test("detectProject reads Expo and React Native dependencies", () => {
+  const expoRoot = project({ expo: "^52.0.0", react: "^19.0.0" });
+  const nativeRoot = project({ "react-native": "^0.76.0" });
+
+  assert.equal(detectProject(expoRoot).framework, "expo", "expo dependency selects expo");
+  assert.equal(detectProject(nativeRoot).framework, "react-native", "react-native dependency selects react-native");
+  rmSync(expoRoot, { recursive: true, force: true });
+  rmSync(nativeRoot, { recursive: true, force: true });
+});
 
 test("detectProject reads react, typescript and vite from package.json", () => {
   const root = project({ react: "^19.0.0", vite: "^5.0.0" }, { typescript: "^5.0.0" }, { engines: { node: ">=20" } });
@@ -76,9 +87,36 @@ test("detectProjectGraph falls back to the direct read when the client fails", (
   }
 });
 
+test("detectProject maps @tauri-apps/api to the tauri runtime key", () => {
+  const root = project({ "@tauri-apps/api": "^2.0.0", react: "^19.0.0" });
+
+  try {
+    assert.equal(detectProject(root).framework, "tauri");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("getFrameworkSuggestion falls back for unknown frameworks", () => {
   assert.equal(getFrameworkSuggestion("react").skillName, "rule-frontend-react", "known frameworks map");
   assert.equal(getFrameworkSuggestion("mystery").skillName, "rule-frontend", "unknown frameworks fall back to the frontend area");
+  assert.equal(getFrameworkSuggestion("electron").skillName, "rule-toolchain-electron", "electron maps to the runtime skill");
+  assert.equal(FRAMEWORK_SKILL_FALLBACK_MAP.electron, "rule-platform-desktop", "the desktop umbrella is the fallback");
+  assert.equal(getFrameworkSuggestion("tauri").skillName, "rule-toolchain-tauri", "tauri maps to the runtime skill");
+  assert.equal(FRAMEWORK_SKILL_FALLBACK_MAP.tauri, "rule-platform-desktop", "the desktop umbrella is the tauri fallback");
+  assert.equal(getFrameworkSuggestion("expo").skillName, "rule-platform-mobile", "expo maps to the mobile skill");
+  assert.equal(getFrameworkSuggestion("react-native").skillName, "rule-platform-mobile", "react-native maps to the mobile skill");
+});
+
+test("detectProject maps the shipped rule-mcp package to the agents key", () => {
+  const root = project({ "rule-mcp": "^0.7.0" });
+
+  try {
+    assert.equal(detectProject(root).framework, "agents", "rule-mcp dependency selects agents");
+    assert.equal(getFrameworkSuggestion("agents").skillName, "rule-ai", "agents routes to the AI router");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test("hasTokensave answers from the graph directory", () => {

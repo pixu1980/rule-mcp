@@ -13,7 +13,7 @@ export function extractScaffoldSection(content) {
   const start = content.indexOf(startMarker);
 
   if (start === -1) {
-    return "Scaffolding section not found. Use rule_tool_styleguide mode=full to read the full skill.";
+    return "Scaffolding section not found. Use rule_tool_styleguide_configuration mode=full to read the full skill.";
   }
 
   const end = content.indexOf(endMarker, start + 1);
@@ -41,7 +41,11 @@ export function extractSingleScaffoldFile(section, fileName) {
   }
 
   if (startIndex < 0) {
-    return errorResult('File "' + fileName + '" not found. Available: .prettierrc, .nvmrc, .npmrc, .editorconfig, .gitignore, eslint.config.mjs, tsconfig.json, jsconfig.json');
+    return errorResult(
+      'File "' +
+        fileName +
+        '" not found. Available: .prettierrc, .nvmrc, .npmrc, .editorconfig, .gitignore, .gitattributes, .env.example, eslint.config.mjs, tsconfig.json, jsconfig.json, SECURITY.md, SUPPORT.md, .github/FUNDING.yml, .github/CODEOWNERS, .gitmessage, .git-blame-ignore-revs, .node-version',
+    );
   }
 
   let fenceStart = -1;

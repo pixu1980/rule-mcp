@@ -1,12 +1,23 @@
 ---
 name: rule-devops-testing
 description: >-
-  Use when writing unit or integration tests with Vitest. Covers test configuration, mocking, endpoint testing, component testing, and debugging failures.
+  Use when writing unit or integration tests with Vitest or node:test. Covers test configuration, mocking, endpoint testing, component testing, and debugging failures.
 tags:
   - "devops"
   - "testing"
 frameworks: [all]
 inherits: [rule-devops]
+guardrails:
+  - testing-single-runner
+  - testing-expo-exception-linked
+  - testing-coverage-thresholds
+  - testing-thresholds-single-source
+  - testing-owner-named
+  - testing-no-stale-skill-id
+  - test-coverage-thresholds
+  - test-no-focused
+  - test-no-fixed-sleep
+  - test-setup-required
 ---
 
 # Testing
@@ -25,15 +36,19 @@ a minimum safety net, not evidence that tests exercise meaningful behavior.
 - Use Playwright or an equivalent browser runner for critical E2E and
   accessibility journeys; keep those tests independent and deterministic.
 
-## Step 1 - Configure Vitest
+## Step 1 - Configure the runner
 
-Vitest is the runner, and the only one. Jest, Mocha and Jasmine are not
-alternatives to weigh per project; picking a second runner means two configs,
-two mocking dialects and two coverage reports to reconcile.
+Vitest is the default for Vite and frontend projects, and the only runner a new
+project should adopt. `node:test` is admitted when the project already runs on
+the Node test runner - libraries, CLIs and Node services - with the same naming,
+the same package-level `tests/` directory and the same thresholds, run with
+`node --test`; this repository is the live example.
 
-**One exception: Expo and React Native.** That stack uses `jest` with the
-`jest-expo` preset and `@testing-library/react-native`, because the native
-module layer does not run under Vitest. Everything else in this skill still
+**Jest stays the Expo and React Native exception.** That stack lives in
+[rule-platform-mobile](../rule-platform-mobile/SKILL.md) under the
+`mobile-test-runner` rule and uses `jest` with the `jest-expo` preset and
+`@testing-library/react-native`, because the native module layer does not run
+under Vitest. Everything else in this skill still
 applies - the same `*.test.ts(x)` naming, the same package-level `tests/`
 directory, the same thresholds enforced locally and in CI.
 
@@ -67,7 +82,8 @@ export default defineConfig({
 
 ### Frontend
 
-Create `vitest.config.ts`:
+Create `vitest.config.ts` with the same `coverage.thresholds` as the Backend / AI
+Agent config above (do not restate the numbers here):
 
 ```ts
 import { defineConfig } from "vitest/config";
@@ -86,12 +102,6 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/types/**", "src/**/*.d.ts", "src/main.tsx"],
       reporter: ["text", "lcov", "cobertura"],
-      thresholds: {
-        statements: 60,
-        branches: 50,
-        functions: 60,
-        lines: 60,
-      },
     },
   },
 });
@@ -217,7 +227,10 @@ Or use `pnpm` alternatively.
 - **Debugging failing tests**: Run the specific failing test in isolation. Add `console.log` inside the test (allowed in test files by Biome config). Use `it.only()` to focus on one test.
 - **Mock reset**: Check that mocks are reset between tests (`beforeEach` with fresh mocks). Stale mocks are the most common cause of flaky tests.
 - **Async tests**: Ensure all promises are awaited. Unhandled rejections cause misleading failures.
-- **Coverage thresholds**: This skill owns coverage enforcement. Thresholds are configured in `vitest.config.ts` and verified in CI.
+- **Coverage thresholds**: This skill owns coverage enforcement. Thresholds are
+  configured in `vitest.config.ts` and enforced in CI by `pnpm test:coverage`
+  (Step 2). In this repository the `skills` suite is part of `all`, so the
+  skill-local example checks run in `.github/workflows/ci.yml`.
 
 ## What a flaky test actually costs: DORA metrics and the rerun habit
 
@@ -279,34 +292,19 @@ prioritized.
 
 ### Mandatory thresholds
 
-| Metric     | Minimum |
-| ---------- | ------- |
-| Statements | 60%     |
-| Branches   | 50%     |
-| Functions  | 60%     |
-| Lines      | 60%     |
-
-These thresholds are non-negotiable. They must be enforced in two places:
+The four threshold numbers (`statements`, `branches`, `functions`, `lines`) are
+defined once in the Backend / AI Agent `vitest.config.ts` config above; every
+stack uses the same values. They are non-negotiable and must be enforced in two
+places:
 
 1. **Locally** via `vitest.config.ts` - `pnpm test:coverage` (or `pnpm`) fails if below thresholds.
 2. **In CI** via `.gitlab-ci.yml` - pipeline fails if coverage check fails.
 
 ### Step 1 - Configure local enforcement in vitest.config.ts
 
-The `thresholds` key causes the process to exit with a non-zero code if any threshold is not met:
-
-```ts
-coverage: {
-  provider: 'v8',
-  reporter: ['text', 'lcov', 'cobertura'],
-  thresholds: {
-    statements: 60,
-    branches: 50,
-    functions: 60,
-    lines: 60,
-  },
-},
-```
+The `thresholds` key from the Backend / AI Agent config above causes the process
+to exit with a non-zero code if any threshold is not met; do not restate the
+numbers in a second block.
 
 Developers run `pnpm test:coverage` (or `pnpm test:coverage`) before pushing. If it fails, they must add tests.
 

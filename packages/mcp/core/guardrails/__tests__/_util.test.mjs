@@ -39,3 +39,9 @@ test("looksLikeStyling and maskLiterals see through quotes", () => {
   assert.doesNotMatch(masked, /display: flex/, "quoted content is masked");
   assert.match(masked, /const s = /, "the code around the strings survives");
 });
+
+test("extractRealCSS removes nested style tags instead of leaving a tag behind", () => {
+  const extracted = extractRealCSS("<style><sty<style>le>a { color: red; }</style>");
+  assert.doesNotMatch(extracted, /<style/iu);
+  assert.match(extracted, /color: red/u);
+});

@@ -75,8 +75,10 @@ export function tryExec(command, options = {}) {
  * @returns {string} stdout, or "" when the program failed or printed nothing
  */
 export function tryExecFile(file, args = [], options = {}) {
+  const timeout = Number.isFinite(options.timeout) ? options.timeout : 10_000;
+
   try {
-    return execFileSync(file, args, { encoding: "utf8", timeout: 10_000, stdio: "pipe", ...options });
+    return execFileSync(file, args, { encoding: "utf8", timeout, stdio: "pipe", shell: false });
   } catch {
     return "";
   }

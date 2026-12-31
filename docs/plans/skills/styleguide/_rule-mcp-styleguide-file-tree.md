@@ -1,6 +1,6 @@
 # rule-styleguide-file-tree - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-second skill.
@@ -149,26 +149,26 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Receive the tree and the seven rules from the naming plan.
-- [ ] Make the diagram a rectangular box.
-- [ ] Add the layouts, the special folders, the barrels, the aliases and the
+- [x] Receive the tree and the seven rules from the naming plan.
+- [x] Make the diagram a rectangular box.
+- [x] Add the layouts, the special folders, the barrels, the aliases and the
       monorepo layout.
-- [ ] Document the scan and the fix, including the human boundary.
-- [ ] Cite the standards behind the barrels and the resolution.
+- [x] Document the scan and the fix, including the human boundary.
+- [x] Cite the standards behind the barrels and the resolution.
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the five rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the fix boundary, since it decides how much an
+- [x] Add the five rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the fix boundary, since it decides how much an
       automated repair may do.
 
 ### Phase 3 - Verification
 
-- [ ] Run the annotated tree fixture.
-- [ ] Run the fix twice and confirm idempotence.
-- [ ] Run the report completeness test.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the annotated tree fixture.
+- [x] Run the fix twice and confirm idempotence.
+- [x] Run the report completeness test.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -186,8 +186,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/file-tree/__tests__/*.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/file-tree/__tests__/*.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -195,6 +195,8 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the annotated fixture scans clean and satisfies the five new rules; the fix is idempotent on a drifted tree across a second run; the report names all five drift kinds; `pnpm census` reports the census current with `docs/19-guardrails.md` regenerated.
+- Phase 2 verified: five file-tree guardrails added (Tier A: `file-tree-single-html-entry`, `file-tree-test-placement`, `file-tree-dist-untouched`; Tier B: `file-tree-depth`, `file-tree-orphan-stylesheet`) with one unit suite each and labeled corpus pairs. Corpus gate reports 100% precision and 100% recall for all five (`file-tree-depth`, `file-tree-dist-untouched`, `file-tree-orphan-stylesheet`, `file-tree-single-html-entry`, `file-tree-test-placement`: bad 1, good 1, precision 1.00, recall 1.00). Tier A rules promoted; frontmatter drift gate green; ADR 300 records the fix boundary.
 - The tree move depends on the naming plan; this plan performs the reception.
 - The box must stay rectangular, because `fp-box-rectangular` runs on every tool
   result and would fail a diagram that drifts.

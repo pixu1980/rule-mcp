@@ -15,9 +15,14 @@ tags:
   - "reporting"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - duckdb-analytical-only
+  - duckdb-pragma-at-connect
+  - duckdb-version-single-source
+  - duckdb-owner-named
 ---
 
-# rule-data-duckdb - DuckDB 1.x Best Practices & Scripts
+# rule-data-duckdb - DuckDB 1.1 Best Practices & Scripts
 
 ## Table of Contents
 
@@ -48,12 +53,22 @@ brew install duckdb
 
 ### Configuration pragmas
 
+Set these once at connection setup, not in ad-hoc calls (rule
+`duckdb-pragma-at-connect`):
+
 ```sql
 SET memory_limit = '2GB';
 SET threads = 4;
 SET default_null_order = 'NULLS LAST';
 SET enable_progress_bar = true;
 ```
+
+### Browser (WASM)
+
+Browser analytics uses DuckDB-WASM over Parquet/CSV files fetched into a
+worker. IndexedDB is client persistence owned by
+[rule-data-indexed-db](../rule-data-indexed-db/SKILL.md); DuckDB-WASM is
+analysis over files, not a store (ADR 331).
 
 ## 2. DDL & Data Types
 
@@ -128,34 +143,15 @@ COPY (SELECT * FROM 'input.parquet') TO 'output.csv' (HEADER, DELIMITER ',');
 
 ## 5. Window Functions & Analytics
 
-```sql
--- Moving average
-SELECT date, value,
-  AVG(value) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS ma_7d
-FROM timeseries;
-
--- Year-over-year comparison
-SELECT year, month, revenue,
-  LAG(revenue) OVER (PARTITION BY month ORDER BY year) AS prev_year_revenue,
-  (revenue - LAG(revenue) OVER (PARTITION BY month ORDER BY year)) /
-    NULLIF(LAG(revenue) OVER (PARTITION BY month ORDER BY year), 0) * 100 AS yoy_pct
-FROM monthly_revenue;
-```
+Window-function and analytical query patterns are generic SQL owned by
+[rule-data-sql](../rule-data-sql/SKILL.md); DuckDB's `QUALIFY` shorthand is
+covered in section 3.
 
 ## 6. Common Table Expressions (CTEs)
 
-```sql
--- Recursive CTE for hierarchical data
-WITH RECURSIVE org_tree AS (
-  SELECT id, name, parent_id, 1 AS level
-  FROM employees WHERE parent_id IS NULL
-  UNION ALL
-  SELECT e.id, e.name, e.parent_id, t.level + 1
-  FROM employees e
-  JOIN org_tree t ON e.parent_id = t.id
-)
-SELECT * FROM org_tree ORDER BY level, name;
-```
+Recursive and common table expressions follow the SQL fundamentals owned by
+[rule-data-sql](../rule-data-sql/SKILL.md); this leaf adds no dialect-specific
+CTE syntax.
 
 ## 7. Macros & Persistent Functions
 
@@ -172,13 +168,15 @@ SELECT * FROM top_n('analytics', 10, 'revenue');
 
 ## 8. Performance Tuning
 
-### Best practices
+Generic query optimization and indexing theory stay with
+[rule-data-sql](../rule-data-sql/SKILL.md) and the inherited
+`connection-pool` rule. DuckDB-specific tuning:
 
 1. Use Parquet format for analytical data (columnar, compressed, filtered).
 2. Add `ORDER BY` to the CREATE TABLE for zone maps (e.g., `ORDER BY ts DESC`).
 3. Use `EXPLAIN ANALYZE` to identify bottlenecks.
-4. Set `memory_limit` to 60-80% of available RAM.
-5. Use `PRAGMA threads` equal to physical core count.
+4. Set `memory_limit` to 60-80% of available RAM at connection setup.
+5. Use `PRAGMA threads` equal to physical core count at connection setup.
 
 ```sql
 -- Zone map optimization (physically sorts data on disk)

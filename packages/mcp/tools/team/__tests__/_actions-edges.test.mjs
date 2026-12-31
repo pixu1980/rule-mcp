@@ -11,6 +11,15 @@ process.env.RULE_MCP_HOME = home;
 delete process.env.RULE_MCP_STATE_DIR;
 const { runTeamAction } = await import("../_actions.js");
 const { readTeam, writeTeam } = await import("../../../core/team/index.js");
+const { grantTrust, loadTrustStore, saveTrustStore } = await import("../../../core/agents/_intercom-trust.js");
+
+function fund(repository, ...sessionIds) {
+  let store = loadTrustStore(repository);
+  for (const sessionId of sessionIds) {
+    store = grantTrust(store, { name: sessionId, sessionId, workspace: repository, level: 3, days: 30, now: Date.now() });
+  }
+  saveTrustStore(repository, store);
+}
 
 after(() => {
   for (const [key, value] of Object.entries(saved)) {
@@ -28,10 +37,12 @@ function setup(name) {
   mkdirSync(repository);
   mkdirSync(join(repository, "w1"), { recursive: true });
   mkdirSync(join(repository, "w2"), { recursive: true });
+  fund(repository, "lead-native", "worker-native");
   const args = {
     action: "setup",
     repository,
     teamId: name,
+    caller: "lead-native",
     lead: { host: "codex", runtime: "local" },
     members: [
       { name: "worker", role: "architect", host: "pi", isolation: "worktree", worktree: "w1" },
@@ -57,6 +68,7 @@ function joined(name) {
 test("invalid actions and malformed create or reassign refuse with a reason", () => {
   const repository = join(home, "repo-create");
   mkdirSync(repository);
+  fund(repository, "l");
   assert.match(runTeamAction({ action: "nope", repository }).text, /not a team action/u);
   assert.match(runTeamAction({ action: "create", repository }).text, /create needs/u);
   const created = runTeamAction({ action: "create", repository, teamId: "c1", lead: { host: "codex", runtime: "local", sessionId: "l" } });

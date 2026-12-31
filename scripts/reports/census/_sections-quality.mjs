@@ -36,7 +36,8 @@ export function personaSection(data) {
     "## Sidecar sessions",
     "",
     "`/rule-sidecar <persona>` impersonates the persona for the session, reads the peer's last finished batch from `rule_tool_state`, and sends one verdict over the harness channel (`CHANNELS`). The sidecar writes nothing outside `docs/sidecar/` (the outbox fallback is named by the command).",
-    "It commands the peer: it drives the plan one workstream at a time. It sends the open step from `rule_tool_next` as the `next:` instruction. It stops at the human gate before the next workstream. It does not run the step itself, and it does not write the fix or the plan.",
+    "It commands the peer: it drives the plan one workstream at a time and sends the open step from `rule_tool_next` as the `next:` instruction.",
+    "It stops at the human gate before the next workstream. It does not run the step itself, and it does not write the fix or the plan.",
     "",
     "## Lenses and aliases",
     "",
@@ -98,7 +99,7 @@ export function guardrailSection(data) {
   ];
 }
 
-/** The fixed resources, and the pair every skill mints. */
+/** The fixed resources, the pair every skill mints, and the references index. */
 export function resourceSection(data) {
   const kinds = resourceKinds(data.resources, data.skillDirs);
 
@@ -117,10 +118,12 @@ export function resourceSection(data) {
     "",
     "### Per skill",
     "",
-    `There are ${kinds.perSkill} more resources, two for each skill:`,
+    `There are ${kinds.perSkill} more resources: two for each skill plus ${kinds.references} references index${kinds.references === 1 ? "" : "es"} for skills with a \`references/\` folder.`,
     "",
     "- `rule://<skill>` - the whole `SKILL.md`",
     "- `rule://<skill>/summary` - the short form that the router returns",
+    "- `rule://<skill>/references` - the listing (name, path, size) for a skill with references",
+    "- `rule://<skill>/references/<name>` - one reference body fetched by name",
     "",
     "[The skills page](13-skills.md) lists the skills.",
     "",

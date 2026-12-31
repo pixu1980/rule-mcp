@@ -1,7 +1,7 @@
 # rule-meta-nuxt - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#43`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; meta-nuxt tree 0 findings on all six rules. Index row `#43`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-remix`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher).
@@ -78,37 +78,37 @@ and deployment to pointers; land around 130 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape, shared with the other three leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the meta family shape, shared with the other three leaves (pointer ADR 321).
+- [x] ADR (area): the rule design, Tier B, dual detection (pointer ADR 321).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-nuxt/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-nuxt/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-nuxt`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-meta-nuxt`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-nuxt/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-nuxt/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Trim and wire
 
-- [ ] File Tree Convention: keep the Nuxt shape, link
+- [x] File Tree Convention: keep the Nuxt shape, link
       `rule-styleguide-file-tree`.
-- [ ] Deployment: one line plus `rule-platform-web`.
-- [ ] See also gains `rule-meta` and `rule-platform-web`.
-- [ ] Quick Reference trimmed to the kept sections.
+- [x] Deployment: one line plus `rule-platform-web`.
+- [x] See also gains `rule-meta` and `rule-platform-web`.
+- [x] Quick Reference trimmed to the kept sections.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-nuxt/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-nuxt/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -128,8 +128,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-nuxt/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -146,6 +146,31 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADRs 318 and 319 already decide the family shape and the
+  six Tier B dual-detection rules; ADR 321 is the pointer record for this leaf,
+  naming kept sections, owners, scaffold state, path correction and the checked
+  non-defect about arrows in HTML comments. No area decision is duplicated.
+- Phase 1 path correction: fixture trees live under
+  `scripts/__tests__/fixtures/meta-nuxt/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-nuxt-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 321).
+- Phase 2 complete: six family rules copied into `skills/rule-meta-nuxt/guardrails/`
+  with `index.js` and matching frontmatter; suite 19/19, each rule at 1.00
+  precision/recall over 3 bad / 3 good pairs. All Tier B advisory, so no
+  promotion step exists. Catalog scan before trim: meta-nuxt still has
+  `meta-owner-named` and `meta-router-linked` (Phase 3 fixes), meta-remix has
+  the same two documented gaps, meta-next and meta-astro are clean.
+- Phase 3 complete: File Tree Convention keeps the Nuxt shape and links
+  `rule-styleguide-file-tree`; Deployment is one paragraph naming
+  `rule-platform-web` and `rule-devops`; See also adds `rule-meta` and the
+  owners; Quick Reference lists the kept sections; body 160 lines. Catalog scan:
+  meta-nuxt 0 findings; only `rule-meta-remix` keeps the documented
+  owner-named/router-linked pair.
+- Phase 4 complete: meta-nuxt suite 14/14; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); catalog scan leaves only meta-remix
+  owner-named and router-linked; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - Auto-imports are the section most likely to be copied into another skill
   later, because they look like a general Vue convenience. They are not: they
   are Nuxt's build-time transform. The `meta-owner-named` rule is what keeps

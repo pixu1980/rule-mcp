@@ -28,7 +28,7 @@ test("the agent framework routes to the ai domain", () => {
 test("a skill outside the domain prefixes has no domain", () => {
   const desktop = detectFrameworkSkill({ framework: "electron" });
 
-  assert.equal(desktop.detectedSkillName, "rule-platform-desktop");
+  assert.equal(desktop.detectedSkillName, "rule-toolchain-electron");
   assert.equal(desktop.detectedDomain, null, "a platform skill carries no framework-bias domain");
 });
 

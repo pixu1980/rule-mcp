@@ -9,7 +9,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { tryExec, tryExecResult } from "../_process.js";
+import { tryExec, tryExecFile, tryExecResult } from "../_process.js";
 
 test("a command that printed nothing and exited zero is reported ok", () => {
   const result = tryExecResult("true");
@@ -64,4 +64,9 @@ test("the timeout is honored, so a hung command cannot hang the caller", () => {
 
   assert.equal(result.ok, false, "a command the timeout killed is not ok");
   assert.ok(Date.now() - startedAt < 3000, "and the call returns when the timeout fires, not when the command would have finished");
+});
+
+test("tryExecFile ignores a shell option and passes metacharacters literally", () => {
+  const args = ["-e", "process.stdout.write(process.argv[1])", "$(echo PWNED); a b"];
+  assert.equal(tryExecFile("node", args, { shell: true }), "$(echo PWNED); a b");
 });
