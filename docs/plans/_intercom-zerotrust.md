@@ -82,8 +82,8 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 5 - Roster and subagents
 
-- [ ] Team roster changes (invite, remove, reassign) require a verified peer at the top level.
-- [ ] A spawned subagent inherits its parent's level or drops to 0; the choice is recorded and enforced.
+- [x] Team roster changes (invite, remove, reassign) require a verified peer at the top level.
+- [x] A spawned subagent inherits its parent's level or drops to 0; the choice is recorded and enforced.
 
 ### Phase 6 - Verification
 
@@ -100,6 +100,25 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
+- Phase 5 complete: roster mutations are gated in
+  `packages/mcp/tools/team/_actions.js` through `_roster-trust.js` and
+  `checkRosterGate` in `_intercom-gate.js`. Gated actions: `setup` when
+  `confirm: true`, `create`, `join`, `assign`, `reassign`, `close`. Threshold
+  applied: the preset's top / prompt threshold (`strict` 3, `balanced` 3,
+  `permissive` 2), chosen because roster changes are command-level mutations
+  and must clear the highest threshold the workspace preset allows; denial text
+  uses the send-gate shape (peer level, required/missing level, grant hint to
+  `.pi/intercom-trust.json`). Subagent inheritance per ADR 358 lives in
+  `_intercom-subagent-trust.js` (`trustLevelForSession`, `inheritTrust`,
+  `transferInheritedGrant`): `spawn` records a pending child grant from the
+  parent's level in the same workspace (audit action `inherit`), and `join`
+  transfers it to the child's real session (`inherit-transfer`) before the
+  roster gate; a child below the prompt threshold is denied roster actions.
+  Added red-first suites `_roster-trust.test.mjs` and
+  `_subagent-trust.test.mjs`; updated existing team tests that now need a
+  trusted requester by seeding level-3 fixtures (`tools/team/_actions-edges`,
+  `tools/team/_setup`, `core/team/_setup`, `core/team/_setup-join`,
+  `server/_team-identity`). Team + zero-trust suites 140/140.
 - Phase 4 complete: shared `PEER_TRUST_POLICY` in
   `packages/mcp/core/agents/commands/_peer-trust-body.js` is rendered into all
   five session/persona command bodies: sidecar (`_bodies-sidecar.js`),
