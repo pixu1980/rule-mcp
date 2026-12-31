@@ -15,8 +15,13 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **providers**: add optional intelligence provider extension point (`3edb707`)
+
 ### Fixed
 
+- **providers**: enforce contract major and lazy lifecycle invariants (`3ec3f98`)
 - **process**: construct safe execFile options explicitly (`807be23`)
 - **security**: close remaining CodeQL filter and exec alerts (`161e160`)
 - **docs**: strip heading tags without a regex sanitizer (`6567d63`)
@@ -28,6 +33,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: record optional intelligence provider extension point (`46a4866`)
 - **adr**: number pending ADRs on landing (`4c6d9c7`)
 - **security**: record actions-language CodeQL triage (`c018481`)
 - **positioning**: lead with multi-agent orchestration (`9f95de6`)
@@ -49,7 +55,6 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
-- **providers**: add optional intelligence provider extension point (`1753135`)
 - **intercom**: name trust file and presets in session bodies (`bff4d39`)
 - **team**: gate roster actions and inherit subagent trust (`fbf9769`)
 - **intercom**: verify peer sender in session command bodies (`a71ecdd`)
