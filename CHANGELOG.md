@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **process**: construct safe execFile options explicitly (`807be23`)
 - **security**: close remaining CodeQL filter and exec alerts (`161e160`)
 - **docs**: strip heading tags without a regex sanitizer (`6567d63`)
 - **guardrails**: harden markup sanitizers in core and skills (`091f59d`)
