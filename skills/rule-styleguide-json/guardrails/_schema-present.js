@@ -16,7 +16,7 @@ export const jsonSchemaPresent = {
   id: "json-schema-present",
   label: "Declared contract files carry $schema",
   description:
-    "A JSON file that is a contract — a *.schema.json or *.contract.json file, or an object carrying schemaVersion — declares its schema with $schema and is validated against it in CI.",
+    "A JSON file that is a contract (a *.schema.json or *.contract.json file, or an object carrying schemaVersion) declares its schema with $schema and is validated against it in CI.",
   check: (code, context) => {
     if (!isJsonLike(context?.fileName)) {
       return { pass: true, note: "Not a JSON file, skipping" };

@@ -1,5 +1,5 @@
 {
-  "count": 114,
+  "count": 117,
   "tools": [
     "rule_tool",
     "rule_tool_ai",
@@ -68,6 +68,7 @@
     "rule_tool_platform_auth",
     "rule_tool_platform_desktop",
     "rule_tool_platform_library",
+    "rule_tool_platform_mobile",
     "rule_tool_platform_web",
     "rule_tool_process",
     "rule_tool_process_adr",
@@ -103,11 +104,13 @@
     "rule_tool_team",
     "rule_tool_toolchain",
     "rule_tool_toolchain_biome",
+    "rule_tool_toolchain_electron",
     "rule_tool_toolchain_eslint",
     "rule_tool_toolchain_husky",
     "rule_tool_toolchain_parcel",
     "rule_tool_toolchain_pnpm",
     "rule_tool_toolchain_rspack",
+    "rule_tool_toolchain_tauri",
     "rule_tool_toolchain_turborepo",
     "rule_tool_toolchain_vite",
     "rule_tool_ui",

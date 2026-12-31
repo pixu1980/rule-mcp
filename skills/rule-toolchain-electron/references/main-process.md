@@ -123,33 +123,33 @@ session.defaultSession.loadExtension(devTools);
 ## Quick Reference
 
 ```
-┌───────────────────────────────────────────────────────────────────────────┐
-│  rule-toolchain-electron - Electron Toolchain                            │
-│                                                                           │
-│  Framework:  Electron                                                     │
-│  UI layer:   Any rule-mcp-* framework skill                               │
-│  Packaging:  electron-builder (community) / Forge (official)              │
-│  Update:     electron-updater                                              │
-│  Signing:    macOS notarization + Windows Azure/OV certificate            │
-│  CI/CD:      GitHub Actions matrix (macOS + Windows + Linux)              │
-│  Crash:      Sentry for main + renderer processes                         │
-│                                                                           │
-│  electron/                                                                │
-│   ├── main.js           <- app lifecycle + createWindow                    │
-│   ├── preload.js        <- contextBridge only                              │
-│   ├── ipc/              <- domain handler modules                          │
-│   └── helpers/          <- fs, path, venv utilities                        │
-│                                                                           │
-│  IPC pattern:                                                             │
-│   preload: qt.fn = () => ipcRenderer.invoke('channel')                    │
-│   main:    ipcMain.handle('channel', handler)                             │
-│                                                                           │
-│  Security: contextIsolation=true, nodeIntegration=false                   │
-│  Styling:  rule-styleguide-css and rule-styleguide-html                   │
-│  Build:    electron-builder, asar, multi-platform                         │
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  rule-toolchain-electron - Electron Toolchain                               │
+│                                                                             │
+│  Framework:  Electron                                                       │
+│  UI layer:   Any rule-mcp-* framework skill                                 │
+│  Packaging:  electron-builder (community) / Forge (official)                │
+│  Update:     electron-updater                                               │
+│  Signing:    macOS notarization + Windows Azure/OV certificate              │
+│  CI/CD:      GitHub Actions matrix (macOS + Windows + Linux)                │
+│  Crash:      Sentry for main + renderer processes                           │
+│                                                                             │
+│  electron/                                                                  │
+│   ├── main.js           <- app lifecycle + createWindow                     │
+│   ├── preload.js        <- contextBridge only                               │
+│   ├── ipc/              <- domain handler modules                           │
+│   └── helpers/          <- fs, path, venv utilities                         │
+│                                                                             │
+│  IPC pattern:                                                               │
+│   preload: qt.fn = () => ipcRenderer.invoke('channel')                      │
+│   main:    ipcMain.handle('channel', handler)                               │
+│                                                                             │
+│  Security: contextIsolation=true, nodeIntegration=false                     │
+│  Styling:  rule-styleguide-css and rule-styleguide-html                     │
+│  Build:    electron-builder, asar, multi-platform                           │
 │  Signing chain: sign -> notarize -> silent auto-update (macOS)              │
-│  Distribution: Web, GitHub Releases, App Stores, Homebrew                 │
-└───────────────────────────────────────────────────────────────────────────┘
+│  Distribution: Web, GitHub Releases, App Stores, Homebrew                   │
+└─────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
