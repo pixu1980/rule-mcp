@@ -31,17 +31,22 @@ export function messageBucket(kind) {
 export function checkSendGate({ store, sender, recipient, kind = "message", now = Date.now() } = {}) {
   const base = normalizeTrustStore(store);
   const bucket = messageBucket(kind);
+
   if (bucket === null) {
     return { allowed: false, level: 0, required: null, reason: `unknown message kind ${kind}; use notify, ask or prompt` };
   }
+
   const preset = base.preset;
   const required = TRUST_PRESETS[preset]?.[bucket] ?? TRUST_PRESETS.balanced[bucket];
   const level = trustLevel(base, sender ?? {}, { now });
+
   if (level >= required) {
     return { allowed: true, level, required, reason: null };
   }
+
   const target = recipient ? ` to ${recipient}` : "";
   const hint = `grant ${sender?.name ?? "the peer"} (${sender?.sessionId ?? "unknown session"}) level ${required} in ${trustFilePath(sender?.workspace ?? "")} (missing level ${required}; peer has level ${level}).`;
+
   return {
     allowed: false,
     level,
@@ -53,6 +58,7 @@ export function checkSendGate({ store, sender, recipient, kind = "message", now 
 /** Report each live peer's trust level for the intercom_peers output. */
 export function peerTrustReport({ store, peers = [], now = Date.now() } = {}) {
   const base = normalizeTrustStore(store);
+
   return peers.map((peer) => ({
     name: peer.name,
     sessionId: peer.sessionId,
@@ -66,10 +72,13 @@ export function checkRosterGate({ store, sessionId, workspace, action = "assign"
   const base = normalizeTrustStore(store);
   const required = TRUST_PRESETS[base.preset]?.prompt ?? TRUST_PRESETS.balanced.prompt;
   const level = trustLevelForSession(base, { sessionId, workspace }, { now });
+
   if (level >= required) {
     return { allowed: true, level, required, reason: null };
   }
+
   const hint = `grant ${sessionId ?? "the peer"} level ${required} in ${trustFilePath(workspace ?? "")} (missing level ${required}; peer has level ${level}).`;
+
   return {
     allowed: false,
     level,

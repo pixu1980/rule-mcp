@@ -964,13 +964,13 @@ anywhere it is allowed to; worktree isolation is the answer to that, not the che
 
 ### rule-styleguide-json
 
-| Rule                     | Label                                  | What it rejects                                                                                                                                                                     | Also in |
-| ------------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `json-date-iso8601`      | *At fields are ISO 8601 UTC timestamps | A field ending in At stores a UTC instant as an ISO 8601 string ending in Z, such as 2026-01-19T10:15:00Z. Localized dates and bare numbers are not timestamps.                     | -       |
-| `json-no-comments`       | No comments in a .json file            | RFC 8259 JSON has no comment syntax. A .json file that carries // or /* */ is invalid; use .jsonc only for configuration files whose consumer accepts JSONC.                        | -       |
-| `json-no-trailing-comma` | No trailing comma before } or ]        | A comma before the closing brace or bracket is not valid JSON and is easy to miss in review. Remove it in .json and .jsonc files; Prettier keeps it out.                            | -       |
-| `json-schema-present`    | Declared contract files carry $schema  | A JSON file that is a contract — a *.schema.json or *.contract.json file, or an object carrying schemaVersion — declares its schema with $schema and is validated against it in CI. | -       |
-| `json-valid`             | JSON file parses                       | A .json file must parse as strict RFC 8259 JSON; a .jsonc file parses with its comments and trailing commas allowed. Broken syntax in either dialect fails.                         | -       |
+| Rule                     | Label                                  | What it rejects                                                                                                                                                                   | Also in |
+| ------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `json-date-iso8601`      | *At fields are ISO 8601 UTC timestamps | A field ending in At stores a UTC instant as an ISO 8601 string ending in Z, such as 2026-01-19T10:15:00Z. Localized dates and bare numbers are not timestamps.                   | -       |
+| `json-no-comments`       | No comments in a .json file            | RFC 8259 JSON has no comment syntax. A .json file that carries // or /* */ is invalid; use .jsonc only for configuration files whose consumer accepts JSONC.                      | -       |
+| `json-no-trailing-comma` | No trailing comma before } or ]        | A comma before the closing brace or bracket is not valid JSON and is easy to miss in review. Remove it in .json and .jsonc files; Prettier keeps it out.                          | -       |
+| `json-schema-present`    | Declared contract files carry $schema  | A JSON file that is a contract (a *.schema.json or *.contract.json file, or an object carrying schemaVersion) declares its schema with $schema and is validated against it in CI. | -       |
+| `json-valid`             | JSON file parses                       | A .json file must parse as strict RFC 8259 JSON; a .jsonc file parses with its comments and trailing commas allowed. Broken syntax in either dialect fails.                       | -       |
 
 ### rule-styleguide-markdown
 

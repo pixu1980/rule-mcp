@@ -38,7 +38,6 @@ const CAPABILITIES = capabilityRows({
   // worker. The server can send and cannot start a turn, which is `hook`.
   activate: "hook",
 });
-
 /**
  * The pi adapter, over one sessions root.
  *
@@ -49,7 +48,6 @@ const CAPABILITIES = capabilityRows({
  * @param {{ home?: string, root?: string, intercomRoot?: string, now?: () => number, send?: Function }} [options]
  * @returns {object} an adapter that satisfies the contract
  */
-
 export function createPiAdapter({
   home = homedir(),
   root = PI_SESSIONS,
@@ -90,7 +88,9 @@ export function createPiAdapter({
 
       const hits = sessionFiles(dir)
         .map((candidate) => readSessionAt(candidate.file))
+
         .filter((session) => session !== null && session.name.toLowerCase() === wanted)
+
         .filter((session) => projectDir === undefined || session.projectDir === projectDir);
 
       if (hits.length === 1) {
@@ -116,6 +116,7 @@ export function createPiAdapter({
       if (trust) {
         const nowValue = typeof trust.now === "function" ? trust.now() : trust.now;
         const gate = checkSendGate({ store: trust.store, sender: trust.sender, recipient: name, kind: item?.kind ?? "message", ...(nowValue !== undefined && { now: nowValue }) });
+
         if (!gate.allowed) {
           return unsupportedCapability(gate.reason);
         }

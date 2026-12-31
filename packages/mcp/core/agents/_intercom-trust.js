@@ -33,9 +33,11 @@ export function normalizeTrustStore(raw = {}) {
   const preset = Object.hasOwn(TRUST_PRESETS, raw.preset) ? raw.preset : "balanced";
   const expiryDays = Number.isFinite(raw.expiryDays) && raw.expiryDays > 0 ? raw.expiryDays : DEFAULT_EXPIRY_DAYS;
   const store = { preset, expiryDays, peers: { ...raw.peers }, grants: { ...raw.grants } };
+
   if (Array.isArray(raw.audit)) {
     store.audit = [...raw.audit];
   }
+
   return store;
 }
 
@@ -52,13 +54,16 @@ export function loadTrustStore(workspace) {
 export function saveTrustStore(workspace, store) {
   const normalized = normalizeTrustStore(store);
   const path = trustFilePath(workspace);
+
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(normalized, null, 2)}\n`);
+
   return normalized;
 }
 
 function auditLine(action, peer, extra = {}) {
   const parts = [action, peer.peer ?? peerKey(peer), `level ${extra.level ?? peer.level ?? 0}`, `at ${extra.at}`];
+
   return parts.join(" ");
 }
 
@@ -74,6 +79,7 @@ export function grantTrust(store, { name, sessionId, workspace, level, days, now
   const expiresAt = now + ttlDays * DAY_MS;
   const grant = { name, sessionId, workspace, scope, level, grantedAt: now, expiresAt };
   const line = auditLine("grant", { name, sessionId, workspace }, { level, at: now });
+
   return {
     ...base,
     grants: { ...base.grants, [key]: grant },
@@ -86,8 +92,10 @@ export function revokeGrant(store, { name, sessionId, workspace }, { now = Date.
   const base = normalizeTrustStore(store);
   const key = peerKey({ name, sessionId, workspace });
   const grants = { ...base.grants };
+
   delete grants[key];
   const line = auditLine("revoke", { peer: key, level: base.grants[key]?.level ?? 0 }, { at: now });
+
   return { ...base, grants, audit: withAudit(base, { action: "revoke", peer: key, at: now, line }) };
 }
 
@@ -96,6 +104,7 @@ export function expireGrants(store, { now = Date.now() } = {}) {
   const base = normalizeTrustStore(store);
   const grants = {};
   const entries = [...(base.audit ?? [])];
+
   for (const [key, grant] of Object.entries(base.grants)) {
     if (grant.expiresAt < now) {
       entries.push({ action: "expire", peer: key, level: grant.level ?? 0, at: now, line: auditLine("expire", { peer: key }, { level: grant.level ?? 0, at: now }) });
@@ -103,6 +112,7 @@ export function expireGrants(store, { now = Date.now() } = {}) {
       grants[key] = grant;
     }
   }
+
   return { ...base, grants, audit: entries };
 }
 
@@ -113,11 +123,14 @@ export function trustLevel(store, { name, sessionId, workspace }, { now = Date.n
   const grant = normalized.grants[key];
   const override = normalized.peers[key];
   const active = [];
+
   if (grant && grant.expiresAt >= now) {
     active.push(grant.level);
   }
+
   if (override && (override.expiresAt === undefined || override.expiresAt >= now)) {
     active.push(override.level);
   }
+
   return active.length === 0 ? 0 : Math.max(...active);
 }
