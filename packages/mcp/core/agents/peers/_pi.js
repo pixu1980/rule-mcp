@@ -17,6 +17,7 @@ import { join } from "node:path";
 import { capabilityRows, modelDelivery, unsupportedCapability } from "./_contract.js";
 import { PI_SESSIONS, readSessionAt, sessionAt, sessionFiles } from "./_pi-session.js";
 import { runPiIntercomSend } from "./_pi-intercom-run.js";
+import { createEnvelope } from "../_intercom-envelope.js";
 import { presenceOf, readPresence } from "./_pi-presence.js";
 import { observePi } from "./_pi-observe.js";
 
@@ -48,7 +49,14 @@ const CAPABILITIES = capabilityRows({
  * @returns {object} an adapter that satisfies the contract
  */
 
-export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercomRoot = join(home, ".pi", "agent", "intercom"), now = Date.now, send = runPiIntercomSend } = {}) {
+export function createPiAdapter({
+  home = homedir(),
+  root = PI_SESSIONS,
+  intercomRoot = join(home, ".pi", "agent", "intercom"),
+  now = Date.now,
+  send = runPiIntercomSend,
+  workspace = process.cwd(),
+} = {}) {
   const dir = join(home, root);
   const presence = () => readPresence({ root: intercomRoot, now: now() });
 
@@ -106,8 +114,15 @@ export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercom
       // The item id is the idempotency key the extension validates, so a
       // retried delivery is answered without a second one (WS12-T3).
       const run = send({ to: name, text: item?.text, ...(item?.id && { id: item.id }), ...(item?.kind && { kind: item.kind }) });
+      const envelope = createEnvelope({
+        from: { name, sessionId: session.sessionId, workspace: session.workspace ?? session.projectDir ?? workspace },
+        to: name,
+        kind: item?.kind ?? "message",
+        text: item?.text ?? "",
+        ...(item?.id && { id: item.id }),
+      });
 
-      return run.accepted ? { executor: "server", run: () => run } : unsupportedCapability(run.reason);
+      return run.accepted ? { executor: "server", envelope, run: () => ({ ...run, envelope }) } : unsupportedCapability(run.reason);
     },
     wake() {
       return modelDelivery("Run `intercom_peers` and wait until the peer reports idle before sending; pi has no idle notice");

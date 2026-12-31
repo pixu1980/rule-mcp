@@ -26,3 +26,20 @@ test("the receiver verifies sender identity against the live peer list", () => {
   assert.equal(envelope.verifyEnvelope(built, { livePeers: [{ name: "Engineer", sessionId: "s-1", workspace: "/ws/b" }] }).ok, false);
   assert.equal(envelope.verifyEnvelope(built, { livePeers: [] }).ok, false);
 });
+
+test("pi delivery carries the sender envelope without changing the CLI send", () => {
+  const { createPiAdapter } = await import("../peers/_pi.js");
+  let sent;
+  const adapter = createPiAdapter({
+    home: "/tmp/none",
+    workspace: "/ws/a",
+    send: (call) => {
+      sent = call;
+      return { accepted: true, envelopeId: "itm_1", queued: false, reason: null };
+    },
+  });
+  const delivered = adapter.deliver({ name: "video engine", sessionId: "s-1" }, { text: "hi", id: "itm_1", kind: "message" });
+  assert.equal(delivered.envelope.sender.sessionId, "s-1");
+  assert.equal(delivered.envelope.sender.workspace, "/ws/a");
+  assert.deepEqual(sent, { to: "video engine", text: "hi", id: "itm_1", kind: "message" });
+});
