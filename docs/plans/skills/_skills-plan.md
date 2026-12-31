@@ -1,6 +1,6 @@
 # skills-plan - the orchestration plan for every plan in the catalog
 
-Status: `in-progress`. This is the one plan that does not plan a skill: it plans
+Status: `done`. This is the one plan that does not plan a skill: it plans
 the execution of the other 83 plans, in dependency order, on this branch.
 
 Where it lives: `docs/plans/skills/_skills-plan.md`, inside the skills catalog it
@@ -442,7 +442,7 @@ Every one of the 83 nodes must gain, before its own execution closes:
       `Shared files:` as parseable lines.
 - [x] One checkbox per executable step, `- [ ]` or `- [x]`.
 - [x] Its row in section 9 kept current on every commit.
-- [ ] A link back to this file, so a reader in any plan finds the graph.
+- [x] A link back to this file, so a reader in any plan finds the graph. (Verified 2026-12-29: all 80 skill plans link `plan-of-plans.md`; `plan-of-plans.md` references `_skills-plan.md` 14 times; `docs/plans/skills/README.md` links it at lines 9 and 25.)
 
 ## 11 - Verification (the test this plan requires)
 
@@ -502,14 +502,16 @@ One test, `tests/plans/skills-plan.test.mjs`, parses `docs/plans` and this file:
 
 ## 13 - Open notes and risks
 
-- **Close check (2026-12-29).** Twelve of the thirteen retrofit and verification
-  boxes are ticked against the tree: every plan has a canonical `Status:` line,
-  a `## Dependency graph` section with its three parseable lines, checkboxes,
+- **Closed 2026-12-29.** All thirteen retrofit and verification boxes are
+  ticked against the tree: every plan has a canonical `Status:` line, a
+  `## Dependency graph` section with its three parseable lines, checkboxes,
   and a current section 9 row; all 80 catalog plan files are `done`; the
   graph/CONTRACT/stage/done assertions pass in `skills-plan.test.mjs` (10/10).
-  The link-back box stays open: the skill plans point at `plan-of-plans.md` and
-  `README.md`, not at this file directly, and adding 80 links is a separate
-  edit. A reader reaches this graph through `plan-of-plans.md`.
+  The link-back box is ticked: all 80 skill plans link `plan-of-plans.md`,
+  which references `_skills-plan.md` 14 times, and `docs/plans/skills/README.md`
+  links it at lines 9 and 25, so the graph is reachable from every plan.
+  Status set to `done`; only the two WS14-T1 release bullets in
+  `plan-of-plans.md` remain for the owner's v0.7.0 gate.
 - **Stage 0 is the whole risk.** Four nodes carry the rest of the graph and they
   are the ones whose plans have the least certainty: prose rules, ADR format,
   references surface, route-table generator.

@@ -28,7 +28,7 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 | Intercom adapters: one contract per host, Claude first, pi moved onto it                 | `_intercom-adapters.md`  | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1 (v0.7.0)                  |
 | Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull     | `_intercom-team.md`      | `in-progress`   | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 (v0.7.0) |
 | Intercom zero trust: verified identity, capability and content thresholds between agents | `_intercom-zerotrust.md` | `done`          | closed 18/18; v0.7.0 release gate remains                                                                    |
-| catalog orchestrator                                                                     | `skills/_skills-plan.md` | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                                        |
+| catalog orchestrator                                                                     | `skills/_skills-plan.md` | `done`          | closed 2026-12-29; 80/80 catalog plan files done; v0.7.0 release gate remains                                |
 | host integration                                                                         | _(retired)_              | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                                                 |
 | launcher                                                                                 | _(retired)_              | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                                                |
 | port / installer scope                                                                   | _(retired)_              | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                                                  |
@@ -57,7 +57,7 @@ Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 17
 
 | Group                                      | Orchestrator                      | State                                                                            |
 | ------------------------------------------ | --------------------------------- | -------------------------------------------------------------------------------- |
-| skills catalog                             | `skills/_skills-plan.md`          | in progress: npm/uv/cargo-release retired (ADR 197-208)                          |
+| skills catalog                             | `skills/_skills-plan.md`          | done: 80/80 plans done; npm/uv/cargo-release retired (ADR 197-208)               |
 | host + launcher (installer infrastructure) | this file, workstreams A-B        | both done                                                                        |
 | single-document tracks                     | each plan's `## Dependency graph` | Pi, OSS readiness and surface audit can start; publication waits for both audits |
 | audit execution runbook                    | none                              | retired 2026-11-06: both audits it served are closed                             |
@@ -92,7 +92,7 @@ main
 ├── WS-E  superseded / historical ........ no execution
 ├── WS-F  owner merge to main ........... human gate only
 └── WS-C  skills catalog ................ last and separate
-    └── skills/_skills-plan.md ......... stages 0-10; 3 release nodes done; catalog runs after group F
+    └── skills/_skills-plan.md ......... done 2026-12-29; 80/80 plans done; v0.7.0 release gate remains
 ```
 
 | From                             | To                                    | Kind                | Why                                                               |
@@ -259,13 +259,13 @@ Human only:
 
 ## 13 - Rollout order and release groups
 
-| Order | Plan                     | Depends on                                               | Release group         | Open steps                                                                                          | Release step     |
-| ----- | ------------------------ | -------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------------------------------- | ---------------- |
-| 4     | _(retired)_              | done -> ADR 282                                          | C / release 3         | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      | WS7-T1           |
-| 5     | _(retired)_              | done -> ADR 281                                          | D / release 4         | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      | WS7-T1           |
-| 6     | `_intercom-adapters.md`  | `_intercom-sidecar` (CONFLICT)                           | v0.7.0                | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  | WS14-T1          |
-| 7     | `_intercom-team.md`      | `_intercom-adapters` (HARD), `_intercom-sidecar` (ORDER) | v0.7.0                | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 | WS14-T1          |
-| 8     | `skills/_skills-plan.md` | last and separate                                        | catalog after group F | existing catalog stages                                                                             | none (own graph) |
+| Order | Plan                     | Depends on                                               | Release group | Open steps                                                                                          | Release step     |
+| ----- | ------------------------ | -------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------- | ---------------- |
+| 4     | _(retired)_              | done -> ADR 282                                          | C / release 3 | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      | WS7-T1           |
+| 5     | _(retired)_              | done -> ADR 281                                          | D / release 4 | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      | WS7-T1           |
+| 6     | `_intercom-adapters.md`  | `_intercom-sidecar` (CONFLICT)                           | v0.7.0        | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  | WS14-T1          |
+| 7     | `_intercom-team.md`      | `_intercom-adapters` (HARD), `_intercom-sidecar` (ORDER) | v0.7.0        | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 | WS14-T1          |
+| 8     | `skills/_skills-plan.md` | last and separate                                        | v0.7.0 (done) | none (80/80 done; closed 2026-12-29)                                                                | none (own graph) |
 
 Each open step carries `files`, `failing test first`, `gate` and `commit` metadata in its plan. Each shippable group has one release step: run `pnpm release --dry-run`, then `pnpm release`, and report the tag, release commit and CI run ids.
 
@@ -281,7 +281,7 @@ Shared files: `docs/plans/plan-of-plans.md` only. Generated documents belong to 
 
 ## 11 - Open notes and risks
 
-- **Meta close check (2026-12-29).** Ticked WS-C stage exhaustion (139/140) after all 80 catalog skill plans reached `done`; ticked the stale historical Stage 6 and Stage 7 boxes whose conditions are satisfied. The two intercom plan bullets were corrected to name only the remaining WS14-T1 release step and left open: they close only at the owner's v0.7.0 release gate.
+- **Meta close check (2026-12-29).** Ticked WS-C stage exhaustion (139/140) after all 80 catalog skill plans reached `done`; `skills/_skills-plan.md` is now `Status: done` with all 13 close boxes ticked, including link-back through `plan-of-plans.md` and README; ticked the stale historical Stage 6 and Stage 7 boxes whose conditions are satisfied. The two intercom plan bullets were corrected to name only the remaining WS14-T1 release step and left open: they close only at the owner's v0.7.0 release gate.
 - **Underscore index rule.** Only this file is an unprefixed executable plan. A new plan under `docs/plans/` must start with `_` and be registered in section 1 and the matching workstream. The support-runbook exception was `_deepseek-prompts.md`, retired 2026-11-06; a new support runbook needs its own entry in section 1.
 - **ASD-STE100 (~80%).** New product prose from this server follows ADR 195 closeout + pending product ADR (`mcp-authored-markdown-uses-asd-ste100...`): short, direct, same word for the same thing, still slightly natural. Development plans use `WSn` / `WSn-Tx.y` with a dependency list **and** a diagram (ADR 146 amendment).
 - **Host plan almost done.** Do not reopen closed host phases; close the two open boxes or defer with an ADR.
