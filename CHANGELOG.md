@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
+- **intercom**: simplify audit line fields (`128db9a`)
 - **intercom**: drop unreachable preset and store fallbacks (`8202d2a`)
 
 ### Documentation
