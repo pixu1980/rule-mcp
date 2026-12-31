@@ -14,6 +14,11 @@ tags:
   - tokens
   - ai
 frameworks: [all]
+guardrails:
+  - ai-prompt-points-not-pastes
+  - ai-prompt-teaching-no-code
+  - ai-prompt-output-reviewed
+  - ai-prompt-owner-named
 ---
 
 # rule-ai-prompting - Working with an agent without outsourcing the thinking
@@ -48,24 +53,15 @@ Then read the answer as a proposal, not a result.
 ## Context engineering beats prompt tricks
 
 The phrasing matters far less than what is in the window when the model reads it.
-The levers below are the short version;
-[rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md) is
-the skill that owns the window - what earns a place in it, why adding a file can
-make an answer worse, and when to compact, hand off or start fresh.
+Budget rules - token budget, compaction threshold, retrieval over paste - live in
+[rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md), which
+owns the window; this skill keeps only the prompt-facing summary.
 
-The levers, in order of effect:
+The levers are defined there, in the order that matters: the real evidence,
+the noise removed, repeated explanation moved to the repository instruction
+file, and paths instead of pasted files.
 
-- **Put the real thing in.** A schema, a failing test, an error with its stack.
-- **Keep the noise out.** Forty files explored, three abandoned directions and a
-  debugging session all sit in the window and all compete for attention. Start a
-  fresh context for a new phase; do not carry the whole session into a task
-  that needs none of it.
-- **Write down what repeats.** Anything explained twice belongs in the repository
-  instruction file, not in the next prompt.
-- **Point, do not paste.** A path the agent can read beats a wall of pasted code,
-  and costs a fraction of the tokens.
-
-The rule-mcp tools exist for this last point: routing loads only the sections that
+The rule-mcp tools exist for that last lever: routing loads only the sections that
 match, `mode=tldr` returns ranked sections instead of a whole file, and tokensave
 answers structural questions from a code graph rather than from reading files.
 NEVER spawn subagents for research or implementation - they burn tokens. Use
@@ -136,8 +132,12 @@ Use it heavily for learning. Use it carefully for producing.
 
 ## Reviewing what comes back
 
+The review step is owned by
+[rule-process-code-review](../rule-process-code-review/SKILL.md); the scope
+contract by [rule-process-ai](../rule-process-ai/SKILL.md).
+
 - **Does it do what was asked, and only that?** Unrequested extras are the most
-  common defect (see [rule-process-ai](../rule-process-ai/SKILL.md)).
+  common defect.
 - **Does every API in it exist?** Confident invention is the failure mode of
   these models. Verify against the evidence, not against how right it sounds.
 - **Did the tests come first, and do they fail without the change?**
@@ -150,10 +150,15 @@ Reprompting a third time on the same problem usually means the problem is not
 the prompt. Read the code. Add a log line. Reproduce it smaller. Five minutes of
 reading often beats three more attempts, and it leaves you knowing something.
 
+This stop condition sits in the lifecycle owned by
+[rule-process-ai](../rule-process-ai/SKILL.md); the context budget is owned by
+[rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md).
+
 ## See also
 
 - [rule-process-ai](../rule-process-ai/SKILL.md) - where these prompts sit in the lifecycle
 - `rule_tool_compress` / `/rule-compress` - sole compression engine (ADR 107)
 - [rule-process-ai](../rule-process-ai/SKILL.md) - the scope contract to hold agents to
 - [rule-ai-context-engineering](../rule-ai-context-engineering/SKILL.md) - managing the window this prompt lands in
+- [rule-ai-agent-architecture](../rule-ai-agent-architecture/SKILL.md) - the shared AI floor this prompt is measured against
 - [rule-ai-evals](../rule-ai-evals/SKILL.md) - measuring an AI feature rather than trusting it

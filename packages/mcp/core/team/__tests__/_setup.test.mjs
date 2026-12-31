@@ -11,7 +11,14 @@ process.env.RULE_MCP_HOME = home;
 delete process.env.RULE_MCP_STATE_DIR;
 const { runTeamAction } = await import("../../../tools/team/_actions.js");
 const { readTeam, teamFile } = await import("../index.js");
-
+const { grantTrust, loadTrustStore, saveTrustStore } = await import("../../agents/_intercom-trust.js");
+function fund(repository, ...sessionIds) {
+  let store = loadTrustStore(repository);
+  for (const sessionId of sessionIds) {
+    store = grantTrust(store, { name: sessionId, sessionId, workspace: repository, level: 3, days: 30, now: Date.now() });
+  }
+  saveTrustStore(repository, store);
+}
 after(() => {
   for (const [key, value] of Object.entries(saved)) {
     if (value === undefined) {
@@ -28,6 +35,7 @@ const repository = join(home, "repo");
 mkdirSync(repository);
 mkdirSync(join(repository, "w-qa"));
 mkdirSync(join(repository, "w-arch"));
+fund(repository, "codex-real-id");
 const selection = {
   teamId: "project",
   lead: { host: "codex", runtime: "local", sessionId: "codex-real-id" },
@@ -109,6 +117,7 @@ test("a confirmed roster change preserves unrelated project configuration", () =
   mkdirSync(join(root, ".context"), { recursive: true });
   mkdirSync(join(root, "w-qa"), { recursive: true });
   mkdirSync(join(root, "w-arch"), { recursive: true });
+  fund(root, "codex-real-id");
   writeFileSync(join(root, ".context/team.json"), JSON.stringify({ version: 1, roles: {}, members: [], note: "owner setting" }));
   const answer = runTeamAction({ action: "setup", repository: root, ...selection, confirm: true });
   assert.equal(answer.isError, false, answer.text);
@@ -120,6 +129,7 @@ test("worktree members retain their selected directory in the team record", () =
   const worktree = join(home, "worker-tree");
   mkdirSync(root);
   mkdirSync(worktree);
+  fund(root, "codex-real-id");
   const answer = runTeamAction({ action: "setup", repository: root, ...selection, members: [{ ...selection.members[0], isolation: "worktree", worktree }], confirm: true });
   assert.equal(answer.isError, false, answer.text);
   assert.ok(readTeam(root, "project").members[0].worktree.endsWith("worker-tree"));

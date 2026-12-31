@@ -2,6 +2,10 @@
 
 > **Scope:** Dynamic Feedback | **WCAG:** 1.1.1, 1.3.1, 2.2.1, 4.1.3
 
+| APG pattern | Native first                                             | Verdict     |
+| ----------- | -------------------------------------------------------- | ----------- |
+| Alert       | `role="status"` for polite, `role="alert"` for assertive | ARIA needed |
+
 ## Core Rules
 
 1. **Alerts:** Critical errors MUST use `role="alert"` (equivalent to `aria-live="assertive"`).

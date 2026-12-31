@@ -1,7 +1,7 @@
 ---
 name: rule-toolchain-rspack
 description: >-
-  Use when configuring Rspack as build tool. Covers rspack.config.ts, CSS, bundle optimization, code splitting, type checking, and debugging.
+  Use when configuring Rspack 2.x as the build tool. Covers rspack.config.mjs in pure ESM, CSS, bundle optimization, split chunks, asset modules, type checking, profiling and 1.x to 2.x migration.
 tags:
   - "rspack"
   - "build-tool"
@@ -10,6 +10,7 @@ tags:
   - "frontend"
 frameworks: [all]
 inherits: [rule-toolchain]
+guardrails: [rspack-no-experiments-css, rspack-html-plugin, rspack-devtool-not-sourcemap, rspack-no-bundler-analyzer]
 ---
 
 # rule-toolchain-rspack - Rspack Build Toolchain
@@ -17,96 +18,119 @@ inherits: [rule-toolchain]
 ## Overview
 
 Rspack is a Rust-based bundler compatible with webpack 5 APIs and plugin ecosystem.
-This skill covers configuration, CSS strategy, bundle optimization, split chunks, type checking, and debugging.
+This skill covers Rspack 2.x (registry latest `@rspack/core` 2.3.7 at verification; Node 20.19+ or 22.12+). The 2.x packages are pure ESM.
 
-Official docs: http://rspack.rs/llms.txt (v2) - http://v1.rspack.rs/llms.txt (v1)
+Official docs: https://rspack.rs/llms.txt (v2) - https://v1.rspack.rs/llms.txt (v1)
 
-## Rspack Configuration (rspack.config.ts)
+## Rspack Configuration (rspack.config.mjs)
 
-```typescript
-import { defineConfig } from "@rspack/cli";
+```javascript
+import { rspack } from "@rspack/core";
 
-export default defineConfig({
+const isProduction = process.env.NODE_ENV === "production";
+
+export default {
   entry: { main: "./src/index.js" },
   output: {
     path: "./dist",
     filename: "[name].[contenthash].js",
+    publicPath: "/",
   },
-  target: "es2022",
-  mode: process.env.NODE_ENV === "production" ? "production" : "development",
-  devtool: process.env.NODE_ENV === "production" ? false : "source-map",
-  experiments: {
-    css: true,
-  },
-  builtins: {
-    html: [{ template: "./src/index.html" }],
-  },
+  mode: isProduction ? "production" : "development",
+  devtool: isProduction ? false : "cheap-module-source-map",
   module: {
     rules: [
       {
-        test: /\.js$/,
+        test: /\.css$/i,
+        type: "css/auto",
+      },
+      {
+        test: /\.(?:js|mjs|jsx|ts|tsx)$/,
         exclude: [/node_modules/],
         loader: "builtin:swc-loader",
         options: {
-          sourceMap: true,
-          jsc: { parser: { syntax: "ecmascript" } },
+          detectSyntax: "auto",
+          jsc: { transform: { react: { runtime: "automatic" } } },
         },
+      },
+      {
+        test: /\.(png|jpe?g|gif|svg|woff2?)$/i,
+        type: "asset/resource",
       },
     ],
   },
-});
+  plugins: [new rspack.HtmlRspackPlugin({ template: "./src/index.html" })],
+  optimization: {
+    splitChunks: {
+      chunks: "all",
+    },
+  },
+};
 ```
+
+- `HtmlRspackPlugin` replaced `builtins.html`; pass `template` for your own HTML file, or rely on the built-in template.
+- `target` is omitted on purpose: it defaults to `browserslist` when configured, otherwise `web`. Declare it only when the project deviates from that default.
+- `devtool` is the source-map option. In 2.x its defaults are `cheap-module-source-map` in development and `false` in production under `@rspack/cli`.
+- `output.path` and `output.publicPath` are declared explicitly.
 
 ## CLI
 
-If `@rspack/cli` is installed:
+With `@rspack/cli` installed:
 
 - `rspack dev` - local development server with HMR
 - `rspack build` - production build
 - `rspack preview` - local production preview
 
+`@rspack/cli` 2.x no longer depends on `@rspack/dev-server`: install it manually when `rspack dev` or `rspack preview` needs it.
+
 ## CSS Strategy
 
-Choose one of three approaches:
+CSS works by default in 2.x; there is no `experiments.css` flag. Select the behavior in `module.rules` with one of the four types:
 
-| Approach                                | Config                                  | Best For                           |
-| --------------------------------------- | --------------------------------------- | ---------------------------------- |
-| **Built-in CSS**                        | `experiments: { css: true }`            | Modern projects, no legacy loaders |
-| **css-loader + CssExtractRspackPlugin** | `css-loader` + `CssExtractRspackPlugin` | Webpack migration compat           |
-| **style-loader**                        | `style-loader`                          | Pure style-in-JS injection         |
+| Type         | Behavior                                                                  |
+| ------------ | ------------------------------------------------------------------------- |
+| `css`        | Plain CSS, no CSS Modules features                                        |
+| `css/auto`   | Auto-detect: `*.module.css` / `*.modules.css` are Modules, the rest plain |
+| `css/module` | Force CSS Modules with local scope by default                             |
+| `css/global` | CSS Modules with global scope by default                                  |
 
-### Built-in CSS (recommended for new projects)
-
-```typescript
-experiments: {
-  css: true,
-},
+```javascript
+module: {
+  rules: [
+    { test: /\.css$/i, type: "css/auto" },
+    { test: /\.global\.css$/i, type: "css/global" },
+  ],
+}
 ```
 
-This enables native CSS handling without extra loaders. Supports:
-
-- `type: "css"` - global CSS
-- `type: "css/auto"` - auto-detect CSS modules via `*.module.css`
-- `type: "css/module"` - CSS Modules
-
-Optional enhancements:
-
-- `builtin:lightningcss-loader` - syntax downgrade + vendor prefixing
-- `sass-loader` / `less-loader` - Sass/Less preprocessing
-- If using Tailwind CSS: use `@tailwindcss/vite` or PostCSS plugin with `postcss-loader`
+- **Default export type.** Built-in CSS uses `exportType: "link"` and emits stylesheet output; `text`, `css-style-sheet` and `style` change what JavaScript receives.
+- **Lightning CSS.** `builtin:lightningcss-loader` replaces `postcss-loader` and autoprefixer for syntax downgrade and vendor prefixing with `targets` options. It requires standards-compliant CSS.
+- **Preprocessors.** `sass-loader` with `sass-embedded` (`api: "modern-compiler"`) and `less-loader`, only when the project already uses them; keep `type: "css/auto"` or `"css"` on the rule.
+- **Extraction.** Built-in CSS already emits CSS files through `exportType: "link"`. `CssExtractRspackPlugin` is for the `css-loader` path (webpack migration, replacing `mini-css-extract-plugin`): `rspack.CssExtractRspackPlugin.loader` plus `css-loader` with `type: "javascript/auto"`. It cannot be combined with the built-in CSS types.
+- **Tailwind.** Tailwind v4 uses `@tailwindcss/webpack` with `type: "css"` and `@import "tailwindcss"`; an older Tailwind goes through its PostCSS plugin with `postcss-loader`. Do not copy Vite-specific setup into an Rspack config.
 
 ## Bundle Optimization
 
 - Prefer dynamic `import()` for non-critical code paths
-- Keep `target` aligned with real compatibility requirements (default: `"es2022"`)
-- Use `RspackCssExtractPlugin` or built-in CSS to avoid FOUC
-- Enable `sourcemap: true` for development, `false` for production
+- Keep `target` at its default unless real compatibility requirements differ
+- Avoid `style-loader` injection when the built-in CSS or `CssExtractRspackPlugin` path fits
+- Production source maps are a decision: `devtool: false` by default, `source-map` or `hidden-source-map` only when maps are stored privately
 
 ## Code Splitting (splitChunks)
 
+### Route-level split
+
+```javascript
+function openSettings() {
+  return import("./routes/settings.js");
+}
+```
+
+Dynamic `import()` creates an async chunk without a `splitChunks` rule.
+
 ### Default production baseline
 
-```typescript
+```javascript
 optimization: {
   splitChunks: {
     chunks: "all",
@@ -116,7 +140,7 @@ optimization: {
 
 ### Split a large shared chunk
 
-```typescript
+```javascript
 optimization: {
   splitChunks: {
     chunks: "all",
@@ -127,14 +151,14 @@ optimization: {
 
 ### Named vendor chunk (only when cache reuse across routes is intentional)
 
-```typescript
+```javascript
 optimization: {
   splitChunks: {
     cacheGroups: {
       vendors: {
         test: /[\\/]node_modules[\\/]/,
         chunks: "all",
-        name: "vendors",
+        idHint: "vendors",
         priority: 10,
       },
     },
@@ -142,7 +166,7 @@ optimization: {
 }
 ```
 
-**Warning**: Fixed `name` merges all matching modules into one chunk, increasing coupling between routes. Prefer keeping `name` unset and using `idHint` for filename identity.
+**Warning**: fixed `name` merges all matching modules into one chunk, increasing coupling between routes. Leave `name` unset and use `idHint` for filename identity.
 
 ### Key rules
 
@@ -153,52 +177,54 @@ optimization: {
 
 ## Type Checking
 
-- Use `ts-checker-rspack-plugin` for integrated dev/build type checks
-- Or run `tsc --noEmit` / `vue-tsc --noEmit` as an explicit script step
+Decision rule: `ts-checker-rspack-plugin` in development for fast feedback, and `tsc --noEmit` (or `vue-tsc --noEmit`) as the CI gate. `builtin:swc-loader` transpiles only and never type checks. A project that wants one mechanism uses `tsc`; the plugin never replaces the CI gate. In build mode the plugin blocks until type checking finishes, so use its incremental mode when checking slows the build.
 
 ## Asset Management
 
 - Import source-managed assets from project source directories, not from `public`
 - Reference `public` files by absolute URL path
 - Prefer asset modules (`asset`, `asset/resource`, `asset/inline`, `asset/source`) over legacy loaders
+- Declare `output.assetModuleFilename` when hashed or named asset files matter, for example `assets/[name].[contenthash][ext]`
+- `output.publicPath` sets the URL prefix the browser requests assets from
 
 ## Profiling and Debugging
 
-### Quick performance trace
-
 ```bash
-RSPACK_PROFILE=TRACE RSPACK_TRACE_LAYER=logger RSPACK_TRACE_OUTPUT=./trace.json rspack build
+RSPACK_PROFILE=ALL rspack build
+RSPACK_PROFILE=info RSPACK_TRACE_LAYER=logger RSPACK_TRACE_OUTPUT=log.txt rspack build
+RSPACK_TRACE_LAYER=perfetto RSPACK_TRACE_OUTPUT=perfetto.pftrace rspack build
 ```
 
-### Crash debugging (Segmentation fault / deadlock)
+- `RSPACK_PROFILE` accepts `OVERVIEW` (default), `ALL`, a level such as `trace` or `info`, or comma-separated filter directives.
+- `RSPACK_TRACE_LAYER` selects the `logger` layer (JSON Lines) or `perfetto`; the `perfetto` layer requires `@rspack-debug/core`.
+- `RSPACK_TRACE_OUTPUT` writes to a relative path inside `.rspack-profile-${timestamp}-${pid}/`, an absolute path, or `stdout`/`stderr` for the logger. The default is `rspack.log` or `rspack.pftrace` in that folder; open `.pftrace` in ui.perfetto.dev.
+- The built-in `webpack-bundler-analyzer` and `--analyze` flag are removed; use Rsdoctor for bundle analysis.
 
-1. Install LLDB: `xcode-select --install` (macOS) or `apt-get install lldb` (Linux)
-2. Replace production packages with debug versions via `@rspack-debug/*` series
-3. Run the automatic setup script:
-   ```bash
-   node node_modules/@rspack-debug/core/scripts/setup_debug_deps.cjs
-   ```
-4. Rebuild with `rspack build` and capture backtrace
+## Migration: Rspack 1.x to 2.x
 
-### Slow build diagnosis
+1. Upgrade `@rspack/core`, `@rspack/cli`, `@rspack/dev-server` and `@rspack/plugin-react-refresh` to 2.x; Node must be 20.19+ or 22.12+.
+2. Packages are pure ESM (CommonJS builds removed); the config is `rspack.config.mjs`. Install `@rspack/dev-server` manually for `rspack dev` and `rspack preview`.
+3. Remove `experiments.css`; configure `type` in `module.rules` instead.
+4. Replace `builtins.html` with `new rspack.HtmlRspackPlugin()`; the plugin's `sri` option moved to `SubresourceIntegrityPlugin`.
+5. Remove `output.charset`, `module.unsafeCache`, `module.parser.javascript.strictExportPresence` and `optimization.removeAvailableModules`; `exportsPresence` now defaults to `error`.
+6. `--analyze` and the built-in `webpack-bundler-analyzer` are gone; use Rsdoctor.
+7. `experiments.pureFunctions` is the new opt-in for function-level tree shaking.
+8. Follow the official guide: https://rspack.rs/guide/migration/rspack_1.x
 
-1. Capture a trace: `RSPACK_PROFILE=TRACE RSPACK_TRACE_LAYER=logger RSPACK_TRACE_OUTPUT=./trace.json rspack build`
-2. Run analysis: `node node_modules/@rspack/tracing/scripts/analyze_trace.js trace.json`
-3. Map slow spans to actionable fixes using the official bottleneck reference
+## Source Maps and Security
 
-## Migration: Rspack 1.x -> v2
+- `devtool: false` is the production default; enable `source-map` or `hidden-source-map` only when maps are stored privately.
+- Do not publish `.map` files to public servers or CDNs without an access decision.
 
-1. Read the official migration guide: https://rspack.rs/guide/migration/rspack_1.x
-2. Upgrade packages: `@rspack/core`, `@rspack/cli`, `@rspack/dev-server`, `@rspack/plugin-react-refresh`
-3. Remove deprecated options
-4. Run build and test commands
+## Shared family rules
 
-## Security
+Cross-bundler rules - env secrets, dev-server exposure, target, IO, source maps and pinned dependencies - live in [rule-toolchain](../rule-toolchain/SKILL.md) and [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md). This skill shows only the Rspack options.
 
-- Do not publish `.map` files to public servers/CDNs when production source maps are enabled
+- **Dev server.** `devServer.allowedHosts` defaults to `"auto"` (localhost and the configured host). List explicit hostnames such as `["app.example.test", ".example.test"]`; never set `"all"`, which disables host checking and opens DNS rebinding.
 
 ## See also
 
+- [rule-toolchain](../rule-toolchain/SKILL.md) - Shared bundler family rules
 - [rule-toolchain-vite](../rule-toolchain-vite/SKILL.md) - Vite build tool (alternative bundler)
 - [rule-toolchain-parcel](../rule-toolchain-parcel/SKILL.md) - Parcel zero-config bundler
 - [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md) - Package management

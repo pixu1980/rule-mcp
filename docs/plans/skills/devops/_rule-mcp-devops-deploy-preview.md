@@ -1,7 +1,7 @@
 # rule-devops-deploy-preview - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#60`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 16/16 (ten rules incl backlog). Index row `#60`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-docker` (same series) and `rule-devops`
@@ -79,39 +79,39 @@ replace. Otherwise the template silently rots into something that almost works.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape, with the preview pipeline as its own
-      concern rather than a section of the docker skill.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the devops family shape, with the preview pipeline as its own
+      concern rather than a section of the docker skill (ADR 327).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328, including the four retained backlog rules).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-deploy-preview/`: `clean/`, `unlisted/`,
+- [x] `tests/fixtures/devops-deploy-preview/`: `clean/`, `unlisted/`,
       `unserved-templates/`, `invalid-yaml/`, `unlabelled-todos/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-devops-deploy-preview`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-devops-deploy-preview`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-devops-deploy-preview/guardrails/`: six rule files plus
+- [x] `skills/rule-devops-deploy-preview/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Doors and templates
 
-- [ ] `rule-devops` table row; delete the `"rule-devops"` gap entry.
-- [ ] `rule-mcp` dispatcher row.
-- [ ] Move `assets/templates/` under `references/` and consume the
+- [x] `rule-devops` table row; delete the `"rule-devops"` gap entry.
+- [x] `rule-mcp` dispatcher row.
+- [x] Move `assets/templates/` under `references/` and consume the
       served-references surface from `rule-platform-desktop`.
-- [ ] Parse both templates in the suite; label every `# TODO`.
+- [x] Parse both templates in the suite; label every `# TODO`.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-deploy-preview/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Template parse and TODO coverage.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-deploy-preview/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Template parse and TODO coverage.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -139,9 +139,9 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-deploy-preview/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -158,6 +158,54 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 327 records the devops family shape (one concern per
+  leaf; preview owns GitLab review-app pipeline, DOCR build, App Spec, dynamic
+  URL, teardown; templates move under references, served and parsed). ADR 328
+  records the ten Tier B advisory rules (six core plus owner-decided retained
+  backlog `preview-on-stop`, `preview-auto-stop`, `preview-no-secrets-spec`,
+  `preview-envsubst-whitelist`) with dual detection and no promotion.
+- Re-measured state: body 107 lines (plan says 111), `assets/templates/` holds
+  two files with five `# TODO` markers, no `guardrails/` or `references/`.
+  The `rule-devops` area table row and Quick Selection line already exist
+  (plan's missing-row evidence is stale; `ROUTER_GAPS` is empty); only the
+  `rule-mcp` dispatcher row is still missing.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-deploy-preview/`; shared pairs live in
+  `devops-deploy-preview-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`.
+- Phase 4 complete: preview guardrail suite 21/21 (ten rules + template suite);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); template
+  parse and labelled TODO coverage pass; preview leaf 0, catalog 0, templates
+  0; census current, lint exit 0 and `node --check` ok; no `typecheck` script.
+- Phase 3 complete: verified `rule-devops` table row already present and
+  `ROUTER_GAPS` empty (no edit needed); added `rule-devops-deploy-preview` dispatcher row to `skills/rule/SKILL.md`; moved
+  `assets/templates/` to `references/templates/` and updated body links;
+  resource count 204 -> 205 (`rule://rule-devops-deploy-preview/references`);
+  added labelled `# TODO adapt: ...` to CI template and `_templates.test.mjs`
+  parses both templates with `parseYaml` and asserts every template ships a
+  labelled TODO marker. Preview rule scan 0, dispatcher 0, templates 0.
+- Phase 2 complete: ten Tier B advisory rules under
+  `skills/rule-devops-deploy-preview/guardrails/` (core:
+  `preview-listed-in-area`, `preview-templates-served`,
+  `preview-templates-parse`, `preview-todos-labelled`, `preview-owner-named`,
+  `preview-no-stale-skill-id`; backlog: `preview-on-stop`,
+  `preview-auto-stop`, `preview-no-secrets-spec`,
+  `preview-envsubst-whitelist`) with `_preview-source.js` helper, `index.js`
+  and matching frontmatter; real YAML parsing via `context.helpers.parseYaml`
+  (`yaml` 2.9.1 dependency, ADR 328 amendment); `preview-no-stale-skill-id`
+  catalog-wide (0 findings); corpus all ten 1.00/1.00; no promotion step.
+  Catalog scan: 0 findings across catalog, deploy-preview leaf 0, both template
+  files 0; area table row already present (plan evidence stale), dispatcher row
+  remains for Phase 3; census 321 rules in 59 skill directories.
+- Phase 1 complete: ten fixture trees under
+  `scripts/__tests__/fixtures/devops-deploy-preview/` (`clean`, `unlisted`,
+  `unserved-templates`, `invalid-yaml`, `unlabelled-todos`, `unnamed-owner`,
+  `missing-on-stop`, `missing-auto-stop`, `secret-in-spec`,
+  `unwhitelisted-envsubst`), `devops-deploy-preview-corpus.mjs` with ten
+  CORPUS pairs (twenty entries) and ten red suites failing `rule not found`.
+- Backlog implementation is tracked in Phase 1/2/4 extra fixtures, suites and
+  rules per owner standing decision.
 - The self-contradiction in `rule-devops` - a Quick Selection line for a row the
   table does not carry - is the clearest evidence yet that Quick Selection and
   table need the same source. The router plan makes both generated.

@@ -3,15 +3,15 @@
   "files": [
     {
       "file": "13-skills.md",
-      "sha256": "8465dd865aaff3eb854dd656f78b11b14bdbfffdbd0bc466e9086571f0920cca"
+      "sha256": "d258ceeceb799084c9a86fbcf1d8c603241a605617d48105425b8ee0ee5d6601"
     },
     {
       "file": "14-tools.md",
-      "sha256": "9b09bed3e6a4a770bbd024cd62f29985a2afbb6827f8292e5ba70aa2a270287b"
+      "sha256": "8ac5339775cd207e2fbf4062a881818f641d0a641a62331a6b54ba464c8d7353"
     },
     {
       "file": "15-prompts.md",
-      "sha256": "a282170e1f2fa5ec1e2108a1b70814a792351863dc48f03abe9a54e209647825"
+      "sha256": "7b190e7473042b5eaa6fcf552f77d9578d4d66df37bccd85255eb245e5fc022f"
     },
     {
       "file": "16-instructions.md",
@@ -23,19 +23,19 @@
     },
     {
       "file": "18-personas.md",
-      "sha256": "503e0f0eebeb6fc41a111cbd61402d5c0212fa119b18505ece54002f24ede3ba"
+      "sha256": "2695271d1c91f9703e1b97711d002a3b6775ebf3632c4c0a8261e7dbca96b58c"
     },
     {
       "file": "19-guardrails.md",
-      "sha256": "4e52edd2cafe92c4e3b610dfb2d89b644331ae731b69546b92868c5108a80dba"
+      "sha256": "a638a7841e4a31482a26e8c778c4b4bb33028f90400ee306cea585e5e0ab4862"
     },
     {
       "file": "20-resources.md",
-      "sha256": "b288f4f84667257ce4a2629189d701c4c2da7219df05887d92dcb625f50cde59"
+      "sha256": "14aeab51e1652a58daa8fe9de221fb8bc522d8dae27bc7ec473d2182ee3f3d49"
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "1c25334a5c547d1eeaa3c7ac2ca647daad8feee99db71ae188b8a30466d61478"
+      "sha256": "72e5a1ad82ca2e81865c201ad23106ab9b8467d2a6959e11588f45a994926575"
     },
     {
       "file": "22-install-targets.md",
@@ -43,7 +43,7 @@
     },
     {
       "file": "23-env-readers.md",
-      "sha256": "95cc8dc7d88ba6781ecc761d04b780f23e0dc2b571a8abb1b83363ecdac015b5"
+      "sha256": "5c00e79b432141ed333d23747c7b726fe2401a422298ab2f5012ef8812cc7afe"
     }
   ]
 }

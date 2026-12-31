@@ -1,66 +1,63 @@
 ---
 name: rule-platform-library
 description: >-
-  Use when developing reusable npm packages. Covers pnpm structure, public API design, TypeScript exports, dual CJS/ESM, and semantic versioning.
+  Use when shaping an npm package: public API contract, exports map, dual ESM/CJS build, tree-shaking and semantic versioning.
 tags:
   - "platform"
   - "library"
 frameworks: [all]
+guardrails:
+  - library-changelog-generated
+  - library-no-duplicate-file-tree
+  - library-no-local-publish
+  - library-no-stale-skill-id
+  - library-owner-named
+  - library-semver-language
 ---
 
 # rule-platform-library - Library / Package Development with rule-mcp Principles
 
-This skill covers **reusable code packages** published to pnpm or bundled into other projects.
+This skill owns the package surface: the public API contract, the `exports` map, the dual ESM/CJS build, tree-shaking and the monorepo consumer note. Publishing, changelogs, folder layout, workspaces, tests and JSDoc belong to their named owners.
 
-## When to use rule-platform-library
+## When to use
 
-- Creating a reusable JavaScript/TypeScript library
-- Extracting shared logic from a monorepo into a package
-- Publishing a component library, utility package, or SDK
-- Setting up dual CJS/ESM distribution
-- Establishing API surface contracts and deprecation policies
+- Creating a reusable JavaScript/TypeScript library or SDK
+- Designing a public API surface, `exports` map or deprecation policy
+- Setting up dual ESM/CJS distribution and tree-shaking
+- Consuming a local package from a pnpm workspace
 
 ## Core Rules
 
-1. **Public API is explicit** - every exported symbol is intentional and documented
-2. **Zero runtime dependencies** where possible - if needed, audit carefully
-3. **Semantic versioning** - breaking changes bump major, new features bump minor, fixes bump patch
-4. **ES modules first** - CJS provided via wrapper for compatibility
-5. **Barrel pattern** - `index.js` re-exports the public API, internal files prefixed with `_`
-6. **JSDoc required** on all public exports - types, params, returns, examples
-7. **Tests required** - node:test or Vitest, minimum 80% coverage on public API
-8. **CHANGELOG.md** - keep a human-readable changelog per release
+- **Public API is explicit** - every exported symbol is an intentional promise; keep internals under `_` and out of `exports`.
+- **Semantic versioning** - breaking changes bump major, new features bump minor, fixes bump patch.
+- **ES modules first** - CJS is provided for compatibility through the build.
+- **Zero runtime dependencies** where possible - if needed, audit carefully.
 
-## Tree-Shaking & Bundle Size
+The rest is owned by rule-styleguide-file-tree, rule-toolchain-pnpm, rule-process-tdd, rule-process-npm-release, rule-process-changelog, rule-styleguide-comments and rule-styleguide-typescript.
 
-- **`sideEffects: false`** in package.json - enables bundlers to tree-shake unused exports
-- **Barrel trade-off**: For large libraries (>50 exports), consider direct imports instead of barrel to avoid circular references and improve tree-shaking
-- **No side-effect imports**: Never `import "./setup"` - use explicit initialization instead
-- **Size budget**: Use `size-limit` or `bundlesize` to cap the library's gzipped weight
+## Public API contract
 
-## File Tree Convention
+Export deliberately from the barrel; each export is a compatibility promise. Deprecate before removal:
 
-```
-project/
-├── src/
-│   ├── index.js           <- Public API barrel (re-export only)
-│   ├── _internal.js       <- Internal implementation (underscore prefix)
-│   ├── _helpers.js        <- Private utilities
-│   └── __tests__/
-│       └── index.test.js
-├── dist/                  <- Build output (gitignored)
-│   ├── index.mjs          <- ESM build
-│   ├── index.d.mts        <- TypeScript declarations (generated)
-│   ├── index.cjs          <- CJS build
-│   └── index.d.cts        <- CJS declarations
-├── CHANGELOG.md
-├── LICENSE
-├── README.md
-├── package.json
-└── tsconfig.json          <- For JSDoc type checking + declaration generation
+```js
+// src/index.js - public API barrel
+export { createStore } from "./_store.js";
+export { defineComponent } from "./_component.js";
+// NOT exported: _internal.js, _helpers.js, _scheduler.js
+
+/**
+ * @deprecated Use `createStore` instead. Will be removed in v3.
+ * @param {string} name
+ * @returns {object}
+ */
+export function makeStore(name) {
+  return createStore(name);
+}
 ```
 
-## Package.json Structure
+## Package.json, exports map and dual build
+
+Keep `types` before `default` inside each condition, and order `import` before `require` for the dual build:
 
 ```json
 {
@@ -72,187 +69,70 @@ project/
   "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/index.d.mts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
+      "import": { "types": "./dist/index.d.mts", "default": "./dist/index.mjs" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
     },
     "./utils": {
-      "import": {
-        "types": "./dist/utils.d.mts",
-        "default": "./dist/utils.mjs"
-      }
+      "import": { "types": "./dist/utils.d.mts", "default": "./dist/utils.mjs" }
     }
   },
-  "files": ["dist", "CHANGELOG.md", "LICENSE", "README.md"],
+  "files": ["dist", "LICENSE", "README.md"],
   "sideEffects": false,
   "scripts": {
     "build": "node scripts/build.js && tsc --declaration --emitDeclarationOnly",
-    "test": "node --test",
-    "prepublishOnly": "pnpm build && pnpm test"
+    "test": "node --test"
   }
 }
 ```
 
-### Sub-path Exports
+```js
+// scripts/build.js - real dual build
+import { build } from "esbuild";
 
-For larger libraries, expose sub-paths so consumers import only what they need:
+const shared = { entryPoints: ["src/index.js"], bundle: true, platform: "neutral" };
 
-```json
-"exports": {
-  ".": { ... },
-  "./react": { ... },
-  "./utils": { ... },
-  "./types": { ... }
-}
+await Promise.all([build({ ...shared, outfile: "dist/index.mjs", format: "esm" }), build({ ...shared, outfile: "dist/index.cjs", format: "cjs" })]);
 ```
 
-This enables `import { useStore } from "@scope/lib/react"` without pulling in the full library.
+Sub-path exports keep consumer bundles small: expose `./utils`, `./types` or `./react` when large consumers should import only part of the library. Publishing the package is owned by [rule-process-npm-release](../rule-process-npm-release/SKILL.md).
 
-## Monorepo Integration
+## Tree-shaking and bundle size
 
-When developing in a pnpm workspace:
+- `sideEffects: false` lets bundlers drop unused exports.
+- Above roughly 50 exports, prefer direct or sub-path imports over one large barrel to avoid circular references and keep tree-shaking effective.
+- Never use side-effect imports such as `import "./setup"`; use explicit initialization.
+- Cap gzipped weight with `size-limit` or `bundlesize`.
+
+## Monorepo consumption
+
+In a pnpm workspace, depend on the local package with `workspace:*`, then switch to a range before publishing:
 
 ```json
-// In dependent package's package.json:
 "dependencies": {
   "@scope/lib": "workspace:*"
 }
 ```
 
-- Use `workspace:*` protocol for local development, `^x.y.z` before publishing
-- Run `pnpm publish` from the library's directory
-- Use `pnpm changeset` for versioning across multiple packages
+Workspace configuration is owned by [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md); release publishing by [rule-process-npm-release](../rule-process-npm-release/SKILL.md).
 
-## Public API Contract
+## Owners
 
-### Barrel Pattern
-
-```js
-// src/index.js - public API barrel
-// Only re-export what consumers should use.
-// Everything else stays private via underscore prefix.
-
-export { createStore } from "./_store.js";
-export { defineComponent } from "./_component.js";
-export { html, render } from "./_template.js";
-
-// NOT exported: _internal.js, _helpers.js, _scheduler.js
-```
-
-### Deprecation Policy
-
-```js
-// Use @deprecated JSDoc tag with migration path
-/**
- * @deprecated Use `createStore` instead. Will be removed in v3.
- * @param {string} name
- * @returns {object}
- */
-export function makeStore(name) {
-  return createStore(name);
-}
-```
-
-## Build (Dual ESM/CJS)
-
-Use a simple build script or tsup/microbundle:
-
-```js
-// scripts/build.js
-import { build } from "esbuild";
-
-await Promise.all([
-  build({
-    entryPoints: ["src/index.js"],
-    outfile: "dist/index.mjs",
-    format: "esm",
-    bundle: true,
-    platform: "neutral",
-  }),
-  build({
-    entryPoints: ["src/index.js"],
-    outfile: "dist/index.cjs",
-    format: "cjs",
-    bundle: true,
-    platform: "neutral",
-  }),
-]);
-```
-
-## Testing
-
-```
-Tool:     node:test (built-in) or Vitest
-Coverage: minimum 80% on public API
-Pattern:  describe -> it (BDD-style)
-Focus:    public API contracts, edge cases, error paths
-```
-
-## Publishing
-
-```
-1. pnpm changeset     # Describe changes (semver bumps)
-2. pnpm changeset version  # Update versions + changelog
-3. pnpm build         # Build dist/
-4. pnpm test          # Run tests
-5. pnpm publish       # Publish to pnpm
-
-Or manually:
-1. Update CHANGELOG.md
-2. Bump version in package.json (semver)
-3. pnpm build && pnpm test
-4. pnpm publish --access public
-```
-
-## Changelog Format
-
-Keep a human-readable `CHANGELOG.md`:
-
-```markdown
-# Changelog
-
-## [1.1.0] - 2026-06-15
-
-### Added
-
-- `createStore(options)` now accepts `onError` callback
-- New `defineComponent(schema)` for typed component definitions
-
-### Fixed
-
-- Memory leak in the render helper when used with SVG
-- Type export for `StoreOptions` interface
-
-## [1.0.0] - 2026-05-01
-
-### Added
-
-- Initial release: `createStore`, `html`, `render`, `defineComponent`
-```
-
-## Quick Reference
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Structure:  src/   dist/   CHANGELOG.md   LICENSE           │
-│  API:        index.js barrel, _internal.js private           │
-│  Format:     ESM (dist/index.mjs) + CJS (dist/index.cjs)     │
-│  Build:      esbuild / tsup / microbundle                    │
-│  Test:       node:test / Vitest, >=80% coverage              │
-│  Version:    semver, CHANGELOG.md per release                │
-│  Deploy:     pnpm publish -access public                     │
-│  Deps:       zero runtime preferred, audit before adding     │
-└──────────────────────────────────────────────────────────────┘
-```
-
----
+- Publishing: [rule-process-npm-release](../rule-process-npm-release/SKILL.md)
+- Changelog: [rule-process-changelog](../rule-process-changelog/SKILL.md)
+- File tree and barrel convention: [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md)
+- Workspaces and pnpm: [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md)
+- Testing: [rule-process-tdd](../rule-process-tdd/SKILL.md)
+- JSDoc: [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md)
+- Declarations and typing: [rule-styleguide-typescript](../rule-styleguide-typescript/SKILL.md)
 
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
 - [rule-platform](../rule-platform/SKILL.md) - Platform skill index
+- [rule-process-changelog](../rule-process-changelog/SKILL.md) - generated changelog at release tags
+- [rule-process-npm-release](../rule-process-npm-release/SKILL.md) - publishing, trusted publishing and release
+- [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) - folder layout and the one-barrel-per-folder convention
+- [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md) - JSDoc policy and comment rules
+- [rule-styleguide-typescript](../rule-styleguide-typescript/SKILL.md) - declaration typing and compiler configuration
+- [rule-toolchain-pnpm](../rule-toolchain-pnpm/SKILL.md) - workspaces and pnpm
+- [rule-process-tdd](../rule-process-tdd/SKILL.md) - testing and coverage

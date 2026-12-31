@@ -2,6 +2,11 @@
 
 > **Scope:** Focus trapping, native dialog element, keyboard control | **WCAG:** 1.3.1, 1.4.1, 2.1.1, 2.4.3, 4.1.2
 
+| APG pattern       | Native first                                                         | Verdict     |
+| ----------------- | -------------------------------------------------------------------- | ----------- |
+| Alert and dialogs | `<dialog>` + `showModal()`, `window.confirm()` for a blocking answer | native only |
+| Dialog (modal)    | `<dialog>` + `showModal()`                                           | native only |
+
 ## Core Rules
 
 1. **Focus Trap:** When modal opens, focus moves into it. Focus is contained within. When closed, focus returns to the trigger.

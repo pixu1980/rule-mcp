@@ -1,7 +1,7 @@
 # rule-devops-observability - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#58`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (ten rules incl four backlog). Index row `#58`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`, `rule-devops-docker`,
 `rule-devops-deploy-preview` (same series) and `rule-devops` (the router).
@@ -74,37 +74,37 @@ keeps it stated.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape, including the boundary with the AI
-      leaves on agent telemetry.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the devops family shape, including the boundary with the AI
+      leaves on agent telemetry (ADR 327 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328 amended 2026-12-25, six core plus four backlog).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-observability/`: `clean/`, `unredacted-payload/`,
+- [x] `tests/fixtures/devops-observability/`: `clean/`, `unredacted-payload/`,
       `trace-without-versions/`, `alert-without-slo/`, each with a one-line
       `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-devops-observability`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-devops-observability`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-devops-observability/guardrails/`: six rule files plus
+- [x] `skills/rule-devops-observability/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Keep the contradiction section and cite it
 
-- [ ] Link the contradiction section from the sampling rules, so a reader who
+- [x] Link the contradiction section from the sampling rules, so a reader who
       lands on "sample deliberately" also lands on "keep every agent trace".
-- [ ] Name the owners for the harness and evaluation sections.
+- [x] Name the owners for the harness and evaluation sections.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-observability/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-observability/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -132,8 +132,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-observability/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -150,6 +150,53 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 327 amended 2026-12-25 for observability ownership
+  (telemetry contract, SLOs, logs/metrics/traces, alerting, agent spans/cost/
+  replay/versioning, redaction at emission once) and the boundary with AI leaves
+  (`rule-ai-agent-architecture`/`rule-ai-evals` own harness/eval; observability
+  owns the telemetry contract). ADR 328 amended 2026-12-25 for six core rules
+  (`observability-redaction-at-emission`, `observability-behavior-versions`,
+  `observability-no-pii-logged`, `observability-slo-defined`,
+  `observability-owner-named`, `observability-no-stale-skill-id`) plus
+  owner-standing backlog `obs-health-endpoint`, `obs-structured-logs`,
+  `obs-no-pii-in-logs`, `obs-span-versioning` tracked for this node. Overlap
+  distinguished: core no-pii-logged rejects whole request/user objects;
+  backlog obs-no-pii-in-logs rejects literal PII fields in log payloads.
+- Re-measured state: body 211 lines (plan says 214), one file only, no
+  `guardrails/` or `references/`; the owned contradiction section exists.
+- Phase 4 complete: observability guardrail suite 20/20 (ten rule suites);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); catalog scan
+  with all ten rules 0 findings; census current, lint exit 0 and `node --check`
+  ok; no `typecheck` script exists.
+- Phase 3 complete: section 2 Traces links the owned contradiction section
+  (`keep every agent trace`); section 5 names `rule-ai-agent-architecture` for
+  harness/runtime and `rule-ai-evals` for evaluation, with harness token
+  budget/turn cap linked to the AI architecture owner; leaf keeps its telemetry
+  contract.
+- Phase 2 complete: ten Tier B advisory rules under
+  `skills/rule-devops-observability/guardrails/` (core:
+  `observability-redaction-at-emission`, `observability-behavior-versions`,
+  `observability-no-pii-logged`, `observability-slo-defined`,
+  `observability-owner-named`, `observability-no-stale-skill-id`;
+  backlog: `obs-health-endpoint`, `obs-structured-logs`, `obs-no-pii-in-logs`,
+  `obs-span-versioning`) with `_observability-source.js` helper, `index.js`
+  and matching frontmatter; overlap split named in comments (whole-object
+  no-pii-logged vs literal-field obs-no-pii-in-logs); no stale id
+  catalog-wide 0 findings; YAML alerts parsed via `parseYaml`; corpus all ten
+  1.00/1.00; no promotion step. Catalog scan: 0 across whole catalog and
+  observability leaf; census 337 rules in 60 skill directories.
+- Phase 1 complete: eleven fixture trees under
+  `scripts/__tests__/fixtures/devops-observability/` (`clean`,
+  `unredacted-payload`, `trace-without-versions`, `alert-without-slo`,
+  `whole-object-logged`, `unnamed-owner`, `stale-skill-id`,
+  `missing-health-endpoint`, `unstructured-logs`, `pii-in-logs`,
+  `missing-span-version`); `devops-observability-corpus.mjs` with ten CORPUS
+  pairs (twenty entries); ten red suites failing `rule not found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-observability/`; shared pairs live in
+  `devops-observability-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`.
 - The undocumented self-contradiction section should be copied, not fixed. It is
   the honest form of a trade-off, and most skills in this catalog would rather
   repeat an absolute than admit the exception.

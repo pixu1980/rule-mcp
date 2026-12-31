@@ -6,7 +6,17 @@ tags:
   - "frontend"
   - "meta"
   - "nuxt"
+  - "ssr"
+  - "ssg"
+  - "routing"
 frameworks: [nuxt, vue]
+guardrails:
+  - meta-no-duplicate-core-rules
+  - meta-no-stale-file-ref
+  - meta-no-stale-skill-id
+  - meta-owner-named
+  - meta-router-linked
+  - meta-scaffold-terminated
 ---
 
 # rule-meta-nuxt - Nuxt.js Applications with rule-mcp Principles
@@ -28,34 +38,11 @@ zero CSS classes, zero inline styles, semantic HTML, barrel file tree.
 
 ## File Tree Convention
 
-```
-project/
-├── pages/                  <- File-based routing
-│   ├── index.vue
-│   ├── about.vue
-│   ├── blog/
-│   │   ├── index.vue
-│   │   └── [slug].vue      <- Dynamic route: /blog/hello-world
-│   └── dashboard/
-│       └── settings.vue
-├── layouts/                <- Page layouts
-│   ├── default.vue
-│   └── auth.vue
-├── components/             <- Auto-imported components
-│   ├── AppHeader.vue
-│   └── AppFooter.vue
-├── composables/            <- Auto-imported composables
-│   └── useAuth.js
-├── server/                 <- Nitro server engine
-│   ├── api/
-│   │   └── hello.ts        <- /api/hello
-│   └── middleware/
-│       └── auth.ts
-├── public/                 <- Static assets
-├── nuxt.config.ts
-├── app.vue                 <- Root component
-└── package.json
-```
+The Nuxt shape keeps `pages/` for file-based routes, `layouts/` for page shells,
+`components/` and `composables/` for auto-imported units, `server/api/` and
+`server/middleware/` for Nitro handlers, `public/` for static assets, plus
+`app.vue`, `nuxt.config.ts` and `package.json` at the root. Detailed conventions
+live in [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md).
 
 ## Key Patterns
 
@@ -145,27 +132,20 @@ const user = await $fetch("/api/user", {
 
 ## Deployment
 
-| Target          | Command                          | Output             |
-| --------------- | -------------------------------- | ------------------ |
-| **Node server** | `nuxt build`                     | `.output/server/`  |
-| **Static**      | `nuxt generate`                  | `dist/` (full SSG) |
-| **Vercel**      | `nuxt build`                     | Auto-detected      |
-| **Cloudflare**  | `nuxt build --preset=cloudflare` | Workers-compatible |
-| **Netlify**     | `nuxt build --preset=netlify`    | Edge + serverless  |
+Deployment targets, presets and hosting operations live with
+[rule-platform-web](../rule-platform-web/SKILL.md) and
+[rule-devops](../rule-devops/SKILL.md); Nitro presets stay the framework's own
+answer.
 
 ## Quick Reference
 
 ```
-┌───────────────────────────────────────────────────────────────────────────────────┐
-│  rule-meta-nuxt - Nuxt.js (Vue Meta-framework)                                    |
-│                                                                                   │
-│  Routing:   pages/ directory, dynamic [slug]                                      │
-│  SSR/SSG:   nuxt.config routeRules (SWR, prerender, SPA)                          │
-│  Server:    server/api/ + server/middleware/ (Nitro)                              │
-│  Auto:      components/ composables/ - no imports needed                          │
-│  Data:      useFetch (SSR-safe) + $fetch (raw)                                    │
-│  Deploy:    Node, Static, Vercel, Cloudflare, Netlify                             │
-└───────────────────────────────────────────────────────────────────────────────────┘
+Routing:    pages/ directory, dynamic [slug]
+SSR/SSG:    nuxt.config routeRules (SWR, prerender, SPA)
+Server:     server/api/ + server/middleware/ (Nitro)
+Auto:       components/ composables/ - no imports needed
+Modules:    pnpx nuxi module add <name>
+Data:       useFetch (SSR-safe) + $fetch (raw)
 ```
 
 ---
@@ -173,5 +153,11 @@ const user = await $fetch("/api/user", {
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
+- [rule-meta](../rule-meta/SKILL.md) - Meta-framework dispatcher
 - [rule-frontend](../rule-frontend/SKILL.md) - Frontend skill index
+- [rule-frontend-vue](../rule-frontend-vue/SKILL.md) - Vue component model
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Shared frontend standards
+- [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) - File tree
+- [rule-platform-web](../rule-platform-web/SKILL.md) - Deployment targets
+- [rule-devops](../rule-devops/SKILL.md) - Deployment operations
+- [rule-toolchain-vite](../rule-toolchain-vite/SKILL.md) - Build toolchain

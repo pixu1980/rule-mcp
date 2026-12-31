@@ -2,6 +2,10 @@
 
 > **Scope:** Web layout, browser zoom & touch | **WCAG:** 1.3.4, 1.4.4, 1.4.10, 2.5.1, 2.5.8
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 **For native mobile apps (iOS, Android, React Native, Flutter), see** [`guide-platform-native.md`](./guide-platform-native.md) **- this guide covers the browser only.**
 
 ## Core Rules

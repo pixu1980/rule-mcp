@@ -35,7 +35,8 @@ export function detectFrameworkSkill(arguments_) {
   const detectedSkillName = detectedFramework ? getFrameworkSuggestion(detectedFramework).skillName : null;
 
   // Only the domains a framework can actually map to. FRAMEWORK_SKILL_MAP
-  // answers with rule-ai, a rule-frontend-* or rule-platform-desktop, so arms for
+  // answers with rule-ai, a rule-frontend-*, rule-platform-desktop or
+  // rule-toolchain-electron, so arms for
   // backend, data and devops were conditions no input could satisfy.
   const detectedDomain = DOMAIN_PREFIXES.find(([prefix]) => detectedSkillName?.startsWith(prefix))?.[1] ?? null;
 

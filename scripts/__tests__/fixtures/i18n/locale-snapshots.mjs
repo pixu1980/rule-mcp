@@ -1,0 +1,63 @@
+/** Snapshot outputs for en, de, it and ar dates, numbers, plurals and direction. */
+export const LOCALE_SNAPSHOTS = {
+  en: {
+    lang: "en",
+    dir: "ltr",
+    date: "December 25, 2026 at 4:30 PM",
+    currency: "€1,234.50",
+    number: "1,234,567.89",
+    plurals: {
+      0: "other",
+      1: "one",
+      2: "other",
+      3: "other",
+      11: "other",
+      100: "other",
+    },
+  },
+  de: {
+    lang: "de",
+    dir: "ltr",
+    date: "25. Dezember 2026 um 16:30",
+    currency: "1.234,50\u00A0€",
+    number: "1.234.567,89",
+    plurals: {
+      0: "other",
+      1: "one",
+      2: "other",
+      3: "other",
+      11: "other",
+      100: "other",
+    },
+  },
+  it: {
+    lang: "it",
+    dir: "ltr",
+    date: "25 dicembre 2026 alle ore 16:30",
+    currency: "1234,50\u00A0€",
+    number: "1.234.567,89",
+    plurals: {
+      0: "other",
+      1: "one",
+      2: "other",
+      3: "other",
+      11: "other",
+      100: "other",
+    },
+  },
+  ar: {
+    lang: "ar",
+    dir: "rtl",
+    date: "25 ديسمبر 2026 في 4:30 م",
+    currency: "\u200F1,234.50\u00A0€",
+    number: "1,234,567.89",
+    plurals: {
+      0: "zero",
+      1: "one",
+      2: "two",
+      3: "few",
+      11: "many",
+      100: "other",
+    },
+  },
+};

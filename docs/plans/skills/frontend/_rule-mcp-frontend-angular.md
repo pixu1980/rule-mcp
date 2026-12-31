@@ -1,7 +1,7 @@
 # rule-frontend-angular - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#55`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 5 verification green; rule-id and scaffold catalog checks 0 findings. Index row `#55`.
 
 Area: frontend, framework leaf and the last leaf before the area router.
 Sibling plans: `rule-frontend-vue`, `rule-frontend-svelte`,
@@ -126,47 +126,47 @@ playbook, the forms detail, and the four folders moved as-is.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape, shared with the other leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, the
-      CSS Modules verdict, and a rule per framework's signature mistake.
+- [x] ADR (area): the frontend family shape, shared with the other leaves (ADR 325).
+- [x] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, the
+      CSS Modules verdict, and a rule per framework's signature mistake (ADR 326).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-angular/`: `clean/`, `ngmodule/`,
+- [x] `tests/fixtures/frontend-angular/`: `clean/`, `ngmodule/`,
       `invented-rule-ids/`, `css-modules-contradiction/`,
       `unterminated-scaffold/`, `unserved-aux/`, each with a one-line
       `README.md`.
-- [ ] Seven `CORPUS` pairs bound to `rule-frontend-angular`, including the
+- [x] Seven `CORPUS` pairs bound to `rule-frontend-angular`, including the
       existing `angular-no-ngclass` pair if it is missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Add the six new rules beside `_angular-no-ngclass.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the six new rules beside `_angular-no-ngclass.js`.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the checklist and the contradiction
 
-- [ ] The eleven `guardrail-*` ids become real ids, or the checklist goes and
+- [x] The eleven `guardrail-*` ids become real ids, or the checklist goes and
       the section points at `rule-styleguide-css`, `-html`, `-a11y`, `-comments`.
-- [ ] The three `rule-styleguide -> *.md` references become links to the skills.
-- [ ] Apply the CSS Modules verdict from the area ADR here and in the React leaf.
-- [ ] Fix the scaffold block with the other six affected skills.
+- [x] The three `rule-styleguide -> *.md` references become links to the skills.
+- [x] Apply the CSS Modules verdict from the area ADR here and in the React leaf.
+- [x] Fix the scaffold block with the other six affected skills.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading, performance and forms detail into
+- [x] Move the file tree, CSS loading, performance and forms detail into
       `references/`; move the four folders under `references/` too.
-- [ ] Core Rules keep the two Angular lines and point at the owners for the rest.
-- [ ] Consume the served-references surface from `rule-platform-desktop`.
+- [x] Core Rules keep the two Angular lines and point at the owners for the rest.
+- [x] Consume the served-references surface from `rule-platform-desktop`.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-angular/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Rule-id and scaffold checks across the catalog.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-angular/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Rule-id and scaffold checks across the catalog.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -187,8 +187,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-angular/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -205,6 +205,59 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 325 fixes the frontend family shape (thin body plus
+  served `references/`, core rules delegated to `rule-styleguide-*` owners,
+  `rule-frontend` owns the framework choice, area verdicts apply to every
+  leaf); ADR 326 fixes the Tier B dual-detection rule design, the rule-id check,
+  the CSS Modules verdict (allowed, matching the external-CSS rule), the
+  scaffold terminator contract, the signature-mistake rule per framework and
+  the seven Angular rule ids. Existing state re-measured at 607 lines with ten
+  auxiliary files and one `angular-no-ngclass` rule; evidence line count in the
+  plan (496) is stale.
+- Phase 5 complete: angular guardrail suite 17/17; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); rule-id check scoped to the Angular leaf
+  and 0 findings across the catalog; scaffold check 0 findings; census current,
+  lint exit 0 and `node --check` ok; no `typecheck` script. Other catalog
+  findings from Angular-owned global rules are documented gaps on other leaves
+  (aux-served, duplicate-core, CSS Modules) for their own plans.
+- Phase 4 complete: four auxiliary folders moved under `references/`
+  (`checklists/`, `knowledge/`, `prompts/`, `templates/`); file tree, CSS
+  loading, performance and forms detail moved to
+  `references/{file-tree,css-loading,performance,forms}.md`; Core Rules keep
+  the two Angular lines and point at `rule-styleguide-*` owners; body 238
+  lines; angular rule scan 0 findings; references surface serves the moved
+  files (`rule://rule-frontend-angular/references`). Duplicate-core rule now
+  ignores frontmatter and headings so it only judges body restatements.
+- Phase 3 complete: Angular checklist of eleven invented ids replaced by owner
+  links (`rule-styleguide-css`, `-html`, `-a11y`, `-comments`) and the seven
+  real Angular rule ids; three `rule-styleguide -> *.md` references removed;
+  CSS Modules verdict applied in Angular and React; decorated Guardrails
+  headings renamed to exact `## Guardrails` in Angular and Svelte (other five
+  scaffold-bearing skills already used exact headings). Angular rule scan after
+  the edit: 1 finding left (`angular-no-duplicate-core-rules`, 5 lines) for
+  Phase 4; scaffold findings 0; guardrail id findings 0; CSS Modules findings
+  remain only on Svelte and rspack (outside this leaf's phase).
+- Phase 2 complete: six new Tier B advisory rules beside `angular-no-ngclass`
+  (`angular-no-ngmodule`, `angular-guardrail-ids-real`,
+  `angular-css-modules-consistent`, `angular-scaffold-terminated`,
+  `angular-aux-served`, `angular-no-duplicate-core-rules`) with helper
+  `_angular-source.js`, `index.js` and matching frontmatter; corpus all seven
+  at 1.00/1.00; no promotion step exists. Catalog scan before Phase 3/4:
+  angular leaf 4 findings (11 invented ids, 1 CSS Modules ban, 1 scaffold
+  terminator, 5 restated core rules); catalog-wide counts: aux-served 13,
+  css-modules-consistent 4, guardrail-ids-real 2, no-duplicate-core-rules 18,
+  scaffold-terminated 2; no-ngmodule and no-ngclass clean. Census 282 rules in
+  56 skill directories.
+- Phase 1 complete: six fixture trees, `frontend-angular-corpus.mjs` with six
+  new rule pairs (twelve entries; `angular-no-ngclass` already has its pair in
+  `guardrail-corpus.mjs`, no duplicate added), and six red suites failing with
+  `rule not found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-angular/`; shared pairs live in
+  `frontend-angular-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`, and the rule-id/scaffold catalog checks run through
+  the guardrails and skills suites.
 - The copied checklist is the clearest evidence in this series that the
   invented-id defect is not a typo: two skills carry the same eleven names,
   which means it was copied from a template instead of written against the

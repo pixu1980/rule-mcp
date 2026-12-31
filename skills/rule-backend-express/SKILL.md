@@ -13,11 +13,22 @@ tags:
   - "http"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - express-async-errors-forwarded
+  - express-error-middleware-last
+  - express-graceful-shutdown
+  - express-no-sync-fs-in-handler
+  - express-owner-named
+  - express-error-handler
 ---
 
 # rule-backend-express - Express.js Best Practices
 
 ## Express Application Structure
+
+Layout and folder-structure guidance is owned by
+[rule-backend](../rule-backend/SKILL.md); Express keeps the `app.ts`/`server.ts`
+split and route-module wiring.
 
 - **Feature-based folder structure** over file-type structure
 - Single `app.ts` for middleware registration, `server.ts` for HTTP listener
@@ -64,6 +75,9 @@ app.use(errorHandler);
 - Custom `AppError` class with status code, message, and optional details
 - Operational errors (400/404/409) vs programmer errors (500)
 - Async handler wrapper to catch promise rejections
+- Express 5 forwards rejected promises from async handlers automatically;
+  Express 4 does not, so `express-async-errors-forwarded` requires an
+  `asyncHandler` wrapper or a `next(error)` catch on Express 4
 
 ```typescript
 class AppError extends Error {
@@ -85,6 +99,11 @@ const asyncHandler =
 
 ## Express Performance Tuning
 
+Database connection pooling and storage boundaries are owned by `rule-data`
+(`connection-pool`); security hardening and rate limiting stay with
+[rule-backend-security](../rule-backend-security/SKILL.md); Express-specific
+compression, static caching and trust-proxy wiring stay here.
+
 - Compress responses with `compression` middleware
 - Use `express.static` with `maxAge` for assets
 - Enable `trust proxy` behind reverse proxy (Nginx, Cloudflare)
@@ -92,6 +111,12 @@ const asyncHandler =
 - Keep async middleware - blocking the event loop kills throughput
 
 ## Express Request Validation
+
+Value formats and schemas belong to
+[rule-data-validation](../rule-data-validation/SKILL.md); request-boundary
+hardening (input limits, CORS, rate limiting) belongs to
+[rule-backend-security](../rule-backend-security/SKILL.md); this section only
+wires the Express middleware.
 
 - Request validation at the router level via `zod` schemas
 - Never trust `req.body`, `req.query`, or `req.params` without validation
@@ -134,16 +159,14 @@ project/
 └── package.json
 ```
 
-## Layered Architecture
+## Layered Architecture (from rule-backend)
 
-```
-routes -> handlers -> services -> repositories
-```
-
-- **Routes**: define endpoints, wire middleware
-- **Handlers**: extract/validate input, call services, format response
-- **Services**: business logic, pure functions
-- **Repositories**: data access abstraction
+Layout decisions and the symptom that ends each are owned by
+[rule-backend](../rule-backend/SKILL.md) (`Layouts, and the symptom that ends
+each`). Express keeps only the framework wiring: route modules mount `Router`
+instances, handlers call services (never repositories directly), and errors flow
+to the final four-argument error middleware (`express-error-middleware-last`,
+`express-error-handler`).
 
 ---
 

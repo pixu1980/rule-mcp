@@ -1,9 +1,7 @@
 # rule-toolchain-electron - plan
 
-Status: `planned`
-Notes:`planned`
-
-Notes: new skill, created by `rule-platform-desktop` phase 4 (ADR 144's ghost plugins). Index row `#86`, planned.
+Status: `done`
+Notes: Phase 5 verification green; electron suite, corpus/routing, census and lint clean. Index row `#86`.
 
 Area: toolchain, leaf. It takes the Electron depth that today lives inside
 `rule-platform-desktop` (808 lines, the largest skill in the catalog) and gives
@@ -55,43 +53,43 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 0 - Decisions
 
-- [ ] ADR: the desktop family shape. The umbrella keeps the choice; this leaf
-      owns the Electron runtime contract.
+- [x] ADR: the desktop family shape. The umbrella keeps the choice; this leaf
+      owns the Electron runtime contract (ADR 323).
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/toolchain-electron/`: `clean/`, `node-integration/`,
+- [x] `tests/fixtures/toolchain-electron/`: `clean/`, `node-integration/`,
       `web-security-off/`, `wide-preload/`, `unsigned-update/`, each with a
       one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-toolchain-electron`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Five `CORPUS` pairs bound to `rule-toolchain-electron`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-toolchain-electron/guardrails/`: five rule files plus
+- [x] `skills/rule-toolchain-electron/guardrails/`: five rule files plus
       `index.js`.
-- [ ] `guardrails:` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - The skill
 
-- [ ] `skills/rule-toolchain-electron/SKILL.md`: main/preload/IPC, native APIs,
+- [x] `skills/rule-toolchain-electron/SKILL.md`: main/preload/IPC, native APIs,
       packaging, signing, auto-update, plus the performance material as
-      references.
-- [ ] `rule-platform-desktop` phase 4 drops the moved sections and links here.
+      references (already created in bd3011a4; 117-line body plus twelve references).
+- [x] `rule-platform-desktop` phase 4 drops the moved sections and links here (already done in bd3011a4; 75-line umbrella links the leaf).
 
 ### Phase 4 - Wire it in
 
-- [ ] `rule-toolchain` router row and Quick Selection line.
-- [ ] `src/core/detector/_rules.data.js`: `electron` maps to this skill, with the
-      umbrella as fallback.
-- [ ] `rule-platform-desktop` keeps a row that points at this leaf.
+- [x] `rule-toolchain` router row and Quick Selection line (already present from bd3011a4).
+- [x] `src/core/detector/_rules.data.js`: `electron` maps to this skill, with the
+      umbrella as fallback (already present from bd3011a4 at `packages/mcp/core/detector/_rules.data.js`).
+- [x] `rule-platform-desktop` keeps a row that points at this leaf (already present from bd3011a4).
 
 ### Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain-electron/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-toolchain-electron/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -110,6 +108,30 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 0 complete: ADR 323 records the desktop family boundary (umbrella owns
+  the framework choice, this leaf owns the Electron runtime contract) and points
+  at ADR 308 for the creation. Phase 3 and Phase 4 boxes were already satisfied
+  by `bd3011a4` (`rule-toolchain-electron` body 117 lines, twelve served
+  references, umbrella links, router/Quick Selection row and detector mapping
+  with fallback); they were ticked with that record instead of redone.
+- Phase 5 complete: electron guardrail suite 15/15; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
+- Phase 2 complete: five Tier B advisory rules (`electron-no-node-integration`,
+  `electron-web-security-on`, `electron-preload-minimal`,
+  `electron-update-signed`, `electron-owner-named`) with `_electron-source.js`
+  helper, `index.js` and matching frontmatter; corpus each 1.00/1.00 (1/1);
+  no promotion step exists for Tier B. Catalog scan: electron tree 0 findings,
+  whole catalog 0 findings; census 272 rules in 55 skill directories.
+- Phase 1 complete: five fixture trees, `toolchain-electron-corpus.mjs` with
+  five pairs (ten entries) spread into the scores fixture, and five red suites
+  failing with `rule not found`.
+- Path corrections: fixtures live under
+  `scripts/__tests__/fixtures/toolchain-electron/`, corpus pairs in
+  `toolchain-electron-corpus.mjs` spread into the scores fixture (not the
+  ratcheted `guardrail-corpus.mjs`); detector path is
+  `packages/mcp/core/detector/_rules.data.js`; verification gates use
+  `packages/mcp/core/...`.
 - The move is the point: 808 lines of Electron advice inside a platform umbrella
   is a document, not a skill a router can reach. The four security rules are the
   ones a reviewer can enforce today.

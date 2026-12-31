@@ -3,6 +3,10 @@
 > **Scope:** Custom elements, Shadow DOM, ElementInternals, form controls, user preferences.
 > **WCAG:** 1.3.1, 1.4.11, 2.1.1, 2.3.3, 2.4.7, 3.3.1, 4.1.2.
 
+| APG pattern | Native first         | Verdict |
+| ----------- | -------------------- | ------- |
+| None        | n/a - no APG pattern | n/a     |
+
 Testing custom elements with axe through the shadow root is covered in `rule-styleguide-javascript` (Required a11y Tests). This guide covers authoring.
 
 ## Core Rules

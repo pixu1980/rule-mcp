@@ -1,7 +1,7 @@
 # rule-data-validation - best-practice implementation plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `done`
+Notes: Phase 3 verification green (vectors, IBAN mod-97, Luhn, mocked VIES, census docs/19 regenerated/current); node closed 15/15. Index row `#62`.
 
 Area: data. Order: after the move from styleguide (ADR 136).
 
@@ -129,7 +129,7 @@ Depends on: `rule-process-ai` (HARD), `rule-data-sql` (ORDER)
 
 Feeds: `rule-data` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Evaluation, move and decisions
 
@@ -140,24 +140,24 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Restructure
 
-- [ ] Rewrite the skill into the nine domain sections.
-- [ ] Add the standard cited by each section.
-- [ ] Add IBAN/SEPA and payment cards.
-- [ ] Add the library-sharing rule for client and server.
+- [x] Rewrite the skill into the nine domain sections.
+- [x] Add the standard cited by each section.
+- [x] Add IBAN/SEPA and payment cards.
+- [x] Add the library-sharing rule for client and server.
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the two advisory rules with fixtures and a unit test each.
-- [ ] Ship the test-vector and schema templates.
-- [ ] Write the ADR for the checksum policy if the rules ever promote.
+- [x] Implement the two advisory rules with fixtures and a unit test each.
+- [x] Ship the test-vector and schema templates.
+- [x] Write the ADR for the checksum policy if the rules ever promote.
 
 ### Phase 3 - Verification
 
-- [ ] Run the test vectors against the schemas: every valid sample passes and
+- [x] Run the test vectors against the schemas: every valid sample passes and
       every invalid sample fails.
-- [ ] Verify the IBAN mod-97 and the Luhn implementation with known vectors.
-- [ ] Mock VIES and confirm the client handles both answers.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Verify the IBAN mod-97 and the Luhn implementation with known vectors.
+- [x] Mock VIES and confirm the client handles both answers.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -175,14 +175,57 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-data-validation/guardrails/
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+pnpm census && pnpm census:check
 pnpm lint
-pnpm census
-pnpm test
 ```
 
 ## Open notes
 
+- Phase 3 complete: `_vectors.test.mjs` runs every valid/invalid sample in
+  `assets/templates/validation-vectors.json` against `validation-schemas.ts`
+  (email, phone, postal, VAT, IBAN, card, Italian CF) and explicit IBAN mod-97
+  known vectors (`GB82WEST12345698765432` valid / `...33` invalid,
+  `DE89370400440532013000` valid / `...01` invalid) and Luhn known vectors
+  (`4532015112830366` valid / `...67` invalid, `5555555555554444` valid /
+  `...43` invalid); `_vies.test.mjs` mocks VIES fetch for both true and false
+  answers plus unavailable/timeout and malformed XML (`parseViesResponse` /
+  `checkVatVies` shipped in the schema template and referenced in the skill).
+  `pnpm census && pnpm census:check` current (`docs/19-guardrails.md` up to
+  date; no changes needed); node 15/15.
+- Phase 2 complete: two Tier B advisory rules in
+  `skills/rule-data-validation/guardrails/` (`validation-checksum-required`,
+  `validation-unsourced-pattern`) with `_data-validation-source.js`, `index.js`
+  and `guardrails:` frontmatter listing both; fixtures under
+  `scripts/__tests__/fixtures/data-validation/` (clean/checksum-missing/
+  unsourced-pattern) and two CORPUS pairs in `data-validation-corpus.mjs`;
+  suites `_checksum-required.test.mjs`, `_unsourced-pattern.test.mjs`,
+  `_templates.test.mjs`; templates shipped at
+  `assets/templates/validation-vectors.json` (valid/invalid vectors for email,
+  phone, postalCode, vat, iban, card, taxId) and
+  `assets/templates/validation-schemas.ts` (Zod schemas + mod-97 + Luhn + CF
+  check). No ADR is written: the checksum policy ADR is conditional on the
+  rules ever promoting, and both stay Tier B advisory with no promotion step
+  (no promotion exists for Tier B). Catalog scan 0 findings on the validation
+  leaf; corpus both rules 1.00/1.00; CLAUDE 391 rules in 69 skills.
+- Phase 1 complete: skill rewritten into nine domain sections (email, phone,
+  postal, VAT, tax/national IDs, IBAN/SEPA, payment cards, address/entity
+  schemas, library integration), each citing its standard (RFC 5322/5321,
+  ITU-T E.164, national postal authorities, EU VIES/national VAT formats,
+  DPR 396/1974 and national tax authorities, ISO 13616 + ISO 7064 mod-97,
+  ISO/IEC 7812 + Luhn, ISO 3166-1 alpha-2, library APIs/Standard Schema).
+  Added IBAN country lengths and mod-97 check, card brand prefixes/lengths and
+  Luhn check with the "passing check is not payment authorization" warning,
+  and the shared client/server schema rule. Skill measured 482 lines (was 562).
+  Plan notes corrected: stale gates now use `packages/mcp/core` and
+  `scripts/__tests__/fixtures`; Phase 3 target is `docs/19-guardrails.md` (not
+  `docs/15-guardrails.md`); planned rule ids
+  `validation-checksum-required`/`validation-unsourced-pattern` remain Phase 2
+  and no `guardrails:` frontmatter was added yet.
 - The move is complete; this plan is the skill's first implementation pass in
   its new area.
 - The local articles are context only. None of them is a primary source for a

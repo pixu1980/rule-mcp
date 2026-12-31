@@ -1,11 +1,9 @@
-/** @module cli/skills-install/commands - the install and list CLI commands */
+/** @module cli/skills-install/commands - the install CLI command; list lives in _list.js */
 
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { cancel } from "@clack/prompts";
 import { join } from "node:path";
 import { homedir } from "node:os";
-import { getSkillsDirs as getSkillsDirectories } from "../paths/index.js";
-import { formatSkillsList } from "../index.js";
 import { copySkill, getAvailableSkills, isInstalled } from "./_catalog.js";
 import { unselectedAgentSkillsDirs } from "./_agent-roots.js";
 import { generatePersonaSkills } from "./_personas.js";
@@ -132,25 +130,4 @@ export async function skillsInstallCommand(options = {}) {
   process.stdout.write(`Run 'rule-mcp skills reload' to load them.\n`);
 }
 
-/**
- * Non-interactive skill list command.
- */
-export function skillsListCommand(options = {}) {
-  const skills = getAvailableSkills();
-  const { homeSkills } = getSkillsDirectories();
-  const installed = existsSync(homeSkills) ? readdirSync(homeSkills) : [];
-  const rows = skills.map((s) => ({
-    name: s.name,
-    description: s.description,
-    tags: s.tags,
-    installed: installed.includes(s.name),
-    source: s.source,
-    installPath: join(homeSkills, s.name),
-  }));
-
-  if (options.json) {
-    process.stdout.write(JSON.stringify(rows, null, 2) + "\n");
-  } else {
-    process.stdout.write(formatSkillsList(rows));
-  }
-}
+export { skillsListCommand } from "./_list.js";

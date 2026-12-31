@@ -20,6 +20,8 @@ test("the committed Homebrew formula and Windows manifests track this version", 
   assert.match(formula, /^ {2}sha256 "[0-9a-f]{64}"$/mu);
   assert.match(formula, /depends_on "node@24"/u);
   assert.match(formula, /rule-mcp install --agent all/u);
+  assert.match(formula, /cd libexec do\n\s+system "pnpm", "install", "--frozen-lockfile"/u);
+  assert.ok(!formula.includes("chdir:"), "Homebrew system does not accept a chdir hash argument");
   const winget = read("scripts/distribution/winget/pixu1980.rule-mcp.yaml");
   assert.ok(winget.includes(`PackageVersion: "${version}"`));
   assert.match(winget, /InstallerSha256: [0-9a-f]{64}/u);

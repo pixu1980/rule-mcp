@@ -2,6 +2,11 @@
 
 > **Scope:** Keyboard navigation patterns, skip links, landmark regions, SPA routing | **WCAG:** 1.3.1, 2.1.1, 2.4.1, 2.4.3, 2.4.5, 2.4.8, 4.1.2
 
+| APG pattern | Native first                                        | Verdict     |
+| ----------- | --------------------------------------------------- | ----------- |
+| Breadcrumb  | `<nav aria-label>` + `<ol>` + `aria-current="page"` | native only |
+| Link        | `<a href>`                                          | native only |
+
 ## Core Rules
 
 1. **Semantic `<nav>`:** Use `<nav>` as a landmark for navigation regions.

@@ -1,0 +1,103 @@
+/** Labeled pairs for the six Markdown guardrails added in the styleguide-markdown plan. */
+
+const MD = "rule-styleguide-markdown";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, why: string, code: string}>} */
+export const MARKDOWN_RULES_CORPUS = [
+  {
+    rule: "md-single-h1",
+    skill: MD,
+    label: "bad",
+    fileName: "doc.md",
+    why: "two level-one headings in one document",
+    code: "# One\n\n## Section\n\n# Two\n",
+  },
+  {
+    rule: "md-single-h1",
+    skill: MD,
+    label: "good",
+    fileName: "doc.md",
+    why: "one level-one heading and a fenced example ignored",
+    code: "# Title\n\n```md\n# not a heading\n```\n\n## Section\n",
+  },
+  {
+    rule: "md-heading-order",
+    skill: MD,
+    label: "bad",
+    fileName: "doc.md",
+    why: "a skipped heading level",
+    code: "# Title\n\n### Jump\n",
+  },
+  {
+    rule: "md-heading-order",
+    skill: MD,
+    label: "good",
+    fileName: "doc.md",
+    why: "heading levels increment by one",
+    code: "# Title\n\n## Section\n\n### Detail\n",
+  },
+  {
+    rule: "md-fence-language",
+    skill: MD,
+    label: "bad",
+    fileName: "doc.md",
+    why: "a fenced code block with no language",
+    code: "```\nraw\n```\n",
+  },
+  {
+    rule: "md-fence-language",
+    skill: MD,
+    label: "good",
+    fileName: "doc.md",
+    why: "a fenced code block names its language",
+    code: "```js\nconst x = 1;\n```\n",
+  },
+  {
+    rule: "md-relative-links",
+    skill: MD,
+    label: "bad",
+    fileName: "doc.md",
+    why: "an absolute repository URL where a relative path works",
+    code: "See [the guide](https://github.com/pixu1980/rule-mcp/blob/main/docs/08-release.md).\n",
+  },
+  {
+    rule: "md-relative-links",
+    skill: MD,
+    label: "good",
+    fileName: "doc.md",
+    why: "a relative path to a repository file",
+    code: "See [the guide](./08-release.md).\n",
+  },
+  {
+    rule: "md-no-trailing-spaces",
+    skill: MD,
+    label: "bad",
+    fileName: "doc.md",
+    why: "a trailing space on a line",
+    code: "Text with trailing space \n",
+  },
+  {
+    rule: "md-no-trailing-spaces",
+    skill: MD,
+    label: "good",
+    fileName: "doc.md",
+    why: "no trailing whitespace",
+    code: "Clean line.\n",
+  },
+  {
+    rule: "md-final-newline",
+    skill: MD,
+    label: "bad",
+    fileName: "doc.md",
+    why: "a file with no final newline",
+    code: "# Title",
+  },
+  {
+    rule: "md-final-newline",
+    skill: MD,
+    label: "good",
+    fileName: "doc.md",
+    why: "a file ending with a newline",
+    code: "# Title\n",
+  },
+];

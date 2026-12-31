@@ -25,11 +25,14 @@ export const SUITES = {
   skills: {
     // The asset trees ship their own node:test files beside the code they cover,
     // in tests/ rather than __tests__, so nothing rooted at packages/mcp/ or tests/
-    // reaches them. Two files under skills/ belong to another runner and stay
-    // out: demo.test.js is a Playwright spec, and _parse-csv.test.js is a vitest
-    // example that runs in the user's project.
+    // reaches them. The example lint step runs the catalog guardrails over every
+    // non-test example JS file. Two files under skills/ belong to another runner
+    // and stay out: demo.test.js is a Playwright spec, and _parse-csv.test.js is
+    // a vitest example that runs in the user's project (exclusion recorded by
+    // docs/plans/skills/frontend/_rule-mcp-frontend-workers.md).
+    steps: ["scripts/ci/example-lint/index.mjs"],
     globs: ["skills/**/tests/*.test.js", "skills/**/scripts/*.test.mjs"],
-    exclude: ["skills/rule-frontend-workers/examples/src/tasks/_parse-csv.test.js"],
+    exclude: ["skills/rule-frontend-workers/references/examples/src/tasks/_parse-csv.test.js"],
   },
   foundations: {
     // `tests/` is not one directory: the docs, the installers, the plans and the
@@ -61,6 +64,6 @@ export const SUITES = {
   },
   all: {
     steps: ["scripts/__tests__/smoke.mjs", "scripts/__tests__/docs/docs-scan.mjs"],
-    include: ["foundations", "installer"],
+    include: ["foundations", "installer", "skills"],
   },
 };

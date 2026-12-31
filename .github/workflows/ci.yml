@@ -54,7 +54,7 @@ jobs:
       - name: ESLint
         run: pnpm exec eslint bin/ packages/ scripts/__tests__/ --max-warnings 50
       - name: Prettier check
-        run: pnpm exec prettier --check '**/*.{js,mjs,json,md}' --ignore-path .gitignore
+        run: pnpm exec prettier --check '**/*.{js,mjs,json,md}' --ignore-path .gitignore --ignore-path .prettierignore
       - name: Version sync
         run: node scripts/build/version/index.mjs --check
       # The generated documents must match a fresh generation from the live
@@ -63,6 +63,8 @@ jobs:
       # has to load the application.
       - name: Census is current
         run: pnpm census:check
+      - name: Pseudo-locale fixture
+        run: node --import ./scripts/alias-hook.mjs --test scripts/__tests__/ci/pseudo-locale-render.test.mjs
 
   secrets:
     name: Secret scan

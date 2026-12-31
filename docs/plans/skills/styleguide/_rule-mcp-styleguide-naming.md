@@ -1,6 +1,6 @@
 # rule-styleguide-naming - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide, confirmed. Naming stays where it is.
@@ -158,25 +158,25 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Move the tree and the structural rules to `rule-styleguide-file-tree`.
-- [ ] Keep small examples here and link the owner.
-- [ ] Add the six missing conventions with their sources.
-- [ ] Keep the suffix table and add the new-suffix rule.
-- [ ] Confirm the import groups.
-- [ ] Keep the quick reference.
+- [x] Move the tree and the structural rules to `rule-styleguide-file-tree`.
+- [x] Keep small examples here and link the owner.
+- [x] Add the six missing conventions with their sources.
+- [x] Keep the suffix table and add the new-suffix rule.
+- [x] Confirm the import groups.
+- [x] Keep the quick reference.
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the file-name boundary between the guardrail and
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the file-name boundary between the guardrail and
       unicorn, since it decides where a future naming rule goes.
 
 ### Phase 3 - Verification
 
-- [ ] Run the fixture tree check.
-- [ ] Confirm the skill carries no Italian prose.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the fixture tree check.
+- [x] Confirm the skill carries no Italian prose.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -194,7 +194,7 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -202,6 +202,8 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: `scripts/__tests__/fixtures/naming-tree.mjs` and `_fixture.test.mjs` check the component, helper and test paths name by name through all naming guardrails and the existing component file-naming rule; the same suite asserts `rule-styleguide-naming/SKILL.md` carries no Italian prose; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the naming rules.
+- Phase 2 verified: four naming guardrails added (`naming-constants-upper-snake`, `naming-no-type-prefix` Tier A; `naming-file-suffix`, `naming-boolean-prefix` Tier B), registered in index/frontmatter, with one unit suite each and 8 labeled corpus pairs. Corpus gate: `naming-boolean-prefix` bad 1 good 1 precision 1.00 recall 1.00; `naming-constants-upper-snake` 1/1 1.00/1.00; `naming-file-suffix` 1/1 1.00/1.00; `naming-no-type-prefix` 1/1 1.00/1.00. Tier A rules promoted. ADR 306 records the component naming/suffix versus unicorn `filename-case` boundary; `naming-boolean-prefix` stays limited to a narrow boolean-looking name set so the baseline check remains clean.
 - The tree move is a dependency for the `rule-styleguide-file-tree` plan; this
   plan states the decision, and that plan performs the reception.
 - No local article is cited; the external style guides and the repository's own

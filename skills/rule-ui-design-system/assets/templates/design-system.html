@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design system</title>
+    <link rel="stylesheet" href="./tokens.foundations.css" />
+    <link rel="stylesheet" href="./tokens.components.css" />
+    <link rel="stylesheet" href="./design-system.css" />
+  </head>
+  <body>
+    <header data-part="page-header">
+      <h1>Design system</h1>
+      <p>Tokens, components, and every state that applies to each control.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="tokens-title">
+        <h2 id="tokens-title">Tokens</h2>
+        <ul data-part="swatch-list">
+          <li data-part="swatch" data-token="color-surface"><span data-part="swatch-chip"></span><code>--color-surface</code></li>
+          <li data-part="swatch" data-token="color-text"><span data-part="swatch-chip"></span><code>--color-text</code></li>
+          <li data-part="swatch" data-token="color-primary"><span data-part="swatch-chip"></span><code>--color-primary</code></li>
+          <li data-part="swatch" data-token="color-on-primary"><span data-part="swatch-chip"></span><code>--color-on-primary</code></li>
+          <li data-part="swatch" data-token="space-sm"><span data-part="size-sample"></span><code>--space-sm</code></li>
+          <li data-part="swatch" data-token="space-md"><span data-part="size-sample"></span><code>--space-md</code></li>
+          <li data-part="swatch" data-token="radius-md"><span data-part="radius-sample"></span><code>--radius-md</code></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="components-title">
+        <h2 id="components-title">Components and states</h2>
+
+        <article data-part="card">
+          <h3>Button states</h3>
+          <div data-part="state-row">
+            <button type="button">Default</button>
+            <button type="button" data-demo-state="hover">Hover</button>
+            <button type="button" data-demo-state="focus-visible">Focus-visible</button>
+            <button type="button" aria-pressed="true">Active</button>
+            <button type="button" disabled>Disabled</button>
+            <button type="button" aria-busy="true" data-state="loading">Loading</button>
+          </div>
+        </article>
+
+        <article data-part="card">
+          <h3>Form states</h3>
+          <div data-part="state-row">
+            <label>Email <input type="email" name="email" /></label>
+            <label>
+              Email (error)
+              <input type="email" name="email-error" aria-invalid="true" aria-describedby="email-error" value="not-an-email" />
+            </label>
+            <span id="email-error" data-part="error">Enter a valid email address.</span>
+            <label>Email (disabled) <input type="email" name="email-disabled" disabled /></label>
+          </div>
+        </article>
+
+        <article data-part="card" data-state="empty">
+          <h3>Empty state</h3>
+          <p>No items yet.</p>
+          <button type="button">Add the first item</button>
+        </article>
+
+        <article data-part="card" data-state="success" role="status">
+          <h3>Success state</h3>
+          <p>Saved. The next sync runs automatically.</p>
+        </article>
+
+        <article data-part="card">
+          <h3>Loading state</h3>
+          <p aria-busy="true" data-state="loading">Loading items...</p>
+        </article>
+
+        <article data-part="card">
+          <h3>Reduced motion</h3>
+          <p>Every transition here is replaced by an instant state change under prefers-reduced-motion.</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 ---
 name: rule-styleguide-html
 description: >-
-  Use when writing semantic HTML following rule-mcp conventions. Covers the mandatory document boilerplate (doctype, charset, viewport, title, icons, canonical, Open Graph), semantic elements over div, document structure, accessibility, and element selection.
+  Use when writing semantic HTML following rule-mcp conventions. Covers the mandatory document boilerplate (doctype, charset, viewport, title, icons, canonical, Open Graph), semantic elements over div, modern elements such as dialog, popover, details and datalist, obsolete elements, responsive images, forms, metadata, validation with HTML-validate, document structure, accessibility and element selection.
 tags:
   - "html"
   - "boilerplate"
@@ -15,8 +15,19 @@ tags:
   - "markup"
   - "accessibility"
   - "template"
+  - "forms"
+  - "media"
+  - "metadata"
+  - "validation"
 frameworks: [all]
-guardrails: [data-part-naming, semantic-html]
+guardrails:
+  - data-part-naming
+  - html-boilerplate
+  - html-img-dimensions
+  - html-landmarks
+  - html-no-obsolete-elements
+  - html-valid-nesting
+  - semantic-html
 ---
 
 # HTML Style Guide and Standards
@@ -29,11 +40,16 @@ guardrails: [data-part-naming, semantic-html]
 - A solid HTML structure should reduce CSS and JS complexity.
 - Every change must preserve accessibility and responsiveness. If either is broken, the change is not shippable.
 
+The markup references are [WHATWG HTML](https://html.spec.whatwg.org/) and [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
+
 ## The document boilerplate - MANDATORY, every page
 
 Start here. Not a starting point to adapt: the shell below is what a page has
 before anything else is written, and a review that finds a page without it has
 found a defect.
+
+The shell follows the document structure in [WHATWG HTML](https://html.spec.whatwg.org/);
+each element is described on [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
 
 ```html
 <!DOCTYPE html>
@@ -112,6 +128,16 @@ paint genuinely waits on; an RSS `alternate`; `viewport-fit=cover` for an
 edge-to-edge layout on a notched device. Each of those is a decision. The shell
 above is not.
 
+## Document metadata
+
+- The boilerplate head already carries charset, viewport, title, icons, canonical, description, `color-scheme` and the Open Graph basics.
+- Add `<meta name="robots" content="noindex, nofollow">` only for pages that must stay out of search indexes; public pages do not need it.
+- `theme-color` is optional: add it when the page supports themes and a designer asks, because it can conflict with `color-scheme`.
+- Open Graph: `og:title`, `og:description`, `og:type`, `og:url` and `og:image`; add `og:image:width`, `og:image:height` and `og:image:alt` when known so previews lay out.
+- Twitter cards: `twitter:card`, `twitter:title`, `twitter:description` and `twitter:image` when the platform is used; use `summary_large_image` for a large image.
+- JSON-LD structured data goes in `<script type="application/ld+json">` with schema.org types; validate it with a JSON-LD validator and generate it from data, not by hand. Keep metadata in `<head>`.
+- See [WHATWG HTML](https://html.spec.whatwg.org/) and [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
+
 ## Semantics first - MANDATORY RULE
 
 ### No `<div>` for layout. Ever.
@@ -172,9 +198,28 @@ If you cannot find a semantic element, use `<section>`.
 
 ### Other rules
 
-- Prefer native semantics over ARIA. Add ARIA only when native elements cannot express the required meaning or behavior.
+- Prefer native semantics over ARIA. Add ARIA only when native elements cannot express the required meaning or behavior; [ARIA in HTML](https://www.w3.org/TR/html-aria/) defines the implicit role of each element.
 - Semantic markup improves readability and maintainability, and improves compatibility with screen readers and crawlers.
-- Use MDN as reference for semantic elements.
+- Use [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) as the element reference.
+
+### Obsolete elements
+
+Do not use elements that HTML marked obsolete. Replace them with the current element or CSS:
+
+| Obsolete element        | Use instead                                                    |
+| ----------------------- | -------------------------------------------------------------- |
+| `<center>`              | `<section>` or CSS alignment                                   |
+| `<font>`                | CSS typography                                                 |
+| `<marquee>`             | CSS animation, with a reduced-motion fallback                  |
+| `<big>`                 | `<strong>` or CSS                                              |
+| `<tt>`                  | `<code>`                                                       |
+| `<acronym>`             | `<abbr>`                                                       |
+| `<strike>`              | `<s>` or `<del>`                                               |
+| `<frame>`, `<frameset>` | `<iframe>` for embedding, or document layout                   |
+| `<dir>`                 | `<ul>`                                                         |
+| `<blink>`               | No replacement; CSS animation only with reduced-motion support |
+
+The obsolete list is defined by [WHATWG HTML](https://html.spec.whatwg.org/).
 
 ### Semantic element decision guide
 
@@ -241,7 +286,7 @@ Prefer semantic landmarks and meaningful containers.
 
 Each of these removes a dependency and, more importantly, removes an
 accessibility implementation that every team wrote slightly differently and
-slightly wrong.
+slightly wrong. The element behavior is defined by [WHATWG HTML](https://html.spec.whatwg.org/multipage/custom-elements.html) and described on [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
 
 ### Popover is not a modal, and the difference is what it does to the page
 
@@ -274,7 +319,10 @@ libraries existed; the browser always knew how, it just had no element to attach
 it to.**
 
 Reach for `open()` rather than `showModal()` when the dialog should not block,
-and prefer a popover when it should not block at all.
+and prefer a popover when it should not block at all. Native elements cover the
+common cases; reach for a custom component only when the pattern needs behavior
+HTML does not define, such as a virtualized option list or drag-and-drop
+reordering, and keep the native semantics underneath.
 
 ### Accordion, combobox, focus trap: the rest, without JavaScript
 
@@ -285,6 +333,15 @@ and prefer a popover when it should not block at all.
 | A focus-trap utility around background content     | The `inert` attribute                                     | Removing a subtree from focus, from the tab ring and from assistive technology in one place |
 | Hand-rolled hydration of a component's shadow tree | `<template shadowrootmode>`                               | Shadow DOM present in the parsed markup, so it renders before script runs                   |
 | A preload heuristic                                | `fetchpriority` on the element that matters               | Ordering the request against everything else the parser found                               |
+
+### template and slot
+
+`<template>` holds inert markup that the parser stores instead of rendering.
+Clone its `content` with script when it is needed, or use declarative shadow DOM:
+a `<template shadowrootmode="open">` inside a host attaches a shadow root during
+parsing, and `<slot>` projects light-DOM children into that shadow tree. Use a
+template for reusable fragments; do not use it to hide content from the
+document. See [WHATWG custom elements](https://html.spec.whatwg.org/multipage/custom-elements.html).
 
 ### What each semantic element buys, beyond not being a div
 
@@ -307,10 +364,7 @@ enforcing is that each replacement carries behavior a `<div>` cannot:
 
 ## Accessibility essentials
 
-- Associate `<label>` with its input via `for` and matching `id`.
-- Use ARIA only when native semantics are insufficient.
-- Keep markup valid and semantic to help assistive tech and validation tooling.
-- See [`a11y.md`][rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) for the full accessibility guide.
+Native semantics first; ARIA only when native HTML cannot express the meaning; attribute-level checks (`lang`, form labels, image `alt`, heading order) live in [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md).
 
 ## Typography and document structure
 
@@ -319,6 +373,8 @@ enforcing is that each replacement carries behavior a `<div>` cannot:
 - Use the right inline semantics for emphasis:
   - prefer `<strong>`, `<em>`, `<mark>`
   - treat `<b>` and `<i>` as last resort when no semantic alternative fits
+
+Heading and inline semantics follow [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) and [WHATWG HTML](https://html.spec.whatwg.org/).
 
 ### Headings
 
@@ -384,12 +440,17 @@ Prefer semantic tags, then style them with CSS.
 <p><mark>Highlight</mark></p>
 ```
 
-## Media and figures
+## Media, figures and responsive images
 
-- Use `<figure>` plus `<figcaption>` when an image needs a caption.
-- Provide meaningful `alt` text for images.
+- Use `<figure>` plus `<figcaption>` when media needs a caption.
+- Provide meaningful `alt` text for images; the `a11y-img-alt` rule in [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) owns that check.
+- Give every `<img>` intrinsic `width` and `height` (or CSS `aspect-ratio`) to reserve space and prevent layout shift.
+- Use `srcset` and `sizes` for resolution switching. Use `<picture>` with `<source type>` for format negotiation and `<source media>` for art direction; always keep the fallback `<img>`.
+- Use `loading="lazy"` for below-the-fold media and `decoding="async"` for non-critical images. Do not lazy-load the largest contentful paint image; use `fetchpriority="high"` on that image and `fetchpriority="low"` on secondary assets.
+- `<video>` and `<audio>` use `controls` when playback is user-driven, choose `preload` intentionally, and include `<track kind="captions">` for captions. The accessibility skill owns caption policy.
+- Standards: [WHATWG HTML](https://html.spec.whatwg.org/), [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
 
-Avoid non semantic caption wrappers.
+Avoid non-semantic caption wrappers.
 
 ```html
 <!-- AVOID -->
@@ -399,26 +460,55 @@ Avoid non semantic caption wrappers.
 </div>
 ```
 
-Prefer figure semantics.
+Prefer figure semantics and declare the image dimensions.
 
 ```html
 <!-- PREFERRED -->
 <figure>
-  <img src="photo.jpg" alt="Description" />
+  <img
+    src="photo-800.jpg"
+    srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w"
+    sizes="(min-width: 60rem) 40rem, 100vw"
+    width="800"
+    height="600"
+    loading="lazy"
+    decoding="async"
+    alt="Description"
+  />
   <figcaption>Caption text</figcaption>
 </figure>
 ```
 
+Use `<picture>` when the format or art direction changes per viewport.
+
+```html
+<picture>
+  <source type="image/avif" srcset="hero.avif" />
+  <source type="image/webp" srcset="hero.webp" />
+  <img src="hero.jpg" width="1600" height="900" fetchpriority="high" alt="Description" />
+</picture>
+```
+
+## Forms and controls
+
+- Associate every control with a label via `for` and matching `id`; `a11y-form-label` in [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) owns the attribute check.
+- Choose the specific input `type` first: `email`, `tel`, `url`, `search`, `number`, `date`, `time`, `datetime-local`, `month`, `week`, `color`, `range`, `checkbox`, `radio`, `file` or `password`.
+- Add `inputmode` when the virtual keyboard needs a different hint from the type, for example `inputmode="numeric"` for a one-time code. Add `enterkeyhint` (`search`, `send`, `done`, `next`, `go`) when the action matters.
+- Use `autocomplete` tokens such as `name`, `email`, `current-password`, `one-time-code` or `street-address` so browsers can fill fields. Never use a placeholder as the only label.
+- Group related controls with `<fieldset>` and `<legend>`. Write `<button type="submit">` or `type="button">` explicitly. Keep server-side validation even when HTML constraint attributes (`required`, `pattern`, `minlength`, `maxlength`, `min`, `max`, `step`) are present.
+- Use `<datalist>` for suggestions (`<input list>`), `<output>` for results, and `<meter>` or `<progress>` for scalar feedback.
+- Standards: [WHATWG HTML](https://html.spec.whatwg.org/), [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
+
 ## Structure and minimalism
 
 - Keep markup minimal and readable.
-- Prefer descriptive class names when classes are needed.
-- Do not add wrappers that exist only to compensate for unclear structure - fix the structure first.
+- Prefer semantic elements and `data-*` attributes; CSS classes are forbidden by [rule-styleguide-css](../rule-styleguide-css/SKILL.md).
+- Do not add wrappers that exist only to compensate for unclear structure - fix the structure first. See [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML).
 
 ## Valid nesting and layout rules
 
 - Do not place block level elements inside inline level elements.
-- Do not wrap `<p>` inside `<a>`.
+- Do not wrap `<p>` inside `<a>`. Content models come from [WHATWG HTML](https://html.spec.whatwg.org/).
 
 ```html
 <!-- AVOID -->
@@ -439,12 +529,13 @@ Prefer an inline link inside a block container.
 ## Formatting rules
 
 - Use 2-space indentation.
-- Keep attributes on one line unless they become long, then wrap for readability.
+- Keep attributes on one line unless they become long, then wrap for readability. Markup is formatted by Prettier and parsed as [WHATWG HTML](https://html.spec.whatwg.org/).
 
 ## Validation
 
-- W3C markup validation is mandatory.
-- Working markup is not enough - it must also follow best practices and remain valid.
+- [HTML-validate](https://html-validate.org/) is the repository's HTML linter. It runs in CI with a committed configuration, and its [rule catalog](https://html-validate.org/rules/) is the source for rule ids and settings.
+- The [W3C Markup Validation Service](https://validator.w3.org/) and the [Nu Html Checker](https://validator.w3.org/nu/) are the manual reference when an HTML-validate result is unclear or before publishing an unusual document.
+- Valid markup is the baseline. HTML-validate enforces the repository rules in CI, while the W3C and Nu checkers check conformance with [WHATWG HTML](https://html.spec.whatwg.org/). [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) explains each element and attribute.
 
 ---
 

@@ -1,6 +1,6 @@
 # rule-styleguide-configuration - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only, except the dedupe recorded below, which is applied now. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-fifth skill.
@@ -155,17 +155,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Ownership and content
 
-- [ ] Move the scaffold mode, the family gate, the parser and the templates.
-- [ ] Add `.gitattributes` and the health files.
-- [ ] Cite the standards per file.
+- [x] Move the scaffold mode, the family gate, the parser and the templates.
+- [x] Add `.gitattributes` and the health files.
+- [x] Cite the standards per file.
 
 ### Phase 3 - Guardrails and verification
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Run the scaffold end-to-end test, the dedupe test and the gitattributes
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Run the scaffold end-to-end test, the dedupe test and the gitattributes
       test.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
-- [ ] Write the ADR for the scaffold ownership move, since it changes a public
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Write the ADR for the scaffold ownership move, since it changes a public
       tool mode.
 
 ## Model assignment
@@ -184,10 +184,11 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/scaffold/__tests__/*.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/scaffold/__tests__/
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
-pnpm census
+pnpm census && pnpm census:check
 pnpm test
 ```
 
@@ -198,3 +199,4 @@ pnpm test
 - `.prettierrc` stays here because no other skill owns it; if a formatter skill
   is created, it becomes a link.
 - No local article is cited; the file-format documentation is the source.
+  Phase 3 verified: four scaffold rules corpus gate 100% (all precision 1.00 / recall 1.00); Tier A scaffold rules promoted; scaffold end-to-end, dedupe and .gitattributes tests pass; root .gitattributes normalizes to LF; docs/19-guardrails.md regenerated; ADR 298 records the scaffold ownership move.

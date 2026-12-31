@@ -14,6 +14,8 @@
  * prompt or turn end.
  */
 
+import { PEER_TRUST_POLICY } from "./_peer-trust-body.js";
+
 /**
  * Section 4.2 of the analysis: one guardian per feature, chosen by the risk.
  *
@@ -79,5 +81,7 @@ export function leadBody({ personas = [] } = {}) {
     "",
     "Only you commit. When the gates are green, propose one conventional commit with a mandatory scope for the",
     "integrated change, and ask the person before a rewrite, a force-push, or a step whose evidence is missing.",
+    "",
+    PEER_TRUST_POLICY,
   ].join("\n");
 }

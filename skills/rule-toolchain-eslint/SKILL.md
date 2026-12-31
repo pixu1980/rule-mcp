@@ -12,15 +12,16 @@ tags:
   - "toolchain"
   - "quality"
 frameworks: [all]
+guardrails: [eslint-no-eslintrc, eslint-no-formatting-rules, eslint-preset-required, eslint-suppression-reason]
 ---
 
 # rule-toolchain-eslint - ESLint Configuration
 
 ## Flat Config is the only format
 
-ESLint 10 removed the legacy `.eslintrc` system entirely: **flat config** (`eslint.config.mjs`) and **ESM** are the only supported formats. Any tutorial showing `.eslintrc.json` + `extends: "plugin:unicorn/recommended"` is out of date. Requirements: ESLint >= 10.4 and a current Node.js runtime (Node 20.19+, 22.13+, or 24+).
+ESLint 10 removed the legacy `.eslintrc` system entirely: **flat config** (`eslint.config.mjs`) and **ESM** are the only supported formats. Any tutorial showing `.eslintrc.json` + `extends: "plugin:unicorn/recommended"` is out of date. This skill pins ESLint 10.16, `eslint-plugin-unicorn` 80 and typescript-eslint 8; `eslint-plugin-unicorn` 80 peers on `eslint >= 10.4`. Node floor: ESLint 10 runs on 20.19+, 22.13+, or 24+; `eslint-plugin-unicorn` 80 needs Node 22.13+.
 
-Scope Unicorn's JS rules to their own config object with `files` once you lint non-JavaScript languages in the same config.
+`defineConfig` from `eslint/config` takes config objects, `files` scoping and an `extends` list. Scope Unicorn's JS rules to their own config object with `files` once you lint non-JavaScript languages in the same config. Global ignores use a separate object that carries only `ignores`, never `files`.
 
 ## Minimal config with eslint-plugin-unicorn
 
@@ -34,7 +35,12 @@ export default defineConfig([
     files: ["**/*.{js,mjs,cjs,ts,tsx}"],
     extends: [unicorn.configs.recommended],
     rules: {
-      // overrides go here
+      "no-var": "error",
+      "no-with": "error",
+      "no-eval": "error",
+      "no-new-wrappers": "error",
+      "prefer-rest-params": "error",
+      "no-extend-native": "error",
     },
   },
 ]);
@@ -62,6 +68,9 @@ export default defineConfig([
   },
   {
     files: ["**/*.{ts,tsx}"],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
     plugins: {
       react: reactPlugin,
       "react-hooks": reactHooks,
@@ -81,21 +90,36 @@ export default defineConfig([
 
 ## eslint-plugin-unicorn
 
-300+ rules, mostly **autofixable**, releases roughly monthly. `eslint-plugin-unicorn` v69+ requires ESLint >= 10.4, flat config, and ESM.
+399 rules in 80.0.0, mostly **autofixable**, releases roughly monthly. `eslint-plugin-unicorn` 80 peers on `eslint >= 10.4`, and needs flat config, ESM and Node 22.13+.
 
 ```bash
 pnpm add -D eslint eslint-plugin-unicorn
 ```
 
+### Core semantic rules (errors)
+
+Six language rules from `rule-styleguide-javascript` are ESLint core rules, not
+new guardrails. Enable them as errors in every project config:
+
+| Rule                 | Rejects                                            |
+| -------------------- | -------------------------------------------------- |
+| `no-var`             | `var` declarations; use `const` or `let`           |
+| `no-with`            | `with` statements                                  |
+| `no-eval`            | `eval()` and implied eval                          |
+| `no-new-wrappers`    | `new String`, `new Number`, `new Boolean` wrappers |
+| `prefer-rest-params` | `arguments` in favor of rest parameters            |
+| `no-extend-native`   | modifying native prototypes                        |
+
 ### Presets
 
-The plugin ships three presets - pick a starting point, don't enable rules one by one.
+The plugin ships three JavaScript presets plus one preset per extra language - pick a starting point, don't enable rules one by one.
 
-| Preset                          | Contents                                                                          | Use when                                                   |
-| ------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `unicorn.configs.recommended`   | Curated default: correctness + opinionated rules                                  | Default starting point                                     |
-| `unicorn.configs.unopinionated` | recommended minus the opinionated rules (`no-null`, `prevent-abbreviations`, ...) | Existing codebase where opinionated rules fight your style |
-| `unicorn.configs.all`           | Every non-deprecated rule                                                         | Maximum coverage                                           |
+| Preset                                                                      | Contents                                                                                 | Use when                                                   |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `unicorn.configs.recommended`                                               | Curated default: correctness + opinionated rules                                         | Default starting point                                     |
+| `unicorn.configs.unopinionated`                                             | recommended minus the opinionated rules (`no-null`, `prevent-abbreviations`, ...)        | Existing codebase where opinionated rules fight your style |
+| `unicorn.configs.all`                                                       | Every non-deprecated rule (present in 80.0.0)                                            | Maximum coverage                                           |
+| `recommended-css`, `-html`, `-json`, `-markdown`, `-soml`, `-toml`, `-yaml` | Language presets on `unicorn.configs` for CSS, HTML, JSON, Markdown, SOML, TOML and YAML | Projects that also lint those formats                      |
 
 ### Highest-value rules (in recommended, autofixable)
 
@@ -157,9 +181,22 @@ Roll out in stages so the first run doesn't bury you in errors:
 5. **Layer in type-aware linting.** Add `@typescript-eslint/recommended-type-checked` alongside Unicorn.
 6. **Treat your config as a living document.** Releases land roughly monthly - re-check the rules table for new rules and renames, and revisit which `warn` rules are ready to promote to `error`.
 
-## Migrating a legacy eslintrc-style plugin
+**Track the warning count.** Read the warning total from every lint run and record it. A rule moves from `warn` to `error` when its count reaches zero and stays there, so promotion is a measurement rather than a feeling.
 
-If a plugin ships only an eslintrc-style config, wrap it with `FlatCompat` from `@eslint/eslintrc` (use the latest `@eslint/eslintrc` on ESLint 10.x).
+## CI flags
+
+```bash
+pnpm eslint . --max-warnings 0 --cache --report-unused-disable-directives
+```
+
+- `--max-warnings` sets the gate; choose the threshold the project can hold today.
+- `--cache` writes `.eslintcache`; restore that file in CI before the run to skip unchanged files.
+- `--report-unused-disable-directives` turns a stale `eslint-disable` comment into a finding.
+
+## Migrating a legacy config
+
+1. **Convert the config with the official migrator.** `pnpm dlx @eslint/migrate-config .eslintrc.json` writes `eslint.config.mjs`, migrates `.eslintignore`, accepts `--gitignore` and defaults to ESLint 10 (`--target-version 9` targets the older line). Upgrade the plugins afterwards and remove CLI-only flags such as `--ext`.
+2. **Keep `FlatCompat` only as a fallback.** When a plugin ships no flat config, wrap it with `FlatCompat` from `@eslint/eslintrc`. The current `@eslint/eslintrc` 3.3.7 peers on ESLint 9, so verify the arrangement on ESLint 10.
 
 ## Legacy Config (.eslintrc) - deprecated, removed in ESLint 10
 
@@ -181,6 +218,8 @@ If a plugin ships only an eslintrc-style config, wrap it with `FlatCompat` from 
 This format only works on ESLint <= 9. New projects MUST use flat config.
 
 ## Migration from ESLint to Biome
+
+Biome is the other linter, not a second one running at the same time: do not keep both active on the same files.
 
 ```bash
 # If migrating: remove ESLint + plugins, add Biome

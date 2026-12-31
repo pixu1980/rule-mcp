@@ -1,7 +1,7 @@
 # rule-platform-auth - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#39`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 6 complete: auth suite, corpora, router coverage, catalog scan, census, lint and node --check green. Index row `#39`.
 
 Area: platform. Sibling plans: `rule-platform-desktop` (which introduces the
 served-references surface this plan needs), `rule-platform-web`,
@@ -124,58 +124,58 @@ decision matrix by archetype, the guards, the pointers. Roughly 200 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the auth boundary. Strategy and protocols here, lifecycle in
+- [x] ADR: the auth boundary. Strategy and protocols here, lifecycle in
       `rule-backend-security`, with the sentence that decides a disputed case.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-auth/`: `clean/`, `unlisted-skill/`,
+- [x] `tests/fixtures/platform-auth/`: `clean/`, `unlisted-skill/`,
       `duplicate-jwt-rules/`, `unsourced-year/`, `matrix-restated/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-auth`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-auth/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] `reviewed:` frontmatter support: the parser key, the metadata exposure,
+- [x] `skills/rule-platform-auth/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] `reviewed:` frontmatter support: the parser key, the metadata exposure,
       the census field if reported. Three files, one test each.
-- [ ] Green the Phase 1 suites.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Split the body
 
-- [ ] Seven reference files in the table above, moved not rewritten.
-- [ ] Body trimmed to the framing, the comparison, the matrix, the guards and
+- [x] Seven reference files in the table above, moved not rewritten.
+- [x] Body trimmed to the framing, the comparison, the matrix, the guards and
       the pointers.
-- [ ] `auth-dated-claims` and the review date in place; the two unsourced years
+- [x] `auth-dated-claims` and the review date in place; the two unsourced years
       either gain a source or lose the year.
 
 ## Phase 4 - Resolve the boundary
 
-- [ ] This skill keeps strategy, protocols and passkeys; it links
+- [x] This skill keeps strategy, protocols and passkeys; it links
       `rule-backend-security` for verification, revocation, logout, reset and
       step-up.
-- [ ] `rule-backend-security` keeps the lifecycle and links here for the choice
+- [x] `rule-backend-security` keeps the lifecycle and links here for the choice
       and the protocols; its description stops claiming the whole of auth.
-- [ ] Neither skill restates the other's rules; the rule enforces it.
+- [x] Neither skill restates the other's rules; the rule enforces it.
 
 ## Phase 5 - Open the doors
 
-- [ ] `rule-platform` router: a table row and a Quick Selection line.
-- [ ] `rule-platform` description: name auth among the platforms.
-- [ ] Dispatcher row (regenerated if the `rule-process` plan lands first).
-- [ ] Delete `"rule-platform": ["rule-platform-auth"]` from
+- [x] `rule-platform` router: a table row and a Quick Selection line.
+- [x] `rule-platform` description: name auth among the platforms.
+- [x] Dispatcher row (regenerated if the `rule-process` plan lands first).
+- [x] Delete `"rule-platform": ["rule-platform-auth"]` from
       `scripts/data/router-gaps.data.mjs`.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-auth/guardrails/`
-- [ ] `_corpus`, `_routing-corpus` and `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules: only the documented cases remain.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-auth/guardrails/`
+- [x] `_corpus`, `_routing-corpus` and `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules: only the documented cases remain.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -197,9 +197,9 @@ Plan default: `T5-bulk` - `minimax-m3.1-flash`. Fallback: `step-5-preview` for a
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-auth/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -216,6 +216,44 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 310 fixes the boundary between
+  `rule-platform-auth` (strategy and protocols) and `rule-backend-security`
+  (lifecycle and enforcement); ADR 311 fixes the six Tier B advisory rules and
+  dual section/table plus `fileList` detection.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-auth/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/platform-auth-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 311).
+- Phase 2 complete: the six Tier B advisory rules are registered with their index
+  and frontmatter block list; the Phase 1 suites and corpus are green (1.00/1.00
+  on all six). `reviewed:` support adds the parser key in `_frontmatter.js`, the
+  check-context `metadata` exposure in `_check.js`, and a Reviewed column in the
+  census skill table; `getSkillMetadata` already returned parser keys unchanged.
+  `auth-dated-claims` reads `metadata.reviewed` now that the parser exposes it and
+  validates the date when present.
+- Phase 3 complete: seven reference files moved out (sessions, jwt, oauth-oidc,
+  passkeys, providers, csrf, ux-failures) and the body trimmed to 163 lines with
+  the framing, comparison, matrix, guards, quick reference and pointers;
+  `reviewed: 2026-12-25` added; the two unsourced 2026 years lost the year
+  (description and the managed-provider lead). The references resource count
+  moved from 194 to 195.
+- Phase 4 complete: `rule-platform-auth` keeps strategy, protocols, passkeys and
+  credential storage and links `rule-backend-security` for verification,
+  revocation, logout, reset, step-up and remembered devices; `rule-backend-security`
+  keeps the lifecycle, links auth for strategy and protocols, stops claiming the
+  whole of auth in its description, and drops the duplicated cookie/OAuth
+  sections; the owner-link exception was added to `auth-no-duplicate-security-rules`
+  and both SKILL.md files scan clean.
+- Phase 5 complete: `rule-platform` already had the auth table row and now gets
+  the Quick Selection line, the auth-naming description and the auth tag;
+  census regenerated the dispatcher/surface rows; `ROUTER_GAPS` has no
+  `"rule-platform": ["rule-platform-auth"]` entry left (already absent before
+  this phase, confirmed and left empty).
+- Phase 6 complete: auth guardrails 15/15; corpus/routing/router-child 11/11
+  with routing exact 79/100; catalog scan with the six rules across 89
+  `SKILL.md` files 0 findings after the three documentation rules were scoped to
+  auth documents; census, lint and `node --check` green; no `typecheck` script.
 - `auth-reachable` is a catalog-wide rule wearing a skill-local id. It runs
   from this skill, but it can only be satisfied by a router table somewhere
   else, and the same rule belongs to every router plan. If it ships here first,

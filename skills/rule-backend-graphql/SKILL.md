@@ -10,6 +10,16 @@ tags:
   - performance
 frameworks: [node, api, graphql]
 inherits: [rule-backend]
+guardrails:
+  - graphql-no-n-plus-one
+  - graphql-authz-at-boundary
+  - graphql-query-complexity-limit
+  - graphql-owner-named
+  - gql-depth-limit
+  - gql-introspection-prod
+  - gql-batching-limit
+  - gql-pagination
+  - gql-authz-edges-nodes
 ---
 
 # GraphQL API Engineering
@@ -57,6 +67,9 @@ not contain business logic or directly expose ORM entities.
 - Validate every input object before calling a service.
 - Return stable `extensions.code` values for expected errors. Log unexpected
   failures with a correlation ID; never expose stack traces or secrets.
+- Transport hardening and per-route implementation stay with
+  [rule-backend-security](../rule-backend-security/SKILL.md);
+  `graphql-authz-at-boundary` and `gql-authz-edges-nodes` own this contract.
 
 ## 3. Prevent N+1 queries and unbounded work
 
@@ -92,12 +105,12 @@ not contain business logic or directly expose ORM entities.
 
 ## Checklist
 
-- [ ] Schema is task-oriented, modular, and reviewed before implementation.
-- [ ] Inputs, outputs, nullability, and error codes form an explicit contract.
-- [ ] Every resolver authenticates through trusted context and authorizes data.
-- [ ] DataLoader/request batching prevents N+1 access patterns.
-- [ ] Pagination, depth, complexity, size, timeout, and rate limits are set.
-- [ ] Caching preserves tenant and authorization isolation.
+- [ ] Schema is task-oriented with explicit inputs, outputs and error codes.
+- [ ] Authz wraps operations (`graphql-authz-at-boundary`) and guards edges/nodes (`gql-authz-edges-nodes`).
+- [ ] Batching avoids N+1 (`graphql-no-n-plus-one`) with bounded DataLoader batches (`gql-batching-limit`).
+- [ ] Connections paginate (`gql-pagination`) with depth (`gql-depth-limit`) and complexity (`graphql-query-complexity-limit`) limits.
+- [ ] Caching preserves tenant and authorization isolation; introspection is off in production (`gql-introspection-prod`).
+- [ ] Delegating sections name their owner (`graphql-owner-named`).
 - [ ] Contract, security, and performance tests cover critical operations.
 - [ ] Metrics and logs identify failing operations without recording secrets.
 

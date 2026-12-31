@@ -6,64 +6,17 @@ Session map for export: list, sort oldest->newest, mark current. No deletes.
 @see docs/plans/_export.md Step 0 (EX-02)
 */
 
-import { basename, dirname, join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { homedir } from "node:os";
 
-import { claudeSlugsFor, filesUnder, mtime, readJson, readJsonl, slugsFor } from "./_fs.js";
+import { claudeSlugsFor, readJsonl, slugsFor } from "./_fs.js";
+export { sessionProjectDir } from "./_session-project-dir.js";
 import { AGENT_TRANSCRIPTS } from "./_registry.js";
 
 /**
  * @typedef {{ id: string, path: string, mtime: number, current?: boolean }} SessionRow
  * @typedef {{ sessions: SessionRow[], currentUnknown: boolean, skipped?: boolean, reason?: string }} SessionMap
  */
-
-/**
- * The project a native session belongs to, read from its own record, or undefined.
- *
- * Codex rollouts carry `session_meta.payload.cwd`; OpenCode session files carry
- * `directory`, the same value its API answers as `location.directory`. Both are
- * read from disk so the joiner's check stays synchronous.
- *
- * @param {{ agent: string, sessionId?: string, home?: string }} options
- * @returns {string|undefined}
- */
-export function sessionProjectDir({ agent, sessionId, home = homedir() }) {
-  const id = typeof sessionId === "string" ? sessionId.trim() : "";
-
-  if (id === "") {
-    return;
-  }
-
-  if (agent === "codex") {
-    for (const file of filesUnder(join(home, ".codex", "sessions"), 3)) {
-      if (!file.endsWith(".jsonl")) {
-        continue;
-      }
-
-      const meta = readJsonl(file).find((row) => row.type === "session_meta")?.payload;
-
-      if (meta?.id === id && typeof meta.cwd === "string") {
-        return meta.cwd;
-      }
-    }
-
-    return;
-  }
-
-  if (agent === "opencode") {
-    for (const file of filesUnder(join(home, ".local", "share", "opencode", "storage", "session"), 2)) {
-      if (basename(file) !== `${id}.json`) {
-        continue;
-      }
-
-      const row = readJson(file);
-
-      if (typeof row?.directory === "string" && row.directory !== "") {
-        return row.directory;
-      }
-    }
-  }
-}
 
 /**
  * List one agent's sessions for one project, oldest first.
@@ -143,64 +96,4 @@ function listForAgent({ agent, projectDir, home }) {
   return [];
 }
 
-/** One JSONL file = one session. */
-function jsonlSessions(dir) {
-  return filesUnder(dir, 0)
-    .filter((file) => file.endsWith(".jsonl"))
-    .map((file) => ({ id: basename(file, ".jsonl"), path: file, mtime: mtime(file) }))
-    .sort((a, b) => a.mtime - b.mtime);
-}
-
-/** Codex rollouts under dated dirs, filtered by session_meta.cwd. */
-function codexSessions({ projectDir, home }) {
-  return filesUnder(join(home, ".codex", "sessions"), 3)
-    .filter((file) => file.endsWith(".jsonl"))
-    .filter((file) => readJsonl(file).find((row) => row.type === "session_meta")?.payload?.cwd === projectDir)
-    .map((file) => ({ id: basename(file, ".jsonl"), path: file, mtime: mtime(file) }))
-    .sort((a, b) => a.mtime - b.mtime);
-}
-
-/** opencode: one session directory (or sessionID) per project. */
-function opencodeSessions({ projectDir, home }) {
-  const base = join(home, ".local", "share", "opencode", "storage", "message");
-  const files = filesUnder(base, 1);
-  const bySession = new Map();
-
-  for (const file of files) {
-    const row = readJson(file);
-
-    if (!row || (row.path?.root ?? row.path?.cwd) !== projectDir) {
-      continue;
-    }
-
-    const id = row.sessionID ?? basename(dirname(file));
-    const path = row.sessionID ? join(base, row.sessionID) : dirname(file);
-    const at = mtime(file);
-    const prior = bySession.get(id);
-
-    if (!prior || at > prior.mtime) {
-      bySession.set(id, { id, path, mtime: at });
-    }
-  }
-
-  return [...bySession.values()].sort((a, b) => a.mtime - b.mtime);
-}
-
-/** Newest unique mtime is current; a tie refuses to pick. */
-function markCurrent(rows) {
-  if (rows.length === 0) {
-    return { sessions: [], currentUnknown: false };
-  }
-
-  const newest = Math.max(...rows.map((row) => row.mtime));
-  const tied = rows.filter((row) => row.mtime === newest);
-
-  if (tied.length > 1) {
-    return { sessions: rows.map((row) => ({ ...row, current: false })), currentUnknown: true };
-  }
-
-  return {
-    sessions: rows.map((row) => ({ ...row, current: row.mtime === newest })),
-    currentUnknown: false,
-  };
-}
+import { codexSessions, jsonlSessions, markCurrent, opencodeSessions } from "./_session-lists.js";

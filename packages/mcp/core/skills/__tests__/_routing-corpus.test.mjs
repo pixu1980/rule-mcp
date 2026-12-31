@@ -36,6 +36,8 @@ process.env.RULE_MCP_SKILL_UNIVERSE = "base";
 const { loadAllSkills } = await import("../index.js");
 const { callTool, getSkillNames } = await import("../../../tools/router/index.js");
 const { CORPUS, NONSENSE, PERSONAS, NOT_PERSONAS } = await import("../../../../../scripts/__tests__/fixtures/routing-corpus.mjs");
+const { EXTRA_ROUTING_CORPUS } = await import("../../../../../scripts/__tests__/fixtures/routing-corpora-extra.mjs");
+const ROUTING_CORPUS = [...CORPUS, ...EXTRA_ROUTING_CORPUS];
 
 /** Measured at 87% exact and 100% top-or-alt when BM25 landed (ADR 048).
  * Floors eased slightly after ADR 115 removed process-handoff/compression skills
@@ -51,20 +53,20 @@ async function route(prompt) {
 }
 
 const results = [];
-for (const entry of CORPUS) {
+for (const entry of ROUTING_CORPUS) {
   const answer = await route(entry.prompt);
   const alternatives = (answer.alternatives ?? []).map((alternative) => alternative.route);
   results.push({
     ...entry,
     got: answer.route,
-    exact: answer.route.includes(entry.expect),
+    exact: entry.exact ? answer.route === entry.expect : answer.route.includes(entry.expect),
     inAlternatives: alternatives.some((name) => name.includes(entry.expect)),
   });
 }
 
 test("every corpus expectation names a skill that exists", () => {
   const skillNames = getSkillNames();
-  const unknown = CORPUS.filter((entry) => skillNames.every((name) => !name.includes(entry.expect))).map((entry) => `${entry.expect} (${entry.prompt})`);
+  const unknown = ROUTING_CORPUS.filter((entry) => skillNames.every((name) => !name.includes(entry.expect))).map((entry) => `${entry.expect} (${entry.prompt})`);
 
   assert.deepEqual(unknown, [], `the corpus expects a skill no skill carries:\n  ${unknown.join("\n  ")}`);
 });

@@ -1,7 +1,7 @@
 # rule-frontend-react - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#53`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 5 verification green; shape gap closed before Phase 5 (body 432 lines, line map in Open notes); react root and catalog checks clean. Index row `#53`.
 
 Area: frontend, framework leaf, and the largest one. Sibling plans:
 `rule-frontend-vue`, `rule-frontend-svelte`, `rule-frontend-solidjs` (same shape),
@@ -130,51 +130,52 @@ its own templates.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape, shared with the other leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, and
+- [x] ADR (area): the frontend family shape, shared with the other leaves (already covered by ADR 325, no new ADR).
+- [x] ADR (area): the rule design, Tier B, dual detection, the rule-id rule, and
       **the CSS Modules verdict**: forbid them in the engine too, or allow them
       in the body. The plan recommends allowing them, because the engine
       already does and because a CSS module is an external `.css` file, which is
-      what the house rule actually protects.
+      what the house rule actually protects (already decided by ADR 326: allowed;
+      no new ADR).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-react/`: `clean/`, `near-miss-rule-ids/`,
+- [x] `tests/fixtures/frontend-react/`: `clean/`, `near-miss-rule-ids/`,
       `css-modules-contradiction/`, `unterminated-scaffold/`, `unserved-aux/`,
       `core-rules-restated/`, each with a one-line `README.md`.
-- [ ] Seven `CORPUS` pairs bound to `rule-frontend-react`, including the two
+- [x] Seven `CORPUS` pairs bound to `rule-frontend-react`, including the two
       existing rules if their pairs are missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Add the five new rules beside the two existing files.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the five new rules beside the two existing files.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Settle the contradiction
 
-- [ ] Apply the ADR verdict in the body, in the Guardrails section and, if the
+- [x] Apply the ADR verdict in the body, in the Guardrails section and, if the
       verdict is "forbid", in `rule-styleguide-css` too.
-- [ ] Fix `barrel-file` and `data-part` to the real ids.
-- [ ] The three `rule-styleguide -> *.md` references become links to
+- [x] Fix `barrel-file` and `data-part` to the real ids.
+- [x] The three `rule-styleguide -> *.md` references become links to
       `rule-styleguide-comments`, `-css` and `-a11y`.
 
 ## Phase 4 - Move the review material out
 
-- [ ] The 210-line worked review and the PR review style move to
+- [x] The 210-line worked review and the PR review style move to
       `references/review.md`.
-- [ ] `examples/performance/` and the four folders move under `references/`.
-- [ ] Fix the scaffold block with the other six affected skills.
-- [ ] Core Rules collapse to one pointer line.
+- [x] `examples/performance/` and the four folders move under `references/`.
+- [x] Fix the scaffold block with the other six affected skills.
+- [x] Core Rules collapse to one pointer line.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-react/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Rule-id and scaffold checks across the catalog; the example lint from the
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-react/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Rule-id and scaffold checks across the catalog; the example lint from the
       workers plan covers these 10 files.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -195,8 +196,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-react/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -213,6 +214,64 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new ADR: ADR 325 already fixes the frontend family
+  shape (thin body plus served references, delegated core rules, one owner per
+  fact), and ADR 326 already fixes the Tier B dual-detection rule design, the
+  rule-id check and the CSS Modules verdict (allowed, matching the engine's
+  external-CSS rule). React adds no new area decision; its review material move
+  and the seven rule ids are applications of ADR 325/326.
+- Shape-gap follow-up (`6c22fdc5`): Forms detail moved to `references/forms.md`,
+  file tree convention to `references/file-tree.md`, performance workflow and
+  review assets appended to `references/review.md`, Complete Example trimmed
+  (no rule reads it); body 432 lines. Remaining line map: Core Rules 9, File
+  Tree pointer 8, Component Pattern 64, mapping 21, CSS Loading 16, State
+  Management 27, Rendering Lists 13, Conditional Rendering 19, Project
+  Scaffolding 12, Guardrails 12, React Performance (ten patterns plus decision
+  matrix) 194, Forms pointer 6, See also 7. The 194-line ten-patterns block and
+  the decision matrix are in the plan's keeps list and cannot be cut without
+  dropping sections the plan keeps; 432 is the floor for the named keeps.
+- Phase 5 complete: react suite 15/15; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); rule-id and scaffold catalog checks 0 findings;
+  react leaf scan 0 findings; example markdown Prettier clean (no separate
+  example lint suite exists yet); census current, lint exit 0, `node --check`
+  ok; no `typecheck` script exists.
+- Phase 4 complete: PR review style and worked review moved to
+  `references/review.md`; auxiliary folders (`checklists/`, `knowledge/`,
+  `prompts/`, `templates/`) and `examples/performance/` moved under
+  `references/`; Core Rules collapsed to one pointer at `rule-styleguide-*`
+  (clears `react-no-duplicate-core-rules`); scaffold block already terminated
+  after `d89a8661` exact headings (catalog scaffold findings 0, nothing to fix);
+  body 595 lines; react leaf scan 0 findings; resource count 200 for the new
+  `rule://rule-frontend-react/references` surface.
+- Phase 3 complete: Guardrails section states the ADR 326 verdict explicitly
+  (external CSS, CSS Modules or adoptedStyleSheets; no edit to rule-styleguide-css);
+  body already allowed CSS Modules since 6dfd0dda; `barrel-file` and `data-part`
+  fixed to `barrel-file-tree` and `data-part-naming`; the three
+  `rule-styleguide -> *.md` references link `rule-styleguide-comments`, `-css`
+  and `-a11y`. React leaf scan after edit: 2 findings left for Phase 4
+  (`react-aux-served` 10 files, `react-no-duplicate-core-rules` 6 lines);
+  guardrail-id, CSS Modules and scaffold findings 0.
+- Phase 2 complete: five new Tier B advisory rules beside `react-hooks-rules`
+  and `react-no-classname` (`react-guardrail-ids-real`,
+  `react-css-modules-consistent`, `react-scaffold-terminated`,
+  `react-aux-served`, `react-no-duplicate-core-rules`) with `_react-source.js`
+  helper, `index.js`, frontmatter with all seven ids; leaf-scoped id check skips
+  other skills so catalog-wide id findings are 0 outside React; corpus all seven
+  at 1.00/1.00; no promotion step exists. Catalog scan before Phase 3/4: React
+  leaf 3 findings (2 near-miss ids, 10 unserved aux/examples, 6 restated core
+  rules); catalog-wide: aux-served 13, no-duplicate-core-rules 16, guardrail ids
+  1 (React only); css/modules and scaffold clean. Census 287 rules in 56 dirs.
+- Phase 1 complete: six fixture trees, `frontend-react-corpus.mjs` with five
+  new-rule pairs (ten entries; `react-hooks-rules` and `react-no-classname`
+  already have their pairs in `guardrail-corpus.mjs`, no duplicates added), and
+  five red suites failing with `rule not found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-react/`; shared pairs live in
+  `frontend-react-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs`; verification gates use `packages/mcp/core/...`.
+  Re-measured state: body 644 lines (plan says 701), ten auxiliary files plus
+  ten `examples/performance/` files (plan says 1,147 companion lines), two
+  existing guardrails.
 - The CSS Modules contradiction is the most consequential finding here: a
   framework leaf that tells a reader one thing and its checker another. Every
   other defect in this series is a missing reference or a stale name; this one

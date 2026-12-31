@@ -1,10 +1,12 @@
+import { isDockerfile } from "./_docker-source.js";
+
 /** Guardrail `docker-non-root`: the image drops root before it runs anything. */
 export const dockerNonRoot = {
   id: "docker-non-root",
   label: "Container runs as non-root user",
   description: "Docker containers must switch to a non-root user.",
-  check: (code) => {
-    if (!/^FROM\s+/im.test(code)) {
+  check: (code, context) => {
+    if (!isDockerfile(context?.fileName)) {
       return { pass: true, note: "Not a Dockerfile, skipping" };
     }
 

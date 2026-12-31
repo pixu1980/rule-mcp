@@ -96,12 +96,13 @@ export function cliCommands() {
  *
  * @param {Array<{uri: string, name?: string}>} resources
  * @param {string[]} skillDirs - every skill directory name
- * @returns {{fixed: Array<object>, perSkill: number}}
+ * @returns {{fixed: Array<object>, perSkill: number, references: number}}
  */
 export function resourceKinds(resources, skillDirs) {
   const skills = new Set(skillDirs);
   const fixed = [];
   let perSkill = 0;
+  let references = 0;
 
   for (const resource of resources) {
     const prefix = String(resource.uri)
@@ -112,11 +113,12 @@ export function resourceKinds(resources, skillDirs) {
 
     if (skills.has(prefix)) {
       perSkill += 1;
+      references += /\/references$/u.test(String(resource.uri)) ? 1 : 0;
       continue;
     }
 
     fixed.push(resource);
   }
 
-  return { fixed, perSkill };
+  return { fixed, perSkill, references };
 }

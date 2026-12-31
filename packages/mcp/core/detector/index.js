@@ -3,7 +3,7 @@
  *
  * Project framework auto-detector.
  * Reads package.json and detects:
- * - Framework: react, vue, svelte, angular, solid, astro, electron, vanilla
+ * - Framework: react, vue, svelte, angular, solid, astro, electron, tauri, vanilla
  * - TypeScript vs JavaScript
  * - Build tool: vite, webpack, esbuild, tsc, etc.
  *
@@ -13,7 +13,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { readManifest } from "../tokensave/_deps.js";
-import { BUILD_TOOL_RULES, FRAMEWORK_RULES, FRAMEWORK_SKILL_MAP } from "./_rules.data.js";
+import { BUILD_TOOL_RULES, FRAMEWORK_RULES, FRAMEWORK_SKILL_FALLBACK_MAP, FRAMEWORK_SKILL_MAP } from "./_rules.data.js";
+import { resolvedSkills } from "../../tools/router/_skill-resolution.js";
 import { toolNameForSkill } from "../../tools/skill/_skill-tool.js";
 
 /**
@@ -23,7 +24,9 @@ import { toolNameForSkill } from "../../tools/skill/_skill-tool.js";
  * @returns {{ skillName: string, toolName: string }}
  */
 export function getFrameworkSuggestion(framework) {
-  const skillName = FRAMEWORK_SKILL_MAP[framework] || "rule-frontend";
+  const primary = FRAMEWORK_SKILL_MAP[framework];
+  const fallback = FRAMEWORK_SKILL_FALLBACK_MAP[framework] ?? "rule-frontend";
+  const skillName = primary && resolvedSkills().has(primary) ? primary : fallback;
 
   return { skillName, toolName: toolNameForSkill(skillName) };
 }

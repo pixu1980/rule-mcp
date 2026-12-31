@@ -14,7 +14,7 @@ skills:
 evidenceSkills:
   - "rule-ui"
   - "rule-styleguide-a11y"
-  - "rule-process-bmad"
+  - "rule-method-bmad"
   - "rule-frontend"
 aliases:
   - "level designer"

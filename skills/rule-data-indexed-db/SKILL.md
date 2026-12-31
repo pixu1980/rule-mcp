@@ -1,7 +1,7 @@
 ---
 name: rule-data-indexed-db
 description: >-
-  Use when using IndexedDB in the browser for client-side storage. Covers object stores, indexes, transactions, cursors, and versioning.
+  Use when using IndexedDB or the File System Access API in the browser for client-side storage. Covers object stores, indexes, transactions, cursors, versioning, and client file access.
 tags:
   - "indexeddb"
   - "data"
@@ -15,9 +15,16 @@ tags:
   - "sync"
 frameworks: [all]
 inherits: [rule-data]
+guardrails:
+  - idb-versioned-schema
+  - idb-no-await-in-transaction
+  - idb-quota-handled
+  - idb-compound-index
+  - idb-owner-named
+  - idb-no-stale-skill-id
 ---
 
-# rule-data-indexed-db - IndexedDB / File System Best Practices & Scripts
+# rule-data-indexed-db - IndexedDB / File System Access Best Practices & Scripts
 
 ## Table of Contents
 
@@ -268,6 +275,16 @@ async function saveToDisk(blob, filename) {
 ```
 
 ## 9. Offline Sync Patterns
+
+Persistence policy is owned by this leaf and the inherited `transaction-safety`
+rule; background worker execution belongs to
+[rule-frontend-workers](../rule-frontend-workers/SKILL.md).
+
+### Worker Usage
+
+Run bulk IndexedDB reads, writes and migrations in a worker; the worker
+contract and messaging rules are owned by
+[rule-frontend-workers](../rule-frontend-workers/SKILL.md), not restated here.
 
 ### Write-ahead queue
 

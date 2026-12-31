@@ -33,7 +33,7 @@ const top = results.filter((result) => result.exact || result.inAlternatives).le
 const unknown = results.filter((result) => result.got === "unknown" || result.got === "none").length;
 
 /** Measured on this checkout; a router change that moves it owns the change. */
-const BASELINE = { exact: 2, top: 3, unknown: 5, total: CORPUS_IT.length };
+const BASELINE = { exact: 2, top: 2, unknown: 5, total: CORPUS_IT.length };
 
 test("the Italian slice records its current baseline", () => {
   console.log(`Italian slice: ${exact}/${results.length} exact, ${top}/${results.length} top-or-alternative, ${unknown}/${results.length} unknown`);

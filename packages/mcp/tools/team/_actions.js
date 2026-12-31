@@ -6,13 +6,15 @@
  * has an implementation behind it.
  */
 
-import { acknowledgeItems, closeTeam, createTeam, readTeam, spawnPlan, teamSetup } from "../../core/team/index.js";
+import { acknowledgeItems, closeTeam, createTeam, readTeam, teamSetup } from "../../core/team/index.js";
 import { assignStep, leadRefusal, submitStep, TEAM_ACTIONS } from "./_assign.js";
 import { reassignStep } from "./_reassign.js";
-import { createAnswer, spawnAnswer } from "./_answers.js";
+import { createAnswer } from "./_answers.js";
+import { spawnAction } from "./_spawn-action.js";
 import { verdictAnswer } from "./_verdict-answer.js";
 import { configuredPrefixes, hardEdgeRefusal, proposeRole } from "./_plan-gates.js";
 import { joinAnswer } from "./_join.js";
+import { rosterTrustRefusal } from "./_roster-trust.js";
 
 /**
  * Run one action.
@@ -33,6 +35,16 @@ export function runTeamAction(arguments_) {
     return fail(`${arguments_.action} needs an explicit repository; the server cwd is never used`);
   }
 
+  if (arguments_.action === "create" && (!arguments_.lead || !arguments_.teamId)) {
+    return fail("create needs a teamId and the lead's host, runtime and sessionId");
+  }
+
+  const trustRefusal = rosterTrustRefusal({ repository, action: arguments_.action, arguments_ });
+
+  if (trustRefusal !== null) {
+    return fail(trustRefusal);
+  }
+
   if (arguments_.action === "setup") {
     const result = teamSetup(arguments_);
 
@@ -46,30 +58,13 @@ export function runTeamAction(arguments_) {
   }
 
   if (arguments_.action === "create") {
-    if (!arguments_.lead || !arguments_.teamId) {
-      return fail("create needs a teamId and the lead's host, runtime and sessionId");
-    }
-
     const record = createTeam({ repository, id: arguments_.teamId, lead: arguments_.lead, members: arguments_.members ?? [] });
 
     return { text: createAnswer(record), isError: false };
   }
 
   if (arguments_.action === "spawn") {
-    const member = readTeam(repository, arguments_.teamId)?.members.find((entry) => entry.name === arguments_.member);
-    const plan = spawnPlan({
-      member,
-      teamId: arguments_.teamId,
-      ...(arguments_.worktree && { worktree: arguments_.worktree }),
-      ...(arguments_.permission && { permission: arguments_.permission }),
-      ...(arguments_.surface && { surface: arguments_.surface }),
-    });
-
-    if (!plan.ok) {
-      return fail(plan.reasons.join("; "));
-    }
-
-    return { text: spawnAnswer(plan), isError: false };
+    return spawnAction({ repository, arguments_ });
   }
 
   if (arguments_.action === "join") {

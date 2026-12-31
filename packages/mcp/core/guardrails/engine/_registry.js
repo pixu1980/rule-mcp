@@ -118,7 +118,7 @@ export function mergePluginGuardrails(pluginName, guardrails) {
  * @returns {Array<object>}
  */
 export function getGuardrails(skillName, mode) {
-  const scaffold = skillName === "rule-styleguide" && mode === "scaffold" ? SCAFFOLD_GUARDRAILS : [];
+  const scaffold = skillName === "rule-styleguide-configuration" && mode === "scaffold" ? SCAFFOLD_GUARDRAILS : [];
   const plugin = PLUGIN_GUARDRAILS.get(skillName) || [];
 
   // The skill's own rules come last so that a rule which has moved into a

@@ -1,6 +1,6 @@
 # rule-styleguide-i18n - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, eighteenth skill.
@@ -154,26 +154,26 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Remove the merge artifact.
-- [ ] Cite the standard behind each section.
-- [ ] Add the extra `Intl` APIs.
-- [ ] Add the translation file formats, translator context and text expansion.
-- [ ] Add `lang` and font coverage with the a11y link.
-- [ ] State the timezone strategy.
-- [ ] Turn pseudo-localization into a script.
+- [x] Remove the merge artifact.
+- [x] Cite the standard behind each section.
+- [x] Add the extra `Intl` APIs.
+- [x] Add the translation file formats, translator context and text expansion.
+- [x] Add `lang` and font coverage with the a11y link.
+- [x] State the timezone strategy.
+- [x] Turn pseudo-localization into a script.
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the six rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the UI-file trigger and the `.md` boundary with the
+- [x] Add the six rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the UI-file trigger and the `.md` boundary with the
       other styleguide skills, if the trigger turns out to be structural.
 
 ### Phase 3 - Verification
 
-- [ ] Run the locale fixture snapshots.
-- [ ] Run the pseudo-locale script in CI.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the locale fixture snapshots.
+- [x] Run the pseudo-locale script in CI.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -191,7 +191,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/ci/pseudo-locale.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -199,6 +200,8 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: `_locale-fixture.test.mjs` checks `en`, `de`, `it` and `ar` snapshots for dates, currencies, numbers and plural categories plus the shared logical-property stylesheet for RTL; `pseudo-locale-render.test.mjs` runs the script over the pseudo fixture and CI fails on a hardcoded string or a truncation (CI lint step and `pnpm verify` step); `pnpm census` reports the census current and `docs/19-guardrails.md` lists the i18n rules.
+- Phase 2 verified: six i18n guardrails added (`i18n-no-string-concat`, `i18n-use-intl-date`, `i18n-use-intl-number`, `i18n-rtl-logical-properties` Tier A; `i18n-no-hardcoded-strings`, `i18n-key-convention` Tier B), registered in the index and SKILL frontmatter, with one unit suite each and 12 labeled corpus pairs. Corpus gate: `i18n-key-convention` bad 1 good 1 precision 1.00 recall 1.00; `i18n-no-hardcoded-strings` 1/1 1.00/1.00; `i18n-no-string-concat` 1/1 1.00/1.00; `i18n-rtl-logical-properties` 1/1 1.00/1.00; `i18n-use-intl-date` 1/1 1.00/1.00; `i18n-use-intl-number` 1/1 1.00/1.00. Tier A rules promoted. ADR 303 records the UI-file trigger and the `.md` boundary.
 - The hardcoded-string rule is noisy by nature and stays Tier B; the pseudo
   locale is the stronger check for the same defect.
 - No local article is cited; the standards are the sources.

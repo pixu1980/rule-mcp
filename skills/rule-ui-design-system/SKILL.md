@@ -10,6 +10,7 @@ tags:
   - aesthetics
   - accessibility
 frameworks: [all]
+guardrails: [ui-token-no-hardcoded, ui-token-two-level, ui-states-required, ui-reduced-motion, ui-no-remote-font, ui-reuse-system-component]
 ---
 
 # rule-ui-design-system - Distinctive UI design within rule-mcp rules
@@ -100,6 +101,79 @@ Commit to one memorable direction. Do not blend unrelated trends.
 - Avoid generic purple gradients on white, stock SaaS cards, and predictable AI
   landing-page layouts.
 
+## Design tokens
+
+Two categories: **foundations** and **components**. Foundations hold the primitive palette and the semantic roles; components hold component-scoped tokens. Only the semantic layer changes for a theme, so primitives and components stay put.
+
+- Primitive tokens live under `foundation.color.primitive.*`; component CSS never references them directly.
+- Semantic roles describe purpose, not appearance: `--color-surface`, `--color-text`, `--color-primary`. Do not name a role after a palette shade at the point of use (`--color-gray-100`).
+- Component tokens reference semantic roles: `--button-bg: var(--color-primary)`, `--button-padding-inline: var(--space-md)`. A component token that points straight at a primitive skips the semantic layer.
+- Dark mode and high-contrast themes remap the semantic layer only.
+- WCAG 2.2 AA contrast is the floor; `rule-styleguide-a11y` owns the check. `rule-styleguide-css` owns CSS syntax and selectors; this skill decides the tokens.
+
+### Source format and build step
+
+`tokens.json` is DTCG-conformant (`$value`, `$type`, `$description`, groups and `{group.token}` aliases) and is the source of truth when more than one platform consumes the tokens: web, mobile, email or native. The two CSS custom property partials are generated from it.
+
+**Decision rule:** add the token build step only when a second platform consumes the tokens. Until then the CSS partials are the source and no token tooling is added. Templates: `assets/templates/tokens.json`, `assets/templates/tokens.foundations.css`, `assets/templates/tokens.components.css`.
+
+## Component contract and API rules
+
+- **Compound components over configuration.** A component with many boolean
+  variants is a design smell; compose parts instead. `article[data-part="card"]`
+  with `header`, `body` and `footer` parts beats `showHeader`, `showFooter` and
+  `compact` flags.
+- **Rule of Three.** The third real occurrence earns the abstraction. Two
+  duplicates are cheaper than the wrong shared component.
+- **No prop explosion.** Beyond a small, documented surface, split or compose.
+  A component that accepts every visual decision as a prop is a design system
+  in disguise.
+- **Reuse before creating.** Search the system before accepting a new local
+  component. A system component reimplemented locally is a divergence, not a
+  feature.
+- **Semantics stay rule-mcp.** `[data-part]`, element selectors and semantic
+  HTML; no CSS classes, no inline styles, external CSS only. Component APIs
+  expose parts and states, never class names or style objects.
+
+## States matrix
+
+Every interactive control covers the states that apply to it; the a11y skill
+owns focus visibility (`a11y-focus-visible`) and this matrix owns the rest.
+Attribute and ARIA conventions, not classes, carry the state.
+
+| State          | Attribute / ARIA                                          | Requirement                                                              |
+| -------------- | --------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Default        | none                                                      | Rest state; contrast meets WCAG 2.2 AA                                   |
+| Hover          | `:hover`                                                  | Pointer affordance only; never the sole signal of availability           |
+| Focus-visible  | `:focus-visible`                                          | Visible ring with sufficient contrast; owned by `a11y-focus-visible`     |
+| Active         | `:active`, `aria-pressed`, `[data-state="active"]`        | Pressed/selected feedback, not carried by color alone                    |
+| Disabled       | `disabled`, `aria-disabled="true"`                        | Explains why when the reason is not obvious; no opacity-only cue         |
+| Loading        | `aria-busy="true"`, `[data-state="loading"]`              | Keeps layout stable, announces progress where needed, disables re-submit |
+| Empty          | `[data-state="empty"]`                                    | States what is missing and offers the next action                        |
+| Error          | `aria-invalid="true"`, `aria-describedby`, `role="alert"` | Labels the field, explains the fix, not color alone                      |
+| Success        | `role="status"`, `[data-state="success"]`                 | Confirms the outcome and what happens next, not color alone              |
+| Reduced motion | `@media (prefers-reduced-motion: reduce)`                 | Removes or replaces motion; content and interaction stay intact          |
+
+Template: `assets/templates/states-matrix.md` expands each row with the CSS
+attribute selector and the accessibility note.
+
+## Framework CSS mechanisms
+
+The framework skill remains implementation truth; this matrix shows where the
+external CSS lives so the design system never introduces classes or inline
+styles.
+
+| Framework                | CSS mechanism                                                             | Notes                                                             |
+| ------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Vanilla / Web Components | External `.css` file, `CSSStyleSheet.replaceSync`, `adoptedStyleSheets`   | One shared sheet per stylesheet; `[data-part]` inside the element |
+| React / Solid            | External `.css` at module scope (`import` or adoptedStyleSheets)          | No CSS-in-JS, no Tailwind, no class names                         |
+| Vue                      | External `.css` loaded at module scope                                    | No scoped `<style>` blocks                                        |
+| Angular                  | `styleUrl: "./_Name.component.css"` on the standalone component           | No inline `styles` array with design values                       |
+| Svelte                   | Scoped `<style>` block in the `.svelte` file, external import for globals | Svelte's native scoping; still element and `data-part` selectors  |
+
+Embedding a web component in a framework: check Custom Elements Everywhere for
+property/event mapping before adding adapters.
+
 ## Implementation pattern
 
 ### Web component / vanilla
@@ -182,22 +256,44 @@ with the other axes explicitly out of scope.**
 
 Four passes, and the order is the argument:
 
-| Pass                  | Ask for                                                                                                             | Why here                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 1. Accessibility      | Contrast, target size, focus order, semantic hierarchy, anything carried by color alone                             | It is the foundation. Fixing it later means redoing the passes that assumed it                      |
-| 2. Visual hierarchy   | Whether prominence matches importance, ignoring whether it is attractive                                            | Says what a user sees first, second, third, which is a functional question wearing a visual costume |
-| 3. Content            | Labels that are ambiguous, jargon, longer than they need to be, or that fail to state the consequence of the action | Polish, if the context was right. Repair, if it was not                                             |
-| 4. Interaction states | Missing hover, focus, loading, empty, error, success, disabled                                                      | Everything above assumed the happy path. This is where generated work is thinnest                   |
+| Pass                  | Ask for                                                                                                                                                                                     | Why here                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| 1. Accessibility      | A criteria report against `rule-styleguide-a11y` and WCAG 2.2 criteria by number (contrast, target size, focus, keyboard, names, errors, status, motion), including criteria nothing tested | It is the foundation. Fixing it later means redoing the passes that assumed it                      |
+| 2. Visual hierarchy   | Whether prominence matches importance, ignoring whether it is attractive                                                                                                                    | Says what a user sees first, second, third, which is a functional question wearing a visual costume |
+| 3. Content            | Labels that are ambiguous, jargon, longer than they need to be, or that fail to state the consequence of the action                                                                         | Polish, if the context was right. Repair, if it was not                                             |
+| 4. Interaction states | Missing hover, focus, loading, empty, error, success, disabled                                                                                                                              | Everything above assumed the happy path. This is where generated work is thinnest                   |
 
-Say the exclusion out loud in each pass. "Ignore whether it looks attractive,
-evaluate whether the hierarchy reflects the importance of the information and the
-actions" gets a usable answer; asking about hierarchy without the exclusion gets
-opinions about the color palette.
+**State the exclusion out loud in each pass**, so the answer stays on one axis.
+"Ignore hierarchy and copy; judge only accessibility conformance", "Ignore
+accessibility and copy; judge whether prominence matches importance", "Ignore
+styling; judge labels and consequences", and "Ignore hierarchy; judge missing
+states" each get a usable answer. Asking about hierarchy without the exclusion
+gets opinions about the color palette.
 
-**Fix one finding at a time, not the list.** Each change is then reviewable
-against the thing it was supposed to address, and a later pass cannot quietly
-undo an earlier one. A batch fix that repairs the hierarchy and breaks the
-contrast is indistinguishable from success at the end.
+### Pass 1 criteria report
+
+Pass 1 returns a table, not a paragraph. Reference `rule-styleguide-a11y` for the
+mechanical checks and list WCAG 2.2 criteria by number, including the ones
+nothing tested.
+
+| Criterion                               | Outcome    | Evidence                                        |
+| --------------------------------------- | ---------- | ----------------------------------------------- |
+| 1.4.3 Contrast (Minimum), AA            | pass/fail  | measured ratio or the selector checked          |
+| 2.4.7 Focus Visible, AA                 | pass/fail  | focus ring rule and `a11y-focus-visible` result |
+| 2.5.8 Target Size (Minimum), AA         | pass/fail  | control dimensions                              |
+| 2.1.1 Keyboard, A                       | pass/fail  | keyboard path through the control               |
+| 4.1.2 Name, Role, Value, A              | pass/fail  | accessible name and state attributes            |
+| 1.4.1 Use of Color, A                   | pass/fail  | second signal beside color                      |
+| 3.3.1 Error Identification, A           | fail/pass  | error text tied to the field                    |
+| 4.1.3 Status Messages, AA               | pass/fail  | live region or status role                      |
+| 2.3.3 Animation from Interactions, AAA  | pass/fail  | reduced-motion rule                             |
+| 1.3.1 Info and Relationships, A         | pass/fail  | heading order and landmark structure            |
+| 2.4.11 Focus Not Obscured (Minimum), AA | not tested | say so when no overlay was exercised            |
+
+**Fix one finding at a time, in the order of the passes, not the list.** Each
+change is then reviewable against the thing it was supposed to address, and a
+later pass cannot quietly undo an earlier one. A batch fix that repairs the
+hierarchy and breaks the contrast is indistinguishable from success at the end.
 
 ### Where a generated interface is predictably thin
 
@@ -223,10 +319,58 @@ screen is for. Supplied up front, pass 3 becomes polish. Withheld, it becomes
 repair, and passes 1 and 2 are repairing decisions that should never have been
 made.
 
-Accessibility findings do not have to stay prose. Run the a11y pass as a
-conformance report against the criteria that apply, so what comes back is a list
-of criteria with an outcome each, including the ones nothing tested, rather than
-a paragraph of impressions.
+Accessibility findings stay a criteria report: one WCAG 2.2 criterion per row
+with an outcome (pass, fail or not tested) and the evidence, including the
+criteria nothing tested. A paragraph of impressions is not a report.
+
+## Documentation artifact
+
+Pick the artifact by project shape; the decision is a rule, not a mandate.
+
+| Project shape                         | Artifact                                     |
+| ------------------------------------- | -------------------------------------------- |
+| Solo or small, no build pipeline      | One static `design-system.html`              |
+| Project already uses Storybook        | Stories, one per component state             |
+| Larger system with multiple consumers | A custom internal site generated from tokens |
+
+The artifact renders every token and every component state; that is the part
+that actually gets used. The default static template is
+`assets/templates/design-system.html` with `design-system.css`, linked to the
+two token partials.
+
+## Guardrails and escape hatch
+
+The six guardrails trigger on files under `src/`; `ui-token-two-level` also checks
+`tokens.json`. The a11y skill keeps focus visibility (`a11y-focus-visible`) and
+`rule-styleguide-css` keeps CSS syntax.
+
+| Rule id                     | Rejects                                                         | Tier |
+| --------------------------- | --------------------------------------------------------------- | ---- |
+| `ui-token-no-hardcoded`     | raw hex or spacing where a token exists                         | A    |
+| `ui-token-two-level`        | a component token that skips the semantic layer                 | A    |
+| `ui-states-required`        | an interactive control with no disabled, loading or error state | A    |
+| `ui-reduced-motion`         | animation or transition with no `prefers-reduced-motion`        | A    |
+| `ui-no-remote-font`         | an unapproved remote font dependency                            | B    |
+| `ui-reuse-system-component` | a system component reimplemented locally                        | B    |
+
+**Escape hatch:** add a reasoned comment in the file, `/* rule-mcp-allow: <rule-id> -- <reason> */` (or `// ...` in JS/TS). The reason is required and the exception is reviewed in the commit diff. `ui-token-no-hardcoded` skips files with no token usage, and `ui-reuse-system-component` skips when no system component listing is available.
+
+## Versioning and deprecation
+
+Semantic Versioning 2.0.0 applies to the token package and the component API:
+
+- **Major**: token rename or removal, component removal, or any change that
+  breaks an existing consumer contract. Deprecations are announced one major
+  version ahead.
+- **Minor**: a new semantic token, a new component, or a backward-compatible
+  addition.
+- **Patch**: a token value change that keeps the contract and names, or a
+  bug fix.
+- Mark a deprecated token with DTCG `$deprecated` (`true` or a reason string)
+  and keep the old name as an alias for one major release. Keep a deprecated
+  component exported with a deprecation notice for one major release.
+- The changelog is generated from the commit rule (`type(scope): subject`), as
+  in the toolchain area.
 
 ## Design review checklist
 

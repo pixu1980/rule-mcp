@@ -1,6 +1,6 @@
 # rule-toolchain-biome - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, tenth skill.
@@ -155,26 +155,26 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Move `organizeImports` into `assist` and align the schema URL.
-- [ ] Replace the migration section with the three real commands.
-- [ ] Add `files.includes`, `vcs.useIgnoreFile` and `overrides`.
-- [ ] Add the domains section.
-- [ ] Add `--changed`, `--staged` and the local write command.
-- [ ] Add the editor integration and the choosing guide.
+- [x] Move `organizeImports` into `assist` and align the schema URL.
+- [x] Replace the migration section with the three real commands.
+- [x] Add `files.includes`, `vcs.useIgnoreFile` and `overrides`.
+- [x] Add the domains section.
+- [x] Add `--changed`, `--staged` and the local write command.
+- [x] Add the editor integration and the choosing guide.
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the four rules with fixtures and a unit test each.
-- [ ] Ship the config, CI and migration templates.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the Biome 2.x policy, since it fixes the config shape.
+- [x] Implement the four rules with fixtures and a unit test each.
+- [x] Ship the config, CI and migration templates.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the Biome 2.x policy, since it fixes the config shape.
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture and run `biome ci` with the reference config.
-- [ ] Confirm the schema URL resolves for the installed version.
-- [ ] Run the migrator on a 1.x config and inspect the diff.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the fixture and run `biome ci` with the reference config.
+- [x] Confirm the schema URL resolves for the installed version.
+- [x] Run the migrator on a 1.x config and inspect the diff.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -203,3 +203,7 @@ pnpm test
 - The Prettier-compatibility figure in the local article (about 97%) has no
   primary source, so the plan states the caveat without the number.
 - No local article is cited; the Biome documentation is the only source.
+
+- The 2.5.x evidence line moved to the installed 2.6.11 line (owner decision,
+  2026-12-24): schema 2.6.11 and `linter.rules.preset: "recommended"`, because 2.6
+  deprecates the `recommended` key.

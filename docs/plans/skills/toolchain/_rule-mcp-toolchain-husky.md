@@ -1,6 +1,6 @@
 # rule-toolchain-husky - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, eighth skill.
@@ -21,7 +21,15 @@ Read in this session:
 
 Public sources verified in this session:
 
-- Husky get started, https://typicode.github.io/husky/get-started.html
+- Repository check: `package.json` pins neither husky, commitlint nor lint-staged;
+  the repository runs its own tracked `.githooks/` with `scripts/install/git-hooks/index.mjs`
+  and `"prepare": "node scripts/install/git-hooks/index.mjs"`.
+- Registry latest today: husky 9.1.7 (node >=18), @commitlint/cli 21.3.0 and
+  @commitlint/config-conventional 21.3.0 (node >=22.12.0), lint-staged 17.7.1
+  (node >=22.22.1).
+- Husky get started and how-to read today: hook files are plain POSIX shell
+  commands, no shebang and no `_/husky.sh` sourcing; `HUSKY=0` and the
+  `.husky/install.mjs` production guard are documented, https://typicode.github.io/husky/get-started.html and https://typicode.github.io/husky/how-to.html
 - Husky package, latest 9.1.7, https://registry.npmjs.org/husky/latest
 - commitlint rules, https://commitlint.js.org/reference/rules.html
 - commitlint CLI, latest 21.2.3, https://registry.npmjs.org/@commitlint%2Fcli/latest
@@ -148,29 +156,29 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Add `prepare: "husky"` and verify the v9 hook shape.
-- [ ] Remove the Conventional Commits reference and link `rule-styleguide-git`.
-- [ ] Align the commitlint config with the scope rule and the type list.
-- [ ] Document `HUSKY=0`.
-- [ ] Add the mechanism decision rule, including the tracked `.githooks` path.
-- [ ] Add the pre-push hook and the performance split.
-- [ ] Add the CI parity statement.
+- [x] Add `prepare: "husky"` and verify the v9 hook shape.
+- [x] Remove the Conventional Commits reference and link `rule-styleguide-git`.
+- [x] Align the commitlint config with the scope rule and the type list.
+- [x] Document `HUSKY=0`.
+- [x] Add the mechanism decision rule, including the tracked `.githooks` path.
+- [x] Add the pre-push hook and the performance split.
+- [x] Add the CI parity statement.
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the three rules with fixtures and a unit test each.
-- [ ] Ship the husky, commitlint, githooks and lefthook templates.
-- [ ] Promote the Tier A rule after the corpus gate reports 100%.
-- [ ] Write the ADR for the mechanism decision rule, since choosing the hook
+- [x] Implement the three rules with fixtures and a unit test each.
+- [x] Ship the husky, commitlint, githooks and lefthook templates.
+- [x] Promote the Tier A rule after the corpus gate reports 100%.
+- [x] Write the ADR for the mechanism decision rule, since choosing the hook
       mechanism is a structural decision.
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture repository and confirm a commit without a scope is
+- [x] Build the fixture repository and confirm a commit without a scope is
       rejected.
-- [ ] Confirm lint-staged touches only staged files.
-- [ ] Confirm `HUSKY=0` disables the hooks cleanly.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Confirm lint-staged touches only staged files.
+- [x] Confirm `HUSKY=0` disables the hooks cleanly.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 

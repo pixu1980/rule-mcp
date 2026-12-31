@@ -30,7 +30,7 @@ const SVELTE = "rule-frontend-svelte";
 const VUE = "rule-frontend-vue";
 const PG = "rule-data-postgresql";
 const DOCKER = "rule-devops-docker";
-const STYLEGUIDE = "rule-styleguide";
+const CONFIG = "rule-styleguide-configuration";
 const PNPM = "rule-toolchain-pnpm";
 const RELEASE = "rule-process-npm-release";
 const UV = "rule-process-uv-release";
@@ -1066,7 +1066,7 @@ export const CORPUS = [
   // ── The scaffold files, which load only in scaffold mode ──
   {
     rule: "scaffold-prettierrc",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: ".prettierrc",
     mode: "scaffold",
@@ -1075,7 +1075,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-prettierrc",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: ".prettierrc",
     mode: "scaffold",
@@ -1084,7 +1084,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-nvmrc",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: ".nvmrc",
     mode: "scaffold",
@@ -1093,7 +1093,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-nvmrc",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: ".nvmrc",
     mode: "scaffold",
@@ -1102,7 +1102,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-npmrc",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: ".npmrc",
     mode: "scaffold",
@@ -1111,7 +1111,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-npmrc",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: ".npmrc",
     mode: "scaffold",
@@ -1120,7 +1120,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-editorconfig",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: ".editorconfig",
     mode: "scaffold",
@@ -1129,7 +1129,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-editorconfig",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: ".editorconfig",
     mode: "scaffold",
@@ -1138,7 +1138,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-gitignore",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: ".gitignore",
     mode: "scaffold",
@@ -1147,7 +1147,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-gitignore",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: ".gitignore",
     mode: "scaffold",
@@ -1156,7 +1156,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-eslint.config.mjs",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: "eslint.config.mjs",
     mode: "scaffold",
@@ -1165,7 +1165,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-eslint.config.mjs",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: "eslint.config.mjs",
     mode: "scaffold",
@@ -1174,7 +1174,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-tsconfig.json",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: "tsconfig.json",
     mode: "scaffold",
@@ -1183,7 +1183,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-tsconfig.json",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: "tsconfig.json",
     mode: "scaffold",
@@ -1192,7 +1192,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-jsconfig.json",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "bad",
     fileName: "jsconfig.json",
     mode: "scaffold",
@@ -1201,7 +1201,7 @@ export const CORPUS = [
   },
   {
     rule: "scaffold-jsconfig.json",
-    skill: STYLEGUIDE,
+    skill: CONFIG,
     label: "good",
     fileName: "jsconfig.json",
     mode: "scaffold",

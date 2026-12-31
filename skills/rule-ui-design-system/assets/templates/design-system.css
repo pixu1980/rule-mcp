@@ -1,0 +1,155 @@
+/**
+ * FILE: design-system.css
+ * USAGE: Static design-system page layout, swatches and state demos.
+ * SCOPE: element and [data-part] selectors.
+ */
+@layer tokens, components, documentation;
+
+@layer documentation {
+  body {
+    margin: 0;
+    padding: var(--space-md);
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  [data-part="page-header"] {
+    margin-block-end: var(--space-md);
+  }
+
+  /* ─── Swatches ─── */
+  [data-part="swatch-list"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-part="swatch"] {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+
+  [data-part="swatch-chip"],
+  [data-part="size-sample"],
+  [data-part="radius-sample"] {
+    display: inline-block;
+    border: 1px solid currentColor;
+  }
+
+  [data-part="swatch-chip"] {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+  }
+
+  [data-token="color-surface"] [data-part="swatch-chip"] {
+    background: var(--color-surface);
+  }
+
+  [data-token="color-text"] [data-part="swatch-chip"] {
+    background: var(--color-text);
+  }
+
+  [data-token="color-primary"] [data-part="swatch-chip"] {
+    background: var(--color-primary);
+  }
+
+  [data-token="color-on-primary"] [data-part="swatch-chip"] {
+    background: var(--color-on-primary);
+  }
+
+  [data-token="space-sm"] [data-part="size-sample"] {
+    inline-size: var(--space-sm);
+    block-size: var(--space-sm);
+  }
+
+  [data-token="space-md"] [data-part="size-sample"] {
+    inline-size: var(--space-md);
+    block-size: var(--space-md);
+  }
+
+  [data-token="radius-md"] [data-part="radius-sample"] {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+    border-radius: var(--radius-md);
+  }
+
+  /* ─── Components and states ─── */
+  [data-part="card"] {
+    margin-block-end: var(--space-md);
+    padding: var(--space-md);
+    color: var(--card-fg);
+    background: var(--card-bg);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-md);
+  }
+
+  [data-part="state-row"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    align-items: center;
+  }
+
+  button {
+    padding-inline: var(--button-padding-inline);
+    color: var(--button-fg);
+    background: var(--button-bg);
+    border: 1px solid transparent;
+    border-radius: var(--button-radius);
+  }
+
+  button:hover,
+  button[data-demo-state="hover"] {
+    filter: brightness(1.1);
+  }
+
+  button:focus-visible,
+  button[data-demo-state="focus-visible"] {
+    outline: 0.2rem solid var(--color-primary);
+    outline-offset: 0.2rem;
+  }
+
+  button:active,
+  button[aria-pressed="true"] {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  [data-state="loading"] {
+    cursor: progress;
+  }
+
+  [data-part="error"] {
+    color: var(--color-primary);
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--color-primary);
+  }
+
+  [data-state="empty"] {
+    border-style: dashed;
+  }
+
+  [data-state="success"] {
+    border-width: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+
+    button:active,
+    button[aria-pressed="true"] {
+      transform: none;
+    }
+  }
+}

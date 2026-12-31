@@ -1,0 +1,123 @@
+/** Labeled pairs for the seven rule-data-postgresql guardrails. */
+
+const SKILL = "rule-data-postgresql";
+const SQL = "migrations/001_orders.sql";
+const BODY = "skills/rule-data-postgresql/SKILL.md";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, fileList?: string[], why: string, code: string}>} */
+export const DATA_POSTGRESQL_CORPUS = [
+  {
+    rule: "postgresql-index-foreign-key",
+    skill: SKILL,
+    label: "bad",
+    fileName: SQL,
+    why: "the inline REFERENCES column has no index in the same migration",
+    code: "CREATE TABLE orders (id BIGINT PRIMARY KEY, user_id BIGINT REFERENCES users(id));\n",
+  },
+  {
+    rule: "postgresql-index-foreign-key",
+    skill: SKILL,
+    label: "good",
+    fileName: SQL,
+    why: "an index backs the inline reference",
+    code: "CREATE TABLE orders (id BIGINT PRIMARY KEY, user_id BIGINT REFERENCES users(id));\nCREATE INDEX idx_orders_user_id ON orders (user_id);\n",
+  },
+  {
+    rule: "postgresql-no-serial",
+    skill: SKILL,
+    label: "bad",
+    fileName: SQL,
+    why: "the id uses serial instead of identity",
+    code: "CREATE TABLE users (id BIGSERIAL PRIMARY KEY, email TEXT);\n",
+  },
+  {
+    rule: "postgresql-no-serial",
+    skill: SKILL,
+    label: "good",
+    fileName: SQL,
+    why: "the id uses identity",
+    code: "CREATE TABLE users (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, email TEXT);\n",
+  },
+  {
+    rule: "postgresql-jsonb-not-relational",
+    skill: SKILL,
+    label: "bad",
+    fileName: SQL,
+    why: "line_items is a multi-row collection stored in JSONB",
+    code: "CREATE TABLE orders (id BIGINT PRIMARY KEY, line_items JSONB NOT NULL);\n",
+  },
+  {
+    rule: "postgresql-jsonb-not-relational",
+    skill: SKILL,
+    label: "good",
+    fileName: SQL,
+    why: "JSONB holds shape-shifting metadata, not rows",
+    code: "CREATE TABLE orders (id BIGINT PRIMARY KEY, metadata JSONB NOT NULL DEFAULT '{}');\n",
+  },
+  {
+    rule: "postgresql-partition-key-first",
+    skill: SKILL,
+    label: "bad",
+    fileName: SQL,
+    why: "PARTITION BY is applied to an existing table with data",
+    code: "-- existing orders table already has production data\nCREATE TABLE orders (id BIGINT PRIMARY KEY, created_at TIMESTAMPTZ) PARTITION BY RANGE (created_at);\n",
+  },
+  {
+    rule: "postgresql-partition-key-first",
+    skill: SKILL,
+    label: "good",
+    fileName: SQL,
+    why: "the partition key is part of the primary key from creation",
+    code: "CREATE TABLE orders (id BIGINT, created_at TIMESTAMPTZ, PRIMARY KEY (id, created_at)) PARTITION BY RANGE (created_at);\n",
+  },
+  {
+    rule: "postgresql-owner-named",
+    skill: SKILL,
+    label: "bad",
+    fileName: BODY,
+    why: "the migration section delegates generic migration rules without an owner",
+    code: "## Migration Scripts\n\nWrite reversible migrations with down scripts.\n",
+  },
+  {
+    rule: "postgresql-owner-named",
+    skill: SKILL,
+    label: "good",
+    fileName: BODY,
+    why: "the section points at inherited migration-safety and rule-data-sql",
+    code: "## Migration Scripts\n\nReversibility follows the inherited `migration-safety` rule; generic DDL stays with rule-data-sql.\n",
+  },
+  {
+    rule: "postgresql-no-stale-skill-id",
+    skill: SKILL,
+    label: "bad",
+    fileName: BODY,
+    fileList: [BODY],
+    why: "a skill id names no skill directory",
+    code: "Use rule-data-missing for PostgreSQL migrations.\n",
+  },
+  {
+    rule: "postgresql-no-stale-skill-id",
+    skill: SKILL,
+    label: "good",
+    fileName: BODY,
+    fileList: [BODY, "skills/rule-data-duckdb/SKILL.md"],
+    why: "the skill id names an existing directory",
+    code: "Use rule-data-duckdb for analytics.\n",
+  },
+  {
+    rule: "index-on-fk",
+    skill: SKILL,
+    label: "bad",
+    fileName: SQL,
+    why: "the table-level FOREIGN KEY constraint has no supporting index",
+    code: "CREATE TABLE orders (id BIGINT PRIMARY KEY, user_id BIGINT, CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id));\n",
+  },
+  {
+    rule: "index-on-fk",
+    skill: SKILL,
+    label: "good",
+    fileName: SQL,
+    why: "an explicit index backs the table-level foreign key",
+    code: "CREATE TABLE orders (id BIGINT PRIMARY KEY, user_id BIGINT, CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id));\nCREATE INDEX idx_orders_user_id ON orders (user_id);\n",
+  },
+];

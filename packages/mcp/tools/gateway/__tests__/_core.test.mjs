@@ -59,7 +59,7 @@ test("a non-backend framework keeps the frontend route", async () => {
 test("a backend framework with a backend route does not override", async () => {
   const core = await computeGatewayCore({ prompt: "query the users table with joins", framework: "express", path: "/tmp/x" }, null);
 
-  assert.equal(core.effectiveRoute, "rule-data-mysql", "the data route is kept as routed");
+  assert.equal(core.effectiveRoute, "rule-data-sql", "the data route is kept as routed");
   assert.equal(core.originalRoute, undefined, "no frontend route to override");
 });
 
@@ -82,8 +82,8 @@ test("no code and no files mean no guardrail verdict", async () => {
 test("path and framework are optional on the routed call", async () => {
   const core = await computeGatewayCore({ prompt: "center a div with flexbox", code: CLEAN }, null);
 
-  assert.equal(core.effectiveRoute, "rule-frontend-react", "the route resolves without path or framework");
-  assert.equal(core.checkResult.allPass, true, "the fallback vanilla check runs clean");
+  assert.equal(core.effectiveRoute, "rule-styleguide-html", "the route resolves without path or framework");
+  assert.equal(core.checkResult.allPass, true, "the routed check runs clean");
 });
 
 test("a failing code-only unit carries no file label", async () => {
@@ -97,7 +97,7 @@ test("a failing code-only unit carries no file label", async () => {
 });
 
 test("multifile verdicts carry per-file failure labels", async () => {
-  const dirty = "/** Doc. */\nexport const x = 1; // \u2013 stray em dash";
+  const dirty = "/** Doc. */\nexport const X = 1; // \u2013 stray em dash";
 
   const core = await computeGatewayCore({ prompt: "center a div with flexbox", framework: "react", path: "/tmp/x" }, [
     { path: "src/sum.js", content: CLEAN },

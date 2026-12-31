@@ -1,7 +1,7 @@
 # rule-platform-web - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#36`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 6 complete: verification green; web tree 0 findings, documented duplication only in other skills. Index row `#36`.
 
 Area: platform. The router `rule-platform` is planned last in the area. Sibling
 plans: `rule-process-adr` and `rule-process` (same guardrail shape).
@@ -116,61 +116,61 @@ framework table becomes a pointer at `rule-frontend`.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the umbrella boundary. `rule-frontend` owns the framework choice,
+- [x] ADR: the umbrella boundary. `rule-frontend` owns the framework choice,
       `rule-styleguide-*` own the markup and CSS rules, the umbrella owns the
       three web-platform topics.
-- [ ] ADR: the rule design, Tier B, dual detection.
+- [x] ADR: the rule design, Tier B, dual detection.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-web/`: `clean/`, `second-chooser/`,
+- [x] `tests/fixtures/platform-web/`: `clean/`, `second-chooser/`,
       `bad-scaffold-heading/`, `stale-skill-id/`, `unnamed-owner/`, each with a
       one-line `README.md` stating what it proves.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-web`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-web/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites; the catalog scan reports only the known
+- [x] `skills/rule-platform-web/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites; the catalog scan reports only the known
       duplication in the other eight skills.
 
 ## Phase 3 - Trim to the umbrella
 
-- [ ] Delete the framework table and link `rule-frontend`.
-- [ ] Collapse Core Rules to one pointer line naming
+- [x] Delete the framework table and link `rule-frontend`.
+- [x] Collapse Core Rules to one pointer line naming
       `rule-styleguide-css` and `rule-styleguide-html`.
-- [ ] Replace the sections in the ownership table with one line each, owner
+- [x] Replace the sections in the ownership table with one line each, owner
       named.
-- [ ] Keep and sharpen: budgets, PWA and offline, browser APIs, SEO.
-- [ ] Remove the scaffold block (Phase 4 gives it a home first).
-- [ ] Target: ~80 lines. Anything longer needs a reason in the diff.
+- [x] Keep and sharpen: budgets, PWA and offline, browser APIs, SEO.
+- [x] Remove the scaffold block (Phase 4 gives it a home first).
+- [x] Target: ~80 lines. Anything longer needs a reason in the diff.
 
 ## Phase 4 - Give the scaffold block a home
 
-- [ ] A project-skeleton template in `src/core/scaffold/templates/` beside the
+- [x] A project-skeleton template in `src/core/scaffold/templates/` beside the
       component lookup, consumed by the init flow.
-- [ ] `rule-frontend-react` moves its `# Scaffolding:` block the same way, or
+- [x] `rule-frontend-react` moves its `# Scaffolding:` block the same way, or
       the heading rule keeps flagging it.
-- [ ] `platform-scaffold-heading` passes on the catalog.
+- [x] `platform-scaffold-heading` passes on the catalog.
 
 ## Phase 5 - Neighbors
 
-- [ ] `rule-frontend` gains the sentence that it owns the choice, and the
+- [x] `rule-frontend` gains the sentence that it owns the choice, and the
       umbrella stops advertising it.
-- [ ] The eight linking skills keep a valid target: check each link and each
+- [x] The eight linking skills keep a valid target: check each link and each
       sentence describing this skill.
-- [ ] `rule-platform` router row matches the new identity (it already describes
+- [x] `rule-platform` router row matches the new identity (it already describes
       the shorter skill better than the body does).
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-web/guardrails/`
-- [ ] `_corpus` and `_routing-corpus` suites.
-- [ ] Catalog scan with the six rules: only the documented duplication remains.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-web/guardrails/`
+- [x] `_corpus` and `_routing-corpus` suites.
+- [x] Catalog scan with the six rules: only the documented duplication remains.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -192,8 +192,8 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-web/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -210,6 +210,41 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 316 fixes the umbrella boundary (`rule-frontend`
+  owns the framework choice; `rule-styleguide-*` own markup and CSS; the umbrella
+  keeps performance budgets, PWA/offline, browser APIs and SEO; scaffold moves
+  to the template catalog); ADR 317 fixes the six Tier B advisory rules with
+  section/table plus `fileList` detection and the documented duplicate-core-rule
+  legacy handling.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/platform-web/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/platform-web-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 317).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; suites and corpus green
+  (1.00/1.00 on all six); all Tier B so no promotion step. Catalog scan reports
+  the known red web skill (budget, second chooser, owner, scaffold) plus the
+  documented follow-up: duplicate core rules in 13 other frontend/meta/ui skills
+  and the scaffold heading in `rule-frontend-react`.
+- Phase 4 complete: `_project-skeleton.data.js` and `_project-skeleton.js`
+  live beside the component lookup with `web` and `react` skeletons; `initProject`
+  reports the matching skeleton in its result and render output; the React `# Scaffolding:` block moved out of `rule-frontend-react` with a pointer to the template; the web scaffold heading became parser-readable (`## Project Scaffolding`) for this intermediate step; `platform-scaffold-heading` scans 0 findings on the catalog.
+- Phase 3 complete: the web body is 98 lines (about 80 excluding
+  frontmatter), keeps budgets, PWA/offline, browser APIs and SEO, collapses
+  Core Rules to the css/html pointer, deletes the framework table and scaffold
+  block, and gives every other section an owner link; the web tree scans 0
+  findings and the catalog scan leaves only the 13 documented duplicate-core
+  skills.
+- Phase 5 complete: `rule-frontend` states that it owns the framework choice;
+  the umbrella no longer advertises a chooser; `rule-platform`, `rule-meta`,
+  `rule-devops-observability`, `rule-frontend-workers`, `rule-platform-desktop`
+  and the other inbound links keep valid targets and describe the shorter
+  identity; the router row names PWA/offline, browser APIs, budgets and SEO.
+- Phase 6 complete: web guardrail suite 14/14; corpus/routing 9/9;
+  catalog scan web tree 0 findings with only the 13 documented duplicate-core
+  skills remaining; census, lint and `node --check` green; no `typecheck`
+  script. Routing at 79/101 exact (78%) and 98/101 top-or-alternative (97%).
 - Trimming 281 lines to 80 is the one item in this plan that can lose
   information. Each deleted section must leave a pointer, and the pointer must
   name a skill that already says the thing: the ownership table above is the

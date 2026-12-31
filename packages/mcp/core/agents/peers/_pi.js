@@ -14,13 +14,13 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-import { rows } from "../_peer-rows.js";
-import { readTurn, turnState } from "../../session/_turns.js";
-import { capabilityRows, modelDelivery, observed, unsupportedCapability } from "./_contract.js";
+import { capabilityRows, modelDelivery, unsupportedCapability } from "./_contract.js";
 import { PI_SESSIONS, readSessionAt, sessionAt, sessionFiles } from "./_pi-session.js";
 import { runPiIntercomSend } from "./_pi-intercom-run.js";
+import { createEnvelope } from "../_intercom-envelope.js";
+import { checkSendGate } from "../_intercom-gate.js";
 import { presenceOf, readPresence } from "./_pi-presence.js";
-import { lastTurnOf, stateFromRows } from "./_pi-state.js";
+import { observePi } from "./_pi-observe.js";
 
 /** The capability rows this host reports. */
 const CAPABILITIES = capabilityRows({
@@ -38,7 +38,6 @@ const CAPABILITIES = capabilityRows({
   // worker. The server can send and cannot start a turn, which is `hook`.
   activate: "hook",
 });
-
 /**
  * The pi adapter, over one sessions root.
  *
@@ -49,8 +48,15 @@ const CAPABILITIES = capabilityRows({
  * @param {{ home?: string, root?: string, intercomRoot?: string, now?: () => number, send?: Function }} [options]
  * @returns {object} an adapter that satisfies the contract
  */
-
-export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercomRoot = join(home, ".pi", "agent", "intercom"), now = Date.now, send = runPiIntercomSend } = {}) {
+export function createPiAdapter({
+  home = homedir(),
+  root = PI_SESSIONS,
+  intercomRoot = join(home, ".pi", "agent", "intercom"),
+  now = Date.now,
+  send = runPiIntercomSend,
+  workspace = process.cwd(),
+  trust = null,
+} = {}) {
   const dir = join(home, root);
   const presence = () => readPresence({ root: intercomRoot, now: now() });
 
@@ -82,7 +88,9 @@ export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercom
 
       const hits = sessionFiles(dir)
         .map((candidate) => readSessionAt(candidate.file))
+
         .filter((session) => session !== null && session.name.toLowerCase() === wanted)
+
         .filter((session) => projectDir === undefined || session.projectDir === projectDir);
 
       if (hits.length === 1) {
@@ -96,37 +104,7 @@ export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercom
       return { status: "none", reason: `no session named "${name}" in this project` };
     },
     observe(query = {}) {
-      const live = query.sessionId === undefined ? { status: "none" } : presenceOf(presence(), { sessionId: query.sessionId });
-      const session = sessionAt(dir, query);
-      const lastTurn = session === null ? null : lastTurnOf(rows(session.file));
-
-      if (live.status === "found") {
-        return live.record.stale
-          ? observed("unknown", "none", { lastTurn, age: Math.max(0, now() - Number(live.record.updatedAt ?? 0)) })
-          : observed(live.record.busy === true ? "working" : "idle", "hook", { lastTurn });
-      }
-
-      if (session === null) {
-        return observed("unknown", "none", { lastTurn: null });
-      }
-
-      const turn = turnState(readTurn(session.projectDir, session.sessionId));
-
-      if (turn.state === "working" || turn.state === "idle") {
-        const record = readTurn(session.projectDir, session.sessionId);
-
-        return observed(turn.state, "hook", { lastTurn, ...(record?.promptId && { batchId: record.promptId }) });
-      }
-
-      // WS12-T4: pi publishes no end event of its own, so only the ledger's
-      // explicit session-end record may answer `ended`.
-      if (turn.state === "ended") {
-        return observed("ended", "hook", { lastTurn });
-      }
-
-      const state = stateFromRows(rows(session.file));
-
-      return observed(state, state === "working" ? "transcript" : "none", { lastTurn });
+      return observePi({ dir, query, presence, now });
     },
     deliver(session, item) {
       const name = session?.name ?? sessionAt(dir, session ?? {})?.name ?? "";
@@ -135,11 +113,27 @@ export function createPiAdapter({ home = homedir(), root = PI_SESSIONS, intercom
         return unsupportedCapability("the peer has no name to address; pi-intercom sends by name");
       }
 
+      if (trust) {
+        const nowValue = typeof trust.now === "function" ? trust.now() : trust.now;
+        const gate = checkSendGate({ store: trust.store, sender: trust.sender, recipient: name, kind: item?.kind ?? "message", ...(nowValue !== undefined && { now: nowValue }) });
+
+        if (!gate.allowed) {
+          return unsupportedCapability(gate.reason);
+        }
+      }
+
       // The item id is the idempotency key the extension validates, so a
       // retried delivery is answered without a second one (WS12-T3).
       const run = send({ to: name, text: item?.text, ...(item?.id && { id: item.id }), ...(item?.kind && { kind: item.kind }) });
+      const envelope = createEnvelope({
+        from: { name, sessionId: session.sessionId, workspace: session.workspace ?? session.projectDir ?? workspace },
+        to: name,
+        kind: item?.kind ?? "message",
+        text: item?.text ?? "",
+        ...(item?.id && { id: item.id }),
+      });
 
-      return run.accepted ? { executor: "server", run: () => run } : unsupportedCapability(run.reason);
+      return run.accepted ? { executor: "server", envelope, run: () => ({ ...run, envelope }) } : unsupportedCapability(run.reason);
     },
     wake() {
       return modelDelivery("Run `intercom_peers` and wait until the peer reports idle before sending; pi has no idle notice");

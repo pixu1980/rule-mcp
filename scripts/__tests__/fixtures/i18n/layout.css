@@ -1,0 +1,8 @@
+[data-part="card"] {
+  margin-inline-start: 1rem;
+  margin-inline-end: 1rem;
+  padding-inline-end: 1rem;
+  border-inline-start: 1px solid;
+  inset-inline-start: 0;
+  text-align: start;
+}

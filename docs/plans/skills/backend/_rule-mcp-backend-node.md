@@ -1,7 +1,7 @@
 # rule-backend-node - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#73`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 15/15 (nine Node rules, scaffold dry run against Express rules; leaf 0 findings, catalog 0). Index row `#73`.
 
 Area: backend, leaf and the area's scaffolding runbook. **395 lines**, three
 files: the body plus `assets/templates/scripts/create-tool.ts` and
@@ -63,41 +63,41 @@ Depends on: `rule-process-ai` (HARD)
 
 Feeds: `rule-backend` (HARD)
 
-Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: scripts/**tests**/fixtures/guardrail-corpus.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
 ### Phase 0 - Decisions
 
-- [ ] ADR (area): the backend family shape, including the rule that a scaffolding
+- [x] ADR (area): the backend family shape, including the rule that a scaffolding
       runbook must produce code the framework leaf accepts.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+- [x] ADR (area): the rule design, Tier B, dual detection.
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/backend-node/`: `clean/`, `scaffold-breaks-framework-rule/`,
+- [x] `tests/fixtures/backend-node/`: `clean/`, `scaffold-breaks-framework-rule/`,
       `unserved-assets/`, `env-at-use-site/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-backend-node`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Nine `CORPUS` pairs bound to `rule-backend-node` (five core + four backlog ids).
+- [x] Suites written and watched to fail with "rule not found".
 
 ### Phase 2 - The rules
 
-- [ ] `skills/rule-backend-node/guardrails/`: five rule files plus `index.js`.
-- [ ] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-backend-node/guardrails/`: five rule files plus `index.js`.
+- [x] `guardrails:` frontmatter lists them; `inherits: [rule-backend]` stays.
+- [x] Green the Phase 1 suites.
 
 ### Phase 3 - Make the scaffold checkable
 
-- [ ] A dry run generates the app into a temp directory and runs the
+- [x] A dry run generates the app into a temp directory and runs the
       `rule-backend-express` rules over the result.
-- [ ] The two template scripts are served (the references surface planned in
+- [x] The two template scripts are served (the references surface planned in
       `rule-platform-desktop`) or declared in the body.
-- [ ] Trim the prose that restates the router's layout section.
+- [x] Trim the prose that restates the router's layout section.
 
 ### Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-node/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold dry run green against the Express rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-backend-node/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold dry run green against the Express rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -123,6 +123,61 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ## Open notes
 
+- Phase 4 complete: Node guardrail suite 22/22 including scaffold dry run;
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); scaffold dry
+  run green against `rule-backend-express` (0 express failures); Node leaf 0
+  findings and catalog 0 for the nine rules; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
+- Phase 3 complete: `_scaffold-dry-run.test.mjs` creates a temp directory,
+  copies and runs `create-tool.ts`/`create-agent.ts` (emitting
+  `src/tools/sample-tool.tool.ts` and `src/agents/sample-agent.agent.ts`),
+  writes a conforming Express bootstrap and runs the `rule-backend-express`
+  rules over all generated files; the dry run surfaced that the Express
+  error-handler rules did not parse typed TS parameters, fixed in
+  `_error-handler.js`/`_error-middleware-last.js`. Template scripts are
+  declared by relative path in the layout section and covered by the dry-run
+  test (`node-assets-served`/`node-assets-run` cleared); local-first storage
+  prose trimmed to a `rule-backend` pointer and Required layout opens with the
+  router pointer; section 4 names `rule-devops-testing` (`node-owner-named`
+  cleared). Node leaf 0 findings, catalog 0; leaf 384 lines.
+- Phase 2 complete: nine Tier B rules in
+  `skills/rule-backend-node/guardrails/` (five core + four retained backlog
+  ids) with `_backend-node-source.js`, `index.js` and frontmatter listing nine
+  while keeping `inherits: [rule-backend]`; boundary comments separate
+  `graceful-shutdown` from `express-graceful-shutdown` and `no-sync-blocking`
+  from `express-no-sync-fs-in-handler`; inherited area rules not restated;
+  corpus all nine 1.00/1.00; no promotion step. Catalog scan: Node leaf 3
+  rules — `node-assets-served` 2 (`assets/templates/scripts/create-tool.ts`,
+  `create-agent.ts` not declared by path), `node-assets-run` 2 (same scripts
+  no test/dry run), `node-owner-named` 1 (`4 - Ship the generators and the
+test suite`); all other skills 0. These are Phase 3 targets.
+- Phase 1 complete: fixture trees `clean/`,
+  `scaffold-breaks-framework-rule/`, `unserved-assets/`, `assets-unrun/`,
+  `env-at-use-site/`, `unnamed-owner/`, `missing-outbound-timeout/`,
+  `unbounded-concurrency/`, `sync-blocking/`, `missing-graceful-shutdown/`
+  under `scripts/__tests__/fixtures/backend-node/` with one-line READMEs; nine
+  `CORPUS` pairs in `scripts/__tests__/fixtures/backend-node-corpus.mjs` for
+  five core ids and four backlog ids, spread into `_scores.fixture.mjs`; nine
+  red suites fail `rule not found` (tests 9, fail 9) and `_accuracy` reports
+  the nine ids invented/missed until Phase 2; inherited area rules get no
+  duplicate fixtures.
+- Phase 0 complete: ADR 340 adopts ADR 335/336 and records the
+  scaffolding-runbook contract — a runbook in this catalog must generate code
+  the owning framework leaf accepts; the Node runbook's Express bootstrap obeys
+  `rule-backend-express` (wrapped async handlers, four-arg error handler last,
+  graceful shutdown before exit, no sync fs in handlers) and Phase 3 proves it
+  with a temp-directory dry run running the Express rules over the generated
+  app. `rule-backend` keeps umbrella + HTTP hardening; `inherits:
+[rule-backend]` stays no copies. Nine Tier B advisory rules, no promotion:
+  five core (`node-scaffold-matches-framework-rules`, `node-assets-served`,
+  `node-assets-run`, `node-env-validated-at-boot`, `node-owner-named`) plus
+  four retained backlog ids (`outbound-timeout`, `bounded-concurrency`,
+  `no-sync-blocking`, `graceful-shutdown`) with fixtures, corpus pairs, suites
+  and frontmatter; boundary comments planned for `graceful-shutdown` vs
+  `express-graceful-shutdown` and `no-sync-blocking` vs
+  `express-no-sync-fs-in-handler`. Fixture paths corrected to
+  `scripts/__tests__/fixtures/backend-node/` and corpus
+  `backend-node-corpus.mjs`; Phase 1 corpus count corrected to nine.
 - This is the leaf where a scaffolding runbook and a framework leaf can silently
   disagree. A generated app is the one artifact a reader runs unseen, so the
   agreement has to be a test, not a paragraph.

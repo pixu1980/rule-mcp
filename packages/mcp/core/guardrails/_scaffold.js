@@ -1,3 +1,5 @@
+import { SCAFFOLD_CONFIG_GUARDRAILS } from "./_scaffold-config.js";
+
 const SCAFFOLD_CHECK = (fileName, label, checkFunction) => ({
   id: `scaffold-${fileName.replace(/^[.]/, "")}`,
   label: `${fileName} present`,
@@ -85,4 +87,5 @@ export const SCAFFOLD_GUARDRAILS = [
       suggestion: "Create jsconfig.json with checkJs=true, strict=true, target=ES2022.",
     };
   }),
+  ...SCAFFOLD_CONFIG_GUARDRAILS,
 ];

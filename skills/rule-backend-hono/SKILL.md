@@ -18,6 +18,12 @@ tags:
   - "serverless"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - hono-bindings-typed
+  - hono-middleware-order
+  - hono-runtime-portability
+  - hono-owner-named
+  - hono-secure-headers
 ---
 
 # rule-backend-hono - Hono Best Practices
@@ -48,6 +54,12 @@ app.get("/api/v1/users/:id", async (c) => {
 
 ## Hono Request Validation
 
+Value formats and schemas are owned by
+[rule-data-validation](../rule-data-validation/SKILL.md); transport hardening
+and header policy stay with
+[rule-backend-security](../rule-backend-security/SKILL.md); secure headers
+middleware wiring is checked by `hono-secure-headers`.
+
 - `zod` + `@hono/zod-openapi` for request validation and OpenAPI generation
 - Type inference from Zod schemas for end-to-end type safety
 - Automatic 400 responses on validation failure
@@ -60,6 +72,18 @@ app.get("/api/v1/users/:id", async (c) => {
 - Built-in middleware tree for optimal performance
 
 ## Hono Multi-Runtime Deployment
+
+The six inherited `rule-backend` rules keep one owner (ADR 338); Hono changes
+their enforcement on edge and serverless runtimes:
+
+| Inherited rule     | Hono translation                                                     |
+| ------------------ | -------------------------------------------------------------------- |
+| `helmet-headers`   | `hono/secure-headers` middleware at the app boundary                 |
+| `cors-explicit`    | `hono/cors` with an explicit origin list, never `*` with credentials |
+| `rate-limiting`    | edge/gateway/WAF or shared store, not an in-memory isolate handler   |
+| `error-exposure`   | `app.onError` returns stable error codes without traces or secrets   |
+| `input-validation` | Zod + `@hono/zod-openapi` at the route boundary (unchanged)          |
+| `sql-injection`    | parameterized queries across D1/Hyperdrive bindings (unchanged)      |
 
 ```typescript
 // Node.js

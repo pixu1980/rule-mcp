@@ -1,7 +1,7 @@
 ---
 name: rule-backend-security
 description: >-
-  Use when securing a backend or reviewing authentication. Covers environment variables, Docker images, dependency audits, security headers, rate limiting, CORS, secrets, input validation, and the authentication lifecycle: JWT verification, session revocation, logout, password reset, remembered devices, step-up auth, and CSRF.
+  Use when hardening a backend or reviewing the credential lifecycle. Covers environment variables, Docker images, dependency audits, security headers, rate limiting, CORS, secrets, input validation, and the credential lifecycle: JWT verification, session revocation, logout, password reset, remembered devices, and step-up auth; see rule-platform-auth for choosing the authentication strategy and protocols.
 tags:
   - "backend"
   - "security"
@@ -17,6 +17,23 @@ tags:
   - "step-up"
 frameworks: [node, api]
 inherits: [rule-backend]
+guardrails:
+  - security-verify-not-parse
+  - security-authz-per-route
+  - security-session-revoked
+  - security-rate-limit-auth
+  - security-owner-named
+  - jwt-verify-not-decode
+  - jwt-alg-none-banned
+  - cookie-security-flags
+  - csrf-state-change
+  - auth-log-redaction
+  - no-dynamic-code-execution
+  - prototype-pollution-guard
+  - ssrf-allowlist
+  - body-size-limit
+  - pagination-max-limit
+  - env-validation-at-boot
 ---
 
 # Security Basics
@@ -93,9 +110,9 @@ Full Dockerfile patterns live in the **docker** skill
 
 ### 4 - HTTP security headers
 
-`helmet` (or `@fastify/helmet`) must be registered early, with the policy you
-actually intend - the defaults alone are better than nothing but not a
-statement of intent:
+Header policy and the minimum header set are owned by inherited
+`helmet-headers` (`rule-backend`); register the middleware early with the policy
+you actually intend:
 
 ```ts
 import helmet from "helmet";
@@ -114,7 +131,9 @@ await app.register(helmet, {
 
 ### 5 - Rate limiting
 
-Protect the API with a per-client limit that a normal user never hits:
+Generic API rate limiting is owned by inherited `rate-limiting` (`rule-backend`);
+authentication endpoints are checked by `security-rate-limit-auth`. Register a
+per-client limit a normal user never hits:
 
 ```ts
 await app.register(rateLimit, {
@@ -129,7 +148,8 @@ many source addresses.
 
 ### 6 - CORS
 
-Never default to open. Enumerate the origins the client actually uses:
+CORS policy is owned by inherited `cors-explicit` (`rule-backend`); enumerate
+the origins the client actually uses instead of defaulting to open:
 
 ```ts
 import cors from "cors";
@@ -153,8 +173,11 @@ await app.register(cors, {
 
 ### 8 - Input validation
 
-Every external input - bodies, query strings, headers - passes through a schema
-before it reaches logic. Client-side validation informs, it does not secure:
+Generic request validation is owned by inherited `input-validation`
+(`rule-backend`) and value formats by `rule-data-validation`; errors follow
+`error-exposure`. Every external input - bodies, query strings, headers -
+passes through a schema before it reaches logic. Client-side validation
+informs, it does not secure:
 
 ```ts
 import { z } from "zod";
@@ -202,7 +225,8 @@ attacker submits exactly what the backend expects without touching your code.
 Weigh the attempt, not only the comparison: known-compromised credential,
 failure history, whether the behavior matches the account. MFA raises the bar,
 but a code delivered over a weak recovery channel or a push prompt with no
-number matching can be worn down by repetition.
+number matching can be worn down by repetition. Check `security-rate-limit-auth`
+on the login and recovery endpoints.
 
 ### Rate limiting one IP address stops credential attacks
 
@@ -212,7 +236,9 @@ hundreds of legitimate users behind one address, so a strict IP limit blocks
 them and not the attack. Decide on several dimensions - account, device, network,
 failure history - and make sure the limit cannot be used to lock someone else out
 on purpose. Keep responses uniform: distinct messages for "no such account" and
-"wrong password" hand over a list of valid accounts, and so can timing.
+"wrong password" hand over a list of valid accounts, and so can timing. Check
+`security-rate-limit-auth` for auth endpoints and inherited `rate-limiting` for
+the generic API limit.
 
 ### A JWT is trustworthy because it decoded: verify, do not just parse
 
@@ -222,7 +248,8 @@ token header announces - then check issuer, audience, expiry and not-before.
 
 A validly signed token still goes stale: it can carry an admin role that was
 revoked, or belong to a suspended account. Short lifetimes narrow the window;
-they do not replace a revocation strategy where fast withdrawal matters.
+they do not replace a revocation strategy where fast withdrawal matters. Check
+`security-verify-not-parse`, `jwt-verify-not-decode` and `jwt-alg-none-banned`.
 
 ### Logout ends the session everywhere
 
@@ -231,6 +258,7 @@ and a copy taken from another device, an extension or a log file never saw your
 logout. Decide explicitly what logout means: this browser, this device, or the
 account. Rotate refresh tokens so a replayed old one is detectable, keep
 server-side session records if users need to see and revoke their devices.
+Check `security-session-revoked`.
 
 ### A password change invalidates stolen sessions
 
@@ -271,16 +299,14 @@ hardware credential - for password changes, recovery updates, payments,
 privilege changes, secret creation and deletion. Scope the step-up to the
 operation and to a short window; one for billing does not authorize security
 changes for the rest of the day. Selectively: reauthenticating every click
-teaches people to work around it.
+teaches people to work around it. Check `security-authz-per-route`.
 
-### HttpOnly cookies are secure because scripts cannot read them
+### Cookie flags do not make a session safe by themselves
 
-`HttpOnly` stops `document.cookie`. It does not stop the browser attaching the
-cookie to a request another site triggered, and the attacker never needs to read
-it. Set `SameSite` deliberately, `Secure` always, scope domain and path tightly,
-and add CSRF tokens or origin validation where the request pattern needs them.
-XSS also survives `HttpOnly`: code running in your origin can send authenticated
-requests without ever seeing the token.
+Storage flags are a credential-storage choice owned by `rule-platform-auth`; this
+skill verifies the session after the browser attaches it. XSS also survives
+cookie flags: code running in your origin can send authenticated requests without
+ever seeing the token.
 
 ### A successful login means the account is safe
 
@@ -289,26 +315,12 @@ after activity elsewhere, a dormant account waking up, a recovery email change
 followed immediately by a password and MFA change - each is a successful
 authentication and a reason to look closer.
 
-## Choosing a credential: OAuth 2.0 flows, and where an API key is still right
+## Choosing a credential and API keys
 
-The flow follows from who is present, and there are only two answers worth
-using.
-
-| Caller                               | Flow                         | Why                                                                                          |
-| ------------------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------- |
-| A user, in a browser or a mobile app | Authorization Code with PKCE | The code is exchanged server-side, and PKCE binds the exchange to the client that started it |
-| One service calling another, no user | Client Credentials           | There is nobody to redirect, and no consent to collect                                       |
-
-PKCE is not optional on a public client any more, and it costs nothing on a
-confidential one, so apply it everywhere. The implicit and password grants are
-retired: implicit returns the token through the URL, and the password grant asks
-the client to handle the credential the whole protocol exists to keep it away
-from. If either appears in a design, the design predates the answer.
-
-Scopes are the part teams skip and then cannot retrofit. Define them narrowly at
-the same time as the endpoint (`orders:read`, not `api`), and issue the smallest
-set the caller needs. A scope added later is a permission every existing token
-already had.
+Choosing a credential, protocol or managed provider belongs to
+`rule-platform-auth`. Use this skill for the credential lifecycle once that
+choice is made: verification, revocation, logout, password reset, remembered
+devices and step-up.
 
 **An API key is a different thing and still has a use.** It identifies a system,
 not a person, carries no consent and expresses no delegation, so it fits
@@ -363,6 +375,10 @@ cost of retrofitting shows up exactly where nobody budgets for it.
 
 ### Authentication and authorization
 
+Strategy and protocol choice (OAuth flows, grant types) is owned by
+`rule-platform-auth`; this leaf's `security-authz-per-route` checks the
+per-route decision.
+
 - User-facing clients (web and mobile) authenticate with the **OAuth 2.0
   authorization code flow**; machine-to-machine calls use the **client
   credentials flow**. No other grant is accepted.
@@ -370,6 +386,10 @@ cost of retrofitting shows up exactly where nobody budgets for it.
   set allows. Least privilege is the default, not the goal.
 
 ### JWTs
+
+Token verification and algorithm pinning are owned by
+`security-verify-not-parse`, `jwt-verify-not-decode` and
+`jwt-alg-none-banned`; strategy choice stays with `rule-platform-auth`.
 
 - Signed with `HS256` or `RS256`, optionally encrypted, and short-lived (well
   under 15 minutes) backed by securely handled refresh tokens.
@@ -420,3 +440,4 @@ RateLimit-Reset: 60
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
+- [rule-platform-auth](../rule-platform-auth/SKILL.md) - choose the session, JWT, OAuth/OIDC or passkey strategy and the protocols
