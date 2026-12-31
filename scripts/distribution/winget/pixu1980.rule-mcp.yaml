@@ -16,7 +16,7 @@ Installers:
   - Architecture: x64
     InstallerType: portable
     InstallerUrl: https://github.com/pixu1980/rule-mcp/releases/download/v0.7.1/rule-mcp-0.7.1.tgz
-    InstallerSha256: 4cc5f0066edff470537448b6eafb887cc5fee2c607067f97a3371f5110a83d58
+    InstallerSha256: 6b6c2fd469a8486089e03d3798ca067c4a9f090d2ad693dd89fac2457f396b00
     Commands:
       - rule-mcp
 ManifestType: singleton
