@@ -1,8 +1,8 @@
 # rule-mcp
 
-**Deterministic skills for every AI coding agent, without calling an LLM.**
+**An MCP server for multi-agent orchestration: intercom channels between live agents, a team roster with trust thresholds, planning, impersonation and handoff. It also serves deterministic skills, styleguides and guardrails to any AI coding agent, and routes a free-text request without calling an LLM.**
 
-rule-mcp is an MCP server. It sends a free-text request to the correct skill. It serves styleguides and templates as tools and resources. It checks generated code with guardrails. It runs on your machine and works with any model.
+An MCP server for multi-agent orchestration: intercom channels between live agents, a team roster with trust thresholds, planning, impersonation and handoff. It also serves deterministic skills, styleguides and guardrails to any AI coding agent, and routes a free-text request without calling an LLM.
 
 - **Node 24+**
 - **89 skills**
@@ -18,6 +18,15 @@ rule-mcp is an MCP server. It sends a free-text request to the correct skill. It
 1. **Route.** The router reads a free-text request and selects a skill or an area hub.
 2. **Serve.** The skill gives its evidence as MCP tools, resources, and prompts.
 3. **Validate.** Deterministic guardrails check the generated code before you keep it.
+
+## Orchestration and intercom
+
+rule-mcp coordinates live agents as well as serving skills:
+
+- **Intercom channels.** `intercom_peers` discovers live sessions, and `intercom_send` carries messages between them. Chat + sidecar pairs use the same channel, with the file outbox fallback when a host has none.
+- **Planning and impersonation.** `/rule-planning`, `/rule-persona` and the persona roles plan work and keep a role active across a session.
+- **Handoff and handon.** `/rule-handoff` persists a session handoff and commits pending work; `/rule-handon` verifies it and resumes the next session.
+- **Team roster and trust thresholds.** Team setup reserves a lead and members, assigns steps, and records submissions and verdicts. Zero trust gates sends and roster changes through [`.pi/intercom-trust.json`](docs/adr/358-intercom-zero-trust-model-and-defaults.md) with `strict` (3/3/3), `balanced` (1/2/3) and `permissive` (1/1/2) presets. Spawned subagents inherit the parent level (ADR 358).
 
 ## Usage example
 
@@ -60,4 +69,4 @@ The workspace root is `rule-mcp-workspace` and it is private. There is no npm pa
 
 ## What the server does
 
-rule-mcp is one MCP server that runs on your machine and serves deterministic skills to any coding agent. It reads a free-text request, routes it to the right skill, and returns that skill's evidence as tools, resources and prompts. Guardrails then check the generated code against the rules the skill states. No model is called to route, to serve or to validate, so the same request returns the same answer at no token cost. What the server records stays in one directory on the machine, with an off switch, and it sends the prompt nowhere else.
+An MCP server for multi-agent orchestration: intercom channels between live agents, a team roster with trust thresholds, planning, impersonation and handoff. It also serves deterministic skills, styleguides and guardrails to any AI coding agent, and routes a free-text request without calling an LLM. No model is called to route, to serve or to validate, so the same request returns the same answer at no token cost. What the server records stays in one directory on the machine, with an off switch, and it sends the prompt nowhere else.

@@ -105,7 +105,7 @@ export function layout({ title, out, body, pages, version = "", repo = null, cop
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="color-scheme" content="light dark">',
-    `<title>${title === "rule-mcp" ? "rule-mcp - deterministic MCP server" : `${escapeHtml(title)} - rule-mcp`}</title>`,
+    `<title>${title === "rule-mcp" ? "rule-mcp - multi-agent orchestration MCP server" : `${escapeHtml(title)} - rule-mcp`}</title>`,
     themeScript(),
     `<link rel="icon" href="${prefix}assets/monochrome-mark.png" type="image/png" sizes="512x512">`,
     `<link rel="apple-touch-icon" href="${prefix}assets/primary-icon.png">`,

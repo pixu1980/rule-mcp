@@ -1,5 +1,7 @@
 # Reference
 
+An MCP server for multi-agent orchestration: intercom channels between live agents, a team roster with trust thresholds, planning, impersonation and handoff. It also serves deterministic skills, styleguides and guardrails to any AI coding agent, and routes a free-text request without calling an LLM.
+
 This handbook tells how RuleMCP works and how to use it. The text comes from the source code and the tests.
 
 ## Use the server

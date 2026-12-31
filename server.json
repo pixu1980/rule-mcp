@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pixu1980/rule-mcp",
   "title": "RuleMCP",
-  "description": "RuleMCP - MCP server for the rule-mcp-* skill ecosystem. Serves styleguides, component templates, framework best practices, and design system patterns.",
+  "description": "An MCP server for multi-agent orchestration: intercom channels between live agents, a team roster with trust thresholds, planning, impersonation and handoff. It also serves deterministic skills, styleguides and guardrails to any AI coding agent, and routes a free-text request without calling an LLM.",
   "repository": {
     "url": "https://github.com/pixu1980/rule-mcp",
     "source": "github"
