@@ -234,6 +234,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: tick intercom zero trust trust and envelope phase (`fd74c59`)
 - **plans**: tick intercom zero trust red phase (`96fce31`)
 - **intercom**: record zero trust model and defaults (`2342fbe`)
 - **plans**: close the ui router plan (`0a5c83f`)
