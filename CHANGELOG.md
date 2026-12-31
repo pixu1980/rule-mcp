@@ -202,6 +202,9 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **team**: ws7-t3 (`3c77967`)
 - **peers**: register live impersonated peers from connection evidence (`4abfb49`)
 - **sidecar**: drive the plan one workstream at a time and stop at the human gate (`a7ff9ec`)
+- **guardrails**: skip a rule below the version its fix needs (`930b821`)
+- **skills**: extend rule-frontend-angular with Angular v22 guidance (`42d16f5`)
+- **guardrails**: cover every Angular class, style and control flow spelling (`a4eed6f`)
 
 ### Changed
 
@@ -262,10 +265,14 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **census**: shorten the sidecar sentence for STE100 (`06abdcf`)
 - **server**: use worktree isolation in the team identity test (`6f14586`)
 - **cli**: use worktree isolation in the team setup tests (`1bbefe1`)
+- **handoff**: close a code span that truncation cuts (`293854e`)
+- **detector**: take the lowest major across every range alternative (`fb19fbf`)
+- **guardrails**: read a style or class attribute only inside a tag (`0df7c8a`)
 - **skills**: scope the skill sweep to the agent selection (`24c3f87`)
 - **peers**: prefix the OpenCode prompt id with msg_ (`56923f6`)
 - **team**: write the assignment item into the member ledger (`176f6a3`)
 - **peers**: name the Codex peer and prove an ended session idle (`41e2bec`)
+- **skills**: correct broken rule-frontend-angular examples (`32a0930`)
 - **intercom**: expire stale stop records and record adapter refusals (`f71bfe5`)
 
 ### Documentation
@@ -874,6 +881,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **toolchain**: record the Biome 2.x policy ADR (`da18e5a`)
 - **toolchain**: ship the Biome config, CI and migration templates (`f646b76`)
 - **docs**: wrap raw placeholders in code spans (`ce2b3cb`)
+- **personas**: split the sidecar sentence past 25 words (`f01e10e`)
 - **oss**: close out the oss plan into an ADR (`d66db4d`)
 - **oss**: tick WS4-T3 and WS4-T4 (`83133e6`)
 - **oss**: tick WS4-T1 and WS4-T2 with the profile check (`ef0782a`)
