@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **guardrails**: harden markup sanitizers in core and skills (`091f59d`)
 - **process**: force shell off in tryExecFile (`d909e19`)
 - **paths**: remove backtracking hyphen trim in projectSlug (`17896fb`)
 - **deps**: override glob and minimatch to patched versions (`c873d2f`)
