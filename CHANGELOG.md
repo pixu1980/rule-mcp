@@ -232,6 +232,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **intercom**: record zero trust model and defaults (`2342fbe`)
 - **plans**: close the ui router plan (`0a5c83f`)
 - **plans**: tick ui router guardrails phase (`a82e2ed`)
 - **ui**: trim router tags to the single-owner set (`398e5ee`)
