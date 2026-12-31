@@ -30,3 +30,42 @@ test("the release job audits through the gate", () => {
 
   assert.ok(release.includes("pnpm audit:gate"), "the release job must invoke pnpm audit:gate");
 });
+
+const advisory = (id, module, version, severity = "moderate") => ({
+  id,
+  module_name: module,
+  vulnerable_versions: ">0 <999",
+  patched_versions: ">=999.0.0",
+  severity,
+  title: `${module} advisory`,
+  findings: [{ version }],
+});
+
+test("the gate allowlist accepts the reviewed advisory set and fails an unlisted one", async () => {
+  const { decideAudit } = await import("../../../scripts/ci/audit-gate/_decide.js");
+  const { AUDIT_ALLOWLIST } = await import("../../../scripts/ci/audit-gate/_allowlist.data.mjs");
+  const listed = {
+    advisories: {
+      1: advisory(1, "minimatch", "11.0.10"),
+      2: advisory(2, "glob", "14.0.7", "low"),
+      3: advisory(3, "@isaacs/nonrecursive-glob-match", "1.1.9"),
+    },
+  };
+  const accepted = decideAudit(listed, AUDIT_ALLOWLIST);
+  assert.equal(accepted.status, "accepted");
+  assert.equal(accepted.accepted.length, 3);
+  assert.equal(accepted.unlisted.length, 0);
+
+  const mixed = decideAudit({ advisories: { ...listed.advisories, 4: advisory(4, "left-pad", "1.0.0") } }, AUDIT_ALLOWLIST);
+  assert.equal(mixed.status, "fail");
+  assert.equal(mixed.unlisted.length, 1);
+  assert.equal(mixed.unlisted[0].module_name, "left-pad");
+  assert.equal(mixed.accepted.length, 3);
+
+  for (const entry of AUDIT_ALLOWLIST) {
+    assert.ok(entry.module, "a module is named");
+    assert.ok(entry.rationale.length > 20, `${entry.module}: rationale is stated`);
+    assert.match(entry.reviewed, /^\d{4}-\d{2}-\d{2}$/u, `${entry.module}: reviewed date`);
+    assert.match(entry.reviewBy, /^\d{4}-\d{2}-\d{2}$/u, `${entry.module}: review date`);
+  }
+});
