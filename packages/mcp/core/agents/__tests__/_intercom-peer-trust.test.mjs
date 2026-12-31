@@ -29,3 +29,18 @@ test("the peer report names each peer's trust level", () => {
     ],
   );
 });
+
+test("the peer screen includes each reported trust level", async () => {
+  assert.ok(gate, "expected packages/mcp/core/agents/_intercom-gate.js (Phase 3)");
+  const { peerScreen } = await import("../_peer-message.js");
+  const adapter = {
+    host: "claude",
+    discover: async () => ({ status: "found", session: { sessionId: "s-1", name: "Engineer", file: "/tmp/f", lastTurn: { prompt: "p", answer: "a" } } }),
+    observe: async () => ({ state: "idle", proof: "hook" }),
+    deliver: () => ({}),
+    capabilities: () => ({ deliver: { executor: "model" } }),
+    wake: () => ({ instruction: "wake" }),
+  };
+  const screen = await peerScreen("Engineer", { host: "claude", registry: { get: () => adapter }, projectDir: "/ws/no-grant" });
+  assert.match(screen, /- trust: level 0/u);
+});

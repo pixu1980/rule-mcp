@@ -18,6 +18,7 @@ import { capabilityRows, modelDelivery, unsupportedCapability } from "./_contrac
 import { PI_SESSIONS, readSessionAt, sessionAt, sessionFiles } from "./_pi-session.js";
 import { runPiIntercomSend } from "./_pi-intercom-run.js";
 import { createEnvelope } from "../_intercom-envelope.js";
+import { checkSendGate } from "../_intercom-gate.js";
 import { presenceOf, readPresence } from "./_pi-presence.js";
 import { observePi } from "./_pi-observe.js";
 
@@ -56,6 +57,7 @@ export function createPiAdapter({
   now = Date.now,
   send = runPiIntercomSend,
   workspace = process.cwd(),
+  trust = null,
 } = {}) {
   const dir = join(home, root);
   const presence = () => readPresence({ root: intercomRoot, now: now() });
@@ -109,6 +111,14 @@ export function createPiAdapter({
 
       if (name === "") {
         return unsupportedCapability("the peer has no name to address; pi-intercom sends by name");
+      }
+
+      if (trust) {
+        const nowValue = typeof trust.now === "function" ? trust.now() : trust.now;
+        const gate = checkSendGate({ store: trust.store, sender: trust.sender, recipient: name, kind: item?.kind ?? "message", ...(nowValue !== undefined && { now: nowValue }) });
+        if (!gate.allowed) {
+          return unsupportedCapability(gate.reason);
+        }
       }
 
       // The item id is the idempotency key the extension validates, so a

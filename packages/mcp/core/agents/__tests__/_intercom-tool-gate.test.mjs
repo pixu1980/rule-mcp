@@ -44,3 +44,22 @@ test("an unknown peer is denied by default with grant instructions", () => {
   assert.equal(denied.allowed, false);
   assert.match(String(denied.reason), /grant/u);
 });
+
+test("a denied send never reaches the peer through the pi delivery path", async () => {
+  const { createPiAdapter } = await import("../peers/_pi.js");
+  assert.ok(gate, "expected packages/mcp/core/agents/_intercom-gate.js (Phase 3)");
+  let sends = 0;
+  const adapter = createPiAdapter({
+    home: "/tmp/none",
+    workspace,
+    trust: { store: storeAt(1), sender: peer, now: () => 1 },
+    send: () => {
+      sends += 1;
+      return { accepted: true, envelopeId: "itm_1", queued: false, reason: null };
+    },
+  });
+  const delivered = adapter.deliver({ name: "Sidecar", sessionId: "s-2" }, { text: "hi", kind: "ask" });
+  assert.equal(delivered.executor, "unsupported");
+  assert.match(String(delivered.reason), /2/u);
+  assert.equal(sends, 0);
+});
