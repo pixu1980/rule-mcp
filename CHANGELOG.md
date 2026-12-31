@@ -33,6 +33,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: number pending ADRs on landing (`b55629e`)
 - **adr**: record optional intelligence provider extension point (`46a4866`)
 - **adr**: number pending ADRs on landing (`4c6d9c7`)
 - **security**: record actions-language CodeQL triage (`c018481`)
