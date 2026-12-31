@@ -55,11 +55,21 @@ export function findProjectRoot(from) {
  * @returns {string}
  */
 export function projectSlug(projectDir) {
-  const name =
-    basename(projectDir)
-      .toLowerCase()
-      .replaceAll(/[^a-z0-9-]+/g, "-")
-      .replaceAll(/^-+|-+$/g, "") || "project";
+  const raw = basename(projectDir)
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9-]+/gu, "-");
+  let start = 0;
+  let end = raw.length;
+
+  while (start < end && raw[start] === "-") {
+    start += 1;
+  }
+
+  while (end > start && raw[end - 1] === "-") {
+    end -= 1;
+  }
+
+  const name = raw.slice(start, end) || "project";
   const digest = createHash("sha256").update(projectDir).digest("hex").slice(0, 8);
 
   return `${name}-${digest}`;

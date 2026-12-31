@@ -42,3 +42,8 @@ test("projectSlug names the project and its checkout", () => {
   assert.match(projectSlug(join(root, "My App")), /^my-app-[0-9a-f]{8}$/);
   assert.notEqual(projectSlug(join(root, "My App")), projectSlug(join(root, "My App", "checkout")));
 });
+
+test("projectSlug trims runs of hyphens without a backtracking alternation", () => {
+  assert.match(projectSlug("/---"), /^project-[0-9a-f]{8}$/u, "a hyphen-only name keeps the project fallback");
+  assert.match(projectSlug("/---My App---"), /^my-app-[0-9a-f]{8}$/u);
+});
