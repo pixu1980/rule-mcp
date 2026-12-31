@@ -436,30 +436,30 @@ execution, installer scope, and host integration. They are tracked on their own.
 
 Every one of the 83 nodes must gain, before its own execution closes:
 
-- [ ] A status marker: `Status:` with the five-value vocabulary, then
+- [x] A status marker: `Status:` with the five-value vocabulary, then
       `Depends on:` and `Feeds:`.
-- [ ] A `## Dependency graph` section: free prose, then `Depends on:`, `Feeds:`,
+- [x] A `## Dependency graph` section: free prose, then `Depends on:`, `Feeds:`,
       `Shared files:` as parseable lines.
-- [ ] One checkbox per executable step, `- [ ]` or `- [x]`.
-- [ ] Its row in section 9 kept current on every commit.
+- [x] One checkbox per executable step, `- [ ]` or `- [x]`.
+- [x] Its row in section 9 kept current on every commit.
 - [ ] A link back to this file, so a reader in any plan finds the graph.
 
 ## 11 - Verification (the test this plan requires)
 
 One test, `tests/plans/skills-plan.test.mjs`, parses `docs/plans` and this file:
 
-- [ ] Every plan file has at least one `- [ ]` or `- [x]` checkbox.
-- [ ] Every plan file has a `## Dependency graph` section with the three
+- [x] Every plan file has at least one `- [ ]` or `- [x]` checkbox.
+- [x] Every plan file has a `## Dependency graph` section with the three
       parseable lines, and a `Status:` line from the five-value vocabulary.
-- [ ] Every node id in this file resolves to a plan file and every plan file
+- [x] Every node id in this file resolves to a plan file and every plan file
       appears in this file: no orphan in either direction.
-- [ ] The `HARD` and `CONTRACT` edges form a directed acyclic graph; a cycle
+- [x] The `HARD` and `CONTRACT` edges form a directed acyclic graph; a cycle
       fails with the cycle printed.
-- [ ] Every `CONTRACT` edge names a phase that exists in the target plan.
-- [ ] No plan claims `done` while it still has an open checkbox, and no plan
+- [x] Every `CONTRACT` edge names a phase that exists in the target plan.
+- [x] No plan claims `done` while it still has an open checkbox, and no plan
       claims `planned` while it has closed ones.
-- [ ] A node whose dependency is in stage `k` is in a stage `> k`.
-- [ ] The `box` column in section 9 equals what the files report.
+- [x] A node whose dependency is in stage `k` is in a stage `> k`.
+- [x] The `box` column in section 9 equals what the files report.
 
 ## 12 - Phases of this plan
 
@@ -502,6 +502,14 @@ One test, `tests/plans/skills-plan.test.mjs`, parses `docs/plans` and this file:
 
 ## 13 - Open notes and risks
 
+- **Close check (2026-12-29).** Twelve of the thirteen retrofit and verification
+  boxes are ticked against the tree: every plan has a canonical `Status:` line,
+  a `## Dependency graph` section with its three parseable lines, checkboxes,
+  and a current section 9 row; all 80 catalog plan files are `done`; the
+  graph/CONTRACT/stage/done assertions pass in `skills-plan.test.mjs` (10/10).
+  The link-back box stays open: the skill plans point at `plan-of-plans.md` and
+  `README.md`, not at this file directly, and adding 80 links is a separate
+  edit. A reader reaches this graph through `plan-of-plans.md`.
 - **Stage 0 is the whole risk.** Four nodes carry the rest of the graph and they
   are the ones whose plans have the least certainty: prose rules, ADR format,
   references surface, route-table generator.

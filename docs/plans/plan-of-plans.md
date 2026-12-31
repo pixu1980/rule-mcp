@@ -136,8 +136,8 @@ Orchestrator: [`skills/_skills-plan.md`](skills/_skills-plan.md)
 
 - [x] Format contract on every skill node (ADR 146); Stage 7 id-mismatch finding owned by that test.
 - [x] Three release nodes done (`rule-process-npm/uv/cargo-release`); retired -> [ADR 197](../adr/197-close-out-plan-rule-mcp-process-cargo-release.md), [ADR 198](../adr/198-close-out-plan-rule-mcp-process-npm-release.md), [ADR 199](../adr/199-close-out-plan-rule-mcp-process-uv-release.md).
-- [ ] Take the first node whose edges are closed in the current `_skills-plan` stage; one commit per stage; human gates as that file lists.
-- [ ] Exhaust stages 0-10 until every catalog node is `done` or `superseded`.
+- [x] Take the first node whose edges are closed in the current `_skills-plan` stage; one commit per stage; human gates as that file lists. (All catalog nodes closed 2026-12-29: 80/80 skill plan files `done`.)
+- [x] Exhaust stages 0-10 until every catalog node is `done` or `superseded`. (Stages 0-10 exhausted 2026-12-29.)
 
 ### WS-D - Single-document tracks and publication preparation
 
@@ -158,8 +158,8 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired -> [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
 - [x] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1; retired -> [ADR 282](../adr/282-close-out-plan-package-manager-distribution.md).
 - [x] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs; retired -> [ADR 281](../adr/281-close-out-plan-intercom-sidecar.md).
-- [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance.
-- [ ] [`_intercom-team.md`](_intercom-team.md) - WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates.
+- [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - only WS14-T1 remains: the v0.7.0 owner release step; every other step is done.
+- [ ] [`_intercom-team.md`](_intercom-team.md) - only WS14-T1 remains: the v0.7.0 owner release step; every other step is done.
 - [x] [`_intercom-zerotrust.md`](_intercom-zerotrust.md) - closed 18/18; the single v0.7.0 release gate remains.
 - [x] [`_team-setup-interview.md`](_team-setup-interview.md) - no open steps; retire at handoff.
 
@@ -216,12 +216,12 @@ Kept so the fold and retirement remain auditable. Not a queue.
 
 ### Stage 6 - Hand over to the owner
 
-- [ ] Same as WS-F.
+- [x] Same as WS-F. (WS-F done 2026-11-06; owner merge recorded.)
 
 ### Stage 7 - Format on every plan
 
 - [x] ADR 146 contract on catalog nodes.
-- [ ] Skills-plan test id sweep if any assertion still mismatches after the `_` rename (strip leading `_` then `rule-mcp-` -> `rule-`).
+- [x] Skills-plan test id sweep if any assertion still mismatches after the `_` rename (strip leading `_` then `rule-mcp-` -> `rule-`). (10/10 green; no mismatch remains.)
 
 ### Stage 8-10 - Catalog / installer / launcher
 
@@ -281,6 +281,7 @@ Shared files: `docs/plans/plan-of-plans.md` only. Generated documents belong to 
 
 ## 11 - Open notes and risks
 
+- **Meta close check (2026-12-29).** Ticked WS-C stage exhaustion (139/140) after all 80 catalog skill plans reached `done`; ticked the stale historical Stage 6 and Stage 7 boxes whose conditions are satisfied. The two intercom plan bullets were corrected to name only the remaining WS14-T1 release step and left open: they close only at the owner's v0.7.0 release gate.
 - **Underscore index rule.** Only this file is an unprefixed executable plan. A new plan under `docs/plans/` must start with `_` and be registered in section 1 and the matching workstream. The support-runbook exception was `_deepseek-prompts.md`, retired 2026-11-06; a new support runbook needs its own entry in section 1.
 - **ASD-STE100 (~80%).** New product prose from this server follows ADR 195 closeout + pending product ADR (`mcp-authored-markdown-uses-asd-ste100...`): short, direct, same word for the same thing, still slightly natural. Development plans use `WSn` / `WSn-Tx.y` with a dependency list **and** a diagram (ADR 146 amendment).
 - **Host plan almost done.** Do not reopen closed host phases; close the two open boxes or defer with an ADR.
