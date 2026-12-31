@@ -20,34 +20,34 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 
 ## 1 - Snapshot (2026-11-05)
 
-| Group                                                                                    | Path                     | Status          | Open work                                                                                                    |
-| ---------------------------------------------------------------------------------------- | ------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------ |
-| this index                                                                               | `plan-of-plans.md`       | `in-progress`   | workstream ordering + owner merge gate                                                                       |
-| Distribute through Homebrew and the Windows channels                                     | _(retired)_              | done -> ADR 282 | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                               |
-| The sidecar: evidence for every channel, then a peer the command can trust               | _(retired)_              | done -> ADR 281 | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                               |
-| Intercom adapters: one contract per host, Claude first, pi moved onto it                 | `_intercom-adapters.md`  | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1 (v0.7.0)                  |
-| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull     | `_intercom-team.md`      | `in-progress`   | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 (v0.7.0) |
-| Intercom zero trust: verified identity, capability and content thresholds between agents | `_intercom-zerotrust.md` | `done`          | closed 18/18; v0.7.0 release gate remains                                                                    |
-| catalog orchestrator                                                                     | `skills/_skills-plan.md` | `done`          | closed 2026-12-29; 80/80 catalog plan files done; v0.7.0 release gate remains                                |
-| host integration                                                                         | _(retired)_              | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                                                 |
-| launcher                                                                                 | _(retired)_              | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                                                |
-| port / installer scope                                                                   | _(retired)_              | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                                                  |
-| export                                                                                   | _(retired)_              | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                                                   |
-| scripts layout                                                                           | _(retired)_              | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                                          |
-| decision models                                                                          | _(retired)_              | done -> ADR 200 | own graph                                                                                                    |
-| ASD-STE100 writing + plan shape                                                          | _(retired)_              | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100...                         |
-| plan-graph audit                                                                         | _(retired)_              | done -> ADR 204 | history (ADR 162)                                                                                            |
-| Pi integration and catalog debt                                                          | _(retired)_              | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                                           |
-| OSS readiness and repo health                                                            | _(retired)_              | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit                                      |
-| tool and skill surface audit                                                             | _(retired)_              | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                                           |
-| publication cutover                                                                      | _(retired)_              | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover                          |
-| Deepseek audit runbook                                                                   | _(retired)_              | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                                                     |
-| Secrets guardrails                                                                       | _(retired)_              | done -> ADR 203 | closeout recorded                                                                                            |
-| Installer: remove the pnpm global link, fix the launcher deploy                          | _(retired)_              | done -> ADR 207 | scaffold shape check                                                                                         |
-| Remove the minimal surface, clarify the depth step, gate the skill writes                | _(retired)_              | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes                            |
-| Collapse the area and persona command families                                           | _(retired)_              | done -> ADR 252 | WS1-T1..T7 open                                                                                              |
-| Engineering plan from the prompt corpus                                                  | _(retired)_              | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3                                       |
-| Guided team setup from lead commands and CLI                                             | _(retired)_              | done -> ADR 268 | no open steps                                                                                                |
+| Group                                                                                    | Path                     | Status          | Open work                                                                            |
+| ---------------------------------------------------------------------------------------- | ------------------------ | --------------- | ------------------------------------------------------------------------------------ |
+| this index                                                                               | `plan-of-plans.md`       | `in-progress`   | workstream ordering + owner merge gate                                               |
+| Distribute through Homebrew and the Windows channels                                     | _(retired)_              | done -> ADR 282 | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1       |
+| The sidecar: evidence for every channel, then a peer the command can trust               | _(retired)_              | done -> ADR 281 | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                       |
+| Intercom adapters: one contract per host, Claude first, pi moved onto it                 | `_intercom-adapters.md`  | `done`          | closed 2026-12-31 (v0.7.0); Release run 52975360444 success                          |
+| Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull     | `_intercom-team.md`      | `done`          | closed 2026-12-31 (v0.7.0); Release run 52975360444 success                          |
+| Intercom zero trust: verified identity, capability and content thresholds between agents | `_intercom-zerotrust.md` | `done`          | closed 18/18; shipped in v0.7.0 (2026-12-31)                                         |
+| catalog orchestrator                                                                     | `skills/_skills-plan.md` | `done`          | closed 2026-12-29; 80/80 catalog plan files done; shipped in v0.7.0 (2026-12-31)     |
+| host integration                                                                         | _(retired)_              | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                         |
+| launcher                                                                                 | _(retired)_              | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                        |
+| port / installer scope                                                                   | _(retired)_              | done -> ADR 189 | file gone; HARD edge to host plan satisfied                                          |
+| export                                                                                   | _(retired)_              | done -> ADR 190 | Steps 0-8 complete 2026-10-31; review/audit -> ADR 193/203                           |
+| scripts layout                                                                           | _(retired)_              | done -> ADR 196 | WS0-WS7 closed 2026-11-01; product ADR pending land                                  |
+| decision models                                                                          | _(retired)_              | done -> ADR 200 | own graph                                                                            |
+| ASD-STE100 writing + plan shape                                                          | _(retired)_              | done -> ADR 195 | WS-G closed 2026-10-31; product pending ADR mcp-authored-markdown-uses-asd-ste100... |
+| plan-graph audit                                                                         | _(retired)_              | done -> ADR 204 | history (ADR 162)                                                                    |
+| Pi integration and catalog debt                                                          | _(retired)_              | done -> ADR 242 | WS1 installed-skill verification; WS2 catalog debt                                   |
+| OSS readiness and repo health                                                            | _(retired)_              | done -> ADR 208 | WS1 records four decisions; serialize ADR writes with the surface audit              |
+| tool and skill surface audit                                                             | _(retired)_              | done -> ADR 209 | closed 2026-11-06: counts guarded, catalog refreshed, ADRs decided                   |
+| publication cutover                                                                      | _(retired)_              | done -> ADR 243 | HARD-waits for the OSS and surface plans, then fixes tests, CI, secrets and cutover  |
+| Deepseek audit runbook                                                                   | _(retired)_              | done 2026-11-06 | served OSS (ADR 208) and surface (ADR 209); file deleted                             |
+| Secrets guardrails                                                                       | _(retired)_              | done -> ADR 203 | closeout recorded                                                                    |
+| Installer: remove the pnpm global link, fix the launcher deploy                          | _(retired)_              | done -> ADR 207 | scaffold shape check                                                                 |
+| Remove the minimal surface, clarify the depth step, gate the skill writes                | _(retired)_              | done -> ADR 248 | W1 remove the minimal surface; W2 rename the depth step; W3 gate the skill writes    |
+| Collapse the area and persona command families                                           | _(retired)_              | done -> ADR 252 | WS1-T1..T7 open                                                                      |
+| Engineering plan from the prompt corpus                                                  | _(retired)_              | done -> ADR 252 | WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3               |
+| Guided team setup from lead commands and CLI                                             | _(retired)_              | done -> ADR 268 | no open steps                                                                        |
 
 Branch history that motivated stages 1-5 (2026-10-21) lives in git and in ADR 172; it is not re-executed. The remote `feat/*` refs carry no content this tree lacks.
 
@@ -84,15 +84,15 @@ main
 ├── WS-D  rollout order (groups B-F; groups A and dependency sweep retired -> ADR 272, ADR 273)
 │   ├── 4. package manager distribution ... done -> ADR 282
 │   ├── 5. intercom sidecar ... done -> ADR 281
-│   ├── 6. _intercom-adapters.md ........ `in-progress`; v0.7.0 (WS14-T1); CONFLICT<- sidecar
-│   ├── 7. _intercom-team.md ............ `in-progress`; v0.7.0 (WS14-T1); HARD<- adapters, ORDER<- sidecar
-│   └── 8. _intercom-zerotrust.md ....... `done`; v0.7.0 release gate remains
+│   ├── 6. _intercom-adapters.md ........ `done`; v0.7.0 (WS14-T1); CONFLICT<- sidecar
+│   ├── 7. _intercom-team.md ............ `done`; v0.7.0 (WS14-T1); HARD<- adapters, ORDER<- sidecar
+│   └── 8. _intercom-zerotrust.md ....... `done`; shipped in v0.7.0
 ├── WS-G  ASD-STE100 writing + plan shape
 │   └── _asd-ste100.md ................. done -> ADR 195
 ├── WS-E  superseded / historical ........ no execution
 ├── WS-F  owner merge to main ........... human gate only
 └── WS-C  skills catalog ................ last and separate
-    └── skills/_skills-plan.md ......... done 2026-12-29; 80/80 plans done; v0.7.0 release gate remains
+    └── skills/_skills-plan.md ......... done 2026-12-29; 80/80 plans done; shipped in v0.7.0
 ```
 
 | From                             | To                                    | Kind                | Why                                                               |
@@ -158,9 +158,9 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [x] [`_prompt-corpus-engineering.md`](_prompt-corpus-engineering.md) - WS0-T1..T2, WS1-T1..T4, WS2-T1..T4, WS3-T1..T3, WS4-T1..T3, WS5-T1..T3; retired -> [ADR 252](../adr/252-close-out-plan-prompt-corpus-engineering.md).
 - [x] [`_package-manager-distribution.md`](_package-manager-distribution.md) - WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1; retired -> [ADR 282](../adr/282-close-out-plan-package-manager-distribution.md).
 - [x] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs; retired -> [ADR 281](../adr/281-close-out-plan-intercom-sidecar.md).
-- [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - only WS14-T1 remains: the v0.7.0 owner release step; every other step is done.
-- [ ] [`_intercom-team.md`](_intercom-team.md) - only WS14-T1 remains: the v0.7.0 owner release step; every other step is done.
-- [x] [`_intercom-zerotrust.md`](_intercom-zerotrust.md) - closed 18/18; the single v0.7.0 release gate remains.
+- [x] [`_intercom-adapters.md`](_intercom-adapters.md) - closed 2026-12-31 in v0.7.0. Release run 52975360444 success; CI run 52975353483 failed on changelog-at-tag and 91.7% branch coverage; allowlist commit 83a6f6f6, tag moved to 1b84dc20.
+- [x] [`_intercom-team.md`](_intercom-team.md) - closed 2026-12-31 in v0.7.0. Release run 52975360444 success; CI run 52975353483 failed on changelog-at-tag and 91.7% branch coverage; allowlist commit 83a6f6f6, tag moved to 1b84dc20.
+- [x] [`_intercom-zerotrust.md`](_intercom-zerotrust.md) - closed 18/18; shipped in v0.7.0 (2026-12-31).
 - [x] [`_team-setup-interview.md`](_team-setup-interview.md) - no open steps; retire at handoff.
 
 ### WS-G - ASD-STE100 writing and AI plan shape
@@ -259,17 +259,17 @@ Human only:
 
 ## 13 - Rollout order and release groups
 
-| Order | Plan                     | Depends on                                               | Release group | Open steps                                                                                          | Release step     |
-| ----- | ------------------------ | -------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------- | ---------------- |
-| 4     | _(retired)_              | done -> ADR 282                                          | C / release 3 | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1                      | WS7-T1           |
-| 5     | _(retired)_              | done -> ADR 281                                          | D / release 4 | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                      | WS7-T1           |
-| 6     | `_intercom-adapters.md`  | `_intercom-sidecar` (CONFLICT)                           | v0.7.0        | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1                  | WS14-T1          |
-| 7     | `_intercom-team.md`      | `_intercom-adapters` (HARD), `_intercom-sidecar` (ORDER) | v0.7.0        | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 | WS14-T1          |
-| 8     | `skills/_skills-plan.md` | last and separate                                        | v0.7.0 (done) | none (80/80 done; closed 2026-12-29)                                                                | none (own graph) |
+| Order | Plan                     | Depends on                                               | Release group | Open steps                                                                     | Release step     |
+| ----- | ------------------------ | -------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------ | ---------------- |
+| 4     | _(retired)_              | done -> ADR 282                                          | C / release 3 | WS1-T1..T2, WS2-T1..T3, WS3-T1..T3, WS4-T1..T3, WS5-T1..T2, WS6-T1..T2, WS7-T1 | WS7-T1           |
+| 5     | _(retired)_              | done -> ADR 281                                          | D / release 4 | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                 | WS7-T1           |
+| 6     | `_intercom-adapters.md`  | `_intercom-sidecar` (CONFLICT)                           | v0.7.0 (done) | closed 2026-12-31; WS14-T1 release run 52975360444 success                     | WS14-T1 (done)   |
+| 7     | `_intercom-team.md`      | `_intercom-adapters` (HARD), `_intercom-sidecar` (ORDER) | v0.7.0 (done) | closed 2026-12-31; WS14-T1 release run 52975360444 success                     | WS14-T1 (done)   |
+| 8     | `skills/_skills-plan.md` | last and separate                                        | v0.7.0 (done) | none (80/80 done; closed 2026-12-29)                                           | none (own graph) |
 
 Each open step carries `files`, `failing test first`, `gate` and `commit` metadata in its plan. Each shippable group has one release step: run `pnpm release --dry-run`, then `pnpm release`, and report the tag, release commit and CI run ids.
 
-- **Owner decision (2026-12-29).** The next release is v0.7.0 from v0.6.0, and it carries the complete skills catalog, intercom adapters, intercom team and zero trust in one release. The earlier two-release sequence (group E then group F) and the dropped 2.0.0 idea no longer apply; version stays 0.6.0 until the release gate.
+- **Owner decision (2026-12-29).** The next release is v0.7.0 from v0.6.0, and it carries the complete skills catalog, intercom adapters, intercom team and zero trust in one release. The earlier two-release sequence (group E then group F) and the dropped 2.0.0 idea no longer apply; version stays 0.6.0 until the release gate. **Released 2026-12-31:** v0.7.0 tag at commit 1b84dc20 (release commit 9a143be2 plus audit allowlist 83a6f6f6); Release run 52975360444 success; CI run 52975353483 failed on changelog-at-tag and 91.7% branch coverage.
 
 ## Dependency graph
 
@@ -281,7 +281,7 @@ Shared files: `docs/plans/plan-of-plans.md` only. Generated documents belong to 
 
 ## 11 - Open notes and risks
 
-- **Meta close check (2026-12-29).** Ticked WS-C stage exhaustion (139/140) after all 80 catalog skill plans reached `done`; `skills/_skills-plan.md` is now `Status: done` with all 13 close boxes ticked, including link-back through `plan-of-plans.md` and README; ticked the stale historical Stage 6 and Stage 7 boxes whose conditions are satisfied. The two intercom plan bullets were corrected to name only the remaining WS14-T1 release step and left open: they close only at the owner's v0.7.0 release gate.
+- **Meta close check (2026-12-29).** Ticked WS-C stage exhaustion (139/140) after all 80 catalog skill plans reached `done`; `skills/_skills-plan.md` is now `Status: done` with all 13 close boxes ticked, including link-back through `plan-of-plans.md` and README; ticked the stale historical Stage 6 and Stage 7 boxes whose conditions are satisfied. The two intercom plan bullets were corrected to name only the remaining WS14-T1 release step and are now closed by the 2026-12-31 v0.7.0 release record above.
 - **Underscore index rule.** Only this file is an unprefixed executable plan. A new plan under `docs/plans/` must start with `_` and be registered in section 1 and the matching workstream. The support-runbook exception was `_deepseek-prompts.md`, retired 2026-11-06; a new support runbook needs its own entry in section 1.
 - **ASD-STE100 (~80%).** New product prose from this server follows ADR 195 closeout + pending product ADR (`mcp-authored-markdown-uses-asd-ste100...`): short, direct, same word for the same thing, still slightly natural. Development plans use `WSn` / `WSn-Tx.y` with a dependency list **and** a diagram (ADR 146 amendment).
 - **Host plan almost done.** Do not reopen closed host phases; close the two open boxes or defer with an ADR.

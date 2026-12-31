@@ -13,12 +13,6 @@ dependency bump is one nobody reads. All of them are in `git log`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Fixed
-
-- **ci**: allowlist reviewed dependency audit advisories (`83a6f6f`)
-
 ## [0.7.0]
 
 ### Added
@@ -194,6 +188,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ci**: allowlist reviewed dependency audit advisories (`83a6f6f`)
 - **census**: keep explicit quick-selection prompts in route data (`78af599`)
 - **detector**: detect the shipped rule-mcp package as agents (`bfafc50`)
 - **ai-context-engineering**: ignore slash command ids as owners (`b7468a5`)

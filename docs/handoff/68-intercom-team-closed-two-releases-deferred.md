@@ -4,7 +4,7 @@ Branch: `main`
 Commit range: `5e555d0b..c714733d` (160 commits)
 Date: 2026-12-21
 
-> **Owner decision (2026-12-29).** The next release is v0.7.0 from v0.6.0, and it carries the whole scope at once: the complete skills catalog, intercom adapters, intercom team and the zero trust plan. The two-release sequence and the 2.0.0 idea are dropped; version stays 0.6.0 until the release gate.
+> **Owner decision (2026-12-29).** The next release is v0.7.0 from v0.6.0, and it carries the whole scope at once: the complete skills catalog, intercom adapters, intercom team and the zero trust plan. The two-release sequence and the 2.0.0 idea are dropped; version stays 0.6.0 until the release gate. **Released 2026-12-31:** tag `v0.7.0` at commit `1b84dc20` (release commit `9a143be2` plus audit allowlist `83a6f6f6`), Release run `52975360444` success and GitHub Release published; CI run `52975353483` failed on changelog-at-tag and 91.7% branch coverage.
 
 ## HANDOFF: rule-mcp-workspace
 
