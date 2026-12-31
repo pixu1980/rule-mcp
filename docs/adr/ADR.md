@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | Intercom zero trust model and defaults                                                                               | 2026-12-27 | accepted   | intercom, security, trust, decision                                                 |
 | [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | Ui router adopts the six shared router rules and the generated table                                                 | 2026-12-26 | accepted   | ui, router, guardrails, routing, census, skills, decision                           |
 | [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | Toolchain router adopts the six shared router rules and supersedes its local proposals                               | 2026-12-26 | accepted   | toolchain, router, guardrails, routing, bundler, skills, decision                   |
 | [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | Styleguide router adopts the six shared router rules and supersedes four local proposals                             | 2026-12-26 | accepted   | styleguide, router, guardrails, routing, skills, decision                           |
@@ -373,6 +374,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | - **Levels per peer 0-3.** 0 unknown/revoked clears nothing; 1 verified.                                                                                                                                                        | Every envelope verifies sender identity; a denied send names the missing level.                                                                                                                                                 |
 | [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | `rule-ui` follows the same router solution:.                                                                                                                                                                                    | The last area router adopts the same six shared Tier B router rules as the rest.                                                                                                                                                |
 | [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | The owner's standing decision for toolchain and ui is the styleguide solution.                                                                                                                                                  | The toolchain router adopts the same six shared router rules as the other.                                                                                                                                                      |
 | [355](355-styleguide-router-adopts-the-six-shared-router-rules.md)                                                      | The owner chose Option 1: re-measure Phase 0 and adopt the shared set in Phase.                                                                                                                                                 | The styleguide router gains the same six shared router rules as the other.                                                                                                                                                      |
@@ -822,6 +824,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
 - [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
@@ -1405,6 +1408,26 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 - [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
+### security
+
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
 ### breaking
 
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
@@ -1423,25 +1446,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-
-### security
-
-- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
-- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### git
 
@@ -1715,6 +1719,17 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
 - [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
 
+### intercom
+
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
+- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
+- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
+- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+
 ### quality-gate
 
 - [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
@@ -1775,16 +1790,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 - [084](084-surface-selection-amends-the-install-stack-freeze-with-an-additive-loader-filter.md) Surface selection amends the install stack freeze with an additive loader filter
 - [083](083-install-uninstall-rework-keeps-current-stack-steps-and-contents-only.md) Install/uninstall rework keeps current stack, steps and contents only
-
-### intercom
-
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
-- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
-- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
-- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
-- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
 ### meta
 

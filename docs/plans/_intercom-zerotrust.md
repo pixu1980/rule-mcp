@@ -1,6 +1,6 @@
 # Intercom zero trust: verified identity, capability and content thresholds between agents
 
-Status: `planned`
+Status: `in-progress`
 Owner: rule-mcp
 Created: 2026-12-27
 Execution gate: after the skills catalog closes (Stage 10) and before the 0.7.0 release gate.
@@ -55,8 +55,8 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 0 - Decisions
 
-- [ ] ADR: the zero trust model and its defaults (levels, presets, deny by default, file format).
-- [ ] Record the threat model: spoofed name across workspaces, prompt injection inside peer payloads, roster abuse, subagent trust inheritance.
+- [x] ADR: the zero trust model and its defaults (levels, presets, deny by default, file format).
+- [x] Record the threat model: spoofed name across workspaces, prompt injection inside peer payloads, roster abuse, subagent trust inheritance.
 
 ### Phase 1 - Fixtures first (red)
 
@@ -100,5 +100,12 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
-- Preset numbers (strict 3/3/3, balanced 1/2/3, permissive 1/1/2) are a proposal until Phase 0 records them.
-- Subagent inheritance (inherit or reset to 0) is decided in Phase 5 unless the owner chooses at Phase 0.
+- Phase 0 owner decisions recorded in ADR 358: presets are `strict` 3/3/3,
+  `balanced` 1/2/3, `permissive` 1/1/2; a spawned subagent INHERITS its
+  parent's trust level (Phase 5 enforces that choice). Threat model recorded in
+  ADR 358 (spoofed name across workspaces, prompt injection inside peer
+  payloads, roster abuse, subagent trust inheritance). Verification gate paths
+  for this plan: `scripts/__tests__/fixtures/intercom-zerotrust/`, the rule and
+  trust-store/env/tool/session suites under `packages/mcp/...` and
+  `scripts/__tests__/...`, plus `pnpm census && pnpm census:check`, `pnpm lint`,
+  and `node --check` (no typecheck script).
