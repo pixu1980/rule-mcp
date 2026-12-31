@@ -68,5 +68,5 @@ test("the timeout is honored, so a hung command cannot hang the caller", () => {
 
 test("tryExecFile ignores a shell option and passes metacharacters literally", () => {
   const args = ["-e", "process.stdout.write(process.argv[1])", "$(echo PWNED); a b"];
-  assert.equal(tryExecFile(process.execPath, args, { shell: true }), "$(echo PWNED); a b");
+  assert.equal(tryExecFile("node", args, { shell: true }), "$(echo PWNED); a b");
 });
