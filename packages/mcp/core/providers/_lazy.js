@@ -67,9 +67,16 @@ export function createLazyProvider(manifest, provider, host) {
     checkpoint: (state) => call("checkpoint", [state]),
     async dispose() {
       initialized = false;
+      broken = false;
 
       if (provider && typeof provider.dispose === "function") {
-        return provider.dispose();
+        try {
+          return await provider.dispose();
+        } catch (error) {
+          const code = error && typeof error.code === "string" ? error.code : "CAPABILITY_UNAVAILABLE";
+
+          return errorEnvelope(code, error instanceof Error ? error.message : "Provider dispose failed.");
+        }
       }
 
       return { status: "disposed" };

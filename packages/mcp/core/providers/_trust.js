@@ -12,19 +12,17 @@ export function resolveEntrypoint(entrypoint, allowlist) {
   const allowed = Array.isArray(allowlist) ? allowlist : [];
   const denied = { ok: false, code: "CAPABILITY_UNAVAILABLE", message: "Provider entry point is not allowlisted." };
 
-  if (typeof entrypoint !== "string" || entrypoint.length === 0) {
-    return denied;
-  }
-
-  if (entrypoint.includes("..") || entrypoint.startsWith("/") || entrypoint.startsWith("\\") || entrypoint.includes("\\")) {
-    return denied;
-  }
-
-  if (!SAFE_ENTRYPOINT.test(entrypoint) || entrypoint.startsWith("file:")) {
-    return denied;
-  }
-
-  if (!allowed.includes(entrypoint)) {
+  if (
+    typeof entrypoint !== "string" ||
+    entrypoint.length === 0 ||
+    entrypoint.includes("..") ||
+    entrypoint.startsWith("/") ||
+    entrypoint.startsWith("\\") ||
+    entrypoint.includes("\\") ||
+    !SAFE_ENTRYPOINT.test(entrypoint) ||
+    entrypoint.startsWith("file:") ||
+    !allowed.includes(entrypoint)
+  ) {
     return denied;
   }
 

@@ -1,5 +1,7 @@
 /** Provider manifest validation: closed field set, no hidden keys. */
 
+import { HOST_MAJOR } from "./_negotiate.js";
+
 /** Contract version this host speaks. */
 export const CONTRACT_VERSION = "1.0.0";
 
@@ -37,6 +39,14 @@ export function validateManifest(manifest) {
   for (const field of ["id", "version", "contractVersion", "entrypoint"]) {
     if (manifest[field] !== undefined && (typeof manifest[field] !== "string" || manifest[field].length === 0)) {
       errors.push(`manifest.${field}: non-empty string expected`);
+    }
+  }
+
+  if (typeof manifest.contractVersion === "string" && manifest.contractVersion.length > 0) {
+    const major = Number(manifest.contractVersion.split(".", 1)[0]);
+
+    if (!Number.isInteger(major) || major !== HOST_MAJOR) {
+      errors.push(`manifest.contractVersion: major ${HOST_MAJOR} expected`);
     }
   }
 

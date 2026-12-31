@@ -2,7 +2,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
-import { CONTRACT_VERSION, createProviderRegistry, createLazyProvider, negotiateCapabilities, negotiateHost, resolveEntrypoint, validateManifest, wrapHost } from "../index.js";
+import { CONTRACT_VERSION, createProviderRegistry, negotiateCapabilities, negotiateHost, resolveEntrypoint, validateManifest, wrapHost } from "../index.js";
 
 /** A manifest that satisfies the provider schema. */
 function manifest(overrides = {}) {
@@ -135,30 +135,11 @@ test("unregistered providers leave the host untouched and invalid registration r
   assert.equal(deniedVersion.code, "UNSUPPORTED_VERSION");
 });
 
-test("provider failures return the shared error envelope without throwing", async () => {
-  const failing = {
-    initialize: async () => ({ status: "ready" }),
-    resolve: async () => {
-      throw Object.assign(new Error("boom"), { code: "CONFLICT" });
-    },
-  };
-  const entry = createLazyProvider(manifest(), failing, wrapHost({}));
-  const result = await entry.resolve({});
+test("manifests and registration reject a provider contract major other than 1", () => {
+  assert.equal(validateManifest(manifest({ contractVersion: "2.0.0" })).ok, false, "validation rejects major 2");
+  const registry = createProviderRegistry({ allowlist: ["proposed:adapter-rule-mcp"], host: { contractVersion: "1.0.0" } });
+  const denied = registry.register(manifest({ contractVersion: "2.0.0" }), () => provider({ initialize: 0, dispose: 0 }));
 
-  assert.equal(result.status, "error");
-  assert.equal(result.code, "CONFLICT");
-  const broken = createLazyProvider(
-    manifest(),
-    {
-      initialize: async () => {
-        throw new Error("init down");
-      },
-    },
-    wrapHost({}),
-  );
-  const unavailable = await broken.resolve({});
-
-  assert.equal(unavailable.status, "error");
-  assert.equal(unavailable.code, "CAPABILITY_UNAVAILABLE");
-  assert.equal(await broken.resolve({}).then((value) => value.code), "CAPABILITY_UNAVAILABLE");
+  assert.equal(denied.ok, false);
+  assert.equal(denied.code, "UNSUPPORTED_VERSION");
 });

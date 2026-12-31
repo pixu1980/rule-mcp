@@ -14,9 +14,16 @@ export function createProviderRegistry(options = {}) {
   const host = wrapHost(options.host);
   const hostCheck = negotiateHost(options.host);
   const entries = new Map();
+  const handles = new Map();
 
   return {
     register(manifest, factory) {
+      const providerContract = negotiateHost({ contractVersion: manifest?.contractVersion });
+
+      if (!providerContract.compatible) {
+        return { ...providerContract, ok: false };
+      }
+
       const valid = validateManifest(manifest);
 
       if (!valid.ok) {
@@ -53,9 +60,14 @@ export function createProviderRegistry(options = {}) {
         return null;
       }
 
-      let instance = null;
+      const existing = handles.get(id);
 
-      return {
+      if (existing) {
+        return existing;
+      }
+
+      let instance = null;
+      const handle = {
         manifest: entry.manifest,
         host,
         resolve: (request) => {
@@ -81,6 +93,10 @@ export function createProviderRegistry(options = {}) {
           return result;
         },
       };
+
+      handles.set(id, handle);
+
+      return handle;
     },
 
     list() {

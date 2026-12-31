@@ -10,7 +10,7 @@ export const HOST_MAJOR = 1;
  */
 export function negotiateHost(host) {
   const version = host && typeof host.contractVersion === "string" ? host.contractVersion : null;
-  const major = version === null ? Number.NaN : Number(version.split(".")[0]);
+  const major = version === null ? NaN : Number(version.split(".", 1)[0]);
 
   if (!Number.isInteger(major) || major !== HOST_MAJOR) {
     return { compatible: false, code: "UNSUPPORTED_VERSION", message: `Host contract major must be ${HOST_MAJOR}.` };
