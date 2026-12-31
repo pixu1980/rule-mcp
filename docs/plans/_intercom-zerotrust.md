@@ -60,8 +60,8 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 1 - Fixtures first (red)
 
-- [ ] Fixture trees under `scripts/__tests__/fixtures/intercom-zerotrust/`: unknown peer, wrong workspace, expired grant, level too low, prompt injection payload.
-- [ ] Corpus pairs for each rule the plan adds; suites written and watched to fail with "rule not found".
+- [x] Fixture trees under `scripts/__tests__/fixtures/intercom-zerotrust/`: unknown peer, wrong workspace, expired grant, level too low, prompt injection payload.
+- [x] Corpus pairs for each rule the plan adds; suites written and watched to fail with "rule not found". (Plan adds no guardrail rules; no corpus pairs. Four red suites written and watched fail for the missing trust/envelope/gate modules, not syntax errors.)
 
 ### Phase 2 - Envelope and trust core
 
@@ -100,6 +100,23 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
+- Phase 1 complete: five fixture trees under
+  `scripts/__tests__/fixtures/intercom-zerotrust/` (`unknown-peer`,
+  `wrong-workspace`, `expired-grant`, `level-too-low`,
+  `prompt-injection-payload`, one-line README each). Four red suites under
+  `packages/mcp/core/agents/__tests__/` drive Phases 2-4:
+  `_intercom-trust.test.mjs` (store read/write/expiry, workspace isolation),
+  `_intercom-envelope.test.mjs` (sender session id + workspace, live-peer
+  verification), `_intercom-tool-gate.test.mjs` (`intercom_send` threshold per
+  kind, unknown peer denied with grant text), `_intercom-peer-trust.test.mjs`
+  (`intercom_peers` trust level report). Red run: tests 9, pass 0, fail 9, all
+  clean `AssertionError: expected packages/mcp/core/agents/_intercom-*`
+  missing-module assertions (no syntax errors). Plan adds NO guardrail rules,
+  so no corpus pairs were fabricated. Modules expected in Phases 2-3:
+  `_intercom-trust.js` (`trustFilePath`, `loadTrustStore`, `saveTrustStore`,
+  `grantTrust`, `trustLevel`), `_intercom-envelope.js` (`createEnvelope`,
+  `verifyEnvelope`), `_intercom-gate.js` (`checkSendGate`,
+  `peerTrustReport`).
 - Phase 0 owner decisions recorded in ADR 358: presets are `strict` 3/3/3,
   `balanced` 1/2/3, `permissive` 1/1/2; a spawned subagent INHERITS its
   parent's trust level (Phase 5 enforces that choice). Threat model recorded in
