@@ -1,4 +1,4 @@
-# Pending: Optional intelligence provider extension point
+# 360: Optional intelligence provider extension point
 
 - **Date**: 2026-12-31
 - **Status**: accepted

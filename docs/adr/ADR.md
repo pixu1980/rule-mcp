@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [360](360-optional-intelligence-provider-extension-point.md)                                                            | Optional intelligence provider extension point                                                                       | 2026-12-31 | accepted   | providers, extension-point, mcp                                                     |
 | [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md)                                       | A guardrail names the version its fix needs and is skipped below it                                                  | 2026-12-16 | accepted   | guardrails, engine, versions, cache                                                 |
 | [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | Intercom zero trust model and defaults                                                                               | 2026-12-27 | accepted   | intercom, security, trust, decision                                                 |
 | [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | Ui router adopts the six shared router rules and the generated table                                                 | 2026-12-26 | accepted   | ui, router, guardrails, routing, census, skills, decision                           |
@@ -375,6 +376,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [360](360-optional-intelligence-provider-extension-point.md)                                                            | Add packages/mcp/core/providers with manifest validation against a closed field set, an explicit entry point allowlist, host contract major 1 negotiation, capability intersection, a host wrapper that exposes only present... | Hosts can register design-intelligence over injected contracts.                                                                                                                                                                 |
 | [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md)                                       | A rule may declare `since`, a map from a runtime (angular, node, typescript) to the lowest major its fix needs.                                                                                                                 | Four rules declare `since`: angular-no-legacy-control-flow, js-node-protocol, js-prefer-replace-all and ts-no-explicit-any.                                                                                                     |
 | [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | - **Levels per peer 0-3.** 0 unknown/revoked clears nothing; 1 verified.                                                                                                                                                        | Every envelope verifies sender identity; a denied send names the missing level.                                                                                                                                                 |
 | [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | `rule-ui` follows the same router solution:.                                                                                                                                                                                    | The last area router adopts the same six shared Tier B router rules as the rest.                                                                                                                                                |
@@ -1823,6 +1825,15 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [013](013-skill-routing-eslint-flat-config-for-typescript-react-proje.md) Skill routing: ESLint flat config for TypeScript React project
 - [012](012-skill-routing-typescript-tsconfig-strict-mode-configuration.md) Skill routing: TypeScript tsconfig strict mode configuration
 
+### mcp
+
+- [360](360-optional-intelligence-provider-extension-point.md) Optional intelligence provider extension point
+- [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
+- [097](097-opencode-gets-a-dedicated-installer-writing-its-own-config-shape.md) opencode gets a dedicated installer writing its own config shape
+- [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
 ### tool
 
 - [017](017-skill-routing-pnpm-package-manager-workspace-monorepo-setup.md) Skill routing: pnpm package manager workspace monorepo setup
@@ -1873,14 +1884,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [327](327-devops-family-shape-preview-pipeline-is-its-own-leaf-with-served-parsed-templates.md) DevOps family shape: the preview pipeline is its own leaf with served parsed templates
 - [219](219-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
 - [128](128-extend-the-devops-guardrail-family-with-file-scoped-source-cited-rules.md) Extend the devops guardrail family with file-scoped, source-cited rules
-
-### mcp
-
-- [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
-- [097](097-opencode-gets-a-dedicated-installer-writing-its-own-config-shape.md) opencode gets a dedicated installer writing its own config shape
-- [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 
 ### performance
 
