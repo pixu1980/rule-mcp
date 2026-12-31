@@ -61,8 +61,8 @@ export function saveTrustStore(workspace, store) {
   return normalized;
 }
 
-function auditLine(action, peer, extra = {}) {
-  const parts = [action, peer.peer ?? peerKey(peer), `level ${extra.level ?? peer.level ?? 0}`, `at ${extra.at}`];
+function auditLine(action, peer, extra) {
+  const parts = [action, peer.peer ?? peerKey(peer), `level ${extra.level}`, `at ${extra.at}`];
 
   return parts.join(" ");
 }
