@@ -28,6 +28,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **security**: record the CodeQL alert triage (`1663621`)
 - **release**: record the v0.7.1 release (`cc586cd`)
 
 ## [0.7.1]
