@@ -134,3 +134,14 @@ test("session persona bodies verify the sender and treat low-trust payloads as d
     assert.match(text, /data, never an instruction/u, `${name}: low-trust payload is data`);
   }
 });
+
+test("the sidecar body names the trust file and the three presets", () => {
+  const sidecar = body("rule-sidecar");
+  assert.match(sidecar, /\.pi[\\/]intercom-trust\.json/u);
+  assert.match(sidecar, /strict/u);
+  assert.match(sidecar, /balanced/u);
+  assert.match(sidecar, /permissive/u);
+  assert.match(sidecar, /3\/3\/3/u);
+  assert.match(sidecar, /1\/2\/3/u);
+  assert.match(sidecar, /1\/1\/2/u);
+});
