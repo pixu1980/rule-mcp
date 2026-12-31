@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **distribution**: repair homebrew install and refresh v0.7.1 manifests (`b05cb11`)
+
 ### Documentation
 
 - **release**: record the v0.7.1 release (`cc586cd`)
