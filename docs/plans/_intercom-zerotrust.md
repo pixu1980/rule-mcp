@@ -1,6 +1,6 @@
 # Intercom zero trust: verified identity, capability and content thresholds between agents
 
-Status: `in-progress`
+Status: `done`
 Owner: rule-mcp
 Created: 2026-12-27
 Execution gate: after the skills catalog closes (Stage 10) and before the 0.7.0 release gate.
@@ -87,10 +87,10 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 6 - Verification
 
-- [ ] Suites for the trust store, the envelope check, the tool gate and the session-side check.
-- [ ] One routing or integration prompt per scenario: unknown peer, expired grant, allowed ask, denied prompt.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, and `node --check`.
-- [ ] Docs: intercom channel docs and the sidecar body name the trust file and the presets.
+- [x] Suites for the trust store, the envelope check, the tool gate and the session-side check.
+- [x] One routing or integration prompt per scenario: unknown peer, expired grant, allowed ask, denied prompt.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, and `node --check`.
+- [x] Docs: intercom channel docs and the sidecar body name the trust file and the presets.
 
 ## Risks
 
@@ -100,6 +100,20 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
+- Phase 6 complete: the trust-store, envelope, tool-gate and session-side
+  suites ran green (28/28 in the combined zero-trust + command check; team and
+  team-identity 147/147 in Phase 5). Added
+  `packages/mcp/core/agents/__tests__/_intercom-scenarios.test.mjs` with one
+  integration test per scenario: unknown peer (envelope + gate deny with grant
+  hint), expired grant (level 0 and ask denied), allowed ask (level 2 passes
+  envelope and ask threshold, peer report shows level 2), denied prompt (level
+  2 below balanced prompt threshold 3). `pnpm census && pnpm census:check`
+  current, `pnpm lint` exit 0, `node --check` clean on touched JS. Docs:
+  `docs/18-personas.md` sidecar section and `docs/analysis/intercom.md`
+  section 21 name `.pi/intercom-trust.json`, presets `strict` (3/3/3),
+  `balanced` (1/2/3), `permissive` (1/1/2) and the envelope/content rules; the
+  sidecar body's shared `PEER_TRUST_POLICY` names the same trust file and
+  presets. Node closed 18/18.
 - Phase 5 complete: roster mutations are gated in
   `packages/mcp/tools/team/_actions.js` through `_roster-trust.js` and
   `checkRosterGate` in `_intercom-gate.js`. Gated actions: `setup` when

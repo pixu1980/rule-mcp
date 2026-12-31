@@ -27,7 +27,7 @@ Node ids in graph lines stay skill names (`rule-process-ai`), not filenames. Fil
 | The sidecar: evidence for every channel, then a peer the command can trust               | _(retired)_              | done -> ADR 281 | WS1-T3..T5, WS6-T1..T3, WS7-T1                                                                               |
 | Intercom adapters: one contract per host, Claude first, pi moved onto it                 | `_intercom-adapters.md`  | `in-progress`   | WS4-T1, WS4-T10, WS7-T3..T4, WS9-T9, WS11-T9, WS11-T10, WS13-T9, WS13-T10, WS14-T1 (v0.7.0)                  |
 | Intercom team: a lead, workers with a perimeter, and a ledger every harness can pull     | `_intercom-team.md`      | `in-progress`   | WS0-T2, WS3-T7, WS5-T1, WS6-T5, WS7-T3, WS10-T1..T8, WS11-T1..T7, WS12-T1..T7, WS13-T1..T8, WS14-T1 (v0.7.0) |
-| Intercom zero trust: verified identity, capability and content thresholds between agents | `_intercom-zerotrust.md` | `in-progress`   | Phase 6 verification, then the v0.7.0 release gate                                                           |
+| Intercom zero trust: verified identity, capability and content thresholds between agents | `_intercom-zerotrust.md` | `done`          | closed 18/18; v0.7.0 release gate remains                                                                    |
 | catalog orchestrator                                                                     | `skills/_skills-plan.md` | `in-progress`   | 3 release nodes done; remaining leaves per its stages                                                        |
 | host integration                                                                         | _(retired)_              | done -> ADR 191 | 37/37; per-host tokens deferred (pending ADR close-host-...)                                                 |
 | launcher                                                                                 | _(retired)_              | done -> ADR 192 | Phase 4 closed 2026-10-30 (pending ADR the-launcher-owns-...)                                                |
@@ -86,7 +86,7 @@ main
 │   ├── 5. intercom sidecar ... done -> ADR 281
 │   ├── 6. _intercom-adapters.md ........ `in-progress`; v0.7.0 (WS14-T1); CONFLICT<- sidecar
 │   ├── 7. _intercom-team.md ............ `in-progress`; v0.7.0 (WS14-T1); HARD<- adapters, ORDER<- sidecar
-│   └── 8. _intercom-zerotrust.md ....... `in-progress`; v0.7.0; Phase 6 remains before the gate
+│   └── 8. _intercom-zerotrust.md ....... `done`; v0.7.0 release gate remains
 ├── WS-G  ASD-STE100 writing + plan shape
 │   └── _asd-ste100.md ................. done -> ADR 195
 ├── WS-E  superseded / historical ........ no execution
@@ -160,7 +160,7 @@ Run only when WS-A/B/C are idle on the shared files in section 8. The OSS and su
 - [x] [`_intercom-sidecar.md`](_intercom-sidecar.md) - WS1-T3..T5 evidence sweep, WS6-T1..T3 ADR and docs; retired -> [ADR 281](../adr/281-close-out-plan-intercom-sidecar.md).
 - [ ] [`_intercom-adapters.md`](_intercom-adapters.md) - WS4-T1 and WS4-T10 live spikes, WS7-T3..T4 gated off by WS7-T2, WS9-T9 and WS11-T10 and WS13-T10 real pairs, WS11-T9 remote matrix, WS13-T9 rows after conformance.
 - [ ] [`_intercom-team.md`](_intercom-team.md) - WS0-T2 wait and declare, WS3-T7 ask-in-worker spike, WS5-T1 Claude spawn spike, WS6-T5 worktree merges, WS7-T3 waiting event, WS10-T1..T8 Codex CLI gates, WS11-T1..T7 OpenCode CLI gates, WS12-T1..T7 pi runtime gates, WS13-T1..T8 Copilot CLI gates.
-- [ ] [`_intercom-zerotrust.md`](_intercom-zerotrust.md) - Phase 6 verification remains before the single v0.7.0 release gate.
+- [x] [`_intercom-zerotrust.md`](_intercom-zerotrust.md) - closed 18/18; the single v0.7.0 release gate remains.
 - [x] [`_team-setup-interview.md`](_team-setup-interview.md) - no open steps; retire at handoff.
 
 ### WS-G - ASD-STE100 writing and AI plan shape
