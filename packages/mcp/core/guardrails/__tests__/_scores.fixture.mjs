@@ -19,6 +19,7 @@ import { SECRET_CORPUS } from "../../../../../scripts/__tests__/fixtures/secret-
 import { BUNDLER_CORPUS } from "../../../../../scripts/__tests__/fixtures/bundler-corpus.mjs";
 import { TOOLCHAIN_CORPUS } from "../../../../../scripts/__tests__/fixtures/toolchain-corpus.mjs";
 import { A11Y_CORPUS } from "../../../../../scripts/__tests__/fixtures/a11y-corpus.mjs";
+import { ANGULAR_CORPUS } from "../../../../../scripts/__tests__/fixtures/angular-corpus.mjs";
 import { UI_CORPUS } from "../../../../../scripts/__tests__/fixtures/ui-corpus.mjs";
 import { METHOD_CORPUS } from "../../../../../scripts/__tests__/fixtures/method-corpus.mjs";
 import { CHANGELOG_CORPUS } from "../../../../../scripts/__tests__/fixtures/changelog-corpus.mjs";
@@ -113,6 +114,7 @@ export const CORPUS = [
   ...SECRET_CORPUS,
   ...BUNDLER_CORPUS,
   ...A11Y_CORPUS,
+  ...ANGULAR_CORPUS,
   ...TOOLCHAIN_CORPUS,
   ...UI_CORPUS,
   ...METHOD_CORPUS,
@@ -227,6 +229,8 @@ function fired(entry) {
     mode: entry.mode,
     // The commit-message rules ask which branch the commit is on.
     branch: entry.branch,
+    // The majors the project runs on, for a rule that declares `since`.
+    versions: entry.versions,
   });
 
   return report.failed.some((failure) => failure.id === entry.rule);

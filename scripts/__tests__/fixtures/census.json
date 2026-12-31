@@ -7,7 +7,7 @@
     },
     {
       "file": "14-tools.md",
-      "sha256": "8ac5339775cd207e2fbf4062a881818f641d0a641a62331a6b54ba464c8d7353"
+      "sha256": "bd15bbba916447d29eb6418627e2e6b1da07876a21cc07918cee7a680aeb95f2"
     },
     {
       "file": "15-prompts.md",
@@ -27,7 +27,7 @@
     },
     {
       "file": "19-guardrails.md",
-      "sha256": "a638a7841e4a31482a26e8c778c4b4bb33028f90400ee306cea585e5e0ab4862"
+      "sha256": "54ccaf4c923f5e9e19410098e401127ba2a12dec7cc02917a8da887a805bec8b"
     },
     {
       "file": "20-resources.md",
@@ -35,7 +35,7 @@
     },
     {
       "file": "21-surface-map.md",
-      "sha256": "72e5a1ad82ca2e81865c201ad23106ab9b8467d2a6959e11588f45a994926575"
+      "sha256": "025026d754e98379db4bf985ce70b95c7ed87d5be2dee6b7a6f24f94dea8038e"
     },
     {
       "file": "22-install-targets.md",

@@ -8,6 +8,8 @@ tags:
 frameworks: [angular]
 guardrails:
   - angular-no-ngclass
+  - angular-no-style-binding
+  - angular-no-legacy-control-flow
   - angular-no-ngmodule
   - angular-guardrail-ids-real
   - angular-css-modules-consistent
@@ -168,11 +170,19 @@ export class TodoList {
   (`AsyncPipe`, `DatePipe`, ...). Never `CommonModule`.
 - **Derived state**: `computed()`; `linkedSignal()` (v19+) when derived state must
   also be writable. Never `mutate()` on a signal: use `set()` / `update()`.
-- **Async data**: `resource()` / `httpResource()` (v19+/v20+) for signal-based
-  loading; RxJS only for real stream composition.
+- **Async data**: `resource()` (v19+) / `httpResource()` (v19.2+) for signal-based
+  loading, experimental until v22 (stable); RxJS only for real stream composition.
+  See [references/data-loading.md](references/data-loading.md).
 - **Images**: `NgOptimizedImage` (`ngSrc`) for static images; it does not apply to
   inline base64.
-- **Services**: `providedIn: "root"` for singletons (`@Service` on v22+).
+- **Services**: `@Service()` on v22+ for singletons, it is provided automatically;
+  `@Injectable({ providedIn: "root" })` before.
+- **Animations**: `animate.enter` / `animate.leave` (v20.2+), never the deprecated
+  `@angular/animations`. See [references/animations.md](references/animations.md).
+- **Testing**: `setInput()` and `whenStable()`, not `detectChanges()`.
+  See [references/testing.md](references/testing.md).
+- **Server rendering**: hydrate, and render the same DOM on both sides.
+  See [references/server-rendering.md](references/server-rendering.md).
 
 ## Barrel Pattern
 
@@ -201,10 +211,14 @@ Markup, CSS, accessibility and comment rules are owned by
 allowed beside Angular `styleUrl` and external component CSS, matching the
 external-CSS owner rule.
 
-Angular owns these rules: `angular-no-ngclass`, `angular-no-ngmodule`,
-`angular-guardrail-ids-real`, `angular-css-modules-consistent`,
+Angular owns these rules: `angular-no-ngclass`, `angular-no-style-binding`,
+`angular-no-legacy-control-flow`, `angular-no-ngmodule`, `angular-guardrail-ids-real`, `angular-css-modules-consistent`,
 `angular-scaffold-terminated`, `angular-aux-served` and
 `angular-no-duplicate-core-rules`.
+
+- **angular-no-ngclass**: No `class`, `[class]`, `[class.x]`, `ngClass` or host class binding. State goes in `[attr.data-*]`.
+- **angular-no-style-binding**: No `[style]`, `[style.x]`, `ngStyle` or host style binding. Only a custom property binding (`[style.--x]`) passes.
+- **angular-no-legacy-control-flow**: `@if` / `@for` / `@switch`, never `*ngIf` / `*ngFor` / `ngSwitch`. Skipped when `package.json` puts the project below v17.
 
 ## Angular Performance & Best Practices
 
@@ -227,9 +241,9 @@ lazy feature routes, single responsibility, `@defer` below the fold and avoiding
 
 ## Forms
 
-Prefer typed reactive forms (`FormGroup` / `FormControl`) for complex forms and
-template-driven forms for simple cases. Full API choice, typed example and
-checklist live in [references/forms.md](references/forms.md).
+Prefer Signal Forms on v22+ and typed reactive forms (`FormGroup` /
+`FormControl`) before, never template-driven forms. Full API choice, both
+examples and the checklist live in [references/forms.md](references/forms.md).
 
 ## See also
 

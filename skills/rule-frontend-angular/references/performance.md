@@ -191,6 +191,19 @@ export const routes: Routes = [
 ];
 ```
 
+On v22+, `injectAsync()` does the same for a heavy service that only one action needs.
+The service must be provided automatically (`@Service()` or `providedIn: "root"`).
+
+```typescript
+private readonly exporter = injectAsync(() => import("../../services/_export.service").then((m) => m.ExportService));
+
+async exportReport(): Promise<void> {
+  const exporter = await this.exporter();
+
+  exporter.run();
+}
+```
+
 Rule: _Every route is lazy. `loadComponent` / `loadChildren` by default._
 
 #### 8. One responsibility = one reason to change
@@ -200,11 +213,15 @@ Split when data fetching, state transitions, formatting, and UI layout change fo
 ```typescript
 // ✅ Service handles data
 /** Owns the current user and its loading and error state. */
-@Injectable({ providedIn: "root" })
+@Injectable({ providedIn: "root" }) // `@Service()` on v22+
 export class UserService {
-  readonly user = signal<User | null>(null);
-  readonly isLoading = signal(false);
-  readonly error = signal<string | null>(null);
+  private readonly userState = signal<User | null>(null);
+  private readonly loadingState = signal(false);
+  private readonly errorState = signal<string | null>(null);
+
+  readonly user = this.userState.asReadonly();
+  readonly isLoading = this.loadingState.asReadonly();
+  readonly error = this.errorState.asReadonly();
 
   /**
    * Fetch one user and publish it through the signals above.
@@ -212,7 +229,7 @@ export class UserService {
    * @param id - the user id
    */
   loadUser(id: string) {
-    // fetch, then set user / isLoading / error
+    // fetch, then set userState / loadingState / errorState
   }
 }
 
@@ -220,10 +237,10 @@ export class UserService {
 /** Renders the user that UserService owns; holds no state of its own. */
 @Component({ ... })
 export class UserProfile {
-  private userService = inject(UserService);
-  readonly user = this.userService.user.asReadonly();
-  readonly isLoading = this.userService.isLoading.asReadonly();
-  readonly error = this.userService.error.asReadonly();
+  private readonly userService = inject(UserService);
+  readonly user = this.userService.user;
+  readonly isLoading = this.userService.isLoading;
+  readonly error = this.userService.error;
 }
 ```
 
@@ -281,7 +298,6 @@ Rule: _If you reach for `ngDoCheck`, you are fighting the framework. Use signals
 
 | Resource               | Path                                             |
 | ---------------------- | ------------------------------------------------ |
-| 10 detailed examples   | `examples/performance/01-*.md` ... `10-*.md`     |
 | PR review checklist    | `checklists/angular-performance-pr-checklist.md` |
 | Decision matrix        | `checklists/decision-matrix.md`                  |
 | System prompt          | `prompts/portable-system-prompt.md`              |
