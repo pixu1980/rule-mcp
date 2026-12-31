@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **docs**: strip heading tags without a regex sanitizer (`6567d63`)
 - **guardrails**: harden markup sanitizers in core and skills (`091f59d`)
 - **process**: force shell off in tryExecFile (`d909e19`)
 - **paths**: remove backtracking hyphen trim in projectSlug (`17896fb`)
