@@ -1,8 +1,10 @@
-# 69 - the privacy plan is closed out, v0.7.0 waits at the gate
+# 69 - the privacy plan is closed out, v0.7.0 carries the whole scope
 
 Branch: `main`
 Commit range: `c714733d..6439d011` (64 commits)
 Date: 2026-12-21
+
+> **Owner decision (2026-12-29).** The next release is v0.7.0 from v0.6.0, and it carries the whole scope at once: the complete skills catalog, intercom adapters, intercom team and the zero trust plan. The two-release sequence and the 2.0.0 idea are dropped; version stays 0.6.0 until the release gate.
 
 ## HANDOFF: rule-mcp-workspace
 
@@ -454,11 +456,7 @@ This file is `docs/handoff/69-privacy-closed-out-release-at-the-gate.md`. It cov
 Resume work on rule-mcp-workspace from `docs/handoff/69-privacy-closed-out-release-at-the-gate.md`.
 Run `rule_tool_handon` first: it checks which claims in this handoff still hold before any of them is trusted.
 
-The privacy plan is closed out into ADR 284. The two intercom plans keep only their deferred WS14-T1 release steps.
-Next step: the owner gives the go-ahead, then run
-  pnpm release --dry-run
-  pnpm release
-for group E (v0.7.0), which now carries intercom and privacy, then group F, recording tag, release commit and CI run ids.
+The privacy plan is closed out into ADR 284. The intercom plans keep their WS14-T1 release steps. The owner decision of 2026-12-29 makes the next release v0.7.0 from v0.6.0, carrying the complete skills catalog, intercom adapters, intercom team and zero trust in one release. Next step: after zero trust Phase 6 and WS14-T1 close, the owner tags v0.7.0 and the release records the tag, release commit and CI run ids.
 
 Every commit is `type(scope): subject`; the commit-msg hook rejects a scope-less message. Never push without the owner.
 Writing: STE100~80. Short sentences, active voice, one idea per sentence, same word for the same thing.

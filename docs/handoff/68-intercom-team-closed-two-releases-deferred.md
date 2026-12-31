@@ -1,8 +1,10 @@
-# 68 - the intercom team plan is closed, two releases deferred
+# 68 - the intercom team plan is closed, v0.7.0 carries the whole scope
 
 Branch: `main`
 Commit range: `5e555d0b..c714733d` (160 commits)
 Date: 2026-12-21
+
+> **Owner decision (2026-12-29).** The next release is v0.7.0 from v0.6.0, and it carries the whole scope at once: the complete skills catalog, intercom adapters, intercom team and the zero trust plan. The two-release sequence and the 2.0.0 idea are dropped; version stays 0.6.0 until the release gate.
 
 ## HANDOFF: rule-mcp-workspace
 
@@ -453,10 +455,7 @@ This file is `docs/handoff/68-intercom-team-closed-two-releases-deferred.md`. It
 Resume work on rule-mcp-workspace from `docs/handoff/68-intercom-team-closed-two-releases-deferred.md`.
 Run `rule_tool_handon` first: it checks which claims in this handoff still hold before any of them is trusted.
 
-The plans `_intercom-adapters.md` and `_intercom-team.md` have every step closed except their WS14-T1 release steps, which the owner deferred on 2026-12-21: no 0.7.0 tag was cut. Next step: the owner gives the go-ahead, then run
-  pnpm release --dry-run
-  pnpm release
-for group E (v0.7.0) then group F, recording the tag, release commit and CI run ids in the two WS14-T1 steps.
+The plans `_intercom-adapters.md` and `_intercom-team.md` keep only their WS14-T1 release steps open. The owner decision of 2026-12-29 makes the next release v0.7.0 from v0.6.0, carrying the complete skills catalog, intercom adapters, intercom team and zero trust in one release. Next step: after zero trust Phase 6 and the WS14-T1 boxes close, the owner tags v0.7.0 and the release records the tag, release commit and CI run ids in the WS14-T1 steps.
 
 Every commit is `type(scope): subject`; the commit-msg hook rejects a scope-less message. Never push without the owner.
 Writing: STE100~80. Short sentences, active voice, one idea per sentence, same word for the same thing.
