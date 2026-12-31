@@ -238,6 +238,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the intercom zero trust plan (`887917a`)
 - **intercom**: name trust store and presets in channel docs (`5d68a29`)
 - **release**: record the single v0.7.0 release scope (`66368b4`)
 - **plans**: tick intercom zero trust roster phase (`f684d47`)
