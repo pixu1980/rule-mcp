@@ -76,7 +76,7 @@ export function tryExec(command, options = {}) {
  */
 export function tryExecFile(file, args = [], options = {}) {
   try {
-    return execFileSync(file, args, { encoding: "utf8", timeout: 10_000, stdio: "pipe", ...options });
+    return execFileSync(file, args, { encoding: "utf8", timeout: 10_000, stdio: "pipe", ...options, shell: false });
   } catch {
     return "";
   }
