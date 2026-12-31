@@ -65,9 +65,9 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 2 - Envelope and trust core
 
-- [ ] Envelope carries sender session id and workspace on every delivery; receiver verifies against the live peer list.
-- [ ] Trust store reads and writes `.pi/intercom-trust.json` (levels, preset, grants with expiry).
-- [ ] Grant lifecycle: grant, revoke, expire, and the audit line each one writes.
+- [x] Envelope carries sender session id and workspace on every delivery; receiver verifies against the live peer list.
+- [x] Trust store reads and writes `.pi/intercom-trust.json` (levels, preset, grants with expiry).
+- [x] Grant lifecycle: grant, revoke, expire, and the audit line each one writes.
 
 ### Phase 3 - Enforcement at the tool layer
 
@@ -100,6 +100,20 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
+- Phase 2 complete: `packages/mcp/core/agents/_intercom-trust.js` implements
+  `trustFilePath`, `loadTrustStore`, `saveTrustStore`, `grantTrust`,
+  `revokeGrant`, `expireGrants`, `trustLevel` and `TRUST_PRESETS`
+  (strict/balanced/permissive; levels 0-3; deny-by-default empty store; default
+  grant expiry 30 days configurable; exact identity key
+  `name::sessionId::workspace`; grant/revoke/expire audit entries with a `line`;
+  expired grants resolve to level 0 at the past-expiry boundary).
+  `packages/mcp/core/agents/_intercom-envelope.js` implements `createEnvelope`
+  and `verifyEnvelope` (sender name, session id, workspace checked against the
+  live peer list); the pi adapter `deliver` path builds the sender envelope and
+  attaches it to the accepted run without changing the CLI send arguments.
+  Trust + envelope suites green (7/7); existing intercom suites 39/39; Phase 3
+  tool-gate and peer-trust suites still red as expected (4 tests, missing
+  `_intercom-gate.js`).
 - Phase 1 complete: five fixture trees under
   `scripts/__tests__/fixtures/intercom-zerotrust/` (`unknown-peer`,
   `wrong-workspace`, `expired-grant`, `level-too-low`,
