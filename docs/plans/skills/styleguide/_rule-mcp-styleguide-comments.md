@@ -1,6 +1,6 @@
 # rule-styleguide-comments - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only, except the JSDoc reception and the span fix, applied now. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-sixth skill.
@@ -141,17 +141,17 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 2 - Content
 
-- [ ] Add the license header, pending markers, suppressions, deprecation and
+- [x] Add the license header, pending markers, suppressions, deprecation and
       section comments.
-- [ ] Cite the standards per section.
+- [x] Cite the standards per section.
 
 ### Phase 3 - Guardrails and verification
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Add the false-positive matrix and the Markdown span check.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
-- [ ] Write the ADR for the JSDoc ownership move, since it moves a rule between
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Add the false-positive matrix and the Markdown span check.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Write the ADR for the JSDoc ownership move, since it moves a rule between
       skills.
 
 ## Model assignment
@@ -170,11 +170,12 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/guardrails/__tests__/_false-positives.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_content.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_false-positives.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_content.test.mjs
 pnpm lint
-pnpm census
+pnpm census && pnpm census:check
 pnpm test
 ```
 
@@ -185,3 +186,4 @@ pnpm test
   records.
 - The frontend skills changed only the pointer, not the requirement.
 - No local article is cited; the standards are the sources.
+  Phase 3 verified: four comment rules corpus gate 100% (all precision 1.00 / recall 1.00); Tier A rules `comment-license-header` and `comment-suppression-reason` promoted; license rule accepts per-file SPDX or central LICENSE + REUSE.toml (ADR 167) and skips when no project file list is present; false-positive matrix covers strings, URLs and template literals; Markdown span check passes; docs/19-guardrails.md regenerated; ADR 297 records JSDoc ownership.

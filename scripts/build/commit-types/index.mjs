@@ -5,10 +5,9 @@
  *
  * The commit gates' entry point (OSS-19).
  *
- * The rule itself lives in `packages/mcp/core/commit` and this file only parses argv, so
- * the type list, the subject pattern and the system-message exemption have one
- * definition shared by the `commit-msg` hook, the `pre-push` hook, the CLI and
- * the CI lint:
+ * The base rule lives in `packages/mcp/core/commit` and the message guardrails
+ * live in `skills/rule-styleguide-git/guardrails`; this file only parses argv,
+ * so the hook, the CLI and the CI lint share the same implementation.
  *
  *   node scripts/build/commit-types/index.mjs --lint-range <base> <head>
  *   node scripts/build/commit-types/index.mjs --msg-file <path>
@@ -42,9 +41,9 @@ function readStdin() {
  * Run one gate mode and return its exit code.
  *
  * @param {string[]} args
- * @returns {number}
+ * @returns {Promise<number>}
  */
-function run(args) {
+async function run(args) {
   const [flag, first, second] = args;
 
   if (flag === "--lint-range" && first && second) {
@@ -65,7 +64,7 @@ function run(args) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const code = run(process.argv.slice(2));
+  const code = await run(process.argv.slice(2));
 
   if (code !== 0) {
     process.exitCode = code;

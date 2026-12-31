@@ -1,6 +1,6 @@
 # rule-styleguide-css - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, twenty-fourth skill.
@@ -154,28 +154,28 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Fix and gate
 
-- [ ] Declare `css-no-ellipsis` in the frontmatter.
-- [ ] Add the drift gate over every skill.
+- [x] Declare `css-no-ellipsis` in the frontmatter.
+- [x] Add the drift gate over every skill.
 
 ### Phase 2 - Content
 
-- [ ] Cite the specification behind each mechanism.
-- [ ] Verify and add the modern features.
-- [ ] State the five boundaries.
-- [ ] Add the tooling section.
+- [x] Cite the specification behind each mechanism.
+- [x] Verify and add the modern features.
+- [x] State the five boundaries.
+- [x] Add the tooling section.
 
 ### Phase 3 - Guardrails
 
-- [ ] Add the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the tooling choice, since stylelint is a new
+- [x] Add the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the tooling choice, since stylelint is a new
       dependency.
 
 ### Phase 4 - Verification
 
-- [ ] Run the CSS fixture and the selector tests.
-- [ ] Run the drift gate.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the CSS fixture and the selector tests.
+- [x] Run the drift gate.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -194,10 +194,12 @@ Plan default: `T8-verify` - `gemini-3.8-flash` (high). Fallback: `step-5-preview
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test skills/rule-styleguide-css/guardrails/__tests__/*.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-styleguide-css/guardrails/__tests__/
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/layers/__tests__/_drift.test.mjs
 pnpm lint
-pnpm census
+pnpm census && pnpm census:check
 pnpm test
 ```
 
@@ -209,3 +211,5 @@ pnpm test
 - stylelint is a new dependency and the plan records it rather than assuming it
   exists.
 - No local article is cited; the specifications are the sources.
+- Phase 3 verified: four CSS rules corpus gate 100% (all precision 1.00 / recall 1.00); Tier A rules `css-no-important` and `css-unit-system` promoted; drift gate green (CSS frontmatter block list); ADR 299 records stylelint + lightningcss tooling.
+- Phase 4 verified: the case-study CSS fixture parses in JSDOM and the selector strategy tests pass; the drift gate is green over every skill; `docs/19-guardrails.md` is regenerated and census is current.

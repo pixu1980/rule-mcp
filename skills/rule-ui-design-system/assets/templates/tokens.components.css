@@ -1,0 +1,15 @@
+/**
+ * FILE: tokens.components.css
+ * USAGE: Component tokens that reference semantic roles only.
+ * SCOPE: :root component custom properties.
+ */
+@layer components {
+  :root {
+    --button-bg: var(--color-primary);
+    --button-fg: var(--color-on-primary);
+    --button-padding-inline: var(--space-md);
+    --button-radius: var(--radius-md);
+    --card-bg: var(--color-surface);
+    --card-fg: var(--color-text);
+  }
+}

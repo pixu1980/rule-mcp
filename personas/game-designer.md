@@ -12,7 +12,7 @@ skills:
   - "narrative and world integration"
   - "playtest-driven iteration"
 evidenceSkills:
-  - "rule-process-bmad"
+  - "rule-method-bmad"
   - "rule-process-ai"
   - "rule-styleguide-markdown"
   - "rule-data-validation"

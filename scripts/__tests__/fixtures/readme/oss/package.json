@@ -1,0 +1,7 @@
+{
+  "name": "widget-fixture",
+  "private": true,
+  "scripts": {
+    "dev": "node src/index.js"
+  }
+}

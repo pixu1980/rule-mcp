@@ -1,7 +1,7 @@
 # rule-platform-desktop - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#38`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 6 complete: desktop suite, corpus/routing/detector gates, catalog scan, census, lint and node --check all green. Index row `#38`.
 
 Area: platform. Sibling plans: `rule-platform-web`, `rule-platform-library`
 (same trim model), `rule-process-adr`, `rule-process` (same guardrail shape).
@@ -136,62 +136,63 @@ docs-accuracy test move with it:
 
 ## Phase 0 - Decisions and the shortlist
 
-- [ ] ADR: the skill shape and the plugin decision. Electron and Tauri become
+- [x] ADR: the skill shape and the plugin decision. Electron and Tauri become
       real skills; the umbrella stops naming paths that do not exist.
-- [ ] ADR: the rule design, Tier B, dual detection.
-- [ ] Owner verdict on the shortlist: `rule-platform-mobile` (Expo) is the
-      measured gap; Neutralinojs, Wails, NW.js get no skill; Vitest, Playwright,
-      webpack, esbuild and Bun stay where they are.
+- [x] ADR: the rule design, Tier B, dual detection.
+- [x] Owner verdict on the shortlist: `rule-platform-mobile` (Expo) is the
+      measured gap; Neutralinojs, Wails and NW.js get no skill; Vitest and
+      Playwright stay with `rule-devops-testing`; webpack, esbuild and Bun stay
+      where they are; Capacitor is in the watchlist with no skill yet.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-desktop/`: `clean/`, `ghost-plugin/`,
+- [x] `tests/fixtures/platform-desktop/`: `clean/`, `ghost-plugin/`,
       `unserved-aux/`, `duplicate-core-rules/`, `unnamed-owner/`,
       `matrix-drift/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
+- [x] Six `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
       `rule-platform-desktop`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-platform-desktop/guardrails/`: six rule files plus
+- [x] `skills/rule-platform-desktop/guardrails/`: six rule files plus
       `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - References and the served surface
 
-- [ ] Move `checklists/`, `knowledge/`, `prompts/`, `templates/` under
+- [x] Move `checklists/`, `knowledge/`, `prompts/`, `templates/` under
       `references/`, keeping the file names.
-- [ ] Split the body into the nine reference files in the table above.
-- [ ] New resource: list and fetch a skill's references.
-- [ ] `pnpm census && pnpm census:check`; resource counts and the docs-accuracy
+- [x] Split the body into the nine reference files in the table above.
+- [x] New resource: list and fetch a skill's references.
+- [x] `pnpm census && pnpm census:check`; resource counts and the docs-accuracy
       test updated together.
 
 ## Phase 4 - Real plugin skills
 
-- [ ] `rule-toolchain-electron`: main/preload/IPC, native APIs, packaging,
+- [x] `rule-toolchain-electron`: main/preload/IPC, native APIs, packaging,
       signing, auto-update, the performance playbook.
-- [ ] `rule-toolchain-tauri`: Rust commands, config, updater, deep links.
-- [ ] The umbrella table keeps one row per real skill and a roadmap line for
+- [x] `rule-toolchain-tauri`: Rust commands, config, updater, deep links.
+- [x] The umbrella table keeps one row per real skill and a roadmap line for
       Neutralinojs with no path in it.
-- [ ] Index rows in `docs/plans/skills/README.md` and `DEPENDENCIES.md`; the
+- [x] Index rows in `docs/plans/skills/README.md` and `DEPENDENCIES.md`; the
       toolchain area count moves from 8 to 10.
 
 ## Phase 5 - Neighbors
 
-- [ ] `rule-platform` router: rows for the two new skills, `expo` tag and the
+- [x] `rule-platform` router: rows for the two new skills, `expo` tag and the
       mobile claim removed until `rule-platform-mobile` exists.
-- [ ] `src/core/detector/_rules.data.js`: `electron` maps to
+- [x] `src/core/detector/_rules.data.js`: `electron` maps to
       `rule-toolchain-electron`, with the umbrella as the fallback.
-- [ ] Dispatcher rows regenerated.
+- [x] Dispatcher rows regenerated.
 
 ## Phase 6 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-desktop/guardrails/`
-- [ ] `_corpus` and `_routing-corpus` suites; the electron detector test.
-- [ ] Catalog scan with the six rules: only the documented cases remain.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-platform-desktop/guardrails/`
+- [x] `_corpus` and `_routing-corpus` suites; the electron detector test.
+- [x] Catalog scan with the six rules: only the documented cases remain.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -213,10 +214,12 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-platform-desktop/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/detector/__tests__/_detect.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
+node --check packages/mcp/core/detector/index.js
 ```
 
 ## Dependency graph
@@ -231,6 +234,15 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 308 covers the thin umbrella, the served
+  `references/` folder and the two real toolchain skills; ADR 309 covers the
+  six Tier B advisory rules and dual section/fileList detection. The owner
+  confirmed the shortlist, adding Capacitor to the watchlist with no skill yet.
+- Phase 2 complete: all six rules are Tier B advisory and registered in `guardrails/index.js` and the `SKILL.md` frontmatter; the Phase 1 suites are green and the corpus scores 1.00/1.00 on all six. All Tier B, so there is no promotion step.
+- Phase 3 complete: the four auxiliary folders moved under `references/`; the body split into nine references (eight guides plus the moved performance playbook); the thin umbrella keeps the framework table, core-rule pointers, process split, security guards and reference pointers; the new references resource lists name/path/size and fetches by relative name; resource count moved from 180 to 189 and docs/tests are green.
+- Phase 4 complete: `rule-toolchain-electron` (with the moved Electron references and performance kit) and `rule-toolchain-tauri` (with moved Tauri config, updater, deep links) exist as real skills; the desktop umbrella links both and keeps Neutralinojs as a roadmap line with no path; the planner README and DEPENDENCIES counts are updated and the toolchain area now has 10 leaves. Phase 1 fixture boxes were still open from the earlier report and are ticked here.
+- Phase 5 complete: `rule-platform` links `rule-toolchain-electron` and `rule-toolchain-tauri` and removes the mobile/Expo claim until a mobile skill exists; the detector maps `electron` to `rule-toolchain-electron` with `rule-platform-desktop` as the fallback; census regenerated the dispatcher/surface rows.
+- Phase 6 complete: desktop guardrails 14/14; corpus/routing/detector suites 30/30; catalog scan desktop-tree 0 findings with only documented catalog-wide Tier B cases in other skills; census, lint and `node --check` green; no `typecheck` script exists.
 - The naming the owner chose puts a desktop runtime in the toolchain area
   (`rule-toolchain-electron`), beside Vite, Rspack and Biome. The alternative
   was `rule-platform-desktop-electron`, which matches the wording the skill

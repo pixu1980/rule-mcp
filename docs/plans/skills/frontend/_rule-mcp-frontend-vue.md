@@ -1,7 +1,7 @@
 # rule-frontend-vue - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#48`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 5 verification green; node closed 18/18. Index row `#48`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-workers` (same
 series), the other framework leaves, and `rule-frontend` (the area router).
@@ -113,52 +113,52 @@ playbook, and the four folders moved as-is.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape. One framework leaf per framework,
+- [x] ADR (area): the frontend family shape. One framework leaf per framework,
       each owning its component model and its patterns; shared markup, CSS and
-      a11y rules stay in `rule-styleguide-*`.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the shared
-      scaffold-termination item.
+      a11y rules stay in `rule-styleguide-*` (already covered by ADR 325; no new ADR).
+- [x] ADR (area): the rule design, Tier B, dual detection, and the shared
+      scaffold-termination item (already covered by ADR 326; exact `## Guardrails` terminator contract).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-vue/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/frontend-vue/`: `clean/`, `core-rules-restated/`,
       `unterminated-scaffold/`, `unserved-aux/`, `unnamed-owner/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-vue`, including the existing
+- [x] Six `CORPUS` pairs bound to `rule-frontend-vue`, including the existing
       `vue-no-class-binding` pair if it is missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Add the five new rules beside `_vue-no-class-binding.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the five new rules beside `_vue-no-class-binding.js`.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the scaffold contract, catalog-wide
 
-- [ ] Move `## Project Scaffolding` above `## Guardrails` in the seven affected
+- [x] Move `## Project Scaffolding` above `## Guardrails` in the seven affected
       skills, or give the scaffold block an explicit end marker the parser
       reads.
-- [ ] Assert in the suite that each extracted block is shorter than 60 lines
+- [x] Assert in the suite that each extracted block is shorter than 60 lines
       and contains no See-also link.
-- [ ] This is one commit touching seven skills, and it is the item this plan
+- [x] This is one commit touching seven skills, and it is the item this plan
       shares with the astro, react, angular, svelte, solidjs and
       solidjs plans.
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading and performance sections into
+- [x] Move the file tree, CSS loading and performance sections into
       `references/`; move the four folders under `references/` too.
-- [ ] Consume the served-references surface planned in `rule-platform-desktop`;
+- [x] Consume the served-references surface planned in `rule-platform-desktop`;
       if it is dropped, declare the files in the body instead.
-- [ ] Core Rules collapse to one pointer line.
+- [x] Core Rules collapse to one pointer line.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-vue/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold extraction check across all seven affected skills.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-vue/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold extraction check across all seven affected skills.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -179,8 +179,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-vue/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -197,6 +197,53 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new ADR: ADR 325 fixes the frontend family shape
+  (one leaf per framework, leaf owns its component model and patterns, shared
+  markup/CSS/a11y stay in `rule-styleguide-*`), and ADR 326 fixes the Tier B
+  dual-detection rule design plus the scaffold-termination contract. Vue
+  differs on no area decision; the six-rule set applies ADR 325/326.
+- Phase 5 complete: vue suite 12/12; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); scaffold extraction check across all seven
+  affected skills clean (six pointer blocks <60; configuration template owner
+  exempt); vue leaf 0 findings; catalog stale-skill-id 0, scaffold 0; census
+  current, lint exit 0 and `node --check` ok; no `typecheck` script exists.
+- Phase 4 complete: four auxiliary folders under `references/`; file tree, CSS
+  loading and the whole performance section (workflow, ten patterns, decision
+  matrix, supporting resources) moved to
+  `references/{file-tree,css-loading,performance}.md`; Core Rules collapsed to
+  one pointer (clears `vue-no-duplicate-core-rules` and `vue-owner-named`);
+  body 251 lines (target ~250). Line map: Core Rules 10, File Tree 8, SFC
+  pattern 45, mapping 20, CSS Loading 6, Lists/Conditionals 15, State 23,
+  Barrel 9, Scaffolding 10, Guardrails 11, Performance pointer 7, Forms 60,
+  See also 5. Vue rule scan 0 findings; resource count 203 for
+  `rule://rule-frontend-vue/references`.
+- Phase 3 complete (`95c31d4f`): all six pointer skills already had
+  `## Project Scaffolding` above an exact `## Guardrails`; extracted blocks are
+  angular 7, react 11, solidjs 9, svelte 7, vue 9, astro 9 lines — all under 60
+  with no See-also link; `_scaffold-blocks.test.mjs` asserts that across the
+  six and name the exemption. Owner decision: `rule-styleguide-configuration`
+  (242 lines / 4404 chars template block at EOF, no Guardrails heading, read by
+  scaffold guardrails) stays unchanged and exempt, nothing trimmed.
+- Phase 2 complete: five new Tier B advisory rules beside
+  `vue-no-class-binding` (`vue-no-duplicate-core-rules`,
+  `vue-scaffold-terminated`, `vue-aux-served`, `vue-owner-named`,
+  `vue-no-stale-skill-id`) with `_vue-source.js` helper, `index.js` and
+  matching frontmatter; id check catalog-wide by design, owner check leaf
+  scoped; corpus all six 1.00/1.00; no promotion step exists. Catalog scan
+  before Phase 3/4: Vue leaf 2 findings (7 restated core rules, 1 unnamed
+  delegating Core Rules section); catalog-wide: aux-served 12,
+  no-duplicate-core-rules 13, vue-no-stale-skill-id 0, scaffold 0. Census 303
+  rules in 57 dirs.
+- Phase 1 complete: five fixture trees, `frontend-vue-corpus.mjs` with five
+  new-rule pairs (ten entries; `vue-no-class-binding` already has its pair in
+  `guardrail-corpus.mjs`, no duplicate added), and five red suites failing with
+  `rule not found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-vue/`; shared pairs live in
+  `frontend-vue-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs`; verification gates use `packages/mcp/core/...`.
+  Re-measured state: body 508 lines, one existing guardrail
+  (`vue-no-class-binding`), ten auxiliary files.
 - This is the first leaf in the series that already owns a guardrail, so the
   plan extends a set instead of creating one. The existing rule is good: it
   targets a Vue-only mistake (`:class`), which is exactly what a framework leaf

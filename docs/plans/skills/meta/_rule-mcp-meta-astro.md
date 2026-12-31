@@ -1,7 +1,7 @@
 # rule-meta-astro - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#45`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 5 complete: verification green; astro tree 0 findings on all six rules. Index row `#45`.
 
 Area: meta, leaf, and the largest skill in the area. Sibling plans:
 `rule-meta-remix`, `rule-meta-nuxt`, `rule-meta-next` (same rule set) and
@@ -103,51 +103,51 @@ Around 160 lines.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape, shared with the other three leaves.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the scaffold
+- [x] ADR (area): the meta family shape, shared with the other three leaves.
+- [x] ADR (area): the rule design, Tier B, dual detection, and the scaffold
       terminator rule that this leaf motivated.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-astro/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-astro/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`,
       `unterminated-scaffold/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-astro`, including a snippet whose
+- [x] Six `CORPUS` pairs bound to `rule-meta-astro`, including a snippet whose
       scaffold block runs to EOF.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-astro/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-astro/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the scaffold contract
 
-- [ ] Move `## Project Scaffolding` above `## Guardrails`, or give the scaffold
+- [x] Move `## Project Scaffolding` above `## Guardrails`, or give the scaffold
       block its own explicit end marker, so the parser stops at the block.
-- [ ] Assert in the suite that the extracted block is shorter than the body and
+- [x] Assert in the suite that the extracted block is shorter than the body and
       contains no See-also link.
-- [ ] Report the same check against every skill with a scaffold block, so the
+- [x] Report the same check against every skill with a scaffold block, so the
       next unterminated block fails on the day it is written.
 
 ## Phase 4 - Split the body and serve the references
 
-- [ ] Move the 10 auxiliary files under `references/` and add the four
+- [x] Move the 10 auxiliary files under `references/` and add the four
       references in the table above.
-- [ ] Body trimmed to the islands model plus pointers; the six copied Core
+- [x] Body trimmed to the islands model plus pointers; the six copied Core
       Rules become the one-sentence pointer the sibling leaves already use.
-- [ ] The three dangling references point at the skills that exist.
-- [ ] Consume the served-references surface planned in `rule-platform-desktop`;
+- [x] The three dangling references point at the skills that exist.
+- [x] Consume the served-references surface planned in `rule-platform-desktop`;
       if that surface is dropped, this phase falls back to declaring the files
       in the body.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-astro/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold extraction check across the catalog.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-astro/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold extraction check across the catalog.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -176,8 +176,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-astro/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -194,6 +194,39 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 decisions recorded: ADR 318 fixes the meta family shape (thin body,
+  served `references/`, named outside owners, router reachability, one family
+  rule set); ADR 319 fixes the six Tier B family rules, dual section/table plus
+  `fileList` detection, and the scaffold terminator contract.
+- Phase 1 path correction: the fixture trees live under
+  `scripts/__tests__/fixtures/meta-astro/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-astro-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 319).
+- Phase 2 complete: all six rules are Tier B advisory and registered in
+  `guardrails/index.js` and the `SKILL.md` frontmatter; suites and corpus green
+  (1.00/1.00 on all six); all Tier B so no promotion step. Catalog scan: Astro
+  shows duplicate core rules and stale file refs; owner-named and router-linked
+  flag all four meta leaves; scaffold-terminated flags Astro, the five frontend
+  leaves and rule-styleguide-configuration for the Phase 3 scaffold audit.
+- Phase 3 complete: `## Project Scaffolding` moved above `## Guardrails` in
+  Astro and the five frontend leaves; `rule-styleguide-configuration` remains
+  the EOF-terminated template block and the rule now accepts a scaffold block
+  with no later section; `_scaffold-catalog.test.mjs` asserts every audited
+  block is shorter than its body and contains no See-also link; catalog scan
+  `meta-scaffold-terminated` reports 0 findings.
+- Phase 4 complete: the 10 auxiliary files moved under `references/` and
+  `file-tree.md`, `css.md`, `barrel.md`, `performance.md` plus `forms.md` were
+  added; body is 171 lines with the islands model, `.astro` pattern, client
+  rules, store mapping and pointers; the six copied Core Rules are one pointer;
+  the three dangling references point at `rule-styleguide-comments`,
+  `rule-styleguide-css` and `rule-styleguide-a11y`; the meta-astro references
+  resource lists and fetches the files through the served-references surface
+  (resources 197 -> 198); catalog scan leaves 0 Astro findings and only the
+  three sibling meta leaves for owner-named/router-linked.
+- Phase 5 complete: meta guardrail suite 16/16; corpus/routing/router-child
+  11/11; scaffold extraction catalog check 1/1; census, lint and `node --check`
+  green; no `typecheck` script.
 - The 347-line scaffold return is the most concrete bug any plan in this series
   has found: a tool contract silently returning 34 times the content it
   promises. It is a parser contract issue, not an Astro issue, and the fix

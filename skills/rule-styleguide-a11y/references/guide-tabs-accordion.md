@@ -2,6 +2,12 @@
 
 > **Scope:** Content Disclosure | **WCAG:** 1.3.1, 2.1.1, 2.4.3, 4.1.2
 
+| APG pattern | Native first                                                         | Verdict     |
+| ----------- | -------------------------------------------------------------------- | ----------- |
+| Accordion   | `<details>` + `<summary>`                                            | native only |
+| Disclosure  | `<details>` + `<summary>`                                            | native only |
+| Tabs        | `<details>` when panels are independent, ARIA tabs when they are not | ARIA needed |
+
 ## Core Rules (Tabs)
 
 1. **Keyboard:** Use arrow keys to navigate tabs; Tab key moves into/out of tab panel.

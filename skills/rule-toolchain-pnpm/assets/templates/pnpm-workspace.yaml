@@ -1,0 +1,16 @@
+# Settings for pnpm 12 live in pnpm-workspace.yaml.
+packages:
+  - "apps/*"
+  - "packages/*"
+
+saveExact: true
+
+strictDepBuilds: true
+allowBuilds:
+  # Name each package whose build script is approved (true) or denied (false).
+  electron: true
+
+# Cooldown in minutes; 1440 is one day.
+minimumReleaseAge: 1440
+trustPolicy: no-downgrade
+verifyDepsBeforeRun: error

@@ -4,16 +4,22 @@ description: >-
   Use when setting up CI/CD, Docker, testing, or production reliability infrastructure to route to the correct DevOps skill. Covers pipelines, containers, observability, and version management.
 tags:
   - "devops"
-  - "ci"
-  - "cd"
-  - "docker"
-  - "preview"
-  - "testing"
-  - "observability"
-  - "version"
   - "index"
 frameworks: [all]
-guardrails: [env-gitignore, secret-detection]
+guardrails:
+  - env-gitignore
+  - secret-detection
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
+  - ci-image-digest-pinned
+  - ci-no-secret-echo
+  - ci-no-allow-failure
+  - ci-protected-deploy
+  - ci-provenance
 ---
 
 # rule-devops - DevOps & Engineering Skills Index

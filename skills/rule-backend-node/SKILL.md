@@ -18,6 +18,16 @@ tags:
   - "packages"
 frameworks: [node, api]
 inherits: [rule-backend]
+guardrails:
+  - node-scaffold-matches-framework-rules
+  - node-assets-served
+  - node-assets-run
+  - node-env-validated-at-boot
+  - node-owner-named
+  - outbound-timeout
+  - bounded-concurrency
+  - no-sync-blocking
+  - graceful-shutdown
 ---
 
 # Scaffolding Backend Node
@@ -42,15 +52,18 @@ exception.
 
 ## Required layout
 
-Materialize every folder and file below immediately, each with a real
-implementation. Empty directories and placeholder bodies are not scaffold.
+Choose the service-level layout from
+[rule-backend](../rule-backend/SKILL.md) (`Layouts, and the symptom that ends
+each`); the tree below is the generated Node agent scaffold. Materialize every
+folder and file immediately, each with a real implementation. Empty directories
+and placeholder bodies are not scaffold.
 
 The tree groups the runtime into five coherent corners, the agent modules, the
 provider adapters, the registries that wire them, the tools they call, and the
 shared plumbing (`common`/`memory`), plus the entrypoint, the generators and
 the test files:
 
-- `scripts/`, handwritten generators: `create-agent.ts`, `create-tool.ts`
+- `scripts/`, handwritten generators: [assets/templates/scripts/create-agent.ts](assets/templates/scripts/create-agent.ts), [assets/templates/scripts/create-tool.ts](assets/templates/scripts/create-tool.ts)
 - `src/index.ts`, the one entrypoint for the process
 - `src/agent-runner.ts`, drives the provider + tool loop, typed
 - `src/logger.ts`, `src/types.ts`, shared logging and shared types
@@ -86,6 +99,10 @@ Walk the stages below in sequence so the skeleton never sits half-formed.
   configured.
 - Mount the API routes and the global error middleware from
   `src/common/middleware/error-handler.ts`.
+- The generated bootstrap must satisfy `rule-backend-express`
+  (`node-scaffold-matches-framework-rules`): wrap async handlers, register a
+  four-argument error handler last, and close the server on SIGTERM before
+  exit.
 
 Reference health route:
 
@@ -94,14 +111,20 @@ import express from "express";
 import type { Request, Response } from "express";
 
 const app = express();
+const asyncHandler = (fn: (req: Request, res: Response, next: express.NextFunction) => Promise<void>) => (req: Request, res: Response, next: express.NextFunction) =>
+  Promise.resolve(fn(req, res, next)).catch(next);
 
-app.get("/health", (_req: Request, res: Response) => {
-  res.status(200).json({
-    status: "ok",
-    service: "backend",
-    timestamp: new Date().toISOString(),
-  });
+app.get(
+  "/health",
+  asyncHandler(async (_req: Request, res: Response) => {
+    res.status(200).json({ status: "ok", service: "backend", timestamp: new Date().toISOString() });
+  }),
+);
+app.use((err: Error, _req: Request, res: Response, _next: express.NextFunction) => {
+  res.status(500).json({ error: "internal" });
 });
+const server = app.listen(3000);
+process.on("SIGTERM", () => server.close(() => process.exit(0)));
 ```
 
 ### 3 - Fill in the domain modules
@@ -115,7 +138,9 @@ app.get("/health", (_req: Request, res: Response) => {
 
 - `scripts/create-agent.ts` emits new agent modules under `src/agents/`;
   `scripts/create-tool.ts` emits new tool modules under `src/tools/`.
-- `tests/` must cover the runner, the memory layer and the registries.
+- Test runner, test strategy and coverage policy belong to
+  [rule-devops-testing](../rule-devops-testing/SKILL.md); `tests/` must cover
+  the runner, the memory layer and the registries.
 
 ### 5 - Apply the surrounding standards
 
@@ -141,43 +166,10 @@ app.get("/health", (_req: Request, res: Response) => {
 
 ## Local-First Storage Patterns (from rule-backend)
 
-### Pattern: Filesystem as Source of Truth
-
-```javascript
-// electron/helpers/_archive.js
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
-import { app } from "electron";
-
-const DATA_DIR = join(app.getPath("userData"), "data");
-
-export function readCollection(name) {
-  const path = join(DATA_DIR, `${name}.json`);
-  if (!existsSync(path)) return [];
-  return JSON.parse(readFileSync(path, "utf-8"));
-}
-
-export function writeCollection(name, data) {
-  const path = join(DATA_DIR, `${name}.json`);
-  writeFileSync(path, JSON.stringify(data, null, 2));
-}
-```
-
-### Pattern: IndexedDB in Renderer
-
-```javascript
-import { get, set, keys, del } from "idb-keyval";
-
-await set("user-preferences", { theme: "dark" });
-const prefs = await get("user-preferences");
-```
-
-| Storage        | Best for                  | Technology                           |
-| -------------- | ------------------------- | ------------------------------------ |
-| **IndexedDB**  | Browser/Electron renderer | idb-keyval, Dexie.js                 |
-| **Filesystem** | Electron main process     | fs (JSON, SQLite via better-sqlite3) |
-| **SQLite**     | Embedded local DB         | better-sqlite3, sql.js               |
-| **DuckDB**     | Analytics / OLAP          | duckdb (in-process OLAP)             |
+Local-first storage patterns (filesystem as source of truth, IndexedDB in the
+renderer, embedded SQLite/DuckDB) are owned by
+[rule-backend](../rule-backend/SKILL.md); this leaf keeps Node runtime
+hardening and the server scaffold.
 
 ---
 

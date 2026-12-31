@@ -1,6 +1,6 @@
 # rule-toolchain-eslint - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: toolchain. Order: reverse alphabetical, ninth skill.
@@ -19,7 +19,11 @@ Read in this session:
 
 Public sources verified in this session:
 
-- ESLint releases, current v10.13.0, https://github.com/eslint/eslint/releases
+- Repository pins verified in `package.json` and `node_modules`: eslint 10.16.0,
+  eslint-plugin-unicorn 80.0.0, @eslint/js 10.0.1; unicorn 80 peers
+  `eslint >=10.4` and engines `node >=22.13`; @eslint/js 10.0.1 peers
+  `eslint ^10.0.0`; typescript-eslint current 8.77.0, https://registry.npmjs.org/typescript-eslint/latest
+- ESLint releases, current v10.17.0, https://github.com/eslint/eslint/releases
 - ESLint configuration files, https://eslint.org/docs/latest/use/configure/configuration-files
 - ESLint migration guide, https://eslint.org/docs/latest/use/configure/migration-guide
 - eslint-plugin-unicorn, current 78.0.0 with peer `eslint@^10.11.0`, https://registry.npmjs.org/eslint-plugin-unicorn/latest
@@ -155,29 +159,29 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Update the version requirements to the real floors.
-- [ ] Expand the preset table with the language presets and verify `all`.
-- [ ] Confirm the `defineConfig`, `files` and global `ignores` shape.
-- [ ] Add the warning-count metric to the adoption section.
-- [ ] Replace `FlatCompat` as the primary migration path with
+- [x] Update the version requirements to the real floors.
+- [x] Expand the preset table with the language presets and verify `all`.
+- [x] Confirm the `defineConfig`, `files` and global `ignores` shape.
+- [x] Add the warning-count metric to the adoption section.
+- [x] Replace `FlatCompat` as the primary migration path with
       `@eslint/migrate-config`.
-- [ ] Add the CI flags.
-- [ ] Keep every string the content test asserts.
+- [x] Add the CI flags.
+- [x] Keep every string the content test asserts.
 
 ### Phase 2 - Guardrails and assets
 
-- [ ] Implement the four rules with fixtures and a unit test each.
-- [ ] Ship the config, CI and migration templates.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the flat-config-only and no-formatting-rules policy,
+- [x] Implement the four rules with fixtures and a unit test each.
+- [x] Ship the config, CI and migration templates.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the flat-config-only and no-formatting-rules policy,
       since both are structural decisions.
 
 ### Phase 3 - Verification
 
-- [ ] Build the fixture and run `eslint` with the reference config.
-- [ ] Confirm a `var` or `==` violation fails the run.
-- [ ] Run the migrator on a sample `.eslintrc` and check the output.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Build the fixture and run `eslint` with the reference config.
+- [x] Confirm a `var` or `==` violation fails the run.
+- [x] Run the migrator on a sample `.eslintrc` and check the output.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 

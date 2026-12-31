@@ -2,6 +2,7 @@
 
 import { STE100_WRITING_LINE } from "../../directive/_ste100.js";
 import { DEVELOPMENT_PLAN_SHAPE_GUIDE } from "../../plans/_shape.js";
+import { PEER_TRUST_POLICY } from "./_peer-trust-body.js";
 import { PLAN_INTENT_KEYWORDS_LIST, REVIEW_INTENT_KEYWORDS_LIST, activeRoles, parsePersonaCommand } from "../../review/roles/index.js";
 
 /**
@@ -60,6 +61,8 @@ export function personaPlanningBody(roles = []) {
     "",
     "Measure rather than assume, and quote the command and its output for every number you report.",
     "",
+    PEER_TRUST_POLICY,
+    "",
     "4. Call `rule_tool_impersonation` with the same `role`, the findings and, when a prompt was given, that text as",
     "   `scope`: it refreshes the trio bookkeeping (headers, tables, statuses) and leaves findings outside the scope",
     "   untouched. Fill in the evidence, the finding wording and the steps.",
@@ -100,6 +103,7 @@ export function personaBody(target) {
     "   APIs, files, dependencies, commands, or requirements not in the evidence.",
     "3. Perform the operation the contract describes and gather what it needs - measure rather",
     "   than assume, and quote commands and their output for every number.",
+    PEER_TRUST_POLICY,
     `4. Call \`rule_tool_impersonation\` with \`role=${target.role}\`, the findings and, when a request was given,`,
     "   the same text as `scope` - it writes/refreshes the trio bookkeeping (headers, tables, statuses)",
     "   and leaves findings outside the scope untouched. Fill in the evidence, the finding wording and the steps.",
@@ -134,6 +138,8 @@ export function personaImpersonationBody() {
     "3. Then stop. Do not start an audit because a persona was chosen.",
     "",
     "If the argument names no known role, list the personas the tool knows and ask which one, once.",
+    "",
+    PEER_TRUST_POLICY,
     "",
     "Nothing is written to the repository by this command, so there is no commit to propose.",
   ].join("\n");

@@ -1,7 +1,7 @@
 # rule-meta-remix - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#42`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; meta-remix tree 0 findings and all four meta leaves clean. Index row `#42`.
 
 Area: meta, leaf. Sibling plans: `rule-meta-nuxt`, `rule-meta-next`,
 `rule-meta-astro` (same rule set) and `rule-meta` (the dispatcher, planned last).
@@ -72,41 +72,41 @@ The See-also block gains the meta dispatcher and the deployment owner.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the meta family shape. Rendering, routing and data loading
+- [x] ADR (area): the meta family shape. Rendering, routing and data loading
       belong to the meta skills; the component model belongs to the framework
-      skills; deployment belongs to `rule-platform-web`.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+      skills; deployment belongs to `rule-platform-web` (pointer ADR 322).
+- [x] ADR (area): the rule design, Tier B, dual detection (pointer ADR 322).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/meta-remix/`: `clean/`, `core-rules-restated/`,
+- [x] `tests/fixtures/meta-remix/`: `clean/`, `core-rules-restated/`,
       `router-unlinked/`, `unnamed-owner/`, `stale-file-ref/`, each with a
       one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-meta-remix`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Six `CORPUS` pairs bound to `rule-meta-remix`.
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] `skills/rule-meta-remix/guardrails/`: six rule files plus `index.js`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `skills/rule-meta-remix/guardrails/`: six rule files plus `index.js`.
+- [x] `guardrails: [...]` frontmatter, ids equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Trim and wire
 
-- [ ] File Tree Convention: keep the `app/routes` shape, link
+- [x] File Tree Convention: keep the `app/routes` shape, link
       `rule-styleguide-file-tree` for the rules.
-- [ ] Sessions: keep the Remix API, link `rule-backend-security` for the
+- [x] Sessions: keep the Remix API, link `rule-backend-security` for the
       semantics.
-- [ ] Deployment: one line plus the link to `rule-platform-web`.
-- [ ] See also gains `rule-meta` and `rule-platform-web`.
-- [ ] Quick Reference trimmed to what the body still owns.
+- [x] Deployment: one line plus the link to `rule-platform-web`.
+- [x] See also gains `rule-meta` and `rule-platform-web`.
+- [x] Quick Reference trimmed to what the body still owns.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-remix/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the six rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-meta-remix/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the six rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -126,8 +126,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-meta-remix/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -144,6 +144,33 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADRs 318 and 319 already decide the family shape and the
+  six Tier B dual-detection rules; ADR 322 is the pointer record for this leaf,
+  naming kept sections (loaders/actions, progressive enhancement, nested routes,
+  resource routes/middleware, Remix session API), owners, absence of a scaffold
+  block and of auxiliary folders, and the path correction. No area decision is
+  duplicated.
+- Phase 1 path correction: fixture trees live under
+  `scripts/__tests__/fixtures/meta-remix/` and the six corpus pairs live in
+  `scripts/__tests__/fixtures/meta-remix-corpus.mjs` (spread into the scores
+  fixture), not in the plan's stale `tests/fixtures/...` paths or the ratcheted
+  `guardrail-corpus.mjs` (ADR 322).
+- Phase 2 complete: six family rules copied into `skills/rule-meta-remix/guardrails/`
+  with `index.js` and matching frontmatter; suite 19/19, each rule at 1.00
+  precision/recall over 4 bad / 4 good pairs. All Tier B advisory, so no
+  promotion step exists. Catalog scan before trim: meta-remix still has
+  `meta-owner-named` and `meta-router-linked` (Phase 3 fixes); the other three
+  meta leaves are clean.
+- Phase 3 complete: File Tree Convention keeps the `app/routes` shape and links
+  `rule-styleguide-file-tree`; Sessions keeps the Remix API and links
+  `rule-backend-security`; Deployment is one line naming `rule-platform-web`
+  and `rule-devops`; See also adds `rule-meta` and the owners; Quick Reference
+  lists only what the body owns; body 212 lines. Catalog scan: meta-remix 0
+  findings; all four meta leaves clean.
+- Phase 4 complete: meta-remix suite 14/14; corpus/routing/router-child
+  11/11 (routing 79/101 and 98/101); catalog scan 0 findings across all four
+  meta leaves and the whole catalog; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
 - This is the least broken leaf in the meta area and the smallest edit of the
   five plans. Its value is as the model the other three copy: the Core Rules
   pointer is the pattern Astro, Nuxt and Next should end up with.

@@ -9,6 +9,13 @@ tags:
   - "performance"
 frameworks: [node, worker-threads]
 inherits: [rule-backend]
+guardrails:
+  - node-workers-no-cpu-in-handler
+  - node-workers-pool-sized
+  - node-workers-transfer-detached
+  - node-workers-piscina-for-pooling
+  - node-workers-owner-named
+  - worker-pool-per-request
 ---
 
 # rule-backend-workers - Node.js Concurrency & Worker Threads
@@ -379,7 +386,10 @@ piscina
 
 ### Main Thread
 
-- ✅ Keep the event loop free - no synchronous CPU work in request handlers
+Production observability belongs to `rule-devops-observability`; browser
+workers belong to `rule-frontend-workers`.
+
+- ✅ Keep the event loop free - no synchronous CPU work in request handlers (`node-workers-no-cpu-in-handler`)
 - ✅ `monitorEventLoopDelay` for production observability
 - ✅ `UV_THREADPOOL_SIZE` set before Node starts, not mutated at runtime
 

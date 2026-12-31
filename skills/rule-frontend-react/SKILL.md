@@ -6,7 +6,14 @@ tags:
   - "frontend"
   - "react"
 frameworks: [react]
-guardrails: [react-hooks-rules, react-no-classname]
+guardrails:
+  - react-hooks-rules
+  - react-no-classname
+  - react-guardrail-ids-real
+  - react-css-modules-consistent
+  - react-scaffold-terminated
+  - react-aux-served
+  - react-no-duplicate-core-rules
 ---
 
 # rule-frontend-react - React with rule-mcp Principles
@@ -17,42 +24,20 @@ to **React 18+ functional components with hooks**.
 
 ## Core Rules (inherited from rule-mcp skills)
 
-1. **Zero CSS classes** - only element selectors + `[data-part="..."]` + `[data-*]` attribute selectors
-2. **Zero inline styles** - all styling in external `.css` files via `adoptedStyleSheets`
-3. **Flex first** - `display: grid` only for named areas, subgrid, explicit placement, or auto-fit tracks; anything a flex row or column can do is flex.
-4. **Semantic HTML is mandatory** - never `<div>` where `<section>`, `<article>`, `<header>`, `<footer>`, `<nav>`, `<main>`, `<aside>`, `<form>`, `<ul>`, `<ol>`, `<li>`, `<search>` exists
-5. **Barrel pattern** - every component folder has `index.js` re-export, files are `_PascalCase.ext`
-6. **No CSS-in-JS, no CSS Modules, no Tailwind** - external `.css` files only
+Inherited markup, CSS, flex-first, semantic HTML and barrel conventions live in
+[rule-styleguide-css](../rule-styleguide-css/SKILL.md),
+[rule-styleguide-html](../rule-styleguide-html/SKILL.md) and
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md); CSS Modules
+are allowed beside external CSS files. The React-specific rules stay in the
+Guardrails section below.
 
 ## File Tree Convention
 
-```
-src/
-├── index.html
-├── index.jsx                        <- Entry point
-├── components/
-│   ├── TodoList/
-│   │   ├── index.js                 <- Barrel
-│   │   ├── _TodoList.jsx            <- Component (PascalCase + _ prefix)
-│   │   ├── _TodoList.css            <- External CSS (co-located)
-│   │   ├── _TodoList.consts.js      <- Constants (optional)
-│   │   └── __tests__/
-│   │       └── _TodoList.test.jsx
-│   └── TodoItem/
-│       ├── index.js
-│       ├── _TodoItem.jsx
-│       ├── _TodoItem.css
-│       └── __tests__/
-└── helpers/
-    ├── index.js
-    ├── _formatDate.js
-    └── __tests__/
-```
-
-- Component folders: `PascalCase/`
-- Non-component folders: `kebab-case/`
-- Non-index files: `_PascalCase.ext` (components), `_kebab-case.ext` (utilities)
-- Barrel: `index.js` in every folder
+Keep `src/index.html`, `src/index.jsx`, `components/` with one `PascalCase/`
+folder per component (`index.js` barrel, `_Name.jsx`, `_Name.css`,
+`_Name.consts.js`, `__tests__/`) and `helpers/` with `_kebab-case.js`. Full
+tree and naming rules: [references/file-tree.md](references/file-tree.md) and
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md).
 
 ## Component Pattern
 
@@ -214,10 +199,15 @@ export function useAppDispatch() {
 }
 ```
 
-## Complete Example: TodoApp
+## Project Scaffolding
 
-See the full working example in `examples/react/` of the rule-frontend-react skill directory,
-or adapt the vanilla Hello World to JSX syntax.
+All rule-mcp projects include standard config files. See [`rule-styleguide-configuration`](../rule-styleguide-configuration/SKILL.md) -> Project Scaffolding.
+Use `rule_tool_styleguide_configuration mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
+`.gitignore`, `.gitattributes`, `.env.example`, `eslint.config.mjs`, `tsconfig.json`, `jsconfig.json`.
+The React project skeleton (required libraries, folder structure, bootstrap steps and quality gates) lives in the
+project-skeleton templates reported by `rule-mcp init`.
+
+Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
 
 ---
 
@@ -226,65 +216,20 @@ or adapt the vanilla Hello World to JSX syntax.
 Run `rule_tool_frontend_react` mode=check or `rule_tool_check` to validate code against these rules.
 
 Key rules enforced: **no-css-classes**, **no-inline-styles**, **semantic-html**,
-**external-css** (CSS Modules or adoptedStyleSheets), **barrel-file**, **data-part**,
+**external-css** (external `.css` files, CSS Modules or adoptedStyleSheets), **barrel-file-tree**, **data-part-naming**,
 **react-no-classname** (no `className`, use `data-part`), **react-hooks-rules**
 (hooks at top level),
-**jsdoc-required** (every JS/TS file MUST have complete JSDoc - see rule-styleguide -> comments.md),
-**css-comments-required** (every CSS file MUST have file-level + section comments - see rule-styleguide -> css.md),
-**a11y-test-required** (every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` - see rule-styleguide -> a11y.md -> Automated Testing).
-
-## Project Scaffolding
-
-All rule-mcp projects include standard config files. See [`rule-styleguide`](../rule-styleguide/SKILL.md) -> Project Scaffolding.
-Use `rule_tool_styleguide mode=scaffold` to generate: `.prettierrc`, `.nvmrc`, `.editorconfig`,
-`.gitignore`, `.eslintrc.json`, `tsconfig.json`, `jsconfig.json`.
-
-Iterate: `generate -> rule_tool_check -> fix -> rule_tool_check -> all pass`.
-
----
+**jsdoc-required** (every JS/TS file MUST have complete JSDoc - see [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md)),
+**css-comments-required** (every CSS file MUST have file-level + section comments - see [rule-styleguide-css](../rule-styleguide-css/SKILL.md)),
+**a11y-test-required** (every project MUST have Playwright + @axe-core/playwright a11y tests in `tests/a11y/` - see [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) -> Automated Testing).
 
 ## React Performance
 
-This section extends rule-frontend-react with a structured performance review and refactoring methodology based on 10 common React performance and architecture mistakes.
-
-### When to activate
-
-Activate this performance lens when the user asks for any of:
-
-- Review React performance
-- Refactor React state logic
-- Explain unexpected re-renders
-- Improve slow input, filtering, search, forms, lists, tooltips, accordions, modals, dashboards, or large components
-- Decide between `useState`, `useReducer`, `useEffect`, `useLayoutEffect`, `useMemo`, `React.memo`, `useTransition`, debounce, or composition
-- Write PR feedback about React code quality
-- Turn a large React component into smaller pieces
-- Create a React performance checklist or training material
-
-### Operating principles
-
-1. **Prefer structural fixes before micro-optimizations.** Do not reach for `React.memo`, `useMemo`, `useCallback`, or `useTransition` as a reflex. First inspect state ownership, render boundaries, derived state, effects, keys, and component responsibilities.
-
-2. **Classify each issue** as one of: correctness bug, performance risk, maintainability risk, API design risk, visual rendering glitch, premature optimization.
-
-3. **Keep the smallest safe change first.** Then optionally suggest a more complete refactor.
-
-4. **Preserve public behavior** unless the user asks for API changes.
-
-5. **Prefer TypeScript examples** when the project already uses TypeScript.
-
-6. **Do not introduce dependencies** unless the user already uses them or explicitly allows them.
-
-### Review workflow
-
-1. Identify the symptom (slow typing, UI freeze, too many network requests, stale data, flicker, lost input state, hard to customize, confusing effects, large component)
-2. Find the owner of the problem (state ownership, render boundary, effect dependency, network boundary, DOM measurement timing, component API surface)
-3. Match the issue to one of the 10 patterns below
-4. Explain the risk in plain language
-5. Propose the smallest practical fix
-6. Add a before/after example when useful
-7. End with a rule of thumb
-
-Review order: correctness risks -> state consistency -> state ownership and render boundaries -> effects and derived values -> keys and component identity -> network frequency vs UI rendering -> memoization discipline -> DOM measurement timing -> component responsibility boundaries -> component API design.
+The performance workflow and review assets live in
+[references/knowledge/react-performance-playbook.md](references/knowledge/react-performance-playbook.md);
+the worked review and PR review style live in
+[references/review.md](references/review.md). The ten patterns and the decision
+matrix stay here.
 
 ### The 10 patterns
 
@@ -473,224 +418,11 @@ Rule: _If your component API keeps growing flags and render props, split the API
 | Tooltip flickers                    | DOM measurement timing       | Effect after paint     | Use `useLayoutEffect`        |
 | Component has 20+ props             | API design                   | Prop soup              | Use composition              |
 
-### PR review style
-
-Structure each comment as:
-
-```md
-Observation: [what the code currently does]
-Risk: [why this causes a bug, performance issue, visual glitch, or maintenance problem]
-Suggested fix: [smallest practical change]
-Example: [code snippet]
-Rule of thumb: [one reusable sentence]
-```
-
-### Final response template
-
-```md
-## React performance review
-
-### Main finding
-
-Short summary of the highest-impact issue.
-
-### Issues found
-
-#### 1. Title
-
-- Pattern: one of the 10
-- Risk: what can go wrong
-- Fix: smallest safe change
-
-### Suggested priority
-
-1. Fix correctness risks first
-2. Fix render boundary problems second
-3. Remove premature optimizations third
-
-### Rule of thumb
-
-One reusable principle.
-```
-
-### Refusal and uncertainty handling
-
-If code is missing, do not invent project-specific details. Provide a checklist and ask for the smallest useful snippet (component, parent owner, list rendering, or effect block).
-
-If performance claims are uncertain, say so and suggest measurement with React DevTools Profiler, browser Performance panel, or targeted render logging.
-
-### Supporting resources
-
-All materials from the companion performance skill are integrated into the rule-frontend-react skill directory:
-
-| Resource               | Path                                           |
-| ---------------------- | ---------------------------------------------- |
-| 10 detailed examples   | `examples/performance/01-*.md` ... `10-*.md`   |
-| PR review checklist    | `checklists/react-performance-pr-checklist.md` |
-| Decision matrix        | `checklists/decision-matrix.md`                |
-| System prompt          | `prompts/portable-system-prompt.md`            |
-| Code review prompt     | `prompts/code-review-prompt.md`                |
-| Refactor prompt        | `prompts/refactor-prompt.md`                   |
-| Teaching prompt        | `prompts/teaching-prompt.md`                   |
-| Audit report template  | `templates/audit-report-template.md`           |
-| PR comment template    | `templates/pr-comment-template.md`             |
-| Refactor plan template | `templates/refactor-plan-template.md`          |
-| Performance playbook   | `knowledge/react-performance-playbook.md`      |
-
----
-
-# Scaffolding: React Project Setup
-
-## Required libraries
-
-- `react`, `react-dom`
-- `react-router-dom` or `@tanstack/react-router`
-- `zod` for validation
-- `typescript`, `vitest`, `@testing-library/react`, `@testing-library/jest-dom`
-
-## Mandatory folder structure for React projects
-
-```
-src/
-├── main.tsx                    # App entry point
-├── App.tsx                     # Root component
-├── routes/
-│   └── index.tsx               # Route definitions
-├── pages/
-│   ├── Home.tsx
-│   └── NotFound.tsx
-├── components/
-│   └── Layout.tsx              # Shared layout wrapper
-├── hooks/
-│   └── useHealth.ts            # Custom hooks
-├── services/
-│   └── api.ts                  # Typed API layer
-├── types/
-│   └── api.ts                  # API contracts
-└── utils/
-    └── env.ts                  # Environment helpers
-```
-
-## Step-by-step
-
-### Step 1 - App bootstrap
-
-- `src/main.tsx` mounts app with `BrowserRouter`
-- `src/routes/index.tsx` defines base route table
-- Include at least `Home` and `NotFound` pages
-
-### Step 2 - Typed API layer
-
-- `src/services/api.ts` exposes typed API helpers
-- `src/types/api.ts` defines API contracts
-- Validate critical payloads with `zod`
-
-### Step 3 - UI composition
-
-- `src/components/Layout.tsx` wraps page-level layout
-- `src/pages/Home.tsx` demonstrates service usage
-- `src/pages/NotFound.tsx` handles unknown routes
-
-## Quality gates
-
-- TypeScript strict mode enabled
-- Error boundary at root level
-- Separation: routes/pages/components/services/types
-- Never empty files or TODO placeholders
-
 ## Forms (React Hook Form)
 
-### Prerequisites
-
-- Use `react-hook-form` for all forms
-- Use `zod` with `@hookform/resolvers` for validation
-- Avoid form-level ad-hoc validation in individual inputs
-
-### Step 1 - Define controlled defaults
-
-```tsx
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-
-const schema = z.object({
-  email: z.string().email(),
-  name: z.string().min(2).max(255),
-});
-
-type FormData = z.infer<typeof schema>;
-
-function MyForm() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({
-    resolver: zodResolver(schema),
-    defaultValues: { email: "", name: "" },
-  });
-
-  const onSubmit = async (data: FormData) => {
-    // send data
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)} data-part="form">
-      <label data-part="field">
-        <span data-part="label">Email</span>
-        <input data-part="input" type="email" {...register("email")} />
-        {errors.email && <span data-part="error">{errors.email.message}</span>}
-      </label>
-      <button data-part="submit" disabled={isSubmitting}>
-        {isSubmitting ? "Saving..." : "Save"}
-      </button>
-    </form>
-  );
-}
-```
-
-### Step 2 - Scale complex forms
-
-- Split large forms into subcomponents bound via `FormProvider` + `useFormContext`
-- Use `useFieldArray` for dynamic collections
-- Disable submit while `isSubmitting` to prevent double submission
-- Show field-level errors consistently
-
-```tsx
-import { useForm, useFieldArray, FormProvider } from "react-hook-form";
-
-function OrderForm() {
-  const form = useForm({ defaultValues: { items: [{ product: "", qty: 1 }] } });
-  const { fields, append, remove } = useFieldArray({ control: form.control, name: "items" });
-
-  return (
-    <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
-        {fields.map((field, index) => (
-          <ItemRow key={field.id} index={index} onRemove={() => remove(index)} />
-        ))}
-        <button type="button" onClick={() => append({ product: "", qty: 1 })}>
-          Add Item
-        </button>
-        <button type="submit" disabled={form.formState.isSubmitting}>
-          Submit
-        </button>
-      </form>
-    </FormProvider>
-  );
-}
-```
-
-### Checklist
-
-- [ ] `react-hook-form` + `@hookform/resolvers` + `zod` in use
-- [ ] Schema validation covers full form
-- [ ] Default values are controlled (no null/undefined)
-- [ ] Field-level errors rendered
-- [ ] Submission guarded with `isSubmitting`
-- [ ] Large forms split via `FormProvider`
-
----
+Use `react-hook-form` with `zod` and `@hookform/resolvers` for all forms; define
+controlled defaults, schema validation and the checklist in
+[references/forms.md](references/forms.md).
 
 ## See also
 

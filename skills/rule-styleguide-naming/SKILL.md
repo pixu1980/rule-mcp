@@ -1,7 +1,7 @@
 ---
 name: rule-styleguide-naming
 description: >-
-  Use when following rule-mcp naming conventions for files, folders, and exports. Covers PascalCase, camelCase, UPPER_SNAKE_CASE, barrel patterns, and directory layout.
+  Use when naming variables, functions, components, files and folders. Covers PascalCase, camelCase, UPPER_SNAKE_CASE, hooks, booleans, acronyms, plurals, file suffixes and import order.
 tags:
   - "naming"
   - "conventions"
@@ -9,7 +9,12 @@ tags:
   - "barrel"
   - "structure"
 frameworks: [all]
-guardrails: [file-naming]
+guardrails:
+  - file-naming
+  - naming-boolean-prefix
+  - naming-constants-upper-snake
+  - naming-file-suffix
+  - naming-no-type-prefix
 ---
 
 # Naming and File Tree Conventions
@@ -71,104 +76,64 @@ class todoItem extends HTMLElement {}
 | `*.helpers.js` | Utility/helper functions            | `_TodoItem.helpers.js` |
 | `*.types.js`   | Type definitions / JSDoc typedefs   | `_TodoItem.types.js`   |
 
-Additional suffixes may be added as needed (`.config.js`, `.data.js`, etc.) following the same pattern.
+A suffix not listed here is not a convention. Add a suffix to this table before using it in a file name; a one-off suffix such as `_TodoItem.v2.js` must not become a convention by accident.
 
 ---
 
-## 2. File Tree Convention
+### 1.4 Hooks and reactive functions
 
-### 2.1 Standard Project Structure
+Hooks and reactive functions start with `use`: `useUser`, `useTodos`. The
+prefix is reserved for callable hooks, as the [React rules of hooks](https://react.dev/reference/rules/rules-of-hooks)
+and [Vue style guide](https://vuejs.org/style-guide/) require.
 
+### 1.5 Booleans
+
+A boolean name reads as a question: `isOpen`, `hasPermission`, `shouldRender`,
+`canEdit`. A noun alone leaves the type to guess from context. Source:
+[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+
+### 1.6 Acronyms
+
+Keep one casing per acronym: `UserId`, `HttpClient`, `userId`, never `ID` in one
+place and `Id` in another. Source:
+[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+
+### 1.7 Plurals
+
+A collection is plural and its element is singular: `todos` holds one `todo`.
+Source: [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript).
+
+### 1.8 Abbreviations
+
+Spell words out unless the abbreviation is the domain word itself: `button`,
+not `btn`; `dialog`, not `dlg`. Source:
+[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+
+### 1.9 Types and interfaces
+
+Types and interfaces carry no `I` or `T` prefix: `User`, not `IUser` or `TUser`.
+Source: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+
+## 2. Where the tree lives
+
+The tree diagram, the seven structural rules, the barrel pattern and the scan
+and fix guidance live in
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md). Keep these
+small examples here for naming:
+
+```text
+src/components/TodoItem/
+├── index.js
+├── _TodoItem.js
+└── __tests__/_TodoItem.test.js
 ```
-project/
-├── src/
-│   ├── index.html                <- Entry point HTML (UNICO index.html)
-│   ├── index.js                  <- Entry point JS (barrel principale)
-│   │
-│   ├── components/               <- Componenti UI (cartelle PascalCase)
-│   │   ├── TodoList/
-│   │   │   ├── index.js          <- Barrel (NO prefisso)
-│   │   │   ├── _TodoList.js      <- Component (CON prefisso _)
-│   │   │   ├── _TodoList.css     <- Styles
-│   │   │   ├── _TodoList.consts.js
-│   │   │   ├── _TodoList.helpers.js
-│   │   │   └── __tests__/
-│   │   │       ├── _TodoList.test.js
-│   │   │       └── _TodoList.helpers.test.js
-│   │   │
-│   │   └── TodoItem/             <- Sibling di TodoList (stesso contenitore)
-│   │       ├── index.js
-│   │       ├── _TodoItem.js
-│   │       ├── _TodoItem.css
-│   │       └── __tests__/
-│   │           └── _TodoItem.test.js
-│   │
-│   ├── core/                     <- Engine (cartella kebab-case)
-│   │   ├── index.js              <- Barrel
-│   │   ├── _signal.js            <- File con _
-│   │   └── _store.js
-│   │
-│   ├── helpers/                  <- Utility (cartella kebab-case)
-│   │   ├── index.js              <- Barrel
-│   │   ├── _addTodo.js           <- File con _
-│   │   ├── _formatDate.js
-│   │   └── __tests__/
-│   │       └── _addTodo.test.js
-│   │
-│   └── styles/                   <- CSS globali (cartella kebab-case)
-│       ├── index.css             <- Barrel (importa tutto)
-│       ├── _base.css
-│       └── _components.css
-│
-├── .nvmrc
-├── package.json
-├── pnpm-lock.yaml
-└── README.md
-```
-
-### 2.2 Rules
-
-1. **Every component folder** must have an `index.js` barrel that re-exports the public API.
-2. **All other files** inside a component folder MUST be prefixed with `_` (underscore).
-3. **Non-component folders** (helpers, core, styles) with an `index.*` barrel also use the `_` prefix for non-index files.
-4. **Test files** live in a `__tests__/` subfolder and use the `_` prefix.
-5. **Sibling components** live in the same parent folder, not nested under each other (e.g. `TodoList/` and `TodoItem/` are siblings under `components/`).
-6. **`index.html`** is the only entry point HTML and lives inside `src/`.
-7. **Generic non-component files** (utility modules, config, standalone scripts) use `kebab-case.js` naming and live in the appropriate `kebab-case` folder.
-
-### 2.3 Barrel Pattern
-
-```js
-// components/TodoItem/index.js
-export { TodoItem } from "./_TodoItem.js";
-export { TODO_ITEM_DEFAULTS } from "./_TodoItem.consts.js";
-export { formatTodoTitle } from "./_TodoItem.helpers.js";
-```
-
-```js
-// helpers/index.js
-export { addTodo } from "./_addTodo.js";
-export { formatDate } from "./_formatDate.js";
-```
-
-```css
-/* styles/index.css */
-@import "./_base.css";
-@import "./_components.css";
-```
-
-### 2.4 Barrel Exception
-
-If a folder has only one meaningful export and no additional files, the barrel may be omitted and the file itself may serve as the entry point - but only for top-level or trivial cases. For components, always use the barrel pattern.
-
----
 
 ## 3. Import Conventions
 
 ### 3.1 Import Paths
 
 - Prefer path aliases when the project tooling supports them (Vite, webpack, TypeScript paths).
-- Default alias: `@` maps to `src/`.
+- Default alias: `@` maps to `src/` ([TypeScript `paths`](https://www.typescriptlang.org/tsconfig/#paths); module resolution follows [MDN modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)).
 
 ```js
 // ✅ CORRECT: alias import
@@ -184,7 +149,8 @@ import { appStore } from "../shared/index.js";
 
 ### 3.2 Import Order
 
-Organize imports with blank lines separating groups:
+Organize imports with blank lines separating groups. The linter can order these
+groups automatically; this list is the order it enforces:
 
 1. Core engine / framework modules
 2. Component imports
@@ -228,4 +194,5 @@ import "@styles/index.css";
 ## See also
 
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Style guides index
+- [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) - Where files live, barrels and structural rules
 - [rule-mcp](../rule/SKILL.md) - Central skill index

@@ -1,7 +1,7 @@
 # rule-frontend - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#56`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 18/18 (11 rules; 133 routing prompts exact 111/133 83%, top 130/133 98%; six leaf prompts + rendering exact to rule-meta-nuxt; catalog 0 findings). Index row `#56`.
 
 Area: frontend, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: the six leaves (`workers`, `vue`, `svelte`, `solidjs`, `react`,
@@ -72,67 +72,79 @@ instead of copying six lines each.
 | `rule-mcp` dispatcher | listed                                                                               |
 | Inbound links         | the largest hub in the area: every frontend leaf, the ui skills, `rule-platform-web` |
 
-## The seven rules
+## The eleven rules
 
-| id                            | Rejects                                        | Tier | Today                                      |
-| ----------------------------- | ---------------------------------------------- | ---- | ------------------------------------------ |
-| `router-dead-link`            | A relative link resolving to no `SKILL.md`     | B    | clean                                      |
-| `router-tool-name`            | A tool name the registry does not know         | B    | clean                                      |
-| `router-child-listed`         | A skill under the area with no row             | B    | clean                                      |
-| `router-quick-selection`      | A row the Quick Selection cannot reach         | B    | **red**: the meta rows are reachable twice |
-| `router-no-stale-name`        | A reference to a skill that no longer exists   | B    | clean after ADR 144                        |
-| `router-tag-single-owner`     | A subject tag claimed by the router and a leaf | B    | **red**: six tags                          |
-| `frontend-no-cross-area-rows` | A row for a skill another area owns            | B    | **red**: four meta rows                    |
+| id                            | Rejects                                                       | Tier | Today                                      |
+| ----------------------------- | ------------------------------------------------------------- | ---- | ------------------------------------------ |
+| `router-dead-link`            | A relative link resolving to no `SKILL.md`                    | B    | clean                                      |
+| `router-tool-name`            | A tool name the registry does not know                        | B    | clean                                      |
+| `router-child-listed`         | A skill under the area with no row                            | B    | clean                                      |
+| `router-quick-selection`      | A row the Quick Selection cannot reach                        | B    | **red**: the meta rows are reachable twice |
+| `router-no-stale-name`        | A reference to a skill that no longer exists                  | B    | clean after ADR 144                        |
+| `router-tag-single-owner`     | A subject tag claimed by the router and a leaf                | B    | **red**: six tags                          |
+| `frontend-no-cross-area-rows` | A row for a skill another area owns                           | B    | **red**: four meta rows                    |
+| `xss-sink-sanitized`          | An HTML sink assigned with no sanitization                    | B    | backlog, new                               |
+| `fe-list-key`                 | A rendered list with no stable key                            | B    | backlog, new                               |
+| `fe-effect-cleanup`           | An effect or subscription with no cleanup                     | B    | backlog, new                               |
+| `ce-valid`                    | A custom element definition with an invalid name or lifecycle | B    | backlog, new                               |
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the frontend family shape. Frameworks, cross-cutting concerns and
-      the template engine belong here; the meta-frameworks belong to
-      `rule-meta`, which this router links.
-- [ ] ADR: the rule design, Tier B, dual detection, including the cross-area
-      rule this router motivated.
+- [x] ADR 325 (with the cross-framework and Svelte `<style>` amendments)
+      carries the frontend family shape: frameworks, cross-cutting concerns and
+      the router role; meta-frameworks belong to `rule-meta`. No duplicate
+      family ADR.
+- [x] ADR 326 carries Tier B dual detection; ADR 350 records the
+      router-specific decisions: eleven Tier B advisory rules (six shared
+      router rules, `frontend-no-cross-area-rows`, four retained backlog rules
+      `xss-sink-sanitized`, `fe-list-key`, `fe-effect-cleanup`, `ce-valid`),
+      the `rule-meta` boundary, the six-tag overlap and the meta-row drift.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-router/`: `clean/`, `missing-child/`,
+- [x] `scripts/__tests__/fixtures/frontend-router/`: `clean/`, `missing-child/`,
       `cross-area-rows/`, `tag-overlap/`, each with a one-line `README.md`.
-- [ ] Seven `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
-      `rule-frontend`.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Eleven `CORPUS` pairs in `scripts/__tests__/fixtures/frontend-router-corpus.mjs`
+      bound to `rule-frontend` (not the ratcheted `guardrail-corpus.mjs`).
+- [x] Suites under `skills/rule-frontend/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Register the shared six plus `frontend-no-cross-area-rows`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Register the six shared router rules, `frontend-no-cross-area-rows` and
+      the four backlog rules beside the new guardrails folder.
+- [x] `guardrails: [...]` frontmatter lists all eleven, ids equal to the
+      exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Open the last door
 
 - [x] A row for `rule-frontend-template-engine` and a Quick Selection line. Closed 2026-11-06: the skill was removed, so the row left with it.
-- [ ] Delete the `"rule-frontend"` entry from
+- [x] Delete the `"rule-frontend"` entry from
       `scripts/data/router-gaps.data.mjs`: the area has no gaps after this.
-- [ ] Replace the four meta rows with one pointer line to `rule-meta`, and the
+- [x] Replace the four meta rows with one pointer line to `rule-meta`, and the
       three meta Quick Selection lines with one.
-- [ ] Tags reduced to `frontend`, `ui`, `index`.
-- [ ] Table regenerated by the census generator once it exists.
+- [x] Tags reduced to `frontend`, `ui`, `index`.
+- [x] Table regenerated by the census generator once it exists.
 
 ## Phase 4 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One routing prompt per leaf: a request that names no skill reaches each
-      of the seven.
-- [ ] A prompt about rendering with no framework named reaches `rule-meta`, not
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One routing prompt per leaf: a request that names no skill reaches each
+      of the six frontend leaves.
+- [x] A prompt about rendering with no framework named reaches `rule-meta`, not
       this router.
-- [ ] Catalog scan with the seven rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] Catalog scan with the eleven rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+      (use `node --check`).
 
 ## Retained area guardrail backlog
 
 ADR 132 proposed this rule set before ADR 166 moved area work into skill plans.
 This plan owns: `xss-sink-sanitized`, `fe-list-key`, `fe-effect-cleanup`, `ce-valid`.
 
-The fixtures-first, implementation, and verification phases above include these
-rules. They remain planned until those phase checkboxes close.
+All four are implemented as extra Tier B advisory rules in Phase 2 alongside
+the shared router rules (ADR 350); none is promoted.
 
 ## Model assignment
 
@@ -151,11 +163,13 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-frontend/guardrails/__tests__/
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Dependency graph
@@ -166,10 +180,50 @@ Depends on: `rule-frontend-angular` (HARD), `rule-frontend-react` (HARD), `rule-
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Open notes
+## Phase 4 complete: `_router-child-coverage`/`_corpus`/
 
+`_routing-corpus` green; added `scripts/__tests__/fixtures/frontend-routing-corpus.mjs`
+with six prompts (angular, react, solidjs, svelte, vue, workers) plus the
+rendering prompt "server side rendering with file based routing" pinned
+exactly to `rule-meta-nuxt` (meta set, not the frontend router); routing now
+exact 111/133 (83%) and top-or-alternative 130/133 (98%), floors hold;
+catalog scan with all eleven rules 0 findings; census current, lint exit 0,
+no `typecheck` script (`node --check` ok).
+
+- Phase 3 complete: `scripts/data/router-gaps.data.mjs` `ROUTER_GAPS` is `{}`
+  with no `rule-frontend` entry (verified, no edit); the four meta table rows
+  became one pointer line to `rule-meta` and the four meta Quick Selection
+  lines became one `rule-meta` line (clears both `frontend-no-cross-area-rows`
+  and `router-quick-selection` meta findings; one prose pointer to
+  `rule-meta-astro` remains outside tables); tags trimmed to `frontend`, `ui`,
+  `index` (clears `router-tag-single-owner` on six framework tags); census
+  current; live leaf and catalog scan now 0 findings for all eleven rules.
+- Phase 2 complete: eleven Tier B rules in
+  `skills/rule-frontend/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `frontend-no-cross-area-rows`,
+  `xss-sink-sanitized`, `fe-list-key`, `fe-effect-cleanup`, `ce-valid`) with
+  `_frontend-source.js`, `_frontend-tag-single-owner.js`, `_router-quick-selection.js`
+  and `index.js`; frontmatter lists all eleven ids equal to exports, no
+  `inherits` line; corpus all eleven 1.00/1.00; all Tier B advisory, no
+  promotion step. Catalog scan: live `rule-frontend` leaf flags exactly three
+  expected reds — `router-quick-selection` 4 (meta Quick Selection lines
+  reachable twice), `router-tag-single-owner` 6 (framework tags),
+  `frontend-no-cross-area-rows` 4 (meta table rows); other skills 0 findings.
+  Phase 3 pays all three down.
+- Phase 1 complete: twelve fixture trees under
+  `scripts/__tests__/fixtures/frontend-router/` (`clean` plus one tree per all
+  eleven rules); `frontend-router-corpus.mjs` has eleven bad/good pairs bound
+  to `rule-frontend`, spread into `_scores.fixture.mjs`; eleven red suites
+  under the new `skills/rule-frontend/guardrails/__tests__/` failing
+  "rule not found".
+- Phase 0 tracks the four retained backlog ids (`xss-sink-sanitized`,
+  `fe-list-key`, `fe-effect-cleanup`, `ce-valid`) as extra Tier B rules in
+  ADR 350; the corpus path moves from the ratcheted
+  `tests/fixtures/guardrail-corpus.mjs` to
+  `scripts/__tests__/fixtures/frontend-router-corpus.mjs`.
 - This router is in better shape than the platform one was: coverage is one row
   short, and the rest is tag hygiene and a boundary. It is also the only router
   that states a cross-framework rule with a rule id behind it, which is the

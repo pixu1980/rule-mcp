@@ -31,6 +31,12 @@ guardrails:
     ai-american-english,
     ai-no-emdash,
     ai-no-typographic-chars,
+    ai-bidi-controls,
+    ai-no-emoji,
+    ai-nfc-text,
+    ai-plain-sentence-length,
+    ai-repeated-opener,
+    ai-structural-tells,
     ai-box-rectangular,
     ai-no-placeholder-implementation,
     ai-no-speculative-audit-table,
@@ -198,6 +204,63 @@ Two rules make this safe:
 - **Corrections go back into the instruction file.** A mistake caught twice that
   is not written down will be caught a third time.
 
+The mechanics of a review - preparing a reviewable change, risk order, comment
+shape, closing the loop, and the four diff questions - are in
+[rule-process-code-review](../rule-process-code-review/SKILL.md).
+
+## Reviewing code you did not write
+
+Generated code is cheap to produce and expensive to own, so the question the
+review asks has to change. Not "is this clever" and not even "is this correct",
+but **can I explain every decision in this diff at three in the morning**. If the
+answer is no for any part of it, that part is not reviewed yet.
+
+**The assistant may propose code and dependencies. It does not get to approve
+architecture.** That line sounds obvious and is not, because the fast path runs
+prompt, generate, run, commit, and never passes through a place where anyone
+decided.
+
+### Dependencies, now that adding one is free
+
+Adding a dependency used to cost something: search, read, compare alternatives,
+check whether it was maintained, install, learn the API, debug the integration.
+That was annoying and it forced a decision. Now the same package arrives in one
+sentence. **When the cost of adding something approaches zero, a team needs a new
+mechanism for deciding what deserves to exist**, because the old mechanism was
+the friction.
+
+For a new package, answer five things before approving: why it is here, what
+depends on it, what it executes on install, who maintains it, and what happens
+if it is removed.
+
+### Debt arrives as a series of reasonable merges
+
+The dangerous shape is not one bad pull request. It is: refactor this module,
+four hundred readable lines, tests pass, merge. Add caching, two hundred and
+fifty more, merge. Add retry, another abstraction, merge. Three months later the
+author has moved on and nobody can say why two caching layers exist, why a
+wrapper wraps a wrapper, or why the code handles an edge case nobody can
+reproduce.
+
+Nothing looked catastrophic at the time. That is the point: **complexity
+accumulates one successful pull request at a time**, and each one was defensible
+on its own.
+
+So the review reads the diff against the request, not only against itself:
+
+- **What was added beyond what was asked?** An unrequested table, flag, layer or
+  service is a scope decision wearing an implementation's clothes.
+- **Does any new abstraction have exactly one caller?** Then it is a name, not an
+  abstraction.
+- **What does the test not assert?** A generated test that passes on the first
+  run has proved nothing yet.
+- **Is there code for a future that has not been asked for?** Delete it; the
+  future can add it with better information.
+
+And one question for the assistant itself: **would the same architectural decision
+have been made without the assistant?** If no, stop and review the decision rather
+than the code.
+
 ## Gates are deterministic, or they are suggestions
 
 Approval gates are scripts, not judgment: allow, ask, or block, with the reason
@@ -313,3 +376,4 @@ gates before automating anything that writes.
 - [rule-process-adr](../rule-process-adr/SKILL.md) - decisions that outlive the plan that produced them
 - [rule-process-code-review](../rule-process-code-review/SKILL.md) - what the review passes look for
 - [rule-ai-prompting](../rule-ai-prompting/SKILL.md) - working with the agent inside these stages
+- [rule-method](../rule-method/SKILL.md) - external methodology packs (BMAD, Spec Kit, OpenSpec, GSD loop) for the workflow around these stages

@@ -1,15 +1,16 @@
 ---
 name: rule-process-readme
-description: 'Write or improve a README.md for an open source project. Use this for any request to create, rewrite, review, or polish a README, project description, or "getting started" docs for a library, framework, or tool, or to make an open source project more popular or attractive to users. Do NOT use for internal/private repo docs, API reference generation, or CHANGELOG/CONTRIBUTING files.'
+description: 'Write or improve a README.md for an open source project or an internal repository. Use this for any request to create, rewrite, review, or polish a README, project description, or "getting started" docs for a library, framework, tool, or internal service. Do NOT use for API reference generation or the changelog.'
 tags:
   - "process"
   - "styleguide"
   - "documentation"
   - "open-source"
 frameworks: [markdown, readme]
+guardrails: [readme-opening-block, readme-getting-started, readme-no-fabricated-numbers, readme-no-directory-tree, readme-no-hand-maintained-changelog]
 ---
 
-# Write a good README
+# rule-process-readme - README structure for open source and internal repos
 
 Apply the structure below when creating or improving a README. It is based on Evil Martians experience of creating and promoting some of the most popular open source projects like PostCSS, Nano ID, imgproxy, AnyCable. Companion to <https://evilmartians.com/chronicles/how-to-make-your-open-source-popular>.
 
@@ -23,7 +24,7 @@ Think of it as a set of **Matryoshka dolls**: each level of detail reveals more,
 
 ### 0. Clean up
 
-In an existing README, remove all badges - they hurt readability. If a badge carries a real fact (version, build status), state that fact in text instead.
+A row of badges pushes the opening down and hurts readability, so remove any badge that restates the text or adds no fact. A badge stays only when it states a fact the text does not: the current version, the license, or the build status. Link the badge to its source and use [Shields.io](https://shields.io/) for the image; state in text any fact that matters but no badge covers.
 
 ### 1. Opening block
 
@@ -73,7 +74,7 @@ nanoid(); //=> "V1StGXR8_Z5jdHi6B-myT"
 ```
 ````
 
-Note: one sentence packs what + differentiators; each bullet leads with a bold keyword and backs it with a real number; the example is 2 lines with the output in a comment.
+Note: one sentence packs what + differentiators; each bullet leads with a bold keyword and backs it with a real number; the example is 2 lines with the output in a comment. The numbers and example are from the [Nano ID README](https://github.com/ai/nanoid/blob/main/README.md).
 
 ### 4. Getting started
 
@@ -82,6 +83,19 @@ After the intro, add a guide on how to use the tool.
 Step-by-step, explicit commands for adding the tool to an existing project. The reader should be able to do it by just copying commands, without thinking. Every step must be there.
 
 **Validate by following the guide from scratch** as if you'd never seen the project. Wipe your memory clean - pretend you're a new user. Fix every gap, every assumption, every missing step. If you can't follow it, neither can they.
+
+## Required sections in an open source repository
+
+The structure above wins the reader; these sections make the project safe to
+contribute to and easy to get help from. One cited source per section:
+
+| Section                          | What it says                                                                                                                                                       | Source                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| License and copyright            | Name the license and copyright line, and cite the SPDX identifier so the license is machine-readable as well as visible. Link `LICENSE` and any `LICENSES/` files. | [REUSE](https://reuse.software/), [SPDX](https://spdx.org/licenses/)                                                                             |
+| Contributing and Code of Conduct | How to contribute, the DCO or CLA the project asks for, and the behavior expectations, linked to `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`.                       | [Contributor Covenant](https://www.contributor-covenant.org/)                                                                                    |
+| Security policy                  | How to report a vulnerability privately and the expected response window, linked to `SECURITY.md`.                                                                 | [Open Source Guides](https://opensource.guide/)                                                                                                  |
+| Support and funding              | Where to ask for help, where to report a bug, and the funding channels, linked to `SUPPORT.md` and `FUNDING.yml`.                                                  | [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) |
+| Changelog                        | Link the release notes generated from the commits; never maintain release notes by hand in the README.                                                             | [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [rule-process-changelog](../rule-process-changelog/SKILL.md)                        |
 
 ## Required sections in an internal repository
 
@@ -108,7 +122,9 @@ tool, because that is the change every newcomer makes first.
 
 Two things stay out. **No directory tree** - it is generated once, wrong within a
 month, and says less than the architecture paragraph it displaced. **No
-hand-maintained changelog** - release notes come from the tags.
+changelog section** - release notes are generated from the commits
+([rule-process-changelog](../rule-process-changelog/SKILL.md)), not copied into
+the README.
 
 Copy-pasteable is the standard the whole list is held to. "Configure as needed"
 and "set the appropriate environment variables" are not instructions; they are
@@ -130,10 +146,25 @@ the author remembering something they did not write down.
 4. Getting started works from a clean machine.
 5. Skimming only headings + bold text still tells the story.
 
+## Templates
+
+- [readme-oss.md](assets/templates/readme-oss.md) - open source README skeleton with the opening, facts, example, getting started and legal sections
+- [readme-internal.md](assets/templates/readme-internal.md) - internal repository fixed section list
+- [readme-checklist.md](assets/templates/readme-checklist.md) - review checklist before finishing
+
+## Boundaries
+
+- `rule-styleguide-markdown` owns markdown syntax; this skill owns the structure and the content.
+- `rule-styleguide-configuration` owns whether a file exists and the templates for `LICENSE`, `CONTRIBUTING` and friends; this skill owns what the README says about them.
+- `rule-process-changelog` owns release notes generated from the commits; the README links them.
+- `rule-process-npm-release` owns the package the README advertises.
+
 ## See also
 
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Styleguide skill index
 - [rule-styleguide-markdown](../rule-styleguide-markdown/SKILL.md) - Markdown conventions this README must follow
+- [rule-styleguide-configuration](../rule-styleguide-configuration/SKILL.md) - File templates and whether a policy file exists
 - [rule-process-npm-release](../rule-process-npm-release/SKILL.md) - Publishing the package the README advertises
+- [rule-process-changelog](../rule-process-changelog/SKILL.md) - Release notes generated from the commits
 - [How to make your open source popular](https://evilmartians.com/chronicles/how-to-make-your-open-source-popular) - The Evil Martians article this structure comes from

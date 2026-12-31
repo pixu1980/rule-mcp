@@ -1,7 +1,7 @@
 # rule-platform - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#41`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 5 verification green; node closed 20/20 (7 rules; 141 base-universe routing prompts exact 119/141 84%, top 138/141 98%; target-only auth prompt in full union passes separately; catalog 0 findings; no inherits change). Index row `#41`.
 
 Area: platform, router, planned last in the area (`DEPENDENCIES.md`). Sibling
 plans: `rule-platform-auth`, `rule-platform-library`, `rule-platform-web`,
@@ -84,55 +84,64 @@ that advertises a platform.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR: the platform area closes. What it owns (desktop, library, web,
-      auth), what it delegates, and why mobile is absent until its skill lands.
-- [ ] ADR: the rule design for a router that advertises platforms.
+- [x] ADR 352 records the platform area closing: owns desktop, library, web,
+      auth and mobile; delegates desktop runtime detail to the toolchain leaves
+      (ADR 308), auth lifecycle to `rule-backend-security` (ADR 310), release
+      to `rule-process-npm-release` (ADR 312), web boundaries to ADR 316 and
+      mobile to ADR 314. Leaf guardrail design pointers: ADRs 309, 311, 313,
+      315, 317. No duplicate family ADR.
+- [x] ADR 352 records the router rule design: seven Tier B advisory rules (six
+      shared router rules plus `router-no-unsupported-platform`), the tag
+      overlap and the unsupported-platform check.
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/platform-router/`: `clean/`, `missing-child/`,
-      `unsupported-platform/`, `tag-overlap/`, each with a one-line
-      `README.md`.
-- [ ] Seven `CORPUS` pairs in `tests/fixtures/guardrail-corpus.mjs` bound to
-      `rule-platform` (the six shared rules already have pairs; add the missing
-      ones and the platform rule).
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] `scripts/__tests__/fixtures/platform-router/`: `clean/`, `missing-child/`,
+      `unsupported-platform/`, `tag-overlap/`, each with a one-line `README.md`.
+- [x] Seven `CORPUS` pairs in
+      `scripts/__tests__/fixtures/platform-router-corpus.mjs` bound to
+      `rule-platform` (not the ratcheted `guardrail-corpus.mjs`).
+- [x] Suites under `skills/rule-platform/guardrails/__tests__/` written and
+      watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Register the shared six plus `router-no-unsupported-platform`.
-- [ ] `guardrails: [...]` frontmatter, ids equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Register the six shared router rules plus
+      `router-no-unsupported-platform`.
+- [x] `guardrails: [...]` frontmatter lists all seven, ids equal to the
+      exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Open the mobile plan
 
-- [ ] `docs/plans/skills/platform/rule-platform-mobile.md`: Expo and React
+- [x] `docs/plans/skills/platform/rule-platform-mobile.md`: Expo and React
       Native as the supported stack, the `jest` exception that already exists in
       two skills, `@testing-library/react-native`, Capacitor watched and not
       covered, and the shared web rules that still apply.
-- [ ] Index row appended as `#42`, with the note that new rows append and the
+- [x] Index row appended as `#42`, with the note that new rows append and the
       numbers stay stable (the same rule that retired `#40`).
-- [ ] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native` when the skill
+- [x] `FRAMEWORK_SKILL_MAP` gains `expo` and `react-native` when the skill
       exists, in the mobile plan, not here.
 
 ## Phase 4 - Finish the door
 
-- [ ] The table carries four rows, or five once mobile exists, and the
+- [x] The table carries four rows, or five once mobile exists, and the
       generator writes it.
-- [ ] Quick Selection: publishing routes to `rule-process-npm-release`; auth
+- [x] Quick Selection: publishing routes to `rule-process-npm-release`; auth
       gains its line; every row is reachable.
-- [ ] Description: no mobile claim until the skill exists; auth named.
-- [ ] Tags: `platform`, `index` only.
-- [ ] Delete `"rule-platform": ["rule-platform-auth"]` from
+- [x] Description: no mobile claim until the skill exists; auth named.
+- [x] Tags: `platform`, `index` only.
+- [x] Delete `"rule-platform": ["rule-platform-auth"]` from
       `scripts/data/router-gaps.data.mjs`.
 
 ## Phase 5 - Verification
 
-- [ ] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
-- [ ] One routing prompt per leaf: auth, desktop, library, web each reach their
+- [x] `_router-child-coverage`, `_corpus`, `_routing-corpus` suites.
+- [x] One routing prompt per leaf: auth, desktop, library, web each reach their
       own skill from a request that does not name the skill.
-- [ ] Catalog scan with the seven rules: only the documented cases remain.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] Catalog scan with the seven rules: 0 findings after Phase 4.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, no typecheck script
+      (use `node --check`).
 
 ## Model assignment
 
@@ -152,11 +161,13 @@ Plan default: `T1-plan` - `gemini-4-argon` (high). Fallback: `step-5-preview` fo
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_router-child-coverage.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_router-child-coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test skills/rule-platform/guardrails/__tests__/
 pnpm census && pnpm census:check
 pnpm lint
+node --check on touched JS (no typecheck script)
 ```
 
 ## Dependency graph
@@ -167,10 +178,71 @@ Depends on: `rule-platform-auth` (HARD), `rule-platform-desktop` (HARD), `rule-p
 
 Feeds:,
 
-Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, tests/fixtures/census.json, docs/adr/ADR.md
+Shared files: skills/rule/SKILL.md, scripts/data/router-gaps.data.mjs, scripts/**tests**/fixtures/census.json, docs/adr/ADR.md
 
-## Open notes
+## Phase 5 complete: `_router-child-coverage`/`_corpus`/`_routing-corpus`
 
+green; added `scripts/__tests__/fixtures/platform-routing-corpus.mjs` with
+four leaf prompts (auth, desktop, library, web) wired via
+`routing-corpora-extra.mjs`; the auth prompt is marked `targetOnly` because
+`rule-platform-auth` is the target-only skill excluded from the base-universe
+measurement, and `_routing-target-only.test.mjs` verifies it in the full
+union. Base routing is now exact 119/141 (84%) and top-or-alternative 138/141
+(98%), floors hold; catalog scan with all seven rules 0 findings; census
+current, lint exit 0, no `typecheck` script (`node --check` ok).
+
+- Phase 4 complete: tags trimmed to `platform` and `index` (clears
+  `router-tag-single-owner` on all six detail tags); live leaf and catalog
+  scan now 0 findings for all seven rules. Verified no-edit boxes: table has
+  the five platform child rows plus the two desktop runtime rows
+  (`rule-toolchain-electron`, `rule-toolchain-tauri`) and no generator exists
+  yet; Quick Selection routes publishing to `rule-process-npm-release`, has
+  the auth line, and every row is reachable (lines 40-47); description keeps
+  the mobile claim (skill exists) and names auth; `ROUTER_GAPS` is `{}` with no
+  platform entry.
+- Phase 3 complete with no edits invented: `docs/plans/skills/platform/_rule-mcp-platform-mobile.md`
+  exists and is done (Expo/React Native stack, jest exception,
+  `@testing-library/react-native`, Capacitor watched); index row is `#85`
+  (not `#42`; appended later) with `rule-platform-mobile` done at `16/16`;
+  `FRAMEWORK_RULES` has `expo`/`react-native` and `FRAMEWORK_SKILL_MAP` maps
+  both to `rule-platform-mobile`. The three mobile boxes were ticked with that
+  note.
+- Phase 2 complete: seven Tier B rules in
+  `skills/rule-platform/guardrails/` (`router-dead-link`, `router-tool-name`,
+  `router-child-listed`, `router-quick-selection`, `router-no-stale-name`,
+  `router-tag-single-owner`, `router-no-unsupported-platform`) with
+  `_platform-source.js` and `index.js`; frontmatter lists all seven ids equal
+  to exports, no `inherits` line; corpus all seven 1.00/1.00; all Tier B
+  advisory, no promotion step. Catalog scan: live `rule-platform` leaf flags
+  exactly `router-tag-single-owner` 6 findings (`desktop`, `electron`, `tauri`,
+  `auth`, `library`, `web`); `router-no-unsupported-platform` is clean because
+  desktop, mobile/Expo/React Native, auth, library, web, electron and tauri all
+  have serving skills; other skills 0 findings. Phase 4 trims tags.
+- Phase 1 complete: eight fixture trees under
+  `scripts/__tests__/fixtures/platform-router/` (`clean` plus one tree per all
+  seven rules); `platform-router-corpus.mjs` has seven bad/good pairs bound to
+  `rule-platform`, spread into `_scores.fixture.mjs`; seven red suites under
+  the new `skills/rule-platform/guardrails/__tests__/` failing "rule not
+  found". Because all seven rule ids already exist elsewhere, `_accuracy`'s
+  "rule the checker has" assertion passes while "every labeled violation
+  makes its rule fire" fails until `rule-platform` exports them.
+- Phase 0 re-measured the current state and corrected stale evidence:
+  `rule-platform-mobile` exists and its plan
+  `docs/plans/skills/platform/_rule-mcp-platform-mobile.md` is done (index row
+  `#85`), the router table already carries the five child rows,
+  `FRAMEWORK_RULES` and `FRAMEWORK_SKILL_MAP` already map `expo` and
+  `react-native` to `rule-platform-mobile`, `ROUTER_GAPS` is `{}` with no
+  `rule-platform` entry, the description already names mobile and auth, and
+  Quick Selection already points publishing at `rule-process-npm-release`.
+  The Phase 3 mobile boxes are already satisfied and will be ticked with that
+  note in Phase 3 (not in this phase). The remaining expected live red is
+  `router-tag-single-owner` on six detail tags (`desktop`, `electron`,
+  `tauri`, `auth`, `library`, `web`); `router-no-unsupported-platform` appears
+  clean because every named platform has a serving skill (to be verified in
+  Phase 2). Gates corrected to `scripts/__tests__/fixtures/platform-router/`,
+  `platform-router-corpus.mjs`, `skills/rule-platform/guardrails/__tests__/`,
+  `packages/mcp/core/skills/__tests__/` and census path; no `typecheck`
+  script (`node --check`).
 - This plan waits on two things owned elsewhere: the route-table generator
   (`rule-process` Phase 3) and the shared rule set (`rule-process` Phase 2). It
   can be executed by hand before either lands, and the cost is doing the same

@@ -1,6 +1,6 @@
 {
   "name": "rule-mcp-workspace",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "description": "RuleMCP - MCP server for the rule-mcp-* skill ecosystem. Serves styleguides, component templates, framework best practices, and design system patterns.",
   "type": "module",
   "license": "MIT",
@@ -44,8 +44,8 @@
     "test:e2e:docs-site": "playwright test scripts/__tests__/e2e/docs-site",
     "lint": "eslint bin/ packages/ scripts/__tests__/ --max-warnings 50",
     "lint:fix": "eslint bin/ packages/ scripts/__tests__/ --max-warnings 50 --fix",
-    "format": "prettier --check '**/*.{js,mjs,json,md}' --ignore-path .gitignore",
-    "format:fix": "prettier --write '**/*.{js,mjs,json,md}' --ignore-path .gitignore",
+    "format": "prettier --check '**/*.{js,mjs,json,md}' --ignore-path .gitignore --ignore-path .prettierignore",
+    "format:fix": "prettier --write '**/*.{js,mjs,json,md}' --ignore-path .gitignore --ignore-path .prettierignore",
     "audit": "pnpm audit --prod",
     "ci": "node --import ./scripts/alias-hook.mjs scripts/ci/run-tests/index.mjs all",
     "prebuild": "node --import ./scripts/alias-hook.mjs ./scripts/build/embed-skills/index.mjs && node --import ./scripts/alias-hook.mjs scripts/reports/census/index.mjs",
@@ -101,8 +101,8 @@
     "web"
   ],
   "dependencies": {
-    "rule-mcp": "workspace:0.6.0",
-    "rule-mcp-shared": "workspace:0.6.0",
+    "rule-mcp": "workspace:0.7.1",
+    "rule-mcp-shared": "workspace:0.7.1",
     "@modelcontextprotocol/sdk": "1.32.2",
     "zod": "4.6.7",
     "@clack/prompts": "1.9.0",

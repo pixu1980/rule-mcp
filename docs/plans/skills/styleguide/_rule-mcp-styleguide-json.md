@@ -1,6 +1,6 @@
 # rule-styleguide-json - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, sixteenth skill.
@@ -151,26 +151,26 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Remove the `package.json` section and link `rule-toolchain-pnpm`.
-- [ ] Add the I-JSON rules.
-- [ ] Add the `$schema` and versioning guidance.
-- [ ] Add the JSONC and JSON Lines sections with their sources.
-- [ ] Name JCS for canonical payloads.
-- [ ] State the Prettier settings.
+- [x] Remove the `package.json` section and link `rule-toolchain-pnpm`.
+- [x] Add the I-JSON rules.
+- [x] Add the `$schema` and versioning guidance.
+- [x] Add the JSONC and JSON Lines sections with their sources.
+- [x] Name JCS for canonical payloads.
+- [x] State the Prettier settings.
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the five rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the `.json` versus `.jsonc` split, since it decides how
+- [x] Add the five rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the `.json` versus `.jsonc` split, since it decides how
       a future JSON rule scopes itself.
 
 ### Phase 3 - Verification
 
-- [ ] Run the corpus gate.
-- [ ] Parse and validate the samples.
-- [ ] Run `prettier --check` on the samples.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the corpus gate.
+- [x] Parse and validate the samples.
+- [x] Run `prettier --check` on the samples.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -188,7 +188,7 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -196,6 +196,9 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the JSON corpus gate reports 100% for all five rules; `order.json`, `order.schema.json` and `settings.jsonc` parse in their dialect and pass the JSON guardrails; `order.json` validates against `order.schema.json` with `ajv-cli` 5.0.0 via `pnpm dlx`; `prettier --check` passes on all three samples with the `.prettierrc` `*.jsonc` override (`trailingComma: "none"`), which also keeps `turbo.jsonc` template aligned; `json-date-iso8601` skips JSON Schema documents, and the trailing-comma scan keeps non-whitespace string placeholders; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the JSON rules.
+- Phase 2 verified: five JSON guardrails added (`json-valid`, `json-no-comments`, `json-no-trailing-comma` Tier A; `json-schema-present`, `json-date-iso8601` Tier B), registered in `guardrails/index.js` and the SKILL frontmatter, with one unit suite each and 10 labeled corpus pairs. Corpus gate: `json-date-iso8601` bad 1 good 1 precision 1.00 recall 1.00; `json-no-comments` 1/1 1.00/1.00; `json-no-trailing-comma` 1/1 1.00/1.00; `json-schema-present` 1/1 1.00/1.00; `json-valid` 1/1 1.00/1.00. Tier A rules promoted. ADR 304 records the `.json`/`.jsonc` dialect split and comment-rule scope.
+- Phase 1 verified: `package.json` section removed and linked to `rule-toolchain-pnpm`; RFC 8259, ECMA-404, I-JSON RFC 7493, JSON Schema, JSONC (VS Code), JSON Lines and JCS RFC 8785 cited; I-JSON duplicate keys, safe-integer range and top-level object added; `$schema` and versioning added with examples; JSONC, JSON Lines and JCS sections added; Prettier settings (`.prettierrc`, `tabWidth: 2`, `printWidth: 180`) stated.
 - The ISO pages block automated fetch; the standards are cited by name and the
   rest of the sources are verified.
 - The duplicated manifest section is the only content removal; everything else

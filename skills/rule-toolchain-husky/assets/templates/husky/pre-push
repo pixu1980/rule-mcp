@@ -1,0 +1,3 @@
+pnpm lint
+git diff --check
+pnpm test

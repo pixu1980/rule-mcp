@@ -129,6 +129,14 @@ export default defineConfig([
       "no-console": ["warn", { allow: ["warn", "error", "log"] }],
       eqeqeq: ["error", "always"],
       curly: ["error", "all"],
+      // Six semantic JS rules owned by rule-styleguide-javascript; ESLint core
+      // enforces them so no duplicate guardrail is needed.
+      "no-var": "error",
+      "no-with": "error",
+      "no-eval": "error",
+      "no-new-wrappers": "error",
+      "prefer-rest-params": "error",
+      "no-extend-native": "error",
     },
   },
   {

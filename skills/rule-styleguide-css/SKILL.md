@@ -10,12 +10,24 @@ tags:
   - "responsive"
   - "design"
 frameworks: [all]
-guardrails: [css-comments-required, css-flex-first, external-css, no-css-classes, no-inline-styles]
+guardrails:
+  - css-comments-required
+  - css-flex-first
+  - css-layer-order
+  - css-nesting-depth
+  - css-no-ellipsis
+  - css-no-important
+  - css-unit-system
+  - external-css
+  - no-css-classes
+  - no-inline-styles
 ---
 
 # CSS Style Guide and Standards
 
 > **See also:** [`naming-and-file-tree.md`][rule-styleguide-naming](../rule-styleguide-naming/SKILL.md) for file naming conventions (`_Component.css`), `_` prefix rules, and project structure.
+
+**References:** [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) for practical syntax, [Baseline](https://web-platform-dx.github.io/web-features/) for support states, and [rule-styleguide-baseline](../rule-styleguide-baseline/SKILL.md) for the project support floor.
 
 ## Core mindset
 
@@ -50,6 +62,8 @@ guardrails: [css-comments-required, css-flex-first, external-css, no-css-classes
   }
 }
 ```
+
+Specifications: [CSS Cascade Layers](https://www.w3.org/TR/css-cascade-5/#layering) for `@layer`, and [CSS Custom Properties](https://www.w3.org/TR/css-variables-1/) for tokens. Which tokens exist belongs to [rule-ui-design-system](../rule-ui-design-system/SKILL.md); this skill consumes them.
 
 ## Selector Strategy - Element and Attribute Selectors Only
 
@@ -181,6 +195,25 @@ p {
   max-inline-size: 45ch;
 }
 ```
+
+### Logical properties (direction-safe layout)
+
+Use logical properties for anything beside text direction: `margin-inline`,
+`padding-block`, `border-inline-start`, `inset-inline`, `max-inline-size`, and
+`text-align: start`. They follow the document direction without an RTL override;
+the RTL policy belongs to [rule-styleguide-i18n](../rule-styleguide-i18n/SKILL.md)
+and this skill documents the syntax.
+
+```css
+[data-part="card"] {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  margin-inline-start: auto;
+  max-inline-size: 45ch;
+}
+```
+
+Specification: [CSS Logical Properties](https://www.w3.org/TR/css-logical-1/).
 
 ## Property ordering inside selectors
 
@@ -408,7 +441,26 @@ my-component {
 - Keep CSS ordering aligned with markup order.
 - Avoid ids inside reusable components.
 
-## One-liners that replace the workaround: clamp fluid type, aspect ratio, flex centering, auto-fit grid, color-scheme dark mode, line-clamp, sticky
+## Prose wraps, never truncates
+
+`css-no-ellipsis` rejects `text-overflow: ellipsis` and both `line-clamp` forms:
+a truncated name is a name the reader cannot finish. Let the label wrap instead;
+if the layout cannot fit it, change the layout. `text-wrap: balance` on headings
+and `text-wrap: pretty` on body copy are **widely available** and improve line
+breaks without hiding text.
+
+```css
+h2 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+```
+
+Specification: [MDN text-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap).
+
+## One-liners that replace the workaround: clamp fluid type, aspect ratio, flex centering, auto-fit grid, color-scheme dark mode, text-wrap, sticky
 
 Each of these replaces a pattern that used to need a wrapper, a media query
 stack, or JavaScript. They are available in every Baseline browser.
@@ -429,9 +481,6 @@ aspect-ratio: 16 / 9;
    wrapping flex row does not cover: identical tracks on every row */
 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 
-/* Truncate to a line count, ellipsis included */
-line-clamp: 3;
-
 /* Anchor scrolling, without window.scrollTo animation code */
 scroll-behavior: smooth;
 
@@ -439,7 +488,8 @@ scroll-behavior: smooth;
 color-scheme: light dark;
 
 /* Headings that break into even lines instead of one orphan word */
-text-wrap: balance; /* pretty: for body copy */
+text-wrap: balance; /* headings */
+text-wrap: pretty; /* body copy */
 
 /* Table headers that stay put while the body scrolls */
 th {
@@ -731,8 +781,8 @@ overflow belongs to the component, deliberately.
 sidebar on a large screen and wide on a small one. Breakpoints named after device
 categories encode an assumption about where a component will be placed. Prefer
 intrinsic layouts first, grid adding and removing columns by the minimum each
-item needs, and reach for a container query when a component genuinely has to
-restructure on its own width. **Breakpoints come from where the design stops
+item needs, and reach for a widely available container query when a component genuinely
+has to restructure on its own width. **Breakpoints come from where the design stops
 working**, found by narrowing until it does, not from a list of popular screen
 sizes. Viewport queries keep their place for page-level structure and for
 environmental preferences.
@@ -747,6 +797,16 @@ environmental preferences.
 
 - Define variables for every palette color.
 - Use numeric weights for palette steps: lower is brighter, higher is darker (`--color-primary-400` vs `--color-primary-800`).
+- Use `oklch()` for perceptually uniform palette steps and `color-mix(in oklch, ...)` for blends; both are **widely available** and defined by CSS Color 4.
+
+```css
+:root {
+  --brand: oklch(62% 0.18 250);
+  --brand-soft: color-mix(in oklch, var(--brand) 20%, white);
+}
+```
+
+Specification: [CSS Color 4](https://www.w3.org/TR/css-color-4/).
 
 ## Typography rules
 
@@ -758,6 +818,62 @@ environmental preferences.
 
 - Use `<figure>` for composed images and shapes.
 - Prefer responsive media handled by HTML when possible.
+
+## Modern CSS features
+
+Each entry names its support state, the mechanism it replaces and where to check
+the floor.
+
+### `@scope` and `:has()`
+
+- **`:has()` is widely available**: select an element by what it contains, for
+  example `[data-part="field"]:has([aria-invalid="true"])` styles the field
+  around an invalid input without a state class.
+- **`@scope` is newly available**: limit a block to a subtree with
+  `@scope ([data-part="card"]) to ([data-part="body"])`, instead of prefixing
+  every selector by hand. Check the floor before relying on it.
+
+### Theming with `light-dark()`
+
+`color-scheme: light dark` tells the user agent to theme controls and
+scrollbars; `light-dark(light, dark)` picks a color from the active scheme
+without duplicating every rule. Both are **widely available**.
+
+```css
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #111);
+  --ink: light-dark(#111, #fff);
+}
+body {
+  color: var(--ink);
+  background: var(--surface);
+}
+```
+
+### Anchor positioning, starting style and view transitions
+
+- **Anchor positioning** (`position-anchor`, `anchor()`, `position-area`) is
+  **newly available**: position a tooltip, popover or menu against its trigger
+  without JavaScript; keep a fallback on a floor without it.
+- **`@starting-style` is newly available**: give an element a before-change
+  style so a transition runs when it first renders or leaves `display: none`.
+- **View transitions** (`view-transition-name`, `::view-transition-*`) are
+  **newly available**: animate between two DOM states in one document;
+  feature-detect and keep a no-transition path on older floors.
+
+### Grid, fluid values, dialog and popover
+
+- **Subgrid** is **widely available** and is grid case 2 above: a child aligns to
+  its parent's tracks.
+- **`min()`, `max()` and `clamp()`** are **widely available** for bounds inside a
+  single value instead of a breakpoint for every width.
+- **`popover` and `dialog`** are **widely available**: style `::backdrop` for the
+  backdrop and `:popover-open` for an open popover, keeping native focus and
+  dismissal instead of rebuilding them in JavaScript.
+
+Reference: [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) and
+[Baseline](https://web-platform-dx.github.io/web-features/).
 
 ## Motion and performance
 
@@ -772,11 +888,31 @@ environmental preferences.
 - Disable `pointer-events` only when necessary.
 - See [`a11y.md`][rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) for the full accessibility guide.
 
-## Tooling and scaling options
+## Boundaries
 
-- A preprocessor can help modularity but is optional.
-- A design system helps define tokens and global rules.
-- A postprocessor can help with prefixing, minification, and policy enforcement.
+| Concern              | Owner                                                            | What this skill does         |
+| -------------------- | ---------------------------------------------------------------- | ---------------------------- |
+| Which tokens exist   | [rule-ui-design-system](../rule-ui-design-system/SKILL.md)       | consumes them                |
+| RTL logical property | [rule-styleguide-i18n](../rule-styleguide-i18n/SKILL.md)         | documents the syntax         |
+| Focus, contrast      | [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md)         | consumes the states          |
+| Support floor        | [rule-styleguide-baseline](../rule-styleguide-baseline/SKILL.md) | cites the state of a feature |
+| `data-part` naming   | [rule-styleguide-html](../rule-styleguide-html/SKILL.md)         | selects on it                |
+
+## Tooling
+
+- **Property ordering** is enforced, not requested. Stylelint with the
+  `stylelint-order` plugin's `order/properties-order` rule encodes the nine groups
+  above, so a declaration out of order fails lint instead of review.
+- **Minification and prefixes** come from lightningcss. It handles vendor
+  prefixes and minification from the project's declared browser targets,
+  matching the bundler plans instead of keeping a second list.
+- **CSS linting** uses stylelint as the single CSS linter. Configure only the
+  rules this skill states (property order, duplicate declarations, descending
+  specificity, comment policy) and leave formatting to Prettier. Stylelint is a
+  new dependency recorded in the project tooling.
+- A preprocessor is optional; native CSS nesting, custom properties and cascade
+  layers cover modularity without one. A design system still defines the token
+  set, while these rules own syntax and mechanics.
 
 ---
 

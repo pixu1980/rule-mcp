@@ -66,6 +66,11 @@ One release ships per completed plan group, or on demand when the owner asks. Th
 follows the commit rules above, and no fixed calendar date is promised. Each release job
 attests the tarball and `SHA256SUMS` with GitHub build provenance.
 
+On demand, the owner can ship several completed plan groups in one release: v0.7.0 does
+this at the owner's request, carrying the complete skills catalog, intercom adapters,
+intercom team and zero trust in one release. One release per plan group is the default;
+this on-demand release is the exception used here.
+
 ## What CI does
 
 The tag starts `.github/workflows/release.yml`:

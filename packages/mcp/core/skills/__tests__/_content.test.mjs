@@ -80,6 +80,25 @@ for (const required of ["new Set(", "Set.has", "for...of", "node:fs", "throw new
   assert.ok(jsStyleguide.includes(required), `rule-styleguide-javascript must cover ${required}`);
 }
 
+const processRouterSkill = skillDoc("rule-process");
+for (const required of ["../rule-process-tdd/SKILL.md", "Need to write a failing test first?"]) {
+  assert.ok(processRouterSkill.includes(required), `rule-process must route to rule-process-tdd via ${required}`);
+}
+
+const processTddSkill = skillDoc("rule-process-tdd");
+for (const required of [
+  "Test Desiderata",
+  "Structure-insensitive",
+  "node:test",
+  "Vitest is the default",
+  "Jest stays the Expo and React Native exception",
+  "rule-devops-testing",
+  "rule-styleguide-a11y",
+  "a11y-test-components",
+]) {
+  assert.ok(processTddSkill.includes(required), `rule-process-tdd must cover ${required}`);
+}
+
 await loadAllSkills(true);
 const tools = listTools();
 assert.ok(

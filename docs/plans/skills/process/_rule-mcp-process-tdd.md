@@ -1,7 +1,7 @@
 # rule-process-tdd - best-practice implementation plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
+Status: `done`
+Notes: Phase 4 verification green; links and commands checked (`pnpm test` example corrected). Index row `#42`.
 
 Area: process. Order: reverse alphabetical, thirtieth skill, and the first of
 the process area.
@@ -117,13 +117,13 @@ sections that survive, rewritten where the evidence demands it:
 
 A boundary table closes the section, so the reader knows where to go next:
 
-| Question                                           | Owner                                      |
-| -------------------------------------------------- | ------------------------------------------ |
-| Which runner, config, mocking                      | `rule-devops-testing`                      |
-| Coverage thresholds and the CI gate                | `rule-devops-testing`                      |
-| What to cover and how to name the test             | this skill                                 |
-| a11y criteria, tools and the Playwright spec shape | `rule-styleguide-a11y`                     |
-| E2E journeys that protect the product              | `rule-devops-testing`, `rule-process-bmad` |
+| Question                                           | Owner                                     |
+| -------------------------------------------------- | ----------------------------------------- |
+| Which runner, config, mocking                      | `rule-devops-testing`                     |
+| Coverage thresholds and the CI gate                | `rule-devops-testing`                     |
+| What to cover and how to name the test             | this skill                                |
+| a11y criteria, tools and the Playwright spec shape | `rule-styleguide-a11y`                    |
+| E2E journeys that protect the product              | `rule-devops-testing`, `rule-method-bmad` |
 
 ## Workstream B - The merged legacy block
 
@@ -254,32 +254,32 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Delete the merged legacy block and restore a single `<h1>`.
-- [ ] Repoint the three dangling references.
-- [ ] Write the boundary table between this skill and its neighbors.
-- [ ] Write the twelve-properties section.
-- [ ] Replace the a11y tooling with the reference and correct the template name.
+- [x] Delete the merged legacy block and restore a single `<h1>`.
+- [x] Repoint the three dangling references.
+- [x] Write the boundary table between this skill and its neighbors.
+- [x] Write the twelve-properties section.
+- [x] Replace the a11y tooling with the reference and correct the template name.
 
 ### Phase 2 - Router and runner
 
-- [ ] Add the row and the quick-selection entry to `rule-process/SKILL.md`.
-- [ ] Add the router coverage test.
-- [ ] State the `node:test` admission here, and carry the companion edit in
+- [x] Add the row and the quick-selection entry to `rule-process/SKILL.md`.
+- [x] Add the router coverage test (shared `_router-child-coverage.test.mjs` already covers every `rule-process-*` child; content test asserts the table row and quick-selection entry).
+- [x] State the `node:test` admission here, and carry the companion edit in
       `rule-devops-testing`.
-- [ ] Extend the required-content assertion in `_content.test.mjs`.
+- [x] Extend the required-content assertion in `_content.test.mjs`.
 
 ### Phase 3 - Guardrails
 
-- [ ] Implement the four rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
-- [ ] Write the ADR if the runner rule or the rule family turns out to be
-      structural.
+- [x] Implement the four rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
+- [x] Write the ADR if the runner rule or the rule family turns out to be
+      structural (not structural; recorded in Open notes).
 
 ### Phase 4 - Verification
 
-- [ ] Run the gates below.
-- [ ] Check every relative link and every command in the skill.
+- [x] Run the gates below.
+- [x] Check every relative link and every command in the skill.
 
 ## Model assignment
 
@@ -298,10 +298,10 @@ Plan default: `T7-author` - `qwen3.8-max`. Fallback: `step-5-preview` for author
 ## Verification gates
 
 ```bash
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_content.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/guardrails/__tests__/_false-positives.test.mjs
-node --import ./scripts/alias-hook.mjs --test tests/docs/link-integrity.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_content.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_scores.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/link-integrity.test.mjs
 pnpm census
 pnpm lint
 pnpm test
@@ -309,6 +309,37 @@ pnpm test
 
 ## Open notes
 
+- Phase 1 complete: merged legacy block deleted and single `<h1>` restored;
+  dangling references replaced by the `rule-devops-testing` owner link; boundary
+  table and twelve Test Desiderata properties added; a11y section points at
+  `rule-styleguide-a11y` and names the four catalog templates
+  (`a11y-test-basic`, `a11y-test-forms`, `a11y-test-components`,
+  `playwright-config`); body 121 lines.
+- Phase 2 complete: row and quick-selection entry link `rule-process-tdd`; the
+  shared `_router-child-coverage.test.mjs` already enforces every
+  `rule-process-*` child link (no duplicate test added); runner rule in the
+  skill and the companion paragraph in `rule-devops-testing` admit `node:test`
+  and keep Jest as the Expo/React Native exception; `_content.test.mjs` asserts
+  the router entry and the tdd load-bearing strings.
+- Phase 3 complete: four rules under `skills/rule-process-tdd/guardrails/`
+  (`tdd-no-focused-test`, `tdd-no-assertionless-test`,
+  `tdd-no-tautological-assert`, `tdd-no-mocked-subject`) with `_test-source.js`
+  helper, `index.js` and matching frontmatter. Corpus gate before promotion:
+  each rule `bad 1 good 1 precision 1.00 recall 1.00`; Tier A rules
+  `tdd-no-focused-test` and `tdd-no-assertionless-test` promoted, Tier B rules
+  stay advisory. `docs/19-guardrails.md` and census regenerated (`267 guardrail
+rules owned by 54 of the 90 skill directories`). ADR not written: the runner
+  rule and the four file-scoped test-file guardrails are not structural
+  decisions.
+- Phase 4 complete: gates green (four rule suites, skills corpus/content,
+  guardrail accuracy/coverage, link-integrity); every relative link resolves
+  and the only command example was corrected from `pnpm test` to
+  `node --import ./scripts/alias-hook.mjs --test`; census current and lint
+  clean; no `typecheck` script, used `node --check`.
+- Path corrections: verification gates use `packages/mcp/core/...`; the plan's
+  `docs/15-guardrails.md` is `docs/19-guardrails.md`, and fixtures/corpus live
+  under `scripts/__tests__/fixtures/` with `process-tdd-corpus.mjs` spread into
+  the scores fixture (not the ratcheted `guardrail-corpus.mjs`).
 - The twelve properties have no rank in the source. Beck states the oppositions
   and says some properties support each other, so the table keeps his order and
   names the trade rather than asserting an order he does not.

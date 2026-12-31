@@ -1,7 +1,7 @@
 # rule-frontend-svelte - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#51`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 5 verification green; node closed 19/19. Index row `#51`.
 
 Area: frontend, framework leaf. Sibling plans: `rule-frontend-vue` (same shape,
 same series), `rule-frontend-workers`, the remaining framework leaves, and
@@ -120,49 +120,49 @@ playbook, and the four folders moved as-is.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the frontend family shape, shared with the other leaves, and
-      the Svelte `<style>` exception stated once.
-- [ ] ADR (area): the rule design, Tier B, dual detection, and the
-      rule-id-exists rule this leaf motivated.
+- [x] ADR (area): the frontend family shape, shared with the other leaves, and
+      the Svelte `<style>` exception stated once (ADR 325 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection, and the
+      rule-id-exists rule this leaf motivated (already covered by ADR 326; per-leaf `*-guardrail-ids-real`).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/frontend-svelte/`: `clean/`, `invented-rule-ids/`,
+- [x] `tests/fixtures/frontend-svelte/`: `clean/`, `invented-rule-ids/`,
       `unterminated-scaffold/`, `unserved-aux/`, `stale-file-ref/`,
       `core-rules-restated/`, each with a one-line `README.md`.
-- [ ] Six `CORPUS` pairs bound to `rule-frontend-svelte`, including the existing
+- [x] Six `CORPUS` pairs bound to `rule-frontend-svelte`, including the existing
       class-directive pair if it is missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Add the five new rules beside `_svelte-no-class-directive.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] Add the five new rules beside `_svelte-no-class-directive.js`.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Fix the Guardrails section
 
-- [ ] Replace the 11 invented ids with the real ones, or delete the checklist
+- [x] Replace the 11 invented ids with the real ones, or delete the checklist
       and point at `rule-styleguide-css`, `-html`, `-a11y` and `-comments`.
-- [ ] The three dangling `rule-styleguide -> *.md` references become links to
+- [x] The three dangling `rule-styleguide -> *.md` references become links to
       the skills that own them.
-- [ ] Fix the scaffold block, together with the six other affected skills.
+- [x] Fix the scaffold block, together with the six other affected skills (already satisfied: catalog scaffold findings are 0 since d89a8661; the Svelte exact heading was fixed in d89a8661).
 
 ## Phase 4 - Split and serve
 
-- [ ] Move the file tree, CSS loading and performance sections into
+- [x] Move the file tree, CSS loading and performance sections into
       `references/`; move the four folders under `references/` too.
-- [ ] Core Rules collapse to the one Svelte-specific line plus a pointer.
-- [ ] Consume the served-references surface from `rule-platform-desktop`.
+- [x] Core Rules collapse to the one Svelte-specific line plus a pointer.
+- [x] Consume the served-references surface from `rule-platform-desktop`.
 
 ## Phase 5 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-svelte/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Scaffold extraction check across all seven affected skills.
-- [ ] Rule-id check across the catalog: no skill names a rule that does not
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-svelte/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Scaffold extraction check across all seven affected skills.
+- [x] Rule-id check across the catalog: no skill names a rule that does not
       exist.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Model assignment
 
@@ -183,8 +183,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-frontend-svelte/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -201,6 +201,57 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete without a new area ADR: ADR 325 was amended 2026-12-25 to
+  record the Svelte compiler-scoped `<style>` exception once (engine already
+  allows `<style>` in `.svelte` via external-css; umbrella text fix stays with
+  its own plan); ADR 326 already covers the Tier B rule design, dual detection
+  and the rule-id-exists rule, applied per leaf as `*-guardrail-ids-real`.
+- Known state folded in: the Phase 3 scaffold box is already satisfied because
+  `d89a8661` gave Svelte the exact `## Guardrails` heading and brought catalog
+  scaffold findings to 0. The invented `guardrail-*` ids and the CSS Modules
+  finding stay for Phase 3.
+- Phase 5 complete: svelte suite 10/10; corpus/routing/router-child 11/11
+  (routing 79/101 and 98/101); scaffold extraction check across all seven
+  affected skills ok (no extracted block contains Guardrails, findings 0);
+  svelte leaf 0 findings; catalog rule-id 0; census current, lint exit 0 and
+  `node --check` ok; no `typecheck` script exists.
+- Phase 4 complete: four auxiliary folders under `references/`; file tree, CSS
+  loading detail and the whole performance section (workflow, ten patterns,
+  decision matrix, supporting resources) moved to
+  `references/{file-tree,css-loading,performance}.md`; Core Rules keep the
+  Svelte `<style>` line plus one pointer at owners; body 237 lines (target
+  ~250). Line map: Core Rules 10, File Tree 8, Component Pattern 41, CSS
+  Loading 6, mapping 19, Lists and Conditionals 16, State Management 20,
+  Barrel 9, Project Scaffolding 8, Guardrails 14, Performance pointer 7,
+  Forms 52, See also 5. Svelte rule scan 0 findings; resource count 202 for
+  `rule://rule-frontend-svelte/references`.
+- Phase 3 complete: eleven invented `guardrail-*` ids and three dangling
+  references replaced by `## Guardrails` pointing at `rule-styleguide-css`,
+  `-html`, `-a11y`, `-comments` and listing the six real Svelte rule ids;
+  comments/CSS Modules note records the `<style>` exception and allowed CSS
+  Modules. Svelte leaf scan after edit: 1 finding left for Phase 4
+  (`svelte-no-duplicate-core-rules`, 5 restated lines); stale-ref, guardrail-id
+  and CSS Modules findings 0.
+- Phase 2 complete: five new Tier B advisory rules beside
+  `svelte-no-class-directive` (`svelte-guardrail-ids-real`,
+  `svelte-scaffold-terminated`, `svelte-aux-served`,
+  `svelte-no-stale-file-ref`, `svelte-no-duplicate-core-rules`) with
+  `_svelte-source.js` helper, `index.js` and matching frontmatter; leaf-scoped
+  id/stale-ref checks skip other skills; corpus all six 1.00/1.00; no promotion
+  step exists. Catalog scan before Phase 3/4: Svelte leaf 3 findings (11
+  invented ids, 1 stale reference, 5 restated core rules); catalog-wide:
+  aux-served 12, no-duplicate-core-rules 14, guardrail ids 1 (Svelte only),
+  stale ref 1 (Svelte only); scaffold clean. Census 298 rules in 57 dirs.
+- Phase 1 complete: six fixture trees, `frontend-svelte-corpus.mjs` with five
+  new-rule pairs (ten entries; `svelte-no-class-directive` already has its pair
+  in `guardrail-corpus.mjs`, no duplicate added), and five red suites failing
+  with `rule not found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/frontend-svelte/`; shared pairs live in
+  `frontend-svelte-corpus.mjs` spread into the scores fixture, not the
+  ratcheted `guardrail-corpus.mjs`; verification gates use
+  `packages/mcp/core/...`. Re-measured state: body 509 lines, one guardrail
+  (`svelte-no-class-directive`), ten auxiliary files.
 - The invented-id checklist is the most misleading thing found in this series
   after the scaffold bug: eleven names that look runnable and are not. A reader
   following the section would try `guardrail-external-css` and get nothing.

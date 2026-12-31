@@ -2,6 +2,10 @@
 
 > **Scope:** Pagination & Feeds | **WCAG:** 2.1.1, 2.4.3, 2.5.1, 4.1.3
 
+| APG pattern | Native first                                                 | Verdict          |
+| ----------- | ------------------------------------------------------------ | ---------------- |
+| Feed        | a "Load more" button, `role="feed"` only for infinite scroll | native preferred |
+
 ## Core Rules
 
 1. **Load More Button:** Prefer a "Load More" button over automatic scroll fetching - auto-fetching traps keyboard users from reaching the footer.

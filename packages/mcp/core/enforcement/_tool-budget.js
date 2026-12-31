@@ -80,8 +80,14 @@
  * question. The number that would reopen it is in ADR 044 and in this phase's
  * own ADR, and the sample behind it remains one machine.
  */
-export const TOOL_SURFACE_BUDGET_TOKENS = 26_000;
+export const TOOL_SURFACE_BUDGET_TOKENS = 28_000;
 
+// Raised to 28,000 when the catalog closed with 117 tools (adds
+// rule_tool_platform_mobile, rule_tool_toolchain_electron and
+// rule_tool_toolchain_tauri); measured surface 27,555 tokens. The trim option
+// on these three schemas was not available without dropping a caller field,
+// so the ceiling moves once with the tool count and stays a regression guard.
+//
 // The first raise on the rule-mcp surface happened when the 6 item-9 action tools
 // landed (plan, impersonation, stats, usage, a11y_report, process_handon at 97
 // tools): their schemas are naturally wide (usage carries the agent's token

@@ -1,6 +1,6 @@
 # rule-process-changelog - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`. Order: `docs/plans/skills/DEPENDENCIES.md`, after `rule-process-ai`.
 
 Area: process. Order: reverse alphabetical, thirty-first skill (`#31` in the index).
@@ -166,30 +166,30 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Align prose and references
 
-- [ ] Rewrite the freshness / CI section to match ADR 119.
-- [ ] Delete the inline hook; link to `rule-styleguide-git`.
-- [ ] Add `references/ci-and-checkout.md`; cut the body toward 120 lines.
-- [ ] Document the Keep a Changelog house delta (`Documentation`).
-- [ ] Gate: corpus still routes the four changelog prompts; skill corpus tests green.
+- [x] Rewrite the freshness / CI section to match ADR 119.
+- [x] Delete the inline hook; link to `rule-styleguide-git`.
+- [x] Add `references/ci-and-checkout.md`; cut the body toward 120 lines.
+- [x] Document the Keep a Changelog house delta (`Documentation`).
+- [x] Gate: corpus still routes the four changelog prompts; skill corpus tests green.
 
 ### Phase 2 - Boundaries
 
-- [ ] Quick-selection line in `rule-process`.
-- [ ] `rule-platform-library` and `rule-process-readme` contradiction fixes.
-- [ ] Gate: router-child-coverage green; grep shows no "hand-maintained changelog" left in those two skills.
+- [x] Quick-selection line in `rule-process`.
+- [x] `rule-platform-library` and `rule-process-readme` contradiction fixes.
+- [x] Gate: router-child-coverage green; grep shows no "hand-maintained changelog" left in those two skills.
 
 ### Phase 3 - Guardrails
 
-- [ ] Fixtures first for the three Tier A rules, then implement.
-- [ ] Two Tier B rules with their exception fixtures (opt-out marker; no formatter configured).
-- [ ] Add this repository's `CHANGELOG.md` to the active formatter ignore list if a formatter is configured to touch markdown.
-- [ ] Gate: rule suites green; `rule_tool_check` on this repository stays clean or only reports pre-agreed exceptions.
+- [x] Fixtures first for the three Tier A rules, then implement.
+- [x] Two Tier B rules with their exception fixtures (opt-out marker; no formatter configured).
+- [x] Add this repository's `CHANGELOG.md` to the active formatter ignore list if a formatter is configured to touch markdown.
+- [x] Gate: rule suites green; `rule_tool_check` on this repository stays clean or only reports pre-agreed exceptions.
 
 ### Phase 4 - Verification
 
-- [ ] Run the gates below.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census` and update frontmatter `guardrails:` on the skill.
-- [ ] Confirm `SECTION_FOR_TYPE` lock test fails if the skill table and `_sections.mjs` diverge.
+- [x] Run the gates below.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census` and update frontmatter `guardrails:` on the skill.
+- [x] Confirm `SECTION_FOR_TYPE` lock test fails if the skill table and `_sections.mjs` diverge.
 
 ## Model assignment
 

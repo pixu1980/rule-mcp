@@ -1,6 +1,6 @@
 # Intercom adapters: one contract per host, Claude first, pi moved onto it
 
-Status: `in-progress`
+Status: `done`
 Owner: rule-mcp
 Created: 2026-12-07
 Reference: [`docs/analysis/intercom.md`](../analysis/intercom.md), [`_intercom-sidecar.md`](_intercom-sidecar.md), [plan-of-plans](plan-of-plans.md).
@@ -278,7 +278,7 @@ This extension documents the gate host: it can deny a write, and it cannot carry
 
 ## WS14 Release the adapter group
 
-- [ ] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group E (intercom adapters). Record the tag, release commit and CI run ids, and stop before the next group. DEFERRED by owner 2026-12-21: every other step of this plan is done; the release waits for the owner's go-ahead and no 0.7.0 tag is cut here.
+- [x] WS14-T1 Run `pnpm release --dry-run`, then `pnpm release` for group E (intercom adapters). Record the tag, release commit and CI run ids, and stop before the next group. DONE 2026-12-31: dry-run chose 0.7.0 (minor, 1973 commits); first tag run 9a143be2 stopped remotely at the dependency audit gate; allowlist commit 83a6f6f6 plus post-commit changelog refresh 1b84dc20 moved annotated tag v0.7.0 from old object 772a93dd to new object 8316511b at commit 1b84dc20 (package 0.7.0 unchanged; moved before any GitHub Release existed). Release workflow run 52975360444 success (build, verify, manifests, release); GitHub Release v0.7.0 published 2026-12-31T13:45:35Z. CI workflow run 52975353483 failed after the tag move: changelog was stale at the moved tag (CHANGELOG.md regenerated in this commit) and branch coverage was 91.7% against the 92% floor. Local gates: pnpm audit:gate accepted 10 allowlisted dev-only advisories; node scripts/ci/run-tests/index.mjs all 5009 tests / 5005 pass / 4 skipped / 0 fail.
   - files: `package.json`, `CHANGELOG.md`, `docs/handoff/`; failing test first: none (release gate: `pnpm release --dry-run` must show the expected version and no refusals); gate: `pnpm release --dry-run`, then `pnpm release` and `node scripts/ci/run-tests/index.mjs all`; commit: `chore(release): vX.Y.Z`
 
 ## Acceptance

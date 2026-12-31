@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { getSkillsDirs as getSkillsDirectories } from "../cli/paths/index.js";
 import { readSkill } from "../tools/router/index.js";
 import { projectBody } from "./_read-project.js";
+import { serveSkillResource } from "./_skill-resource.js";
 
 /** One JSON body, the shape half of this module's answers share. */
 const json = (uri, value) => ({ contents: [{ uri, mimeType: "application/json", text: JSON.stringify(value, null, 2) }] });
@@ -126,20 +127,13 @@ export async function serveResource(uri) {
   // ── Dynamic: rule://<skill-name> or rule://<skill-name>/<part> ──
   // Both protocol spellings are accepted: `rulemcp://` is the alias a released
   // client may still send.
-  const m = uri?.match(/^(?:rulemcp|rule):\/\/(rule-(?:mcp-)?(?:[a-z0-9]+-)*[a-z0-9]+)(?:\/(\w+))?$/u);
+  const m = uri?.match(/^(?:rulemcp|rule):\/\/(rule-(?:mcp-)?(?:[a-z0-9]+-)*[a-z0-9]+)(?:\/(.+))?$/u);
 
   if (m) {
-    const [, skillName, section] = m;
-    const content = readSkill(skillName);
+    const answer = serveSkillResource(uri, m[1], m[2]);
 
-    if (content) {
-      if (section === "summary") {
-        const lines = content.split("\n").slice(0, 30).join("\n");
-
-        return { contents: [{ uri, mimeType: "text/markdown", text: `# ${skillName} (summary)\n\n${lines}\n\n...` }] };
-      }
-
-      return { contents: [{ uri, mimeType: "text/markdown", text: content }] };
+    if (answer) {
+      return answer;
     }
   }
 

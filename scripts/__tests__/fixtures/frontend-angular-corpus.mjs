@@ -1,0 +1,108 @@
+/** Labeled pairs for the six new rule-frontend-angular guardrails (angular-no-ngclass already has its pair). */
+
+const SKILL = "rule-frontend-angular";
+const ANGULAR_BODY = "skills/rule-frontend-angular/SKILL.md";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, fileList?: string[], ruleIds?: string[], why: string, code: string}>} */
+export const FRONTEND_ANGULAR_CORPUS = [
+  {
+    rule: "angular-no-ngmodule",
+    skill: SKILL,
+    label: "bad",
+    fileName: "src/app/app.module.ts",
+    why: "an @NgModule decorator remains in a standalone-components codebase",
+    code: "@NgModule({ declarations: [AppComponent] })\nexport class AppModule {}\n",
+  },
+  {
+    rule: "angular-no-ngmodule",
+    skill: SKILL,
+    label: "good",
+    fileName: "src/app/app.component.ts",
+    why: "the component bootstraps standalone without an NgModule",
+    code: '@Component({ selector: "app-root", standalone: true, template: "" })\nexport class AppComponent {}\n',
+  },
+  {
+    rule: "angular-guardrail-ids-real",
+    skill: SKILL,
+    label: "bad",
+    fileName: ANGULAR_BODY,
+    ruleIds: ["angular-no-ngclass"],
+    why: "the checklist names a guardrail id that no folder exports",
+    code: "- [ ] **guardrail-no-css-classes**: CSS uses element selectors only.\n",
+  },
+  {
+    rule: "angular-guardrail-ids-real",
+    skill: SKILL,
+    label: "good",
+    fileName: ANGULAR_BODY,
+    ruleIds: ["angular-no-ngclass"],
+    why: "the checklist names a rule id that is exported",
+    code: "- [ ] **angular-no-ngclass**: templates avoid ngClass.\n",
+  },
+  {
+    rule: "angular-css-modules-consistent",
+    skill: SKILL,
+    label: "bad",
+    fileName: ANGULAR_BODY,
+    why: "the body forbids CSS Modules that the engine rule allows",
+    code: "- [ ] **external-css**: No CSS-in-JS, no CSS Modules, no Tailwind.\n",
+  },
+  {
+    rule: "angular-css-modules-consistent",
+    skill: SKILL,
+    label: "good",
+    fileName: ANGULAR_BODY,
+    why: "the body accepts CSS Modules alongside Angular styleUrl",
+    code: "CSS Modules are allowed beside Angular styleUrl and external component CSS.\n",
+  },
+  {
+    rule: "angular-scaffold-terminated",
+    skill: SKILL,
+    label: "bad",
+    fileName: ANGULAR_BODY,
+    why: "a decorated Guardrails heading cannot terminate the scaffold block",
+    code: "## Project Scaffolding\n\nGenerate config.\n\n## Guardrails (Testable Assertions)\n\n- [ ] check\n",
+  },
+  {
+    rule: "angular-scaffold-terminated",
+    skill: SKILL,
+    label: "good",
+    fileName: ANGULAR_BODY,
+    why: "the exact Guardrails heading terminates the scaffold block",
+    code: "## Project Scaffolding\n\nGenerate config.\n\n## Guardrails\n\n- [ ] check\n",
+  },
+  {
+    rule: "angular-aux-served",
+    skill: SKILL,
+    label: "bad",
+    fileName: ANGULAR_BODY,
+    fileList: ["skills/rule-frontend-angular/SKILL.md", "skills/rule-frontend-angular/checklists/decision-matrix.md"],
+    why: "an auxiliary file under checklists/ is neither served nor declared",
+    code: "## Tools\n\nNo auxiliary file is named here.\n",
+  },
+  {
+    rule: "angular-aux-served",
+    skill: SKILL,
+    label: "good",
+    fileName: ANGULAR_BODY,
+    fileList: ["skills/rule-frontend-angular/SKILL.md", "skills/rule-frontend-angular/references/decision-matrix.md"],
+    why: "the moved reference is served by the references resource",
+    code: "## Tools\n\nReferences live under references/.\n",
+  },
+  {
+    rule: "angular-no-duplicate-core-rules",
+    skill: SKILL,
+    label: "bad",
+    fileName: ANGULAR_BODY,
+    why: "the body restates the shared markup and CSS core rules",
+    code: "1. **Zero CSS classes** - only element selectors.\n2. **Zero inline styles** - external CSS files.\n",
+  },
+  {
+    rule: "angular-no-duplicate-core-rules",
+    skill: SKILL,
+    label: "good",
+    fileName: ANGULAR_BODY,
+    why: "the core rules collapse to one pointer at the owners",
+    code: "The inherited markup and CSS rules live in rule-styleguide-css and rule-styleguide-html.\n",
+  },
+];

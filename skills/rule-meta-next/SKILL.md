@@ -6,7 +6,17 @@ tags:
   - "frontend"
   - "meta"
   - "next"
+  - "ssr"
+  - "ssg"
+  - "routing"
 frameworks: [next, react]
+guardrails:
+  - meta-no-duplicate-core-rules
+  - meta-no-stale-file-ref
+  - meta-no-stale-skill-id
+  - meta-owner-named
+  - meta-router-linked
+  - meta-scaffold-terminated
 ---
 
 # rule-meta-next - Next.js Applications with rule-mcp Principles
@@ -27,35 +37,10 @@ zero CSS classes, zero inline styles, semantic HTML, barrel file tree.
 
 ## File Tree Convention (App Router)
 
-```
-project/
-├── src/
-│   ├── app/
-│   │   ├── layout.js          <- Root layout (required)
-│   │   ├── page.js            <- Home page
-│   │   ├── loading.js         <- Loading UI (Suspense boundary)
-│   │   ├── error.js           <- Error UI (Error boundary)
-│   │   ├── not-found.js       <- 404 UI
-│   │   ├── about/
-│   │   │   └── page.js
-│   │   ├── blog/
-│   │   │   ├── layout.js      <- Blog section layout
-│   │   │   ├── page.js        <- Blog list
-│   │   │   └── [slug]/
-│   │   │       └── page.js    <- Dynamic route: /blog/hello-world
-│   │   └── api/
-│   │       └── hello/
-│   │           └── route.js   <- API route: /api/hello
-│   ├── components/            <- Shared UI components
-│   ├── lib/                   <- Pure business logic, data fetching
-│   └── __tests__/
-├── public/
-│   ├── favicon.ico
-│   └── images/
-├── next.config.js
-├── package.json
-└── jsconfig.json
-```
+Keep the `app/` route conventions: `layout.js`, `page.js`, `loading.js`,
+`error.js`, `not-found.js`, `[slug]/page.js` and `api/*/route.js`. The shared
+layout and barrel rules live in
+[rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md).
 
 ## Key Patterns
 
@@ -135,19 +120,9 @@ export const config = {
 
 ### Image Optimization
 
-```jsx
-import Image from "next/image";
-
-<Image
-  src="/hero.jpg"
-  alt="Hero"
-  width={1200}
-  height={600}
-  priority // LCP image - preload
-  placeholder="blur" // Show blur-up while loading
-  blurDataURL="data:image/webp;base64,..."
-/>;
-```
+Use `next/image` (`<Image>` with `width`, `height`, `priority` for the LCP image
+and `placeholder="blur"`). Image budgets and policy are owned by
+[rule-platform-web](../rule-platform-web/SKILL.md).
 
 ### Static Export
 
@@ -160,38 +135,21 @@ module.exports = {
 
 ## Environment Variables
 
-```
-NEXT_PUBLIC_API_URL=https://api.example.com    <- Available in browser
-DATABASE_URL=postgres://...                     <- Server only
-```
+Environment handling and the public-variable prefix rules are owned by [rule-styleguide-configuration](../rule-styleguide-configuration/SKILL.md).
 
 ## Deployment
 
-| Target            | Config                                |
-| ----------------- | ------------------------------------- |
-| **Vercel**        | Zero config - automatic               |
-| **Docker (Node)** | `next start` on port 3000             |
-| **Static**        | `output: 'export'` -> any static host |
-
-## Quick Reference
-
-```
-┌───────────────────────────────────────────────────────────────────────────────────┐
-│  rule-meta-next - Next.js (React Meta-framework)                                  |
-│                                                                                   │
-│  Routing:   app/ directory, layout/page/loading/error                             │
-│  Data:      fetch with cache/no-store/revalidate                                  │
-│  API:       app/api/route.js                                                      │
-│  Midlleware: middleware.js at root                                                │
-│  Images:    next/image with priority + blur placeholder                           │
-│  Deploy:    Vercel (auto), Docker, Static export                                  │
-└───────────────────────────────────────────────────────────────────────────────────┘
-```
-
----
+Deployment targets are owned by [rule-platform-web](../rule-platform-web/SKILL.md) and [rule-devops](../rule-devops/SKILL.md); Vercel and self-hosting details live there.
 
 ## See also
 
+- [rule-meta](../rule-meta/SKILL.md) - meta-framework dispatcher
 - [rule-mcp](../rule/SKILL.md) - Central skill index and dispatcher
+- [rule-frontend-react](../rule-frontend-react/SKILL.md) - component model
 - [rule-frontend](../rule-frontend/SKILL.md) - Frontend skill index
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Shared frontend standards
+- [rule-styleguide-file-tree](../rule-styleguide-file-tree/SKILL.md) - shared layout and barrel rules
+- [rule-styleguide-configuration](../rule-styleguide-configuration/SKILL.md) - environment handling
+- [rule-platform-web](../rule-platform-web/SKILL.md) - deployment, budgets and image policy
+- [rule-devops-testing](../rule-devops-testing/SKILL.md) - test runner
+- [rule-devops](../rule-devops/SKILL.md) - deployment operations

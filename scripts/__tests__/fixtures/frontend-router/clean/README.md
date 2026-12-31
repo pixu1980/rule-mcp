@@ -1,0 +1,1 @@
+Clean frontend router fixture: links resolve, tools exist, all six children are listed and reachable, tags have single owners, rows stay in the frontend area, and frontend code follows the backlog checks.

@@ -50,7 +50,7 @@ function a11yRule(spec) {
         return { pass: true, note: "Not a file this rule applies to, skipping" };
       }
 
-      const hits = spec.find(code);
+      const hits = spec.find(code, context);
 
       return {
         pass: hits.length === 0,

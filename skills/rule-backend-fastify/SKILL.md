@@ -11,6 +11,12 @@ tags:
   - "http"
 frameworks: [all]
 inherits: [rule-backend]
+guardrails:
+  - fastify-schema-every-route
+  - fastify-plugin-encapsulation
+  - fastify-heading-names-framework
+  - fastify-owner-named
+  - fastify-route-schema
 ---
 
 # rule-backend-fastify - Fastify Best Practices
@@ -33,6 +39,12 @@ app.register(require("./routes/users"), { prefix: "/api/v1/users" });
 ```
 
 ## Fastify Schema Validation & Serialization
+
+Value formats and validation schemas belong to
+[rule-data-validation](../rule-data-validation/SKILL.md); logging and metrics
+belong to [rule-devops-observability](../rule-devops-observability/SKILL.md);
+database pooling follows `rule-data` (`connection-pool`). Fastify schema wiring
+(request validation and response serialization) stays here.
 
 - JSON Schema for request validation and response serialization
 - Faster serialization than manual JSON.stringify
@@ -62,13 +74,20 @@ const createUserSchema = {
 
 ## Fastify Performance Tuning
 
-- **Fastest Node.js HTTP framework** - 2-3x faster than Express
+Logging and metrics follow `rule-devops-observability`; database pooling
+follows `rule-data` (`connection-pool`); connection limits and proxy hardening
+belong to `rule-backend-security`. Framework-specific compression, keep-alive
+and serialization tuning stay here.
+
+- Schema-based serialization and a compact router keep throughput high; measure
+  your own routes with a benchmark tool such as `autocannon` instead of quoting
+  a framework comparison number
 - Built-in schema-based serialization (JSON.stringify bypass)
 - Limited middleware - prefer hooks + plugins for encapsulation
 - `@fastify/compress` for response compression
 - Keep-alive connections for higher throughput
 
-## NestJS Testing
+## Fastify Testing
 
 - `app.inject()` for integration tests (no HTTP server needed)
 - `@fastify/swagger` for contract testing

@@ -21,14 +21,20 @@ frameworks: [all]
 guardrails:
   [
     a11y-aria-hidden-focusable,
+    a11y-aria-ref,
+    a11y-aria-required,
+    a11y-aria-valid,
     a11y-button-name,
     a11y-focus-visible,
     a11y-form-label,
+    a11y-heading-order,
     a11y-html-lang,
     a11y-iframe-title,
     a11y-img-alt,
+    a11y-landmark-unique,
     a11y-no-autoplay,
     a11y-positive-tabindex,
+    a11y-redundant-role,
     a11y-role-button-focusable,
     a11y-test-required,
     a11y-video-captions,
@@ -44,7 +50,7 @@ guardrails:
 > - [`naming-and-file-tree.md`][rule-styleguide-naming](../rule-styleguide-naming/SKILL.md) for project structure
 > - [`html.md`][rule-styleguide-html](../rule-styleguide-html/SKILL.md) for semantic HTML conventions
 > - [`EAA.md`](./EAA.md) for the European Accessibility Act compliance checklist
-> - [`references/`](./references/) for 21 actionable reference guides (WAI-ARIA APG patterns)
+> - [`references/`](./references/) for 26 actionable reference guides plus the APG pattern matrix (WAI-ARIA APG patterns)
 > - [`templates/`](./templates/) for decision log, exceptions log, and verification report
 
 ---
@@ -130,9 +136,9 @@ To ensure technical integrity, any agent interacting with this framework **MUST*
 **References:** [`references/guide-buttons.md`](./references/guide-buttons.md) | [`references/guide-modals.md`](./references/guide-modals.md) | [`references/guide-navigation.md`](./references/guide-navigation.md) | [`references/guide-tabs-accordion.md`](./references/guide-tabs-accordion.md) | [`references/guide-carousels-sliders.md`](./references/guide-carousels-sliders.md) | [`references/guide-drag-drop.md`](./references/guide-drag-drop.md) | [`references/guide-autocomplete.md`](./references/guide-autocomplete.md) | [`references/guide-infinite-scroll.md`](./references/guide-infinite-scroll.md)
 
 - **Keyboard (SC 2.1.1):** 100% of functionalities **MUST** be operable without a mouse. Avoid purely pointer-based listeners without keyboard event equivalents.
-- **Focus (SC 2.4.7, 2.4.11):** Focus **MUST** be visible, never entirely obscured by author content (e.g., sticky headers/footers), persistent, and never suppressed via CSS (`outline: none` without fallback is forbidden).
+- **Focus (SC 2.4.7, 2.4.11, 2.4.12):** Focus **MUST** be visible, never entirely obscured by author content (e.g., sticky headers/footers), persistent, and never suppressed via CSS (`outline: none` without fallback is forbidden). SC 2.4.11 is the AA minimum; SC 2.4.12 is the enhanced Shield requirement.
+- **Input (SC 2.5.7, 2.5.8):** Dragging movements **MUST** have a single-pointer alternative (SC 2.5.7). Interactive elements **MUST** have a minimum size of **24x24 CSS pixels** (SC 2.5.8, the WCAG 2.2 AA floor). **House Rule†:** design to **44x44px** (48x48 under Shield), the ergonomic floor shared by Apple HIG and Material Design.
 - **SPA Routing (Single Page Applications):** After client-side routing changes, focus **MUST** be managed and properly reset (e.g., sending focus to the top or an H1).
-- **Targets (SC 2.5.8):** Interactive elements MUST have a minimum size of **24x24 CSS pixels** - the WCAG 2.2 AA floor. **House Rule†:** design to **44x44px** (48x48 under Shield), the ergonomic floor shared by Apple HIG and Material Design.
 - **Motion (SC 2.3.3 AAA - enforced as House Rule† at every profile):** **MUST** respect `@media (prefers-reduced-motion)`.
 
 ### 3.3 Understandable
@@ -140,7 +146,8 @@ To ensure technical integrity, any agent interacting with this framework **MUST*
 **References:** [`references/guide-forms.md`](./references/guide-forms.md) | [`references/guide-content-interaction.md`](./references/guide-content-interaction.md) | [`references/guide-tables.md`](./references/guide-tables.md) | [`references/guide-toasts-notifications.md`](./references/guide-toasts-notifications.md) | [`references/guide-loading-skeleton.md`](./references/guide-loading-skeleton.md) | [`references/guide-tooltips-popovers.md`](./references/guide-tooltips-popovers.md)
 
 - **Labels (SC 1.3.1, 3.3.2):** Forms **MUST** have explicit labels connected via `id` and `for`, or via tag wrapping.
-- **Predictability:** Navigation behavior **MUST** be consistent and interactions must not cause unannounced sudden structural changes.
+- **Predictability (SC 3.2.6):** Navigation behavior **MUST** be consistent and interactions must not cause unannounced sudden structural changes. Help mechanisms (contact details, chat, self-help) **MUST** appear in the same relative order across pages (SC 3.2.6 Consistent Help).
+- **Input assistance (SC 3.3.7, 3.3.8, 3.3.9):** Forms **MUST NOT** ask for information already provided in the same process unless re-entry is essential (SC 3.3.7 Redundant Entry). Authentication **MUST NOT** rely on a cognitive function test unless an alternative or assistance exists, and **MUST** allow password managers and paste (SC 3.3.8 Accessible Authentication Minimum; SC 3.3.9 Enhanced under Shield).
 - **Dynamic Feedback (SC 4.1.3):** Dynamic events (toasts, loading, AJAX/fetch successes) **MUST** be actively read or informed through `aria-live` regions or modern equivalents (`role="status"`, `role="alert"`).
 
 ### 3.4 Robust
@@ -282,7 +289,7 @@ Prefer the **OKLCH** color space (Luminance, Chroma, Hue) for perceptually unifo
 - **Delta E (ΔE):** Measure of distance between two colors.
   - ΔE > 20: Noticeable difference for most users.
   - ΔE > 40: High-security difference for colorblind users.
-- **APCA** (Advanced Perceptual Contrast Algorithm): Future standard (WCAG 3). Aim for **Lc (Lightness Contrast) >= 60** for body text.
+- **APCA** (Advanced Perceptual Contrast Algorithm): a perceptual model under discussion, not a WCAG 2.2 success criterion. Use it as design input (aim for **Lc (Lightness Contrast) >= 60** for body text); a conformance claim still cites the WCAG 2.x contrast ratios (SC 1.4.3, 1.4.6, 1.4.11). APCA never replaces those ratios.
 
 ### 5.3 Visual Redundancy for Charts
 
@@ -324,14 +331,43 @@ When identifying an unmapped or highly complex component:
 
 Compliance must be verified through these steps:
 
-- [ ] **Technical Check:** Clean code, testable via integrated linter (`eslint-plugin-jsx-a11y` or similar), passing without critical violations through engines like **axe-core**.
-- [ ] **Tab Order:** `Tab` key path manually validated (ensures absence of frontend dead-ends).
-- [ ] **User Flow:** Dynamic interactions (SPAs) tested for feedback via `aria-live` in error and success scenarios without mouse use.
+- [ ] **Technical Check:** Clean code that passes the integrated linter (`eslint-plugin-jsx-a11y` or similar) and **axe-core** in development and CI/CD without critical violations.
+- [ ] **Keyboard, Input & Tab Order:** All interactive components are keyboard-navigable, dragging movements have a single-pointer alternative (SC 2.5.7), and targets meet the 24x24 CSS pixel minimum (SC 2.5.8). The `Tab` path is manually validated (no frontend dead-ends) and keyboard-only navigation is tested before release.
+- [ ] **User Flow:** Dynamic interactions (SPAs) are tested for feedback via `aria-live` in error and success scenarios without mouse use.
 - [ ] **Zoom & Reflow:** Text resizes up to 200% without loss of content or function (SC 1.4.4); content reflows at 320 CSS px width - equivalent to 400% zoom on a 1280px viewport - without two-dimensional scrolling (SC 1.4.10).
-- [ ] **Color & Perception:** No functional loss when losing the exclusive use of colors (vision deficiency simulators).
+- [ ] **Semantic HTML & ARIA:** Semantic HTML is used wherever possible; ARIA is used only when necessary and correctly implemented.
+- [ ] **Contrast & Color:** No color contrast violations (AA: >= 4.5:1 text, >= 3:1 UI; AAA: >= 7:1 where required); no functional loss when losing the exclusive use of colors (vision deficiency simulators).
+- [ ] **Focus Visibility:** Visible focus indicators appear on all interactive elements and focus is not obscured by author content (SC 2.4.7, 2.4.11; SC 2.4.12 and 2.4.13 under Shield).
+- [ ] **Forms & Input Assistance:** Fields have proper labels, error messages, and instructions. Help stays in a consistent relative order (SC 3.2.6); forms avoid redundant entry (SC 3.3.7) and authentication allows password managers, paste and no cognitive test without an alternative (SC 3.3.8; SC 3.3.9 under Shield).
+- [ ] **Media:** Captions and transcripts are present (sign language for AAA).
 - [ ] **Exceptions Audit:** `templates/EXCEPTIONS.md` reviewed - every active entry has a risk owner, approver, tracking issue and expiry; no expired entries left unaddressed.
-- [ ] **Screen Reader:** Manual validation with NVDA (Windows), VoiceOver (macOS/iOS), or TalkBack (Android) - the AI MUST NOT claim it performed this test.
-- [ ] **EAA Compliance:** For EU-market products, verify compliance with EN 301 549 (see [`EAA.md`](./EAA.md)).
+- [ ] **Screen Reader:** Manual validation with NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), or TalkBack (Android) - the AI MUST NOT claim it performed this test.
+- [ ] **Target & EAA Compliance:** The product targets WCAG 2.2 AA; for EU-market products, verify compliance with the EAA and EN 301 549 (see [`EAA.md`](./EAA.md)).
+
+### Validation tools
+
+| Layer          | Tool                                                         | Sees                          | Cannot see                     | Gate                   |
+| -------------- | ------------------------------------------------------------ | ----------------------------- | ------------------------------ | ---------------------- |
+| Static markup  | HTML-validate                                                | element and attribute rules   | anything computed at runtime   | yes, in lint           |
+| Static JSX     | `eslint-plugin-jsx-a11y`                                     | JSX props and roles           | rendered DOM, dynamic ids      | yes, in lint           |
+| Runtime DOM    | `@axe-core/playwright`                                       | the rendered page             | whether alt text is meaningful | automated gate, in CI  |
+| Runtime DOM    | `vitest-axe` or `jest-axe`                                   | a rendered component          | the page it sits in            | yes, in unit tests     |
+| Runtime DOM    | `cypress-axe`                                                | the page under test           | anything outside the test      | yes, in e2e            |
+| CLI            | `pa11y-ci`                                                   | a URL, second engine          | interaction and state          | advisory               |
+| Browser        | WAVE, Accessibility Insights, IBM Equal Access, axe DevTools | structure and surprises       | nothing reproducibly           | manual review          |
+| Score          | Lighthouse                                                   | an axe subset plus heuristics | most criteria                  | advisory, never a gate |
+| Contrast       | WebAIM Contrast Checker; APCA as a design aid                | the two colors you paste      | the rendered stack             | manual                 |
+| Assistive tech | NVDA, JAWS, VoiceOver, TalkBack                              | the actual experience         | nothing automatic              | manual, mandatory      |
+
+**Automated gate.** `a11y-test-required` enforces the Runtime DOM
+`@axe-core/playwright` row: browser tests use Playwright plus
+`@axe-core/playwright`, run `AxeBuilder`, and assert that `violations` are empty.
+The other rows are advisory or manual and do not replace it.
+
+Lighthouse produces a score from an axe subset plus heuristics, not a conformance
+claim; its result is advisory and never a gate. WAVE is a manual browser tool.
+
+Keyboard-only navigation testing is mandatory before release.
 
 ### CI/CD Integration
 
@@ -405,22 +441,29 @@ each failure names the criterion rather than only the fix:
 | `a11y-form-label`            | 3.3.2 Labels or Instructions |
 | `a11y-iframe-title`          | 4.1.2 Name, Role, Value      |
 | `a11y-aria-hidden-focusable` | 4.1.2 Name, Role, Value      |
+| `a11y-aria-valid`            | 4.1.2 Name, Role, Value      |
+| `a11y-aria-required`         | 4.1.2 Name, Role, Value      |
+| `a11y-aria-ref`              | 4.1.2 Name, Role, Value      |
+| `a11y-redundant-role`        | 4.1.2 Name, Role, Value      |
 | `a11y-button-name`           | 4.1.2 Name, Role, Value      |
+| `a11y-heading-order`         | 1.3.1 Info and Relationships |
+| `a11y-landmark-unique`       | 1.3.1 Info and Relationships |
 
 **These are a floor, not an audit.** A clean run means no machine-detectable
-violation of nine criteria out of 55. Contrast ratios need rendering; whether
+violation of ten criteria out of 55. Contrast ratios need rendering; whether
 alt text is meaningful, whether focus order matches reading order, and whether
 an error message actually helps all need a person. A tool that claimed otherwise
 would be the most expensive kind of false confidence.
 
 ## 10. Reference & Templates Library
 
-### Technical Guides (21 references)
+### Technical Guides (26 references + APG matrix)
 
 These files in `references/` are **lazy-loaded** - read only the guide relevant to the component type you are building.
 
 | Guide                         | Component Type             | File                                                                                     |
 | :---------------------------- | :------------------------- | :--------------------------------------------------------------------------------------- |
+| APG Pattern Matrix            | Pattern Selection          | [`references/guide-apg-matrix.md`](./references/guide-apg-matrix.md)                     |
 | Autocomplete & Combobox       | Search & Selects           | [`references/guide-autocomplete.md`](./references/guide-autocomplete.md)                 |
 | Buttons & Actions             | Buttons                    | [`references/guide-buttons.md`](./references/guide-buttons.md)                           |
 | Carousels & Sliders           | Sliding Content            | [`references/guide-carousels-sliders.md`](./references/guide-carousels-sliders.md)       |
@@ -433,6 +476,8 @@ These files in `references/` are **lazy-loaded** - read only the guide relevant 
 | Images & Alt Text             | Images                     | [`references/guide-images.md`](./references/guide-images.md)                             |
 | Infinite Scroll               | Pagination & Feeds         | [`references/guide-infinite-scroll.md`](./references/guide-infinite-scroll.md)           |
 | Loading & Skeletons           | Loading States             | [`references/guide-loading-skeleton.md`](./references/guide-loading-skeleton.md)         |
+| Menus, Toolbars & Listbox     | Menus & Selection          | [`references/guide-menus-listbox.md`](./references/guide-menus-listbox.md)               |
+| Meter                         | Meter & Gauge              | [`references/guide-meter.md`](./references/guide-meter.md)                               |
 | Modals & Dialogs              | Modals                     | [`references/guide-modals.md`](./references/guide-modals.md)                             |
 | Navigation                    | Navigation                 | [`references/guide-navigation.md`](./references/guide-navigation.md)                     |
 | Platform-Native Mapping       | iOS, Android, RN, Flutter  | [`references/guide-platform-native.md`](./references/guide-platform-native.md)           |
@@ -441,8 +486,10 @@ These files in `references/` are **lazy-loaded** - read only the guide relevant 
 | Tabs & Accordions             | Content Disclosure         | [`references/guide-tabs-accordion.md`](./references/guide-tabs-accordion.md)             |
 | Toasts & Notifications        | Dynamic Feedback           | [`references/guide-toasts-notifications.md`](./references/guide-toasts-notifications.md) |
 | Tooltips & Popovers           | Contextual Information     | [`references/guide-tooltips-popovers.md`](./references/guide-tooltips-popovers.md)       |
+| Tree Views & Treegrids        | Hierarchical Data          | [`references/guide-tree.md`](./references/guide-tree.md)                                 |
 | Visual Perception & Color     | Color & Contrast           | [`references/guide-visual-perception.md`](./references/guide-visual-perception.md)       |
 | Web Components                | Custom Elements            | [`references/guide-web-components.md`](./references/guide-web-components.md)             |
+| Window Splitter               | Resizable Panes            | [`references/guide-window-splitter.md`](./references/guide-window-splitter.md)           |
 
 ### Templates
 
@@ -475,125 +522,6 @@ To use this framework with any AI coding agent, add **one rule** to your agent's
 > **Do not duplicate** accessibility rules outside this skill - prevents rule fragmentation and ensures the AI always loads the complete context.
 
 ---
-
-## Conventions (rules -> skills merge)
-
-# Accessibility Rules
-
-## Scope
-
-These rules apply to all frontend services (web and mobile). Accessibility (a11y) is a legal requirement under the **European Accessibility Act (EAA, Directive 2019/882)**, enforceable from June 28, 2025, and must be integrated into design, development, and QA workflows - not treated as an afterthought.
-
-## Core principles
-
-- Products must comply with the **EAA** and follow **WCAG 2.1 AA** standards. WCAG 2.1 AAA is recommended for critical use cases (e.g., healthcare, public services, enterprise clients).
-- Use semantic HTML before introducing ARIA attributes.
-- Accessibility validation starts early - at design stage, not just at release (shift-left).
-- Combine automated testing (axe-core, Lighthouse) with manual validation (screen readers, keyboard navigation, contrast checks).
-
-## WCAG 2.1 compliance levels
-
-| Level              | Requirement                                     | Key thresholds                                                                                |
-| ------------------ | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **A** (Minimum)    | Not sufficient for EAA compliance               | Basic keyboard nav, text alternatives                                                         |
-| **AA** (Required)  | Mandatory baseline for all projects             | Color contrast >= 4.5:1, text resize to 200%, visible focus indicators, consistent navigation |
-| **AAA** (Enhanced) | Recommended for high-accessibility environments | Color contrast >= 7:1, sign language for media, extended timeouts                             |
-
-## Semantic HTML
-
-- Always prefer native elements over ARIA workarounds:
-  - ✅ `<button>` instead of `<div role="button">`
-  - ✅ `<nav>` for navigation instead of generic containers
-- Provide meaningful `alt` text for images: `alt="Product photo of X"`
-- Use headings in hierarchical order: `<h1>` -> `<h2>` -> `<h3>`
-- Ensure all form inputs have associated labels: `<label for="email">Email</label>`
-
-## ARIA roles & attributes
-
-Use ARIA only when native HTML is insufficient (e.g., custom UI components).
-
-### Landmark roles
-
-| Role                 | Usage             |
-| -------------------- | ----------------- |
-| `role="banner"`      | Page header       |
-| `role="navigation"`  | Navigation menus  |
-| `role="main"`        | Main content area |
-| `role="contentinfo"` | Footer            |
-
-### Interactive components
-
-- ARIA states must reflect actual behavior: `aria-expanded`, `aria-pressed`, `aria-disabled`.
-- All interactive elements must be accessible via `Tab` / `Shift+Tab`.
-
-```html
-<!-- ✅ Correct -->
-<button aria-expanded="false" aria-controls="menu">Menu</button>
-<ul id="menu" hidden>
-  ...
-</ul>
-
-<!-- ❌ Wrong - no role, not keyboard accessible -->
-<div onClick="openMenu()">Menu</div>
-```
-
-## Verification process
-
-### Design stage
-
-- Use accessibility-ready design tools (e.g., Figma plugins for contrast and color blindness simulation).
-- Define color, typography, and spacing tokens that meet AA (and AAA where required) contrast ratios.
-
-### Development stage
-
-- Use semantic HTML and ARIA only when required.
-- Validate against WCAG 2.1 AA checklists during implementation.
-- Add automated accessibility tests with `axe-core` or `jest-axe`.
-
-### Testing & QA stage
-
-- Run Lighthouse accessibility audits.
-- Validate with screen readers (NVDA, JAWS, VoiceOver, TalkBack).
-- Perform keyboard-only navigation testing.
-- Perform manual color contrast checks (AA/AAA ratios).
-
-### CI/CD integration
-
-- Block deployments if automated tests reveal critical WCAG AA violations.
-- Generate accessibility reports per release cycle.
-
-## Validation tools
-
-- **axe-core** - automated validation in CI/CD. Integrates with Vitest, Cypress, and Playwright.
-- **Lighthouse** (Chrome DevTools) - accessibility audits.
-- **Wave** - manual WCAG verification tool.
-- **Contrast Checker** (e.g., WebAIM) - AA/AAA color contrast compliance.
-- **Screen readers**: NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS), TalkBack (Android).
-- Keyboard-only navigation testing is mandatory before release.
-
-## European Accessibility Act (EAA)
-
-- **Scope**: applies to digital services (websites, apps, e-commerce, online banking, etc.) sold in the EU.
-- **Deadline**: mandatory compliance from June 28, 2025.
-- **Standard**: EN 301 549, aligned with WCAG 2.1 AA.
-- **Key requirements**: accessible UI and functionality, compatibility with assistive technologies, non-discrimination in accessing digital services.
-- **Enforcement**: non-compliance can result in legal penalties, financial sanctions, and exclusion from EU markets.
-
-## Development checklist
-
-Before shipping any frontend feature, verify:
-
-- [ ] Semantic HTML used wherever possible
-- [ ] ARIA used only when necessary and correctly implemented
-- [ ] All interactive components keyboard-navigable
-- [ ] No color contrast violations (AA: >= 4.5:1; AAA: >= 7:1 where required)
-- [ ] Text resizable to 200% without loss of content or functionality
-- [ ] Visible focus indicators on all interactive elements
-- [ ] Forms have proper labels, error messages, and instructions
-- [ ] Media includes captions and transcripts (sign language for AAA)
-- [ ] Tested with axe-core in development and CI/CD
-- [ ] Validated with manual testing (screen readers, keyboard-only)
-- [ ] Compliant with WCAG 2.1 AA and EAA requirements
 
 ## See also
 

@@ -1,0 +1,103 @@
+/** Labeled pairs for the six i18n guardrails added in the styleguide-i18n plan. */
+
+const I18N = "rule-styleguide-i18n";
+
+/** @type {Array<{rule: string, skill: string, label: "bad"|"good", fileName: string, why: string, code: string}>} */
+export const I18N_CORPUS = [
+  {
+    rule: "i18n-no-string-concat",
+    skill: I18N,
+    label: "bad",
+    fileName: "src/App.jsx",
+    why: "a sentence assembled from string fragments",
+    code: 'const message = "Delete " + name + "?";\n',
+  },
+  {
+    rule: "i18n-no-string-concat",
+    skill: I18N,
+    label: "good",
+    fileName: "src/App.jsx",
+    why: "one key with a placeholder",
+    code: 'const message = t("cart.summary", { count });\n',
+  },
+  {
+    rule: "i18n-use-intl-date",
+    skill: I18N,
+    label: "bad",
+    fileName: "src/App.jsx",
+    why: "a date assembled from local getters",
+    code: 'const label = date.getMonth() + "/" + date.getDate();\n',
+  },
+  {
+    rule: "i18n-use-intl-date",
+    skill: I18N,
+    label: "good",
+    fileName: "src/App.jsx",
+    why: "explicit Intl.DateTimeFormat with locale and timezone",
+    code: 'const label = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(date);\n',
+  },
+  {
+    rule: "i18n-use-intl-number",
+    skill: I18N,
+    label: "bad",
+    fileName: "src/App.jsx",
+    why: "a price formatted with toFixed",
+    code: "const price = amount.toFixed(2);\n",
+  },
+  {
+    rule: "i18n-use-intl-number",
+    skill: I18N,
+    label: "good",
+    fileName: "src/App.jsx",
+    why: "explicit Intl.NumberFormat currency formatting",
+    code: 'const price = new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format(amount);\n',
+  },
+  {
+    rule: "i18n-rtl-logical-properties",
+    skill: I18N,
+    label: "bad",
+    fileName: "src/styles.css",
+    why: "physical margin-left breaks RTL mirroring",
+    code: '[data-part="card"] { margin-left: 1rem; }\n',
+  },
+  {
+    rule: "i18n-rtl-logical-properties",
+    skill: I18N,
+    label: "good",
+    fileName: "src/styles.css",
+    why: "logical margin mirrors automatically",
+    code: '[data-part="card"] { margin-inline-start: 1rem; }\n',
+  },
+  {
+    rule: "i18n-no-hardcoded-strings",
+    skill: I18N,
+    label: "bad",
+    fileName: "src/App.jsx",
+    why: "literal heading text in markup",
+    code: "<h1>Welcome home</h1>\n",
+  },
+  {
+    rule: "i18n-no-hardcoded-strings",
+    skill: I18N,
+    label: "good",
+    fileName: "src/App.jsx",
+    why: "visible text comes from a translation key",
+    code: '<h1>{t("home.title")}</h1>\n',
+  },
+  {
+    rule: "i18n-key-convention",
+    skill: I18N,
+    label: "bad",
+    fileName: "src/App.jsx",
+    why: "a key that repeats the English text",
+    code: 't("click_here_to_pay");\n',
+  },
+  {
+    rule: "i18n-key-convention",
+    skill: I18N,
+    label: "good",
+    fileName: "src/App.jsx",
+    why: "a semantic dot-separated key",
+    code: 't("checkout.button.pay");\n',
+  },
+];

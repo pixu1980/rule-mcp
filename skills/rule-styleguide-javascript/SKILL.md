@@ -1,7 +1,7 @@
 ---
 name: rule-styleguide-javascript
 description: >-
-  Use when writing JavaScript or TypeScript following rule-mcp conventions. Covers naming, functions, classes, async patterns, modern idioms (Set.has, for...of, node: protocol, replaceAll, flatMap), DOM manipulation, and custom elements.
+  Use when writing JavaScript or TypeScript following rule-mcp conventions. Covers naming, functions, classes, async patterns, modern idioms (Set.has, for...of, node: protocol, replaceAll, flatMap), modules, errors, iterators, copies, cancellation and memory.
 tags:
   - "javascript"
   - "ecmascript"
@@ -58,7 +58,11 @@ class ClassName extends BaseClassName {
 
 ## Strict mode
 
-- Always use `'use strict'` as the first line of every JS file.
+- ES modules and classes are strict by default. Add `"use strict";` as the first
+  line of a classic script or CommonJS file that is not otherwise strict.
+- Strict mode is defined by [ECMAScript](https://tc39.es/ecma262/); the
+  [MDN strict mode reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
+  lists the silent errors it turns into exceptions.
 
 ```js
 "use strict";
@@ -70,6 +74,9 @@ class ClassName extends BaseClassName {
 - Never use `with`.
 - Never update native Object prototypes (Date, Array, Object).
 - Never pass a string to `setTimeout` or `setInterval`.
+
+These restrictions follow [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+and the strict-mode limits in [ECMAScript](https://tc39.es/ecma262/).
 
 ## Functions and declarations
 
@@ -87,7 +94,8 @@ export function add(a, b) {
 }
 ```
 
-- Prefer arrow functions to avoid `this` binding issues.
+- Prefer arrow functions for callbacks and small helpers; they inherit `this` and `arguments` from the enclosing scope. Use a function when you need dynamic `this` or a constructor.
+- Prefer the rest operator (`...args`) over `arguments`. See [MDN functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions).
 
 ```js
 // PREFERRED
@@ -99,19 +107,18 @@ const add = function (a, b) {
 };
 ```
 
-- Prefer the rest operator (`...args`) over `arguments`.
-
 ## Classes and instantiation
 
-- Prefer `class` over constructor (prototype) functions.
+- Prefer `class` over constructor (prototype) functions; classes are strict and
+  use the prototype chain from [ECMAScript](https://tc39.es/ecma262/).
 
 ## Data handling
 
 - Use destructuring.
 - Only work with the data you need.
-- Always use `===`. Triple equals checks value and type.
+- Always use `===` and `!==`. Triple equals checks value and type; use `Object.is` for the `NaN` and signed-zero edge cases. See [MDN equality comparisons](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality).
 - Avoid global variables unless you are creating a library.
-- Always initialize declarations. Never set `undefined` explicitly - use `null` instead.
+- Always initialize declarations. Use `null` for an intentional empty value and `undefined` only for an absent one.
 - Use default values when possible.
 
 ## Control flow
@@ -121,7 +128,8 @@ const add = function (a, b) {
   - ✅ `condition || fallback()`
 - Use early returns to reduce nesting.
 - Keep ternaries simple. Two nested ternaries is the limit.
-- Always have a `default` case for `switch` statements.
+- Always have a `default` case for `switch` statements. See
+  [MDN control flow](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling).
 
 ### Blank lines around control structures
 
@@ -159,11 +167,19 @@ const fallbackArg = arg ?? "";
 const value = obj?.nested?.property ?? defaultValue;
 ```
 
+Both operators are defined in [ECMAScript](https://tc39.es/ecma262/) and
+described in the [MDN optional chaining reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining).
+
 ## Async
 
 - Prefer promises over callbacks.
 - Always `try...catch` JSON methods (`JSON.parse`, `JSON.stringify`).
 - Prefer `async/await` for readability.
+
+The behavior described here follows [ECMAScript](https://tc39.es/ecma262/) and
+the [MDN Promise guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises).
+`await` accepts any thenable, not only a native `Promise`; it always resumes in a
+microtask, and `try/catch` must wrap the `await` itself.
 
 ```js
 async function fetchData(url) {
@@ -248,7 +264,8 @@ const ok = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
 // First success wins, e.g. mirrors. `any` rejects only if all reject
 const fastest = await Promise.any([fromCache(), fromOrigin()]);
 
-// Timeout: race the work against a rejection
+// Timeout: race the work against a rejection. The loser keeps running, so
+// pair it with an AbortController when the work supports cancellation.
 const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
 
 // Retry with backoff. Retry only what is safe to repeat: idempotent reads,
@@ -396,11 +413,178 @@ for await (const page of pages("/api/posts")) {
 Collecting the whole thing into an array is `await Array.fromAsync(pages(url))`,
 which is the right call only when the caller genuinely needs all of it at once.
 
+## Modules
+
+ES modules are the default module system. Node also loads CommonJS packages,
+so know both sides of the boundary.
+
+```js
+// ES module: named import, top-level await, import.meta
+import { readFile } from "node:fs/promises";
+
+const here = new URL("./data.json", import.meta.url);
+const data = JSON.parse(await readFile(here, "utf8"));
+
+// Dynamic import: lazy path, returns a promise
+const { parse } = await import("./parser.js");
+```
+
+- Use static `import`/`export` for normal dependencies and dynamic `import()`
+  for optional or deferred code. Top-level `await` is valid only in an ES module.
+- `import.meta.url` resolves a path relative to the current module; do not use
+  `__dirname` or `__filename` in ESM. Use `fileURLToPath` when a filesystem path
+  is required.
+- In Node ESM, relative imports keep the file extension and use `node:` protocol
+  imports for builtins (`node:fs`, `node:path`). A package chooses ESM with
+  `"type": "module"` in `package.json`; without it `.mjs` is ESM and `.cjs` is
+  CommonJS.
+- The CommonJS boundary: `require()`, `module.exports`, `__dirname` and
+  `__filename`. Import a CommonJS package from ESM through its default export
+  and check named-export interop; use `createRequire` only when a dependency
+  offers no ESM entry.
+- Module resolution is defined by [Node.js](https://nodejs.org/docs/latest/api/)
+  and described in the [MDN modules guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules).
+
+## Errors
+
+An expected failure is a value or an error the caller can handle. A bug is an
+exception nobody expected. Keep the two distinguishable.
+
+- Throw `new Error(message)` or a subclass, never a string or plain object.
+  `new` matters; the [MDN Error reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error)
+  and [ECMAScript](https://tc39.es/ecma262/) define the built-in error types.
+- A custom error class extends `Error`, sets `this.name` to the class name,
+  and captures its stack. Give it a stable, documented shape for callers:
+
+```js
+export class ValidationError extends Error {
+  constructor(message, { cause, field } = {}) {
+    super(message, { cause });
+    this.name = "ValidationError";
+    this.field = field;
+  }
+}
+```
+
+- Pass the lower-level failure as `cause`, so the log keeps the original stack:
+  `throw new Error("checkout failed", { cause: error })`.
+- Wrap a failure only when the caller needs context or a stable type. Rethrow
+  what you cannot handle; never swallow an error in an empty `catch`.
+  `catch` may omit its binding (`catch {}`) when the error is not read.
+- A rejected promise is an exception too: await it, return it, or handle it
+  with `.catch()`. `throw new Error(...)` inside an async function becomes a
+  rejected promise.
+
+## Iterators and generators
+
+A generator produces values lazily, one at a time. Use one when the sequence is
+large, infinite, expensive, or must stop as soon as the consumer stops.
+
+```js
+function* chunks(items, size) {
+  for (let index = 0; index < items.length; index += size) {
+    yield items.slice(index, index + size);
+  }
+}
+
+async function* pages(url) {
+  let next = url;
+  while (next) {
+    const response = await fetch(next);
+    const page = await response.json();
+    yield page.data;
+    next = page.nextPage;
+  }
+}
+
+for await (const page of pages("/api/posts")) {
+  render(page);
+}
+```
+
+- `for...of` consumes sync iterators; `for await...of` consumes async
+  iterators and awaits each value.
+- A generator beats building an array when the caller may stop early: the loop
+  stops at `break`/`return` and releases the source. Use an array when the whole
+  collection is needed anyway.
+- The iteration protocol (`[Symbol.iterator]`, `next()`, `return()`) and
+  generator semantics are specified by [ECMAScript](https://tc39.es/ecma262/)
+  and explained in the [MDN iterators guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_Generators).
+
+## Copies: structuredClone
+
+Use `structuredClone(value)` instead of `JSON.parse(JSON.stringify(value))`.
+It keeps cyclic references, `Map`, `Set`, `Date`, `RegExp`, `ArrayBuffer`,
+typed arrays and many platform values that a JSON round-trip destroys.
+
+```js
+const copy = structuredClone(state);
+```
+
+- `structuredClone` throws `DataCloneError` on functions, symbols, DOM nodes
+  and promises; it does not run getters or copy property descriptors.
+- A class instance becomes a plain object with its enumerable data properties,
+  not an instance of its class. Use an explicit copy method or constructor for
+  domain classes.
+- JSON round-trips also drop `undefined` and functions and turn `NaN`/`Infinity`
+  into `null`; see the [MDN structuredClone reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone).
+
+## Cancellation: AbortController and AbortSignal
+
+An async operation can outlive the user's interest. Pass an `AbortSignal` and
+stop work when it aborts.
+
+```js
+const controller = new AbortController();
+const response = await fetch(url, { signal: controller.signal });
+controller.abort(new Error("navigated away"));
+
+// Built-in timeouts and combined signals
+const signal = AbortSignal.timeout(5_000);
+const combined = AbortSignal.any([signal, controller.signal]);
+
+for (const item of items) {
+  if (signal.aborted) {
+    break;
+  }
+  await process(item, { signal });
+}
+```
+
+- `controller.abort(reason)` aborts every signal derived from the controller;
+  `signal.aborted` and `signal.reason` tell the handler what happened. Add an
+  `abort` listener once and remove it in `finally` when the work ends.
+- Pass `signal` to APIs that accept it (fetch, `timers/promises`, streams);
+  check it between asynchronous loop steps when no API accepts it.
+- `AbortSignal.timeout(ms)` cancels on a timer and `AbortSignal.any([...])`
+  combines signals. See the [MDN AbortController reference](https://developer.mozilla.org/en-US/docs/Web/API/AbortController).
+
+## Memory and leaks
+
+Garbage collection is automatic, not deterministic. Long-lived references keep
+objects alive; the leak is a reference that stays reachable after its purpose
+ends.
+
+- Use `WeakMap` and `WeakSet` for metadata keyed by objects; the entry disappears
+  when the key is no longer reachable. A `WeakRef` is a hint, not a cache
+  guarantee, and a `FinalizationRegistry` callback is never a correctness path.
+- Common leak patterns: listeners never removed, `setInterval` never cleared,
+  subscriptions never cancelled, unbounded caches and maps, closures capturing
+  large data or DOM nodes, and pending promises holding their arguments.
+- Give every listener, timer, subscription and request an owner and a cleanup
+  path (`removeEventListener`, `clearTimeout`, `controller.abort`, `finally`).
+- Find leaks with heap snapshots and the allocation timeline in browser or Node
+  profilers; compare two snapshots after the same interaction. The
+  [MDN WeakMap reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap)
+  and [ECMAScript](https://tc39.es/ecma262/) describe the weak-reference rules.
+
 ## Built-ins that replaced a lodash import
 
 Check availability in the runtimes you actually target before reaching for one
 of these. They arrived across recent language editions rather than all at once,
-and the point is to look before installing a package, not to assume.
+and the point is to look before installing a package, not to assume. Track
+finished proposals in [TC39 proposals](https://github.com/tc39/proposals) and
+their text in [ECMAScript](https://tc39.es/ecma262/).
 
 | Instead of                                          | Use                             | Because                                                                     |
 | --------------------------------------------------- | ------------------------------- | --------------------------------------------------------------------------- |
@@ -432,19 +616,20 @@ Each array method builds a whole new array before the next one starts. The
 iterator pipeline pulls one value through every stage and stops the moment the
 caller has enough.
 
-### Proposals worth knowing, not yet worth depending on
+### Proposal status: check TC39 before depending on one
 
-- **Decorators**, standardized rather than compiler-flagged, with the decorated
-  value and a context object passed in and a replacement returned. Relevant if a
-  framework in the stack already leans on them.
-- **Temporal**, an immutable date and time API with real time-zone handling,
-  which is the long-awaited answer to the parts of `Date` nobody defends.
-- **Signals**, a reactive primitive in the language rather than one per
-  framework. Early, and the direction of travel is the interesting part.
+- **Decorators** are a Stage 2.7 proposal that is not standardized yet; the
+  syntax is compiler-flagged today. Relevant if a framework in the stack already
+  leans on them.
+- **Temporal** is a finished TC39 proposal for an immutable date and time API
+  with real time-zone handling. Confirm runtime support before depending on it;
+  see the [TC39 finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md).
+- **Signals** are a Stage 1 proposal for a reactive primitive in the language.
+  Do not build on them yet; use the framework's signal implementation.
 
-The rule for all three: know them, do not build on them until the runtimes you
-ship to have them, and never add a polyfill to a project for a feature nothing
-in it needs yet.
+The rule for all three: check its TC39 stage and the runtimes you ship to before
+depending on it, and never add a polyfill to a project for a feature nothing in
+it needs yet. Stage status is tracked in [TC39 proposals](https://github.com/tc39/proposals).
 
 ## Loops and iteration
 
@@ -452,10 +637,11 @@ in it needs yet.
 - Use `for...of` for iterating values. Avoid `for...in`.
 - Avoid nesting or chaining loops when possible.
 - For membership checks inside a loop, prefer `Set.prototype.has()` over `Array.prototype.includes()`: `.includes()` rescans the whole array per call (O(n²) in a loop), while `Set.has()` is roughly constant-time.
+- See the [MDN loops and iteration guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration) and [ECMAScript](https://tc39.es/ecma262/).
 
 ## Strings
 
-- Prefer template strings.
+- Prefer template strings; see the [MDN template literals reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals).
 
 ```js
 const greeting = `Hello, ${name}!`;
@@ -471,7 +657,9 @@ const greeting = `Hello, ${name}!`;
 
 ## Truthy, falsy, and conditionals
 
-- Be specific in checks. Don't rely on truthy/falsy for edge cases.
+- Be specific in checks. Don't rely on truthy/falsy for edge cases. The falsy
+  values are `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined` and `NaN`; see
+  the [MDN truthy reference](https://developer.mozilla.org/en-US/docs/Glossary/Truthy).
 - Prefer ternary over logical `||` and `&&` for value selection.
 - Prefer a ternary over a simple `if/else` that only returns or assigns a value - it avoids `let` and lets `prefer-const` flag the variable.
 
@@ -491,292 +679,84 @@ function status(ok) {
 }
 ```
 
-## Modern JS/TS idioms (enforced by eslint-plugin-unicorn)
+## Modern JS/TS idioms
 
-These are the correctness and performance idioms rule-mcp expects in every JS/TS file. They map to `eslint-plugin-unicorn` rules (see [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md)); most are autofixable with `pnpm eslint . --fix`. The `for...of` idiom is enforced by rule-mcp's own `js-no-array-for-each` guardrail (the upstream unicorn rule was removed in unicorn 70).
-
-| Idiom                   | ❌ Avoid                                           | ✅ Prefer                                  | Why                                                                                                                          |
-| ----------------------- | -------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Set membership in loops | `allowed.includes(scope)` inside `.filter()`/loops | `new Set([...])` + `allowed.has(scope)`    | `.includes()` is O(n) per call -> O(n²) in loops; `Set.has()` is O(1)                                                        |
-| Iteration               | `users.forEach(u => sendEmail(u))`                 | `for (const u of users) { sendEmail(u); }` | `break`/`continue`/`await` + better TS narrowing                                                                             |
-| Node builtins           | `import fs from 'fs'`                              | `import fs from 'node:fs'`                 | Unambiguous; can't be shadowed by an npm package                                                                             |
-| Throwing errors         | `throw Error('boom')`                              | `throw new Error('boom')`                  | Consistency; `new` required for error constructors                                                                           |
-| Global string replace   | `str.replace(/-/g, ' ')`                           | `str.replaceAll('-', ' ')`                 | Clearer intent, no regex escaping                                                                                            |
-| Nested array flatten    | `rows.map(r => r.cells).flat()`                    | `rows.flatMap(r => r.cells)`               | No intermediate array allocation                                                                                             |
-| Builtin constructors    | `const cache = Map()`                              | `const cache = new Map()`                  | `new` required for `Map`/`Set`/`Date`/`Array`/`WeakMap`/`WeakSet` (`String`/`Number`/`Boolean`/`Symbol`/`BigInt` are exempt) |
-| Regex                   | `/[0-9]/`                                          | `/\d/`                                     | Shorter, consistent                                                                                                          |
-
-> Tuning: `prevent-abbreviations`, `no-null`, `no-array-reduce`, and `filename-case` are opinionated - scope them per project (`warn` or `ignore` options) instead of fighting the codebase.
+Modern JS/TS idioms and their tuning live in
+[rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md), which owns the
+`eslint-plugin-unicorn` rule set. The idioms this skill relies on include
+`new Set([...])` with `Set.has()`, `for...of` over `.forEach()`, `node:fs`
+protocol imports, `throw new Error(...)`, `replaceAll`, `flatMap`,
+`new Map()` and `prefer-const`. The six semantic core rules (`no-var`,
+`no-with`, `no-eval`, `no-new-wrappers`, `prefer-rest-params` and
+`no-extend-native`) are errors in [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md);
+this skill states the mapping once and does not duplicate the rule bodies.
 
 ## Types and safety
 
 - Use TypeScript when possible.
 - Never trust data you don't create. Validate user or API input before operating.
+  The language rules above follow
+  [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+  and [ECMAScript](https://tc39.es/ecma262/).
 
-## DOM and Custom Elements
+## DOM and custom elements
 
-- Attach listeners in `connectedCallback()` and clean up in `disconnectedCallback()`.
-- Keep rendering logic in `render()` and make it idempotent.
-
-### Import order
-
-Organize imports with blank lines separating groups:
-
-1. Services and utilities (local modules)
-2. Bundle-text imports (CSS and HTML templates)
-3. Side-effect imports (component registrations)
-4. Data imports (JSON, translations)
-
-```js
-// 1. Services and utilities
-import { i18n } from "../../services/i18nService.js";
-
-// 2. Bundle-text imports
-import * as styles from "bundle-text:./MyComponent.css";
-
-// 3. Side-effect imports
-import "../OtherComponent/OtherComponent.js";
-
-// 4. Data imports
-import enTranslations from "bundle-text:../../../assets/i18n/en.json";
-```
-
-### Static initialization block pattern
-
-- Use static initialization blocks for stylesheet registration and custom element definition.
-
-```js
-class MyComponent extends HTMLElement {
-  static hasRegisteredStyle = false;
-
-  static {
-    if (!MyComponent.hasRegisteredStyle) {
-      registerStylesheet(styles);
-      MyComponent.hasRegisteredStyle = true;
-    }
-
-    !customElements.get("my-component") && customElements.define("my-component", MyComponent);
-  }
-}
-```
+The dedicated custom-element and reactive-vanilla skills were retired in ADR 144. Markup and element semantics belong to
+[rule-styleguide-html](../rule-styleguide-html/SKILL.md); styling belongs to
+[rule-styleguide-css](../rule-styleguide-css/SKILL.md); framework and vanilla
+application structure belong to
+[rule-frontend](../rule-frontend/SKILL.md). Import order is the naming skill's
+convention: see [rule-styleguide-naming](../rule-styleguide-naming/SKILL.md).
 
 ## Global access
 
-- Prefer `globalThis` for global access.
+- Prefer `globalThis` for global access; see the [MDN globalThis reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis).
 
 ## Regex
 
-- Use regex for string manipulation instead of index-based manipulation.
+- Use regex for string manipulation instead of index-based manipulation; see the [MDN regular expressions guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions).
 
 ## IIFE and utilities
 
 - IIFE is useful for early setup before the rest of the code runs.
 - Turn repeated logic into small generic utility functions.
 
-## Testing - Playwright + axe-core (MANDATORY)
+## Testing
 
-> **Every project MUST have automated tests using Playwright, with mandatory a11y coverage via @axe-core/playwright.**
-> No exceptions. CI MUST fail on a11y violations.
+Playwright and axe-core testing belong to
+[rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md), which owns the
+automated a11y gate (`a11y-test-required`). General test strategy belongs to
+[rule-devops-testing](../rule-devops-testing/SKILL.md). This skill keeps no
+second copy of their setup.
 
-### Required Test Files
+## Documentation
 
-```
-tests/
-  a11y/
-    _basic.spec.js        # Page structure: landmarks, headings, language, global axe
-    _forms.spec.js        # Form inputs, labels, error associations
-    _navigation.spec.js   # Keyboard nav, focus management
-    _components.spec.js   # Per-component a11y checks (custom elements, shadow DOM)
-  playwright.config.js    # Shared Playwright configuration
-```
-
-### Setup
-
-```bash
-pnpm install --save-dev playwright @axe-core/playwright
-pnpx playwright install chromium
-```
-
-### Required `playwright.config.js`
-
-```js
-/**
- * @module tests/playwright.config
- *
- * Shared Playwright configuration. Uses Chromium by default.
- * All a11y tests run against a local dev server.
- */
-
-import { defineConfig } from "@playwright/test";
-
-export default defineConfig({
-  testDir: "./a11y",
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: "html",
-  use: {
-    baseURL: process.env.BASE_URL || "http://localhost:5173",
-    trace: "on-first-retry",
-  },
-  webServer: {
-    command: "pnpm dev",
-    port: 5173,
-    reuseExistingServer: !process.env.CI,
-  },
-});
-```
-
-### Required a11y Tests
-
-**`tests/a11y/_basic.spec.js`** - page-level structure:
-
-```js
-import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
-
-test.describe("A11y: basic page structure", () => {
-  test("page has no auto-detected a11y violations", async ({ page }) => {
-    await page.goto("/");
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(results.violations).toEqual([]);
-  });
-
-  test("page has one <h1>", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("h1")).toHaveCount(1);
-  });
-
-  test("headings don't skip levels", async ({ page }) => {
-    await page.goto("/");
-    const levels = await page.evaluate(() => Array.from(document.querySelectorAll("h1,h2,h3,h4,h5,h6")).map((h) => parseInt(h.tagName[1], 10)));
-    for (let i = 1; i < levels.length; i++) {
-      expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
-    }
-  });
-
-  test("page has <main> landmark", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("main")).toBeAttached();
-  });
-
-  test("html has lang attribute", async ({ page }) => {
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("lang");
-  });
-});
-```
-
-**`tests/a11y/_forms.spec.js`** - form a11y:
-
-```js
-import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
-
-test.describe("A11y: forms", () => {
-  test("axe violations after form interaction are zero", async ({ page }) => {
-    await page.goto("/contact");
-    // Fill with invalid data to trigger errors
-    await page.locator("input[name='email']").fill("bad");
-    await page.locator("button[type='submit']").click();
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(results.violations).toEqual([]);
-  });
-});
-```
-
-**`tests/a11y/_components.spec.js`** - component-level (shadow DOM):
-
-```js
-import { test, expect } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
-
-test.describe("A11y: components", () => {
-  test("todo-item has no a11y violations", async ({ page }) => {
-    await page.goto("/");
-    const results = await new AxeBuilder({ page }).include("todo-item").analyze();
-    expect(results.violations).toEqual([]);
-  });
-});
-```
-
-### Running Tests
-
-```bash
-# Run all tests
-pnpx playwright test
-
-# Run only a11y tests
-pnpx playwright test tests/a11y/
-
-# Single test file
-pnpx playwright test tests/a11y/_basic.spec.js
-
-# With UI mode (debugging)
-pnpx playwright test --ui
-```
-
-### CI Integration
-
-```yml
-# .github/workflows/test.yml
-name: Tests
-on: [push, pull_request]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: pnpm install --frozen-lockfile
-      - run: pnpx playwright install chromium
-      - run: pnpx playwright test
-```
-
-### axe-core Tags Reference
-
-Filter axe rules by WCAG level:
-
-```js
-new AxeBuilder({ page }).withTags(["wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
-```
-
-| Tag             | WCAG Level                 |
-| --------------- | -------------------------- |
-| `wcag2aa`       | WCAG 2.0 Level AA          |
-| `wcag21aa`      | WCAG 2.1 Level AA          |
-| `wcag22aa`      | WCAG 2.2 Level AA (latest) |
-| `best-practice` | Common a11y best practices |
-| `section508`    | US Section 508             |
-
-### Grounds for Failure (CI MUST Reject)
-
-- ❌ Missing `tests/a11y/` directory
-- ❌ Missing `playwright.config.js`
-- ❌ No axe-core scan (no `@axe-core/playwright` import)
-- ❌ Tests pass despite violations (`expect(results.violations).toEqual([])` must fail on a11y issues)
-- ❌ Tests skipped with `.skip` or `.only` without documented reason
-- ❌ A11y testing replaced with manual-only review
-- ❌ Missing CI workflow file that runs a11y tests
-
-### Enforcement
-
-- The `rule_tool_check` tool validates: `tests/a11y/` exists, axe-core import present, `playwright.config.js` exists.
-- Run `rule_tool_<skill> mode=check` on your project to verify testing compliance.
-- See [`a11y.md`][rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) -> Section 12 for full a11y testing guide.
+Exported symbols are documented; comment form, JSDoc/TSDoc block syntax,
+suppressions and deprecation policy live in
+[rule-styleguide-comments](../rule-styleguide-comments/SKILL.md).
 
 ## Project scaffolding reminders
 
 - Keep the zero-runtime-dependencies promise. Use native browser APIs.
-- Keep each custom element self-contained: render in `render()`, set up listeners in `connectedCallback()`, clean up in `disconnectedCallback()`.
 - Export pure logic from separate modules and wire it from components.
-- **Documentation is NOT optional.** Every JS/TS file needs JSDoc. Every CSS file needs clear comments.
-- **Testing is NOT optional.** Every project needs Playwright + axe-core a11y tests.
+- **Documentation is part of the interface.** Exported symbols are documented;
+  comment and JSDoc policy lives in
+  [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md).
+- **Testing is owned by the a11y and testing skills.** See
+  [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) for the Playwright
+  and axe-core gate and [rule-devops-testing](../rule-devops-testing/SKILL.md)
+  for the wider test strategy.
 
 ---
 
 ## See also
 
 - [rule-styleguide](../rule-styleguide/SKILL.md) - Style guides index
+- [rule-toolchain-eslint](../rule-toolchain-eslint/SKILL.md) - ESLint and unicorn rule table
+- [rule-styleguide-comments](../rule-styleguide-comments/SKILL.md) - JSDoc and comment policy
+- [rule-styleguide-a11y](../rule-styleguide-a11y/SKILL.md) - Playwright and axe-core a11y gate
+- [rule-styleguide-html](../rule-styleguide-html/SKILL.md) - markup and element semantics
+- [rule-styleguide-css](../rule-styleguide-css/SKILL.md) - styling and logical properties
+- [rule-styleguide-naming](../rule-styleguide-naming/SKILL.md) - naming and import order
+- [rule-devops-testing](../rule-devops-testing/SKILL.md) - general test strategy
 - [rule-mcp](../rule/SKILL.md) - Central skill index

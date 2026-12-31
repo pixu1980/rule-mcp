@@ -2,6 +2,13 @@
 
 > **Scope:** Label binding, error messaging, field grouping | **WCAG:** 1.1.1, 1.3.1, 1.3.5, 3.3.1, 3.3.2, 4.1.2, 4.1.3
 
+| APG pattern | Native first                                                         | Verdict          |
+| ----------- | -------------------------------------------------------------------- | ---------------- |
+| Checkbox    | `<input type="checkbox">` + `<label>`, `indeterminate` for tri-state | native only      |
+| Radio group | `<fieldset>` + `<legend>` + `<input type="radio">`                   | native only      |
+| Spinbutton  | `<input type="number">` with a real step, `inputmode` for mobile     | native preferred |
+| Switch      | `<input type="checkbox" role="switch">`, or a plain checkbox         | native preferred |
+
 ## Core Rules
 
 1. **Every input MUST have a label** - associated via `for` + `id` or wrapping.

@@ -15,6 +15,11 @@ tags:
   - delegation
   - usage-limit
 frameworks: [all]
+guardrails:
+  - context-budget-stated
+  - context-retrieval-over-paste
+  - context-compaction-at-threshold
+  - context-owner-named
 ---
 
 # rule-ai-context-engineering - The window is the product
@@ -132,8 +137,8 @@ context, and everything it carries in dilutes and anchors.
 The rule: **compaction for length, handoff for a boundary, fresh for a new
 phase.** And a handoff is written in the present tense, so it stops being true
 without saying so - read it back with something that verifies its claims rather
-than trusting them. See
-`rule_tool_handoff` / `/rule-handoff`.
+than trusting them. The handoff artifact owners are `rule_tool_handoff` and
+[rule-process-ai](../rule-process-ai/SKILL.md); compaction advice stays here.
 
 ## Techniques that survive contact
 

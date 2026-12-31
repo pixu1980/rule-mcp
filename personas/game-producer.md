@@ -12,7 +12,7 @@ skills:
   - "certification and platform deadlines"
   - "team unblocking and decision ownership"
 evidenceSkills:
-  - "rule-process-bmad"
+  - "rule-method-bmad"
   - "rule-process-ai"
   - "rule-process-changelog"
   - "rule-devops-testing"

@@ -1,10 +1,12 @@
+import { isDockerfile } from "./_docker-source.js";
+
 /** Guardrail `docker-healthcheck`: the image tells the orchestrator when it is ready. */
 export const dockerHealthcheck = {
   id: "docker-healthcheck",
   label: "HEALTHCHECK defined",
   description: "Production images should include a HEALTHCHECK.",
-  check: (code) => {
-    if (!/^FROM\s+/im.test(code)) {
+  check: (code, context) => {
+    if (!isDockerfile(context?.fileName)) {
       return { pass: true, note: "Not a Dockerfile, skipping" };
     }
 

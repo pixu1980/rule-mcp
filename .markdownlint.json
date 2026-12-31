@@ -1,0 +1,11 @@
+{
+  "default": false,
+  "MD001": true,
+  "MD009": {
+    "br_spaces": 2
+  },
+  "MD024": true,
+  "MD040": true,
+  "MD042": true,
+  "MD047": true
+}

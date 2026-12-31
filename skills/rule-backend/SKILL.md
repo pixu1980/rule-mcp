@@ -9,7 +9,20 @@ tags:
   - "umbrella"
   - "index"
 frameworks: [all]
-guardrails: [cors-explicit, error-exposure, helmet-headers, input-validation, rate-limiting, sql-injection]
+guardrails:
+  - cors-explicit
+  - error-exposure
+  - helmet-headers
+  - input-validation
+  - rate-limiting
+  - sql-injection
+  - router-dead-link
+  - router-tool-name
+  - router-child-listed
+  - router-quick-selection
+  - router-no-stale-name
+  - router-tag-single-owner
+  - backend-no-cross-area-rows
 ---
 
 # rule-backend - Backend Skill Index

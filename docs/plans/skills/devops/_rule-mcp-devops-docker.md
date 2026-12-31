@@ -1,7 +1,7 @@
 # rule-devops-docker - plan
 
-Status: `planned`
-Notes:`planned` Notes: plan only, 2026-10-21. Index row `#59`, `pending` until this file existed, now `planned`. Implementation waits for the owner.
+Status: `done`
+Notes: Phase 4 verification green; node closed 14/14 (eight rules incl three backlog). Index row `#59`.
 
 Area: devops, leaf. Sibling plans: `rule-devops-testing`,
 `rule-devops-observability`, `rule-devops-deploy-preview` (same series) and
@@ -69,39 +69,39 @@ boot are neither.
 
 ## Phase 0 - Decisions
 
-- [ ] ADR (area): the devops family shape. Docker owns the image contract; the
+- [x] ADR (area): the devops family shape. Docker owns the image contract; the
       preview pipeline and CI belong to `rule-devops-deploy-preview` and the
-      toolchain.
-- [ ] ADR (area): the rule design, Tier B, dual detection.
+      toolchain (ADR 327 amended 2026-12-25).
+- [x] ADR (area): the rule design, Tier B, dual detection (ADR 328 amended 2026-12-25, including the three backlog rules).
 
 ## Phase 1 - Fixtures first (red)
 
-- [ ] `tests/fixtures/devops-docker/`: `clean/`, `latest-tag/`, `single-stage/`,
+- [x] `tests/fixtures/devops-docker/`: `clean/`, `latest-tag/`, `single-stage/`,
       `root-user/`, `no-healthcheck/`, each with a one-line `README.md`.
-- [ ] Five `CORPUS` pairs bound to `rule-devops-docker`, including the two
+- [x] Five `CORPUS` pairs bound to `rule-devops-docker`, including the two
       existing rules if their pairs are missing.
-- [ ] Suites written and watched to fail with "rule not found".
+- [x] Suites written and watched to fail with "rule not found".
 
 ## Phase 2 - The rules
 
-- [ ] Add the three new rules beside `_docker-healthcheck.js` and
+- [x] Add the three new rules beside `_docker-healthcheck.js` and
       `_docker-non-root.js`.
-- [ ] `guardrails:` frontmatter gains the new ids, equal to the exports.
-- [ ] Green the Phase 1 suites.
+- [x] `guardrails:` frontmatter gains the new ids, equal to the exports.
+- [x] Green the Phase 1 suites.
 
 ## Phase 3 - Say who runs the checklist
 
-- [ ] Decide whether the validation list is human or automated, and say which.
+- [x] Decide whether the validation list is human or automated, and say which.
       If automated, name the pipeline that runs it; if human, say so.
-- [ ] The base image policy links the new rule by id, so a reader can point at
+- [x] The base image policy links the new rule by id, so a reader can point at
       something.
 
 ## Phase 4 - Verification
 
-- [ ] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-docker/guardrails/`
-- [ ] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
-- [ ] Catalog scan with the five rules.
-- [ ] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
+- [x] `node --import ./scripts/alias-hook.mjs --test skills/rule-devops-docker/guardrails/`
+- [x] `_corpus`, `_routing-corpus`, `_router-child-coverage` suites.
+- [x] Catalog scan with the five rules.
+- [x] `pnpm census && pnpm census:check`, `pnpm lint`, typecheck.
 
 ## Retained area guardrail backlog
 
@@ -129,8 +129,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 
 ```bash
 node --import ./scripts/alias-hook.mjs --test skills/rule-devops-docker/guardrails/
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_corpus.test.mjs
-node --import ./scripts/alias-hook.mjs --test src/core/skills/__tests__/_routing-corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_corpus.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/skills/__tests__/_routing-corpus.test.mjs
 pnpm census && pnpm census:check
 pnpm lint
 ```
@@ -147,6 +147,49 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ## Open notes
 
+- Phase 0 complete: ADR 327 amended 2026-12-25 for Docker owning the image
+  contract (multi-stage shape, base image policy, healthcheck, non-root user,
+  `.dockerignore` and compose; preview pipeline/CI stay elsewhere; validation
+  checklist human-vs-automated remains Phase 3). ADR 328 amended 2026-12-25
+  for the eight Tier B dual-detection rules: existing `docker-healthcheck` and
+  `docker-non-root` kept, new `docker-pinned-base-image`,
+  `docker-multistage-runtime`, `docker-owner-named`, plus owner-standing
+  backlog `dockerignore-hardening`, `docker-no-build-secrets`,
+  `compose-hardening` tracked for this node's later phases. No promotion.
+- Re-measured state: body 166 lines (plan says 169), two existing guardrails
+  (`docker-healthcheck`, `docker-non-root`) and no references/ folder yet.
+- Phase 4 complete: docker guardrail suite 12/12 (six new rule suites);
+  corpus/routing/router-child 11/11 (routing 80/101 and 98/101); catalog scan
+  with all eight rules 0 findings (leaf 0, catalog 0); census current, lint
+  exit 0 and `node --check` ok; no `typecheck` script exists.
+- Phase 3 complete: Validation section states both owners — human runs the four
+  local commands before a PR; CI gate is the deploy-preview GitLab pipeline
+  `build_review_image` build (`docker build --pull`), explicitly noting this
+  repo's `.github/workflows/ci.yml` builds no Docker image and the template
+  builds/pushes only (boot/healthcheck stay human); base image policy names and
+  links `docker-pinned-base-image`.
+- Phase 2 complete: six new Tier B rules beside existing `docker-healthcheck`
+  and `docker-non-root` (`docker-pinned-base-image`,
+  `docker-multistage-runtime`, `docker-owner-named`,
+  `dockerignore-hardening`, `docker-no-build-secrets`, `compose-hardening`)
+  with `_docker-source.js` helper, `index.js` and frontmatter with all eight
+  ids; existing two rules scoped to Dockerfile files so catalog scan stays 0;
+  compose hardening uses `context.helpers.parseYaml`; corpus all eight
+  1.00/1.00; no promotion step. Catalog scan: 0 across catalog and Docker
+  leaf; census 327 rules in 59 skill directories.
+- Phase 1 complete: nine fixture trees under
+  `scripts/__tests__/fixtures/devops-docker/` (`clean`, `latest-tag`,
+  `single-stage`, `root-user`, `no-healthcheck`, `unnamed-owner`,
+  `weak-dockerignore`, `build-secret`, `weak-compose`),
+  `devops-docker-corpus.mjs` with six new-rule pairs (twelve entries); existing
+  `docker-healthcheck` and `docker-non-root` pairs stay in
+  `guardrail-corpus.mjs` (no duplicates); six red suites failing `rule not
+found`.
+- Path corrections: fixture trees live under
+  `scripts/__tests__/fixtures/devops-docker/`; shared pairs live in
+  `devops-docker-corpus.mjs` spread into the scores fixture, not the ratcheted
+  `guardrail-corpus.mjs` (existing two pairs already live in
+  `guardrail-corpus.mjs`); verification gates use `packages/mcp/core/...`.
 - This is the model the other leaves in this series should follow: a 169-line
   runbook with two rules that match its own content. It needs three more, not a
   rewrite, which is why it has the shortest plan in the devops area.

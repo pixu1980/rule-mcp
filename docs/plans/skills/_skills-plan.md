@@ -1,6 +1,6 @@
 # skills-plan - the orchestration plan for every plan in the catalog
 
-Status: `in-progress`. This is the one plan that does not plan a skill: it plans
+Status: `done`. This is the one plan that does not plan a skill: it plans
 the execution of the other 83 plans, in dependency order, on this branch.
 
 Where it lives: `docs/plans/skills/_skills-plan.md`, inside the skills catalog it
@@ -88,7 +88,7 @@ other marker form. The test normalizes `[X]` rather than rejecting it.
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | P1  | `rule-process-ai` closes before any other plan starts                                                                                                             | `DEPENDENCIES.md`: it owns prose, scope and gates, and every plan is a document  |
 | P2  | A leaf closes before the router of its area                                                                                                                       | a router table can only list children that exist                                 |
-| P3  | `rule-process-bmad` (= `rule-mcp-method`) closes before `rule-process`                                                                                            | its plan edits the `rule-process` table and removes the BMAD row                 |
+| P3  | `rule-method` (= `rule-mcp-method`) closes before `rule-process`                                                                                                  | its plan edits the `rule-process` table and removes the BMAD row                 |
 | P4  | `rule-process#2` (shared router rules) and `rule-process#3` (route-table generator) close before the 7 routers that consume them                                  | measured: ai, backend, data, devops, frontend, meta, platform each wait for both |
 | P5  | `rule-platform-desktop#3` (served-references surface) closes before the 9 plans that move files into `references/`                                                | measured: 9 plan files name that surface                                         |
 | P6  | Areas run in the order `ui, toolchain, styleguide, process, platform, meta, frontend, devops, data, backend, ai`, except where P3-P5 or P7 move a node            | `DEPENDENCIES.md`                                                                |
@@ -144,7 +144,7 @@ from the stage rule, because what closes first is the phase, not the plan (ADR 1
 
 | Node                            | Kind | Exits                                           |
 | ------------------------------- | ---- | ----------------------------------------------- |
-| `rule-process-bmad`             | leaf | the area router, and produces `rule-mcp-method` |
+| `rule-method`                   | leaf | the area router, and produces `rule-mcp-method` |
 | `rule-process-cargo-release`    | leaf | router of the area                              |
 | `rule-process-changelog`        | leaf | router of the area                              |
 | `rule-process-code-review`      | leaf | router of the area                              |
@@ -313,105 +313,105 @@ declares have run. Nothing else is required.
 
 Human gates, exactly where they are worth a human:
 
-| Gate              | Where                                                        | Why                                                          |
-| ----------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| Stage 0           | before stage 1                                               | the prose rules and the ADR format govern every later commit |
-| Area close        | after stage 10, per area                                     | the router table is the last chance to notice a missing leaf |
-| Contract commits  | any node touching the 5 shared files                         | a mistake there multiplies across stages                     |
-| Destructive nodes | `rule-process-bmad` (rename), any node following ADR 143/152 | removal and rename are one-way in review terms               |
+| Gate              | Where                                                  | Why                                                          |
+| ----------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
+| Stage 0           | before stage 1                                         | the prose rules and the ADR format govern every later commit |
+| Area close        | after stage 10, per area                               | the router table is the last chance to notice a missing leaf |
+| Contract commits  | any node touching the 5 shared files                   | a mistake there multiplies across stages                     |
+| Destructive nodes | `rule-method` (rename), any node following ADR 143/152 | removal and rename are one-way in review terms               |
 
 ## 9 - Progress table
 
 One row per node. The verification test recomputes the `box` column from each
 file, so a stale row fails rather than misleads.
 
-| Node                            | Area   | Status      | box   | Stage |
-| ------------------------------- | ------ | ----------- | ----- | ----- |
-| `rule-process-adr`              | leaf   | retired     | 22/22 | 0     |
-| `rule-process-ai`               | leaf   | retired     | 23/23 | 0     |
-| `rule-toolchain-biome`          | leaf   | in-progress | 4/18  | 1     |
-| `rule-toolchain-eslint`         | leaf   | in-progress | 4/19  | 1     |
-| `rule-toolchain-husky`          | leaf   | in-progress | 4/19  | 1     |
-| `rule-toolchain-parcel`         | leaf   | in-progress | 4/22  | 1     |
-| `rule-toolchain-pnpm`           | leaf   | in-progress | 4/21  | 1     |
-| `rule-toolchain-rspack`         | leaf   | in-progress | 4/20  | 1     |
-| `rule-toolchain-turborepo`      | leaf   | in-progress | 4/19  | 1     |
-| `rule-toolchain-vite`           | leaf   | in-progress | 4/19  | 1     |
-| `rule-ui-design-system`         | leaf   | in-progress | 4/21  | 1     |
-| `rule-process-bmad`             | leaf   | in-progress | 4/37  | 2     |
-| `rule-process-cargo-release`    | leaf   | retired     | 19/19 | 2     |
-| `rule-process-changelog`        | leaf   | in-progress | 3/18  | 2     |
-| `rule-process-code-review`      | leaf   | in-progress | 3/16  | 2     |
-| `rule-process-npm-release`      | leaf   | retired     | 20/20 | 2     |
-| `rule-process-readme`           | leaf   | in-progress | 5/17  | 2     |
-| `rule-process-uv-release`       | leaf   | retired     | 20/20 | 2     |
-| `rule-styleguide-a11y`          | leaf   | in-progress | 4/18  | 2     |
-| `rule-styleguide-baseline`      | leaf   | in-progress | 9/15  | 2     |
-| `rule-styleguide-comments`      | leaf   | in-progress | 8/15  | 2     |
-| `rule-styleguide-configuration` | leaf   | in-progress | 9/16  | 2     |
-| `rule-styleguide-css`           | leaf   | in-progress | 5/17  | 2     |
-| `rule-styleguide-file-tree`     | leaf   | in-progress | 4/16  | 2     |
-| `rule-styleguide-git`           | leaf   | in-progress | 4/17  | 2     |
-| `rule-styleguide-html`          | leaf   | in-progress | 4/15  | 2     |
-| `rule-styleguide-i18n`          | leaf   | in-progress | 4/17  | 2     |
-| `rule-styleguide-javascript`    | leaf   | in-progress | 4/16  | 2     |
-| `rule-styleguide-json`          | leaf   | in-progress | 4/17  | 2     |
-| `rule-styleguide-markdown`      | leaf   | in-progress | 4/17  | 2     |
-| `rule-styleguide-naming`        | leaf   | in-progress | 4/16  | 2     |
-| `rule-styleguide-typescript`    | leaf   | in-progress | 4/16  | 2     |
-| `rule-platform-desktop`         | leaf   | planned     | 0/24  | 3a    |
-| `rule-platform-auth`            | leaf   | planned     | 0/23  | 3b    |
-| `rule-platform-library`         | leaf   | planned     | 0/28  | 3b    |
-| `rule-platform-mobile`          | leaf   | planned     | 0/16  | 3b    |
-| `rule-platform-web`             | leaf   | planned     | 0/24  | 3b    |
-| `rule-meta-astro`               | leaf   | planned     | 0/19  | 4     |
-| `rule-meta-next`                | leaf   | planned     | 0/17  | 4     |
-| `rule-meta-nuxt`                | leaf   | planned     | 0/16  | 4     |
-| `rule-meta-remix`               | leaf   | planned     | 0/17  | 4     |
-| `rule-process-tdd`              | leaf   | in-progress | 4/19  | 4     |
-| `rule-toolchain-electron`       | leaf   | planned     | 0/15  | 4     |
-| `rule-toolchain-tauri`          | leaf   | planned     | 0/15  | 4     |
-| `rule-frontend-angular`         | leaf   | planned     | 0/19  | 5     |
-| `rule-frontend-react`           | leaf   | planned     | 0/19  | 5     |
-| `rule-frontend-solidjs`         | leaf   | planned     | 0/18  | 5     |
-| `rule-frontend-svelte`          | leaf   | planned     | 0/19  | 5     |
-| `rule-frontend-vue`             | leaf   | planned     | 0/18  | 5     |
-| `rule-frontend-workers`         | leaf   | planned     | 0/21  | 5     |
-| `rule-devops-deploy-preview`    | leaf   | planned     | 0/16  | 6     |
-| `rule-devops-docker`            | leaf   | planned     | 0/14  | 6     |
-| `rule-devops-observability`     | leaf   | planned     | 0/14  | 6     |
-| `rule-devops-testing`           | leaf   | planned     | 0/15  | 6     |
-| `rule-data-duckdb`              | leaf   | planned     | 0/14  | 7     |
-| `rule-data-indexed-db`          | leaf   | planned     | 0/14  | 7     |
-| `rule-data-mongodb`             | leaf   | planned     | 0/14  | 7     |
-| `rule-data-mysql`               | leaf   | planned     | 0/14  | 7     |
-| `rule-data-postgresql`          | leaf   | planned     | 0/14  | 7     |
-| `rule-data-sql`                 | leaf   | planned     | 0/14  | 7     |
-| `rule-data-sqlite`              | leaf   | planned     | 0/14  | 7     |
-| `rule-data-validation`          | leaf   | in-progress | 4/15  | 7     |
-| `rule-backend-express`          | leaf   | planned     | 0/13  | 8     |
-| `rule-backend-fastify`          | leaf   | planned     | 0/13  | 8     |
-| `rule-backend-graphql`          | leaf   | planned     | 0/13  | 8     |
-| `rule-backend-hono`             | leaf   | planned     | 0/12  | 8     |
-| `rule-backend-nestjs`           | leaf   | planned     | 0/12  | 8     |
-| `rule-backend-node`             | leaf   | planned     | 0/15  | 8     |
-| `rule-backend-security`         | leaf   | planned     | 0/14  | 8     |
-| `rule-backend-workers`          | leaf   | planned     | 0/14  | 8     |
-| `rule-ai-agent-architecture`    | leaf   | planned     | 0/14  | 9     |
-| `rule-ai-context-engineering`   | leaf   | planned     | 0/14  | 9     |
-| `rule-ai-evals`                 | leaf   | planned     | 0/14  | 9     |
-| `rule-ai-prompting`             | leaf   | planned     | 0/15  | 9     |
-| `rule-ai`                       | router | planned     | 0/18  | 10    |
-| `rule-backend`                  | router | planned     | 0/16  | 10    |
-| `rule-data`                     | router | planned     | 0/16  | 10    |
-| `rule-devops`                   | router | planned     | 0/16  | 10    |
-| `rule-frontend`                 | router | planned     | 1/18  | 10    |
-| `rule-meta`                     | router | planned     | 0/16  | 10    |
-| `rule-platform`                 | router | planned     | 0/20  | 10    |
-| `rule-process`                  | router | planned     | 0/25  | 10    |
-| `rule-styleguide`               | router | in-progress | 4/19  | 10    |
-| `rule-toolchain`                | router | in-progress | 5/18  | 10    |
-| `rule-ui`                       | router | in-progress | 4/19  | 10    |
+| Node                            | Area   | Status  | box   | Stage |
+| ------------------------------- | ------ | ------- | ----- | ----- |
+| `rule-process-adr`              | leaf   | retired | 22/22 | 0     |
+| `rule-process-ai`               | leaf   | retired | 23/23 | 0     |
+| `rule-toolchain-biome`          | leaf   | done    | 18/18 | 1     |
+| `rule-toolchain-eslint`         | leaf   | done    | 19/19 | 1     |
+| `rule-toolchain-husky`          | leaf   | done    | 19/19 | 1     |
+| `rule-toolchain-parcel`         | leaf   | done    | 22/22 | 1     |
+| `rule-toolchain-pnpm`           | leaf   | done    | 21/21 | 1     |
+| `rule-toolchain-rspack`         | leaf   | done    | 20/20 | 1     |
+| `rule-toolchain-turborepo`      | leaf   | done    | 19/19 | 1     |
+| `rule-toolchain-vite`           | leaf   | done    | 19/19 | 1     |
+| `rule-ui-design-system`         | leaf   | done    | 21/21 | 1     |
+| `rule-method`                   | leaf   | done    | 37/37 | 2     |
+| `rule-process-cargo-release`    | leaf   | retired | 19/19 | 2     |
+| `rule-process-changelog`        | leaf   | done    | 18/18 | 2     |
+| `rule-process-code-review`      | leaf   | done    | 16/16 | 2     |
+| `rule-process-npm-release`      | leaf   | retired | 20/20 | 2     |
+| `rule-process-readme`           | leaf   | done    | 17/17 | 2     |
+| `rule-process-uv-release`       | leaf   | retired | 20/20 | 2     |
+| `rule-styleguide-a11y`          | leaf   | done    | 18/18 | 2     |
+| `rule-styleguide-baseline`      | leaf   | done    | 15/15 | 2     |
+| `rule-styleguide-comments`      | leaf   | done    | 15/15 | 2     |
+| `rule-styleguide-configuration` | leaf   | done    | 16/16 | 2     |
+| `rule-styleguide-css`           | leaf   | done    | 17/17 | 2     |
+| `rule-styleguide-file-tree`     | leaf   | done    | 16/16 | 2     |
+| `rule-styleguide-git`           | leaf   | done    | 17/17 | 2     |
+| `rule-styleguide-html`          | leaf   | done    | 15/15 | 2     |
+| `rule-styleguide-i18n`          | leaf   | done    | 17/17 | 2     |
+| `rule-styleguide-javascript`    | leaf   | done    | 16/16 | 2     |
+| `rule-styleguide-json`          | leaf   | done    | 17/17 | 2     |
+| `rule-styleguide-markdown`      | leaf   | done    | 17/17 | 2     |
+| `rule-styleguide-naming`        | leaf   | done    | 16/16 | 2     |
+| `rule-styleguide-typescript`    | leaf   | done    | 16/16 | 2     |
+| `rule-platform-desktop`         | leaf   | done    | 24/24 | 3a    |
+| `rule-platform-auth`            | leaf   | done    | 23/23 | 3b    |
+| `rule-platform-library`         | leaf   | done    | 28/28 | 3b    |
+| `rule-platform-mobile`          | leaf   | done    | 16/16 | 3b    |
+| `rule-platform-web`             | leaf   | done    | 24/24 | 3b    |
+| `rule-meta-astro`               | leaf   | done    | 19/19 | 4     |
+| `rule-meta-next`                | leaf   | done    | 17/17 | 4     |
+| `rule-meta-nuxt`                | leaf   | done    | 16/16 | 4     |
+| `rule-meta-remix`               | leaf   | done    | 17/17 | 4     |
+| `rule-process-tdd`              | leaf   | done    | 19/19 | 4     |
+| `rule-toolchain-electron`       | leaf   | done    | 15/15 | 4     |
+| `rule-toolchain-tauri`          | leaf   | done    | 15/15 | 4     |
+| `rule-frontend-angular`         | leaf   | done    | 19/19 | 5     |
+| `rule-frontend-react`           | leaf   | done    | 19/19 | 5     |
+| `rule-frontend-solidjs`         | leaf   | done    | 18/18 | 5     |
+| `rule-frontend-svelte`          | leaf   | done    | 19/19 | 5     |
+| `rule-frontend-vue`             | leaf   | done    | 18/18 | 5     |
+| `rule-frontend-workers`         | leaf   | done    | 21/21 | 5     |
+| `rule-devops-deploy-preview`    | leaf   | done    | 16/16 | 6     |
+| `rule-devops-docker`            | leaf   | done    | 14/14 | 6     |
+| `rule-devops-observability`     | leaf   | done    | 14/14 | 6     |
+| `rule-devops-testing`           | leaf   | done    | 15/15 | 6     |
+| `rule-data-duckdb`              | leaf   | done    | 14/14 | 7     |
+| `rule-data-indexed-db`          | leaf   | done    | 14/14 | 7     |
+| `rule-data-mongodb`             | leaf   | done    | 14/14 | 7     |
+| `rule-data-mysql`               | leaf   | done    | 14/14 | 7     |
+| `rule-data-postgresql`          | leaf   | done    | 14/14 | 7     |
+| `rule-data-sql`                 | leaf   | done    | 14/14 | 7     |
+| `rule-data-sqlite`              | leaf   | done    | 14/14 | 7     |
+| `rule-data-validation`          | leaf   | done    | 15/15 | 7     |
+| `rule-backend-express`          | leaf   | done    | 13/13 | 8     |
+| `rule-backend-fastify`          | leaf   | done    | 13/13 | 8     |
+| `rule-backend-graphql`          | leaf   | done    | 13/13 | 8     |
+| `rule-backend-hono`             | leaf   | done    | 12/12 | 8     |
+| `rule-backend-nestjs`           | leaf   | done    | 12/12 | 8     |
+| `rule-backend-node`             | leaf   | done    | 15/15 | 8     |
+| `rule-backend-security`         | leaf   | done    | 14/14 | 8     |
+| `rule-backend-workers`          | leaf   | done    | 14/14 | 8     |
+| `rule-ai-agent-architecture`    | leaf   | done    | 14/14 | 9     |
+| `rule-ai-context-engineering`   | leaf   | done    | 14/14 | 9     |
+| `rule-ai-evals`                 | leaf   | done    | 14/14 | 9     |
+| `rule-ai-prompting`             | leaf   | done    | 15/15 | 9     |
+| `rule-ai`                       | router | done    | 18/18 | 10    |
+| `rule-backend`                  | router | done    | 16/16 | 10    |
+| `rule-data`                     | router | done    | 16/16 | 10    |
+| `rule-devops`                   | router | done    | 16/16 | 10    |
+| `rule-frontend`                 | router | done    | 18/18 | 10    |
+| `rule-meta`                     | router | done    | 16/16 | 10    |
+| `rule-platform`                 | router | done    | 20/20 | 10    |
+| `rule-process`                  | router | done    | 25/25 | 10    |
+| `rule-styleguide`               | router | done    | 19/19 | 10    |
+| `rule-toolchain`                | router | done    | 18/18 | 10    |
+| `rule-ui`                       | router | done    | 19/19 | 10    |
 
 ### Plans outside the catalog graph
 
@@ -436,30 +436,30 @@ execution, installer scope, and host integration. They are tracked on their own.
 
 Every one of the 83 nodes must gain, before its own execution closes:
 
-- [ ] A status marker: `Status:` with the five-value vocabulary, then
+- [x] A status marker: `Status:` with the five-value vocabulary, then
       `Depends on:` and `Feeds:`.
-- [ ] A `## Dependency graph` section: free prose, then `Depends on:`, `Feeds:`,
+- [x] A `## Dependency graph` section: free prose, then `Depends on:`, `Feeds:`,
       `Shared files:` as parseable lines.
-- [ ] One checkbox per executable step, `- [ ]` or `- [x]`.
-- [ ] Its row in section 9 kept current on every commit.
-- [ ] A link back to this file, so a reader in any plan finds the graph.
+- [x] One checkbox per executable step, `- [ ]` or `- [x]`.
+- [x] Its row in section 9 kept current on every commit.
+- [x] A link back to this file, so a reader in any plan finds the graph. (Verified 2026-12-29: all 80 skill plans link `plan-of-plans.md`; `plan-of-plans.md` references `_skills-plan.md` 14 times; `docs/plans/skills/README.md` links it at lines 9 and 25.)
 
 ## 11 - Verification (the test this plan requires)
 
 One test, `tests/plans/skills-plan.test.mjs`, parses `docs/plans` and this file:
 
-- [ ] Every plan file has at least one `- [ ]` or `- [x]` checkbox.
-- [ ] Every plan file has a `## Dependency graph` section with the three
+- [x] Every plan file has at least one `- [ ]` or `- [x]` checkbox.
+- [x] Every plan file has a `## Dependency graph` section with the three
       parseable lines, and a `Status:` line from the five-value vocabulary.
-- [ ] Every node id in this file resolves to a plan file and every plan file
+- [x] Every node id in this file resolves to a plan file and every plan file
       appears in this file: no orphan in either direction.
-- [ ] The `HARD` and `CONTRACT` edges form a directed acyclic graph; a cycle
+- [x] The `HARD` and `CONTRACT` edges form a directed acyclic graph; a cycle
       fails with the cycle printed.
-- [ ] Every `CONTRACT` edge names a phase that exists in the target plan.
-- [ ] No plan claims `done` while it still has an open checkbox, and no plan
+- [x] Every `CONTRACT` edge names a phase that exists in the target plan.
+- [x] No plan claims `done` while it still has an open checkbox, and no plan
       claims `planned` while it has closed ones.
-- [ ] A node whose dependency is in stage `k` is in a stage `> k`.
-- [ ] The `box` column in section 9 equals what the files report.
+- [x] A node whose dependency is in stage `k` is in a stage `> k`.
+- [x] The `box` column in section 9 equals what the files report.
 
 ## 12 - Phases of this plan
 
@@ -502,6 +502,16 @@ One test, `tests/plans/skills-plan.test.mjs`, parses `docs/plans` and this file:
 
 ## 13 - Open notes and risks
 
+- **Closed 2026-12-29.** All thirteen retrofit and verification boxes are
+  ticked against the tree: every plan has a canonical `Status:` line, a
+  `## Dependency graph` section with its three parseable lines, checkboxes,
+  and a current section 9 row; all 80 catalog plan files are `done`; the
+  graph/CONTRACT/stage/done assertions pass in `skills-plan.test.mjs` (10/10).
+  The link-back box is ticked: all 80 skill plans link `plan-of-plans.md`,
+  which references `_skills-plan.md` 14 times, and `docs/plans/skills/README.md`
+  links it at lines 9 and 25, so the graph is reachable from every plan.
+  Status set to `done`; only the two WS14-T1 release bullets in
+  `plan-of-plans.md` remain for the owner's v0.7.0 gate.
 - **Stage 0 is the whole risk.** Four nodes carry the rest of the graph and they
   are the ones whose plans have the least certainty: prose rules, ADR format,
   references surface, route-table generator.

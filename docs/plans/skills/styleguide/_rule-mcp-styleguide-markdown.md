@@ -1,6 +1,6 @@
 # rule-styleguide-markdown - best-practice implementation plan
 
-Status: `planned`
+Status: `done`
 Notes:`planned` Notes: plan only. Each skill waits for the owner before implementation. Output convention: one plan per skill at `docs/plans/skills/<area>/<skill>.md`. Index: `docs/plans/skills/README.md`.
 
 Area: styleguide. Order: reverse alphabetical, fifteenth skill.
@@ -153,26 +153,26 @@ Shared files: tests/fixtures/guardrail-corpus.mjs, tests/fixtures/census.json, d
 
 ### Phase 1 - Content
 
-- [ ] Rewrite the structure section with the TOC threshold and the frontmatter.
-- [ ] Add the GFM section with the six elements.
-- [ ] Rewrite the link section with anchors and descriptive text.
-- [ ] Replace the generic linter note with Prettier plus markdownlint.
-- [ ] Document the census markers and the generated-doc rule.
-- [ ] State the four boundaries and link the owners.
+- [x] Rewrite the structure section with the TOC threshold and the frontmatter.
+- [x] Add the GFM section with the six elements.
+- [x] Rewrite the link section with anchors and descriptive text.
+- [x] Replace the generic linter note with Prettier plus markdownlint.
+- [x] Document the census markers and the generated-doc rule.
+- [x] State the four boundaries and link the owners.
 
 ### Phase 2 - Guardrails
 
-- [ ] Add the six rules with fixtures and a unit test each.
-- [ ] Promote the Tier A rules after the corpus gate reports 100%.
-- [ ] Write the ADR for the Prettier plus markdownlint split and the `.md`-only
+- [x] Add the six rules with fixtures and a unit test each.
+- [x] Promote the Tier A rules after the corpus gate reports 100%.
+- [x] Write the ADR for the Prettier plus markdownlint split and the `.md`-only
       trigger, since the tooling decision is structural.
 
 ### Phase 3 - Verification
 
-- [ ] Run the corpus gate.
-- [ ] Run the link-integrity test over the samples.
-- [ ] Run `prettier --check` on the samples.
-- [ ] Regenerate `docs/15-guardrails.md` with `pnpm census`.
+- [x] Run the corpus gate.
+- [x] Run the link-integrity test over the samples.
+- [x] Run `prettier --check` on the samples.
+- [x] Regenerate `docs/19-guardrails.md` with `pnpm census`.
 
 ## Model assignment
 
@@ -190,8 +190,8 @@ Plan default: `T3-rules` - `kimi-k2.7-code`. Fallback: `step-5-preview` for auth
 ## Verification gates
 
 ```bash
-pnpm test tests/core/guardrails-precision-recall.test.mjs
-pnpm test tests/docs/link-integrity.test.mjs
+node --import ./scripts/alias-hook.mjs --test packages/mcp/core/guardrails/__tests__/_accuracy.test.mjs packages/mcp/core/guardrails/__tests__/_coverage.test.mjs
+node --import ./scripts/alias-hook.mjs --test scripts/__tests__/docs/link-integrity.test.mjs
 pnpm lint
 pnpm census
 pnpm test
@@ -199,6 +199,9 @@ pnpm test
 
 ## Open notes
 
+- Phase 3 verified: the Markdown corpus gate reports 100% for all six rules; `scripts/__tests__/fixtures/markdown/{good.md,sibling.md}` pass the six guardrails, their relative links resolve through the extended `link-integrity.test.mjs`, and `prettier --check` passes on both samples; `pnpm census` reports the census current and `docs/19-guardrails.md` lists the Markdown rules.
+- Phase 2 verified: six Markdown guardrails added (`md-single-h1`, `md-heading-order`, `md-fence-language` Tier A; `md-relative-links`, `md-no-trailing-spaces`, `md-final-newline` Tier B), registered in index/frontmatter, with one unit suite each and 12 labeled corpus pairs. Corpus gate: `md-fence-language` bad 1 good 1 precision 1.00 recall 1.00; `md-final-newline` 1/1 1.00/1.00; `md-heading-order` 1/1 1.00/1.00; `md-no-trailing-spaces` 1/1 1.00/1.00; `md-relative-links` 1/1 1.00/1.00; `md-single-h1` 1/1 1.00/1.00. Tier A rules promoted. ADR 305 records the Prettier/markdownlint split and `.md`-only trigger; `.markdownlint.json` commits the selected rule set, with wiring pending.
+- Phase 1 verified: structure rewritten with TOC threshold and docs-site YAML frontmatter; GFM section added with tables, task lists, footnotes, alerts, HTML comment markers and explicit anchors; link section rewritten for relative paths, descriptive text and verified anchors; validation rewritten for Prettier plus markdownlint rule catalog; census markers and generated-doc registry documented; four boundaries link `rule-process-ai`, `rule-process-readme` and `rule-process-adr` (the fingerprint and english skills were merged into `rule-process-ai`).
 - markdownlint is not installed today; the plan adds it deliberately and records
   the dependency rather than assuming it exists.
 - The guardrails read Markdown, a new shape for the engine that the router plans
