@@ -12,7 +12,6 @@ delete process.env.RULE_MCP_STATE_DIR;
 const { runTeamAction } = await import("../../../tools/team/_actions.js");
 const { readTeam, teamFile } = await import("../index.js");
 const { grantTrust, loadTrustStore, saveTrustStore } = await import("../../agents/_intercom-trust.js");
-
 function fund(repository, ...sessionIds) {
   let store = loadTrustStore(repository);
   for (const sessionId of sessionIds) {
@@ -20,7 +19,6 @@ function fund(repository, ...sessionIds) {
   }
   saveTrustStore(repository, store);
 }
-
 after(() => {
   for (const [key, value] of Object.entries(saved)) {
     if (value === undefined) {
