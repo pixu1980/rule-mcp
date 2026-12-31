@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **deps**: override glob and minimatch to patched versions (`c873d2f`)
 - **distribution**: repair homebrew install and refresh v0.7.1 manifests (`b05cb11`)
 
 ### Documentation
