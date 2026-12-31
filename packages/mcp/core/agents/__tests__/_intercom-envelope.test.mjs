@@ -27,7 +27,7 @@ test("the receiver verifies sender identity against the live peer list", () => {
   assert.equal(envelope.verifyEnvelope(built, { livePeers: [] }).ok, false);
 });
 
-test("pi delivery carries the sender envelope without changing the CLI send", () => {
+test("pi delivery carries the sender envelope without changing the CLI send", async () => {
   const { createPiAdapter } = await import("../peers/_pi.js");
   let sent;
   const adapter = createPiAdapter({
