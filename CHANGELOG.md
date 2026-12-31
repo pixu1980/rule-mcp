@@ -17,6 +17,8 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **process**: force shell off in tryExecFile (`d909e19`)
+- **paths**: remove backtracking hyphen trim in projectSlug (`17896fb`)
 - **deps**: override glob and minimatch to patched versions (`c873d2f`)
 - **distribution**: repair homebrew install and refresh v0.7.1 manifests (`b05cb11`)
 
