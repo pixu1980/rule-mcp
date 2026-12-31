@@ -37,7 +37,7 @@ export function checkSendGate({ store, sender, recipient, kind = "message", now 
   }
 
   const preset = base.preset;
-  const required = TRUST_PRESETS[preset]?.[bucket] ?? TRUST_PRESETS.balanced[bucket];
+  const required = TRUST_PRESETS[preset][bucket];
   const level = trustLevel(base, sender ?? {}, { now });
 
   if (level >= required) {
@@ -70,7 +70,7 @@ export function peerTrustReport({ store, peers = [], now = Date.now() } = {}) {
 /** Check a roster mutation against the preset's top (prompt) threshold. */
 export function checkRosterGate({ store, sessionId, workspace, action = "assign", now = Date.now() } = {}) {
   const base = normalizeTrustStore(store);
-  const required = TRUST_PRESETS[base.preset]?.prompt ?? TRUST_PRESETS.balanced.prompt;
+  const required = TRUST_PRESETS[base.preset].prompt;
   const level = trustLevelForSession(base, { sessionId, workspace }, { now });
 
   if (level >= required) {

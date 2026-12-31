@@ -5,13 +5,13 @@ import { normalizeTrustStore, peerKey, trustLevel } from "./_intercom-trust.js";
 const DAY_MS = 86_400_000;
 
 function entryLevel(entry, now) {
-  return entry && (entry.expiresAt === undefined || entry.expiresAt >= now) ? (entry.level ?? 0) : 0;
+  return entry.expiresAt === undefined || entry.expiresAt >= now ? (entry.level ?? 0) : 0;
 }
 
 /** Resolve the active level of a session in one workspace, across its grant entries. */
 export function trustLevelForSession(store, { sessionId, workspace }, { now = Date.now() } = {}) {
   const base = normalizeTrustStore(store);
-  const entries = [...Object.values(base.grants ?? {}), ...Object.values(base.peers ?? {})];
+  const entries = [...Object.values(base.grants), ...Object.values(base.peers)];
   const levels = entries.filter((entry) => entry && entry.sessionId === sessionId && entry.workspace === workspace).map((entry) => entryLevel(entry, now));
 
   return levels.length === 0 ? 0 : Math.max(...levels);
