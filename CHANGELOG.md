@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **intercom**: name trust file and presets in session bodies (`bff4d39`)
 - **team**: gate roster actions and inherit subagent trust (`fbf9769`)
 - **intercom**: verify peer sender in session command bodies (`a71ecdd`)
 - **intercom**: gate sends by trust level and report peer trust (`b7fbe3f`)
