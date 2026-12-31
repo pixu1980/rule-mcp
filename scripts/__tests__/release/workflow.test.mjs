@@ -87,6 +87,8 @@ test("the release and pages builds run a Node the wizard can draw on", () => {
   for (const text of [release, pages]) {
     assert.ok(!/node-version: "(?:20|22|24)"/u.test(text), "both build the wizard, which needs 26.4");
   }
+
+  assert.ok(!/cache: "pnpm"/u.test(pages), "a privileged workflow_run page build restores no repository cache");
 });
 
 test("a release needs no signing key", () => {
