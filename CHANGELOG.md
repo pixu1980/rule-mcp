@@ -28,6 +28,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: number pending ADRs on landing (`4c6d9c7`)
 - **security**: record actions-language CodeQL triage (`c018481`)
 - **positioning**: lead with multi-agent orchestration (`9f95de6`)
 - **security**: record the CodeQL alert triage (`1663621`)
