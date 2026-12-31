@@ -71,9 +71,9 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 3 - Enforcement at the tool layer
 
-- [ ] `intercom_send` checks the threshold for the message kind before delivery; a denied send names the reason and the missing level.
-- [ ] `intercom_peers` reports the trust level of each peer.
-- [ ] Unknown peers are denied by default; the error tells the operator how to grant.
+- [x] `intercom_send` checks the threshold for the message kind before delivery; a denied send names the reason and the missing level.
+- [x] `intercom_peers` reports the trust level of each peer.
+- [x] Unknown peers are denied by default; the error tells the operator how to grant.
 
 ### Phase 4 - Session-side check
 
@@ -100,6 +100,18 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
+- Phase 3 complete: `packages/mcp/core/agents/_intercom-gate.js` implements
+  `checkSendGate` (preset threshold per kind: `message`/`notify` -> notify,
+  `ask`/`reply`/`followUp` -> ask, `prompt`/`command` -> prompt; denial names
+  reason, peer level, missing required level, and the grant hint to
+  `.pi/intercom-trust.json`; unknown peer level 0 denied by default) and
+  `peerTrustReport` (rows with name/sessionId/workspace/level). The pi adapter
+  `deliver` accepts an optional `trust` context and refuses before `send` when
+  the gate denies, so a denied send never reaches the peer; existing delivery
+  tests stay unchanged without trust. `peerScreen` now includes
+  `- trust: level N` in its output. Added a denied-delivery test and a peer
+  screen trust-level test; tool-gate and peer-trust suites 5/5; existing
+  intercom/peer/state suites 68/68; lint clean.
 - Phase 2 complete: `packages/mcp/core/agents/_intercom-trust.js` implements
   `trustFilePath`, `loadTrustStore`, `saveTrustStore`, `grantTrust`,
   `revokeGrant`, `expireGrants`, `trustLevel` and `TRUST_PRESETS`
