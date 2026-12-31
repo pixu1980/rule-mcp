@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **intercom**: gate sends by trust level and report peer trust (`b7fbe3f`)
 - **intercom**: verify sender identity on delivery envelopes (`5488405`)
 - **intercom**: add workspace trust store with grant lifecycle (`d59ebb6`)
 - **ui-router**: adopt the six shared router guardrails (`7de8848`)
