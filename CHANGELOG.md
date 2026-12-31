@@ -237,6 +237,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **release**: record the single v0.7.0 release scope (`66368b4`)
 - **plans**: tick intercom zero trust roster phase (`f684d47`)
 - **plans**: tick intercom zero trust session check phase (`fbdc6a7`)
 - **plans**: tick intercom zero trust gate phase (`cf48e16`)
