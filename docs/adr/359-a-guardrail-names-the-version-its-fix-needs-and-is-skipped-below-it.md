@@ -1,4 +1,4 @@
-# Pending: A guardrail names the version its fix needs and is skipped below it
+# 359: A guardrail names the version its fix needs and is skipped below it
 
 - **Date**: 2026-12-16
 - **Status**: accepted

@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md)                                       | A guardrail names the version its fix needs and is skipped below it                                                  | 2026-12-16 | accepted   | guardrails, engine, versions, cache                                                 |
 | [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | Intercom zero trust model and defaults                                                                               | 2026-12-27 | accepted   | intercom, security, trust, decision                                                 |
 | [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | Ui router adopts the six shared router rules and the generated table                                                 | 2026-12-26 | accepted   | ui, router, guardrails, routing, census, skills, decision                           |
 | [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | Toolchain router adopts the six shared router rules and supersedes its local proposals                               | 2026-12-26 | accepted   | toolchain, router, guardrails, routing, bundler, skills, decision                   |
@@ -374,6 +375,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md)                                       | A rule may declare `since`, a map from a runtime (angular, node, typescript) to the lowest major its fix needs.                                                                                                                 | Four rules declare `since`: angular-no-legacy-control-flow, js-node-protocol, js-prefer-replace-all and ts-no-explicit-any.                                                                                                     |
 | [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | - **Levels per peer 0-3.** 0 unknown/revoked clears nothing; 1 verified.                                                                                                                                                        | Every envelope verifies sender identity; a denied send names the missing level.                                                                                                                                                 |
 | [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md)                                      | `rule-ui` follows the same router solution:.                                                                                                                                                                                    | The last area router adopts the same six shared Tier B router rules as the rest.                                                                                                                                                |
 | [356](356-toolchain-router-adopts-the-six-shared-router-rules.md)                                                       | The owner's standing decision for toolchain and ui is the styleguide solution.                                                                                                                                                  | The toolchain router adopts the same six shared router rules as the other.                                                                                                                                                      |
@@ -740,6 +742,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### guardrails
 
+- [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md) A guardrail names the version its fix needs and is skipped below it
 - [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
@@ -1499,6 +1502,21 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
 - [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
 
+### cache
+
+- [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md) A guardrail names the version its fix needs and is skipped below it
+- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
+- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
+- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
+- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
+- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
+- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
+- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
+- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
+- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
+- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
+- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
+
 ### decision-models
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1588,20 +1606,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [053](053-one-global-shim-and-hermetic-pnpm-home-in-script-tests.md) One global shim, and hermetic PNPM_HOME in script tests
 - [049](049-reorganize-scripts-src-tests-with-150-line-code-splitting.md) Reorganize scripts, src and tests with 150-line code splitting
 - [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
-
-### cache
-
-- [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
-- [157](157-keep-the-third-corpus-slice-and-leave-the-replay-off.md) Keep the third corpus slice and leave the replay off
-- [156](156-seed-the-decision-cache-corpus-with-historical-paraphrases.md) Seed the decision-cache corpus with historical paraphrases
-- [155](155-reject-the-route-aware-candidate-filter.md) Reject the route-aware candidate filter
-- [154](154-exclude-the-multilingual-model-from-the-decision-cache-gate.md) Exclude the multilingual model from the decision-cache gate
-- [153](153-name-the-skill-and-accept-paraphrase-in-the-decision-cache-question.md) Name the skill and accept paraphrase in the decision-cache question
-- [152](152-measure-the-decision-cache-gate-with-a-leave-one-out-corpus.md) Measure the decision-cache gate with a leave-one-out corpus
-- [151](151-rank-decision-cache-candidates-with-bm25.md) Rank decision-cache candidates with BM25
-- [150](150-keep-the-single-batch-decision-cache-shortlist.md) Keep the single-batch decision-cache shortlist
-- [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
-- [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 
 ### corpus
 
