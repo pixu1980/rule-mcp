@@ -11,8 +11,15 @@ process.env.RULE_MCP_HOME = home;
 delete process.env.RULE_MCP_STATE_DIR;
 const { clearTools, callTool } = await import("../../router/index.js");
 const { registerTeamTool } = await import("../_register.js");
+const { grantTrust, loadTrustStore, saveTrustStore } = await import("../../../core/agents/_intercom-trust.js");
 clearTools();
 registerTeamTool();
+function fund(repository, sessionId) {
+  let store = loadTrustStore(repository);
+  store = grantTrust(store, { name: sessionId, sessionId, workspace: repository, level: 3, days: 30, now: Date.now() });
+  saveTrustStore(repository, store);
+}
+fund(home, "real-lead");
 
 after(() => {
   for (const [key, value] of Object.entries(saved)) {

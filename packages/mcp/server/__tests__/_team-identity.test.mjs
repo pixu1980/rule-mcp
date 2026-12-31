@@ -12,6 +12,16 @@ delete process.env.RULE_MCP_STATE_DIR;
 const { createTeam, readTeam } = await import("../../core/team/index.js");
 const { clearTools } = await import("../../tools/router/index.js");
 const { registerTeamTool } = await import("../../tools/team/_register.js");
+const { grantTrust, loadTrustStore, saveTrustStore } = await import("../../core/agents/_intercom-trust.js");
+
+function fund(repository, ...sessionIds) {
+  let store = loadTrustStore(repository);
+  for (const sessionId of sessionIds) {
+    store = grantTrust(store, { name: sessionId, sessionId, workspace: repository, level: 3, days: 30, now: Date.now() });
+  }
+  saveTrustStore(repository, store);
+}
+fund(home, "native-lead", "native-qa");
 
 after(() => {
   for (const [key, value] of Object.entries(saved)) {

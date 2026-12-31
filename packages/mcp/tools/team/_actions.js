@@ -13,6 +13,7 @@ import { createAnswer, spawnAnswer } from "./_answers.js";
 import { verdictAnswer } from "./_verdict-answer.js";
 import { configuredPrefixes, hardEdgeRefusal, proposeRole } from "./_plan-gates.js";
 import { joinAnswer } from "./_join.js";
+import { inheritOnSpawn, rosterTrustRefusal } from "./_roster-trust.js";
 
 /**
  * Run one action.
@@ -33,6 +34,15 @@ export function runTeamAction(arguments_) {
     return fail(`${arguments_.action} needs an explicit repository; the server cwd is never used`);
   }
 
+  if (arguments_.action === "create" && (!arguments_.lead || !arguments_.teamId)) {
+    return fail("create needs a teamId and the lead's host, runtime and sessionId");
+  }
+
+  const trustRefusal = rosterTrustRefusal({ repository, action: arguments_.action, arguments_ });
+  if (trustRefusal !== null) {
+    return fail(trustRefusal);
+  }
+
   if (arguments_.action === "setup") {
     const result = teamSetup(arguments_);
 
@@ -46,17 +56,14 @@ export function runTeamAction(arguments_) {
   }
 
   if (arguments_.action === "create") {
-    if (!arguments_.lead || !arguments_.teamId) {
-      return fail("create needs a teamId and the lead's host, runtime and sessionId");
-    }
-
     const record = createTeam({ repository, id: arguments_.teamId, lead: arguments_.lead, members: arguments_.members ?? [] });
 
     return { text: createAnswer(record), isError: false };
   }
 
   if (arguments_.action === "spawn") {
-    const member = readTeam(repository, arguments_.teamId)?.members.find((entry) => entry.name === arguments_.member);
+    const record = readTeam(repository, arguments_.teamId);
+    const member = record?.members.find((entry) => entry.name === arguments_.member);
     const plan = spawnPlan({
       member,
       teamId: arguments_.teamId,
@@ -69,6 +76,7 @@ export function runTeamAction(arguments_) {
       return fail(plan.reasons.join("; "));
     }
 
+    inheritOnSpawn({ repository, teamId: arguments_.teamId, member: member?.name, parentSessionId: arguments_.caller ?? record?.lead?.sessionId });
     return { text: spawnAnswer(plan), isError: false };
   }
 

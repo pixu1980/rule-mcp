@@ -1,6 +1,7 @@
 /** @module core/agents/intercom-gate - threshold gate and peer trust report. */
 
 import { TRUST_PRESETS, normalizeTrustStore, trustFilePath, trustLevel } from "./_intercom-trust.js";
+import { trustLevelForSession } from "./_intercom-subagent-trust.js";
 
 const BUCKETS = {
   notify: "notify",
@@ -58,4 +59,21 @@ export function peerTrustReport({ store, peers = [], now = Date.now() } = {}) {
     workspace: peer.workspace ?? peer.projectDir ?? peer.cwd ?? "",
     level: trustLevel(base, { name: peer.name, sessionId: peer.sessionId, workspace: peer.workspace ?? peer.projectDir ?? peer.cwd ?? "" }, { now }),
   }));
+}
+
+/** Check a roster mutation against the preset's top (prompt) threshold. */
+export function checkRosterGate({ store, sessionId, workspace, action = "assign", now = Date.now() } = {}) {
+  const base = normalizeTrustStore(store);
+  const required = TRUST_PRESETS[base.preset]?.prompt ?? TRUST_PRESETS.balanced.prompt;
+  const level = trustLevelForSession(base, { sessionId, workspace }, { now });
+  if (level >= required) {
+    return { allowed: true, level, required, reason: null };
+  }
+  const hint = `grant ${sessionId ?? "the peer"} level ${required} in ${trustFilePath(workspace ?? "")} (missing level ${required}; peer has level ${level}).`;
+  return {
+    allowed: false,
+    level,
+    required,
+    reason: `denied roster ${action} from ${sessionId ?? "unknown"} at level ${level} requires level ${required}. ${hint}`,
+  };
 }
