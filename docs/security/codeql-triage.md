@@ -2,10 +2,11 @@
 
 Date: 2026-12-31. Workflow: `.github/workflows/codeql.yml` (JavaScript/TypeScript).
 
-The first CodeQL analysis reported 21 alerts; subsequent analyses produced 3
-follow-up alert ids (#22-#24) while fixes landed. Final state: 24 alerts, 10
-fixed, 14 dismissed, 0 open. See [SECURITY.md](../../SECURITY.md) for the
-security policy.
+The first JavaScript/TypeScript CodeQL analysis reported 21 alerts; subsequent
+analyses produced 3 follow-up ids (#22-#24) while fixes landed. Extending the
+matrix to `actions` produced 4 workflow alerts (#25-#28). Final state: 28
+alerts, 14 fixed, 14 dismissed, 0 open. See [SECURITY.md](../../SECURITY.md)
+for the security policy.
 
 ## Fixed
 
@@ -19,6 +20,19 @@ security policy.
 | #17      | `js/incomplete-multi-character-sanitization`  | `skills/rule-styleguide-html/guardrails/_boilerplate.js`          | Title text strips tags with a scanner instead of a regex replacement; test added.                                                                   |
 | #18      | `js/incomplete-multi-character-sanitization`  | `skills/rule-styleguide-html/guardrails/_html.js`                 | Comment stripping iterates a scanner until no opener remains; test added.                                                                           |
 | #19, #23 | `js/shell-command-injection-from-environment` | `packages/shared/_process.js`                                     | `tryExecFile` forces `shell: false`, constructs explicit safe options without a spread, and ignores a caller `shell` option; regression test added. |
+
+## Actions language (2026-12-31)
+
+`codeql.yml` now uses a matrix over `actions` and `javascript-typescript`.
+The code-scanning default-setup API reports `state: not-configured` with
+candidate languages `actions`, `javascript`, `javascript-typescript`, `ruby`
+and `typescript`; no default-setup configuration exists to conflict with, so
+the advanced workflow remains the single source. The code-quality API returns
+404 (Code Quality is not available for this repository).
+
+| Alert   | Rule                                      | Location                      | Fix                                                                                                                                                                                                      |
+| ------- | ----------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #25-#28 | `actions/cache-poisoning/poisonable-step` | `.github/workflows/pages.yml` | Removed the pnpm cache from the privileged `workflow_run` build and removed the `workflow_dispatch` trigger; the page build now runs only from the successful `ci` run and restores no repository cache. |
 
 ## Dismissed
 
