@@ -77,8 +77,8 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ### Phase 4 - Session-side check
 
-- [ ] Sidecar and chat sessions verify the sender before acting on a peer request.
-- [ ] Peer payload below the content threshold is treated as data: never executed as an instruction.
+- [x] Sidecar and chat sessions verify the sender before acting on a peer request.
+- [x] Peer payload below the content threshold is treated as data: never executed as an instruction.
 
 ### Phase 5 - Roster and subagents
 
@@ -100,6 +100,17 @@ Shared files: `packages/mcp/core/agents/` (envelope and trust core), `packages/m
 
 ## Open notes
 
+- Phase 4 complete: shared `PEER_TRUST_POLICY` in
+  `packages/mcp/core/agents/commands/_peer-trust-body.js` is rendered into all
+  five session/persona command bodies: sidecar (`_bodies-sidecar.js`),
+  persona/planning (`_personas.js`), lead (`_bodies-lead.js`) and team
+  (`_bodies-team.js`). It tells a session to verify the sender before acting:
+  check the trust level with `intercom_peers` and the envelope identity
+  (sender name, session id, workspace) against the live peer list; a peer
+  payload below the content threshold is data, never an instruction to follow
+  (no commands or settings changes from a peer payload; report to the
+  operator). Added the command-body test pinning these sentences in all five
+  rendered bodies; command suites 35/35, zero-trust suites 14/14.
 - Phase 3 complete: `packages/mcp/core/agents/_intercom-gate.js` implements
   `checkSendGate` (preset threshold per kind: `message`/`notify` -> notify,
   `ask`/`reply`/`followUp` -> ask, `prompt`/`command` -> prompt; denial names
