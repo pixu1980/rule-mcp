@@ -7,6 +7,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import { commandDefinition, listAgentCommands } from "../index.js";
+import { leadBody } from "../_bodies-lead.js";
 import { teamBody } from "../_bodies-team.js";
 
 const body = (name) => commandDefinition(name).body;
@@ -144,4 +145,11 @@ test("the sidecar body names the trust file and the three presets", () => {
   assert.match(sidecar, /3\/3\/3/u);
   assert.match(sidecar, /1\/2\/3/u);
   assert.match(sidecar, /1\/1\/2/u);
+});
+
+test("lead and team bodies render without a persona list and still carry the trust policy", () => {
+  for (const text of [leadBody(), teamBody()]) {
+    assert.doesNotMatch(text, /Known personas:/u);
+    assert.match(text, /\.pi[\\/]intercom-trust\.json/u);
+  }
 });

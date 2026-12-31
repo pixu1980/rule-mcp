@@ -24,6 +24,7 @@ test("envelope rejects missing sender fields and accepts workspace fallback fiel
   assert.equal(verifyEnvelope(envelope, { livePeers: [null, { name: "Engineer", sessionId: "s-1", projectDir: workspace }] }).ok, true);
   assert.equal(verifyEnvelope(envelope, { livePeers: [{ name: "Engineer", sessionId: "s-1", cwd: workspace }] }).ok, true);
   assert.equal(verifyEnvelope(envelope, { livePeers: [{ name: "Engineer", sessionId: "s-1", workspace: null, projectDir: null, cwd: null }] }).ok, false);
+  assert.equal(verifyEnvelope(envelope, { livePeers: [undefined, { sessionId: "s-1", workspace }] }).ok, false);
 });
 
 test("trust store covers defaults, invalid fields, audit fallbacks and peer overrides", () => {
@@ -38,13 +39,15 @@ test("trust store covers defaults, invalid fields, audit fallbacks and peer over
   const granted = grantTrust({ preset: "balanced", expiryDays: 30, peers: {}, grants: {} }, { ...sender, level: 2, days: 0, now: 0 });
   const revoked = revokeGrant({ ...granted, audit: undefined }, sender, { now: 1 });
   assert.equal(revoked.audit.at(-1).action, "revoke");
+  assert.equal(revokeGrant(empty, sender, { now: 1 }).audit.at(-1).action, "revoke");
   const active = grantTrust(empty, { ...sender, level: 1, days: 1, now: 0 });
   const expired = grantTrust(empty, { ...sender, sessionId: "s-old", level: 1, days: 1, now: 0 });
   expired.grants[Object.keys(expired.grants)[0]].expiresAt = -1;
   const flat = grantTrust(empty, { ...sender, sessionId: "s-flat", level: 1, days: 1, now: 0 });
   delete Object.values(flat.grants)[0].level;
+  Object.values(flat.grants)[0].expiresAt = -1;
   const expiring = expireGrants({ ...active, grants: { ...active.grants, ...expired.grants, ...flat.grants }, audit: undefined }, { now: 1 });
-  assert.equal(Object.keys(expiring.grants).length, 2);
+  assert.equal(Object.keys(expiring.grants).length, 1);
   assert.equal(expiring.audit.at(-1).action, "expire");
   const key = Object.keys(active.grants)[0];
   const override = { ...empty, peers: { [key]: { level: 3 } } };
@@ -62,11 +65,16 @@ test("session lookup and inheritance cover missing or expired entries and defaul
   const undefinedExpiry = { ...empty, grants: { a: { name: "A", sessionId: "s-1", workspace, level: 2 } }, peers: { b: { sessionId: "s-1", workspace, level: 0, expiresAt: 1 } } };
   assert.equal(trustLevelForSession(undefinedExpiry, sender, { now: 5 }), 2);
   assert.equal(trustLevelForSession(empty, sender, { now: 5 }), 0);
+  const noLevel = { ...empty, grants: { a: { sessionId: "s-1", workspace } } };
+  assert.equal(trustLevelForSession(noLevel, sender, { now: 5 }), 0);
   assert.deepEqual(inheritTrust(empty, { parent: {}, child: {}, now: 0 }), normalizeTrustStore(empty));
+  assert.deepEqual(inheritTrust(empty, { parent: null, child: { name: "c", sessionId: "c-0", workspace }, now: 0 }), normalizeTrustStore(empty));
   const parentStore = grantTrust(empty, { ...sender, level: 2, days: 30, now: 0 });
   const child = { name: "Child", sessionId: "c-1", workspace };
   const inherited = inheritTrust(parentStore, { parent: sender, child, days: 5, now: 1 });
   assert.equal(trustLevel(inherited, child, { now: 2 }), 2);
+  const bySession = inheritTrust(parentStore, { parent: { sessionId: sender.sessionId, workspace }, child: { ...child, sessionId: "c-session" }, now: 1 });
+  assert.equal(trustLevel(bySession, { ...child, sessionId: "c-session" }, { now: 2 }), 2);
   const noDays = inheritTrust(parentStore, { parent: sender, child: { ...child, sessionId: "c-2" }, now: 1 });
   assert.equal(trustLevel(noDays, { ...child, sessionId: "c-2" }, { now: 2 }), 2);
   const noAudit = { ...parentStore, audit: undefined };

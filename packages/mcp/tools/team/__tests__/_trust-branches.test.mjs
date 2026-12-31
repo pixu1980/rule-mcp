@@ -7,6 +7,7 @@ import { after, test } from "node:test";
 
 import { grantTrust, loadTrustStore, saveTrustStore } from "../../../core/agents/_intercom-trust.js";
 import { inheritOnSpawn, rosterTrustRefusal } from "../_roster-trust.js";
+import { joinAnswer } from "../_join.js";
 
 const home = mkdtempSync(join(tmpdir(), "rule-mcp-trust-branches-"));
 after(() => rmSync(home, { recursive: true, force: true }));
@@ -31,4 +32,10 @@ test("spawn inheritance covers no-ops, no grants and saved pending grants", () =
   inheritOnSpawn({ repository, teamId: "t", member: "worker", parentSessionId: "parent" });
   const saved = loadTrustStore(repository);
   assert.ok(Object.values(saved.grants).some((entry) => entry.sessionId === "pending:t:worker" && entry.level === 2));
+});
+
+test("join answer covers missing session, missing team and member refusal branches", () => {
+  assert.match(joinAnswer({}).text, /Native session identity/u);
+  assert.match(joinAnswer({ sessionId: "s", teamId: "missing", repository: join(home, "none") }).text, /no team/u);
+  assert.match(joinAnswer({ sessionId: "s", teamId: "missing", member: "worker", repository: join(home, "none") }).text, /no team|no member/u);
 });
