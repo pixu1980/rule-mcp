@@ -15,6 +15,10 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- **intercom**: drop unreachable preset and store fallbacks (`8202d2a`)
+
 ### Documentation
 
 - **release**: record the v0.7.0 release (`61d13a2`)
