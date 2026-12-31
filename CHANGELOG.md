@@ -238,6 +238,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **plans**: close the skills-plan orchestrator (`721b9f3`)
 - **plans**: tick the satisfied plan meta boxes (`fa64f63`)
 - **plans**: close the intercom zero trust plan (`887917a`)
 - **intercom**: name trust store and presets in channel docs (`5d68a29`)
