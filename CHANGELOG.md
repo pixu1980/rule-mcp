@@ -17,6 +17,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **tokensave**: prune stale branch DBs after sync and git calls (`93f5458`)
 - **providers**: add optional intelligence provider extension point (`3edb707`)
 
 ### Fixed
