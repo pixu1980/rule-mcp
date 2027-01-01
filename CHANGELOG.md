@@ -33,6 +33,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Documentation
 
+- **adr**: state what ends the provider extension point (`2697ec0`)
 - **adr**: number pending ADRs on landing (`b55629e`)
 - **adr**: record optional intelligence provider extension point (`46a4866`)
 - **adr**: number pending ADRs on landing (`4c6d9c7`)
