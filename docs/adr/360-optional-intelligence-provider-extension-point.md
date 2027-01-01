@@ -19,7 +19,7 @@ Hosts can register design-intelligence over injected contracts. Missing or incom
 
 ## What would end this
 
-The assumption this leans on, and the observation that would make it wrong.
+A host needs a contract surface outside manifest validation, entry-point allowlisting or host major 1 negotiation, or a provider protocol that cannot use the shared error envelope.
 
 ## Alternatives Considered
 
