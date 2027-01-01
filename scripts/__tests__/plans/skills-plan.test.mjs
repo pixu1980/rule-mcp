@@ -61,7 +61,7 @@ function planFiles() {
 // suites skip (see `_guard.mjs`).
 const files = plansAvailable() ? planFiles() : [];
 const texts = new Map(files.map((path) => [path, readFileSync(join(plansRoot, path), "utf8")]));
-const planText = plansAvailable() ? readFileSync(join(skillsPlans, "_skills-plan.md"), "utf8") : "";
+const planText = plansAvailable() && existsSync(join(skillsPlans, "_skills-plan.md")) ? readFileSync(join(skillsPlans, "_skills-plan.md"), "utf8") : "";
 const levelZeroText = plansAvailable() ? readFileSync(join(plansRoot, "plan-of-plans.md"), "utf8") : "";
 
 const stagesFromPlan = () => stagesFromPlanText(planText);

@@ -1,7 +1,7 @@
 # 04 - OpenCode and Copilot: the host that can act, and the host that can only pull
 
-Status: `partly blocked` - the Copilot half runs today, the OpenCode half needs a decision. Plan: [`_intercom-adapters.md`](../plans/_intercom-adapters.md) WS11, WS13,
-[`_intercom-team.md`](../plans/_intercom-team.md) WS11, WS13.
+Status: `partly blocked` - the Copilot half runs today, the OpenCode half needs a decision. Plan: [ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS11, WS13,
+[ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS11, WS13.
 Run [03](03-team-cross-host-codex.md) first: this file covers the two hosts whose limits are fixed.
 
 > Status 2026-12-09: every step is `ready` after a clean reinstall, **when `RULE_MCP_OPENCODE_URL` names the

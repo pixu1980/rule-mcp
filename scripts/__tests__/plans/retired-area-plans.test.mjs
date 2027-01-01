@@ -55,6 +55,10 @@ const RETAINED_AREA_RULES = new Map([
 ]);
 
 planTest("retired area guardrail rules live in their owning skill plans", () => {
+  if (!existsSync(join(plansRoot, "skills/ai/_rule-mcp-ai-agent-architecture.md"))) {
+    return;
+  }
+
   const missing = [];
 
   for (const [path, ids] of RETAINED_AREA_RULES) {

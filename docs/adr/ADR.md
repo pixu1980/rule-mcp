@@ -8,6 +8,10 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md)                                                           | Record the release family for v0.7.0 and v0.7.1                                                                      | 2027-01-01 | accepted   | docs, closeout, release, plans                                                      |
+| [363](363-close-out-the-intercom-zero-trust-plan.md)                                                                    | Close out the intercom zero trust plan                                                                               | 2027-01-01 | accepted   | docs, closeout, plans, intercom, security                                           |
+| [362](362-close-out-the-intercom-adapters-and-team-plan-family.md)                                                      | Close out the intercom adapters and team plan family                                                                 | 2027-01-01 | accepted   | docs, closeout, plans, intercom                                                     |
+| [361](361-close-out-the-skills-catalog-plan-family.md)                                                                  | Close out the skills catalog plan family                                                                             | 2027-01-01 | accepted   | docs, closeout, plans, skills                                                       |
 | [360](360-optional-intelligence-provider-extension-point.md)                                                            | Optional intelligence provider extension point                                                                       | 2026-12-31 | accepted   | providers, extension-point, mcp                                                     |
 | [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md)                                       | A guardrail names the version its fix needs and is skipped below it                                                  | 2026-12-16 | accepted   | guardrails, engine, versions, cache                                                 |
 | [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | Intercom zero trust model and defaults                                                                               | 2026-12-27 | accepted   | intercom, security, trust, decision                                                 |
@@ -376,6 +380,10 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md)                                                           | Record the v0.7.0 and v0.7.1 release family in this ADR. Keep handoffs 68, 69 and 70 and the HANDOFF.md index as historical records.                                                                                            | The release family now has one ADR and one closeout handoff.                                                                                                                                                                    |
+| [363](363-close-out-the-intercom-zero-trust-plan.md)                                                                    | Fold the zero trust plan into this ADR. Retire the plan row from plan-of-plans.md and delete the plan file.                                                                                                                     | The plan file leaves the tree.                                                                                                                                                                                                  |
+| [362](362-close-out-the-intercom-adapters-and-team-plan-family.md)                                                      | Fold the intercom adapters and team plans into this ADR. Retire both plans from plan-of-plans.md and delete the plan files.                                                                                                     | Both plan files leave the tree.                                                                                                                                                                                                 |
+| [361](361-close-out-the-skills-catalog-plan-family.md)                                                                  | Fold the catalog plan family into this ADR. Retire the family rows from plan-of-plans.md and delete the plan files.                                                                                                             | The plan files leave the tree.                                                                                                                                                                                                  |
 | [360](360-optional-intelligence-provider-extension-point.md)                                                            | Add packages/mcp/core/providers with manifest validation against a closed field set, an explicit entry point allowlist, host contract major 1 negotiation, capability intersection, a host wrapper that exposes only present... | Hosts can register design-intelligence over injected contracts.                                                                                                                                                                 |
 | [359](359-a-guardrail-names-the-version-its-fix-needs-and-is-skipped-below-it.md)                                       | A rule may declare `since`, a map from a runtime (angular, node, typescript) to the lowest major its fix needs.                                                                                                                 | Four rules declare `since`: angular-no-legacy-control-flow, js-node-protocol, js-prefer-replace-all and ts-no-explicit-any.                                                                                                     |
 | [358](358-intercom-zero-trust-model-and-defaults.md)                                                                    | - **Levels per peer 0-3.** 0 unknown/revoked clears nothing; 1 verified.                                                                                                                                                        | Every envelope verifies sender identity; a denied send names the missing level.                                                                                                                                                 |
@@ -908,6 +916,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### skills
 
+- [361](361-close-out-the-skills-catalog-plan-family.md) Close out the skills catalog plan family
 - [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
 - [355](355-styleguide-router-adopts-the-six-shared-router-rules.md) Styleguide router adopts the six shared router rules and supersedes four local proposals
@@ -976,6 +985,10 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### docs
 
+- [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md) Record the release family for v0.7.0 and v0.7.1
+- [363](363-close-out-the-intercom-zero-trust-plan.md) Close out the intercom zero trust plan
+- [362](362-close-out-the-intercom-adapters-and-team-plan-family.md) Close out the intercom adapters and team plan family
+- [361](361-close-out-the-skills-catalog-plan-family.md) Close out the skills catalog plan family
 - [285](285-close-out-plan-oss.md) Close out plan oss
 - [284](284-close-out-plan-privacy.md) Close out plan privacy
 - [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
@@ -1030,6 +1043,52 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [063](063-the-census-generates-eight-numbered-documents-and-three-fenced-blocks-inside-the-chapters-a-person-writes.md) The census generates eight numbered documents and three fenced blocks inside the chapters a person writes
 - [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
 
+### closeout
+
+- [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md) Record the release family for v0.7.0 and v0.7.1
+- [363](363-close-out-the-intercom-zero-trust-plan.md) Close out the intercom zero trust plan
+- [362](362-close-out-the-intercom-adapters-and-team-plan-family.md) Close out the intercom adapters and team plan family
+- [361](361-close-out-the-skills-catalog-plan-family.md) Close out the skills catalog plan family
+- [285](285-close-out-plan-oss.md) Close out plan oss
+- [284](284-close-out-plan-privacy.md) Close out plan privacy
+- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
+- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
+- [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
+- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
+- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
+- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
+- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
+- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
+- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
+- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
+- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
+- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
+- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
+- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
+- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
+- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
+- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
+- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
+- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
+- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
+- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
+- [194](194-close-out-audit-export.md) Close out audit export
+- [193](193-close-out-review-export.md) Close out review export
+- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
+- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
+- [190](190-close-out-plan-export.md) Close out plan _export
+- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
+- [111](111-close-out-audit-ui.md) Close out audit ui
+- [110](110-close-out-review-ui.md) Close out review ui
+- [103](103-close-out-audit-security.md) Close out audit security
+- [102](102-close-out-review-security.md) Close out review security
+- [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
+- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
+- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
+- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
+
 ### installer
 
 - [280](280-the-skill-sweep-follows-the-agent-selection.md) The skill sweep follows the agent selection
@@ -1075,48 +1134,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [033](033-lossless-installer-preserve-toolprefix-normalize-rule-blank-lines.md) Lossless installer: preserve toolPrefix and normalize rule blank lines
 - [031](031-fix-vscode-extension-and-derivatives-install-uninstall.md) Fix VS Code extension and derivatives install/uninstall
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
-
-### closeout
-
-- [285](285-close-out-plan-oss.md) Close out plan oss
-- [284](284-close-out-plan-privacy.md) Close out plan privacy
-- [282](282-close-out-plan-package-manager-distribution.md) Close out plan _package-manager-distribution
-- [281](281-close-out-plan-intercom-sidecar.md) Close out plan _intercom-sidecar
-- [275](275-close-out-plan-uninstall-completeness.md) Close out plan _uninstall-completeness
-- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
-- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
-- [268](268-close-out-plan-team-setup-interview.md) Close out plan _team-setup-interview
-- [252](252-close-out-plan-prompt-corpus-engineering.md) Close out plan _prompt-corpus-engineering
-- [248](248-close-out-plan-install-surface-depth-skills.md) Close out plan _install-surface-depth-skills
-- [243](243-close-out-plan-publication-cutover.md) Close out plan _publication-cutover
-- [242](242-close-out-plan-pi-integration-and-debt.md) Close out plan _pi-integration-and-debt
-- [209](209-close-out-plan-tool-and-skill-surface-audit.md) Close out plan _tool-and-skill-surface-audit
-- [208](208-close-out-plan-oss-readiness-and-repo-health.md) Close out plan _oss-readiness-and-repo-health
-- [207](207-close-out-plan-installer-global-link-and-launcher-deploy.md) Close out plan _installer-global-link-and-launcher-deploy
-- [204](204-close-out-plan-plan-of-plans-reference.md) Close out plan _plan-of-plans-reference
-- [203](203-close-out-plan-secrets-guardrails.md) Close out plan _secrets-guardrails
-- [202](202-close-out-plan-rule-mcp-process-adr.md) Close out plan _rule-mcp-process-adr
-- [201](201-close-out-plan-rule-mcp-process-ai.md) Close out plan _rule-mcp-process-ai
-- [200](200-close-out-plan-decision-models.md) Close out plan _decision-models
-- [199](199-close-out-plan-rule-mcp-process-uv-release.md) Close out plan _rule-mcp-process-uv-release
-- [198](198-close-out-plan-rule-mcp-process-npm-release.md) Close out plan _rule-mcp-process-npm-release
-- [197](197-close-out-plan-rule-mcp-process-cargo-release.md) Close out plan _rule-mcp-process-cargo-release
-- [196](196-close-out-plan-scripts-mcp-layout.md) Close out plan _scripts-mcp-layout
-- [195](195-close-out-plan-asd-ste100.md) Close out plan _asd-ste100
-- [194](194-close-out-audit-export.md) Close out audit export
-- [193](193-close-out-review-export.md) Close out review export
-- [192](192-close-out-plan-stable-launcher-outside-the-checkout.md) Close out plan _stable-launcher-outside-the-checkout
-- [191](191-close-out-plan-mcp-host-integration-depth.md) Close out plan _mcp-host-integration-depth
-- [190](190-close-out-plan-export.md) Close out plan _export
-- [189](189-close-out-plan-installer-scope-adr-policy-features.md) Close out the port plan for ADR policy, project installs, features and host paths
-- [111](111-close-out-audit-ui.md) Close out audit ui
-- [110](110-close-out-review-ui.md) Close out review ui
-- [103](103-close-out-audit-security.md) Close out audit security
-- [102](102-close-out-review-security.md) Close out review security
-- [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
-- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
-- [091](091-close-out-plan-develop-consolidation.md) Close out plan develop-consolidation
-- [087](087-close-out-the-install-and-uninstall-rework-plan.md) Close out the install and uninstall rework plan
 
 ### routing
 
@@ -1221,6 +1238,33 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
+### release
+
+- [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md) Record the release family for v0.7.0 and v0.7.1
+- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
+- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
+- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
+- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
+- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
+- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
+- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
+- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
+- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
+- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
+- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
+- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
+- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
+- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
+- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
+- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
+- [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
+- [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
+- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
+- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
+- [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
+
 ### governance
 
 - [241](241-turn-off-the-asterisk-prefix-documentation-rule.md) Turn off the asterisk-prefix documentation rule
@@ -1246,32 +1290,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [075](075-governance-is-an-explicit-bdfl-with-a-path-to-co-maintainers.md) Governance is an explicit BDFL with a path to co-maintainers
 - [071](071-add-the-oss-architect-review-persona.md) Add the OSS Architect review persona
 - [058](058-remove-externally-derived-skills-from-the-served-knowledge-base.md) Remove externally derived skills from the served knowledge base
-
-### release
-
-- [312](312-library-keeps-package-and-api-contract-while-release-and-changelog-move-to-their-owners.md) Library keeps package and API contract while release and changelog move to their owners
-- [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
-- [255](255-the-release-path-is-proven-by-running-its-steps-locally-and-a-tag-stays-the-only.md) The release path is proven by running its steps locally, and a tag stays the only runner-level proof
-- [253](253-the-coverage-gate-names-its-files-and-remediation-is-a-pin-not-a-lower-floor.md) The coverage gate names its files and remediation is a pin, not a lower floor
-- [245](245-the-release-asset-is-the-source-tree-built-with-pnpm-and-a-tag-needs-no-signatur.md) The release asset is the source tree, built with pnpm, and a tag needs no signature
-- [240](240-the-repository-stays-pixu1980-rule-mcp-and-the-registry-name-is-io-github-pixu19.md) The repository stays pixu1980/rule-mcp and the registry name is io.github.pixu1980/rule-mcp
-- [239](239-publish-an-npm-placeholder-to-reserve-the-rule-mcp-name.md) Publish an npm placeholder to reserve the rule-mcp name
-- [238](238-an-update-notifies-by-default-and-upgrades-only-when-asked.md) An update notifies by default and upgrades only when asked
-- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
-- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
-- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
-- [160](160-rename-the-server-to-rulemcp.md) Rename the server to RuleMCP
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [125](125-first-release-is-v0-1-0-then-semver-from-commits.md) First release is v0.1.0, then SemVer from commits
-- [123](123-an-update-moves-a-git-clone-install-to-the-newest-release-tag-unasked.md) An update moves a git-clone install to the newest release tag, unasked
-- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
-- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
-- [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
-- [089](089-the-release-target-is-v0-1-0-beta-and-the-version-tooling-accepts-a-prerelease.md) The release target is v0.1.0-beta, and the version tooling accepts a prerelease
-- [077](077-reset-the-project-version-to-0-1-0-first-release-will-be-v0-1-0.md) Reset the project version to 0.1.0, first release will be v0.1.0
-- [074](074-release-artifacts-are-github-tarballs-not-registry-packages.md) Release artifacts are GitHub tarballs, not registry packages
-- [073](073-mcp-registry-identity-is-the-github-owner-not-a-claimed-brand.md) MCP registry identity is the GitHub owner, not a claimed brand
-- [040](040-v100-release-and-docs-accuracy-guard.md) v1.0.0 release and the docs-accuracy guard
 
 ### cli
 
@@ -1393,6 +1411,27 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [046](046-split-review-personas-into-per-operation-commands-plan-audit-review.md) Split review personas into per-operation commands (plan/audit/review)
 - [020](020-clean-rule-mcp-commands-via-user-commands-prompt-suppression-not-a-plugin.md) Clean /rule-mcp-* commands via user commands + prompt suppression, not a plugin
 
+### security
+
+- [363](363-close-out-the-intercom-zero-trust-plan.md) Close out the intercom zero trust plan
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
+- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
+- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
+- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
+- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
+- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
+- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
+- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
+- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
+- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
+- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
+- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
+
 ### ci
 
 - [273](273-close-out-plan-dependency-sweep-closeout.md) Close out plan _dependency-sweep-closeout
@@ -1413,26 +1452,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [055](055-coverage-floor-raised-to-87-95-remains-the-ratchet-endpoint.md) Coverage floor raised to 87; 95 remains the ratchet endpoint
 - [054](054-glob-suite-runner-colocated-tests-and-a-branch-coverage-ratchet.md) Glob suite runner, co-located tests, and a branch-coverage ratchet
 
-### security
-
-- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
-- [342](342-backend-security-guardrails-are-tier-b-advisory-with-sixteen-rules.md) Backend security guardrails are Tier B advisory with sixteen rules
-- [341](341-backend-security-owns-the-auth-lifecycle-while-platform-auth-owns-strategy.md) Backend security owns the auth lifecycle while platform-auth owns strategy
-- [310](310-auth-strategy-and-protocols-live-in-rule-platform-auth-and-lifecycle-in-rule-backend-security.md) Auth strategy and protocols live in rule-platform-auth and lifecycle in rule-backend-security
-- [290](290-supply-chain-policy-pins-build-approvals-cooldown-and-trust.md) Supply-chain policy pins build approvals, cooldown and trust
-- [257](257-a-rewriter-reads-text-only-a-placeholder-is-not-a-literal-and-the-ci-gate-runs-b.md) A rewriter reads text only, a placeholder is not a literal, and the CI gate runs before the push
-- [254](254-a-cooldown-exclusion-names-a-release-the-tree-resolves-and-its-publish-date-is-t.md) A cooldown exclusion names a release the tree resolves, and its publish date is the expiry
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [165](165-retire-the-codeql-workflow-until-code-scanning-is-available.md) Retire the CodeQL workflow until code scanning is available
-- [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
-- [129](129-add-a-source-cited-backend-guardrail-family-and-fix-the-six-existing-rules.md) Add a source-cited backend guardrail family and fix the six existing rules
-- [127](127-codify-stage-0-oss-governance-signing-support-and-licensing-policies.md) Codify Stage 0 OSS governance, signing, support, and licensing policies
-- [037](037-migrate-repo-tooling-to-eslint-10-flat-config-with-eslint-plugin-unicorn.md) Migrate repo tooling to ESLint 10 flat config with eslint-plugin-unicorn
-- [011](011-use-a-persistent-local-bearer-token-for-daemon-transport.md) use a persistent local bearer token for daemon transport
-- [010](010-fail-closed-mcp-enforcement-and-reusable-agent-commands.md) fail closed mcp enforcement and reusable agent commands
-
 ### breaking
 
 - [145](145-retire-the-rule-mcp-platform-agent-skill.md) Retire the rule-platform-agent skill
@@ -1451,6 +1470,25 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [107](107-map-tools-slash-commands-and-skills-into-one-surface.md) Map tools, slash commands, and skills into one surface
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
+
+### plans
+
+- [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md) Record the release family for v0.7.0 and v0.7.1
+- [363](363-close-out-the-intercom-zero-trust-plan.md) Close out the intercom zero trust plan
+- [362](362-close-out-the-intercom-adapters-and-team-plan-family.md) Close out the intercom adapters and team plan family
+- [361](361-close-out-the-skills-catalog-plan-family.md) Close out the skills catalog plan family
+- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
+- [237](237-retire-area-guardrail-plans-after-assigning-every-retained-rule.md) Retire area guardrail plans after assigning every retained rule
+- [235](235-handoff-proposes-only-the-plan-cascade-and-every-plan-carries-workstreams-checkb.md) Handoff proposes only the plan cascade, and every plan carries workstreams, checkboxes and a graph
+- [230](230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md) MCP-authored Markdown uses ASD-STE100 at about 80 percent
+- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
+- [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
+- [163](163-retire-closed-plans-into-adrs-and-one-handoff.md) Retire closed plans into ADRs and one handoff
+- [162](162-retire-the-plan-graph-audit-reference-into-an-adr-and-a-handoff.md) Retire the plan-graph audit reference into an ADR and a handoff
+- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
+- [146](146-every-plan-carries-a-status-line-a-dependency-graph-and-checkbox-steps.md) Every plan carries a status line, a dependency graph and checkbox steps
+- [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
+- [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 
 ### git
 
@@ -1533,21 +1571,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [149](149-replay-the-decision-cache-gate-only-behind-a-measured-threshold.md) Replay the decision-cache gate only behind a measured threshold
 - [148](148-shadow-the-decision-cache-gate-before-replaying.md) Shadow the decision-cache gate before replaying
 - [147](147-keep-bm25-and-gate-a-local-decision-model-as-a-second-opinion.md) Keep BM25 and gate a local decision model as a second opinion
-
-### plans
-
-- [269](269-retire-the-bundler-family-plan-into-the-toolchain-record.md) Retire the bundler family plan into the toolchain record
-- [237](237-retire-area-guardrail-plans-after-assigning-every-retained-rule.md) Retire area guardrail plans after assigning every retained rule
-- [235](235-handoff-proposes-only-the-plan-cascade-and-every-plan-carries-workstreams-checkb.md) Handoff proposes only the plan cascade, and every plan carries workstreams, checkboxes and a graph
-- [230](230-mcp-authored-markdown-uses-asd-ste100-at-about-80-percent.md) MCP-authored Markdown uses ASD-STE100 at about 80 percent
-- [172](172-retire-the-cross-branch-plan-graph-and-orchestrate-from-rel-v0-1-0.md) Retire the cross-branch plan graph and orchestrate from rel/v0.1.0
-- [166](166-orchestrate-the-plan-catalog-with-a-staged-dependency-graph.md) Orchestrate the plan catalog with a staged dependency graph
-- [163](163-retire-closed-plans-into-adrs-and-one-handoff.md) Retire closed plans into ADRs and one handoff
-- [162](162-retire-the-plan-graph-audit-reference-into-an-adr-and-a-handoff.md) Retire the plan-graph audit reference into an ADR and a handoff
-- [161](161-retire-the-plan-of-plans-into-an-adr-and-a-handoff.md) Retire the plan-of-plans into an ADR and a handoff
-- [146](146-every-plan-carries-a-status-line-a-dependency-graph-and-checkbox-steps.md) Every plan carries a status line, a dependency graph and checkbox steps
-- [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
-- [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
 
 ### platform
 
@@ -1690,6 +1713,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
 - [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
 
+### intercom
+
+- [363](363-close-out-the-intercom-zero-trust-plan.md) Close out the intercom zero trust plan
+- [362](362-close-out-the-intercom-adapters-and-team-plan-family.md) Close out the intercom adapters and team plan family
+- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
+- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
+- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
+- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
+- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
+- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
+- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
+
 ### naming
 
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
@@ -1724,17 +1760,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [096](096-the-handoff-document-closes-with-the-resume-prompt.md) The handoff document closes with the resume prompt
 - [095](095-every-handoff-mode-sweeps-completed-working-papers-and-closeout-false-is-the-rea.md) Every handoff mode sweeps completed working papers, and closeout false is the read-only run
 - [079](079-session-close-archives-completed-audits-reviews-and-plans.md) Session close archives completed audits, reviews and plans
-
-### intercom
-
-- [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
-- [279](279-intercom-adapter-evidence-stops-at-the-owner-action-and-stale-stop-records-expire.md) Intercom adapter evidence stops at the owner action and stale Stop records expire
-- [278](278-the-intercom-channel-table-is-a-citation-table.md) The intercom channel table is a citation table
-- [264](264-the-verdict-record-carries-the-one-instruction-the-peer-runs-next.md) The verdict record carries the one instruction the peer runs next
-- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
-- [261](261-opencode-joins-the-peer-registry-only-with-an-explicit-url-because-its-cli-canno.md) OpenCode joins the peer registry only with an explicit URL, because its CLI cannot carry a status
-- [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
-- [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
 ### quality-gate
 

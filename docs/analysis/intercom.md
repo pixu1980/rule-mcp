@@ -588,7 +588,7 @@ Review scope covers added daemon analysis and both plans registered in commits `
 
 ### 16.1 Review of the revised plans
 
-The [adapters plan](../plans/_intercom-adapters.md) and [team plan](../plans/_intercom-team.md) now separate observation, delivery, wake-up, assignment, and integration. Their first-host sequence is coherent. Their pending tasks are requirements, not implemented guarantees.
+The retired intercom family ([ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md)) separated observation, delivery, wake-up, assignment, and integration. Their first-host sequence is coherent. Their pending tasks are requirements, not implemented guarantees.
 
 Several qualifications matter for Codex:
 
@@ -703,7 +703,7 @@ Optional transport setup does not implement ledger handlers, session binding, or
 
 ### 16.6 Execution gates added to the plans
 
-[Adapters WS9](../plans/_intercom-adapters.md#ws9-codex-cli-extension-after-first-host-acceptance) defines destination contract and native fixtures. [Team WS10](../plans/_intercom-team.md#ws10-codex-cli-portability-gates) covers membership, pull, acknowledgment, spawn, and policy compatibility.
+[Adapters WS9](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) defines destination contract and native fixtures. [Team WS10](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) covers membership, pull, acknowledgment, spawn, and policy compatibility.
 
 Keep these tests distinct:
 
@@ -979,7 +979,7 @@ Items 1 and 3 decide whether the ledger can deliver without a model turn. Item 2
 - One real pi pair in both directions and one spawned RPC worker, with the changed paths recorded so a verdict can be invalidated.
 - The `CHANNELS.pi` row rewritten after conformance, with the installed package as the source and the socket as the mechanism.
 
-The task lists are in [adapters WS12](../plans/_intercom-adapters.md#ws12-pi-runtime-extension-the-registry-and-the-socket) and [team WS12](../plans/_intercom-team.md#ws12-pi-runtime-gates).
+The task lists are in [adapters WS12](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) and [team WS12](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md).
 
 ### 18.9 Verdict
 
@@ -1141,7 +1141,7 @@ Starting rule-mcp does not start Copilot, and starting Copilot does not start ru
 - One real Copilot worker with a lead on another host, then the roles reversed, and the changed paths recorded.
 - The `LOOKED_AT.copilot` row and a `CHANNELS` row rewritten after conformance, with the installed version as the source.
 
-Task lists live in [adapters WS13](../plans/_intercom-adapters.md#ws13-github-copilot-cli-extension-after-first-host-acceptance) and [team WS13](../plans/_intercom-team.md#ws13-github-copilot-cli-portability-gates).
+Task lists live in [adapters WS13](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) and [team WS13](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md).
 
 ### 19.10 Verdict
 
@@ -1218,4 +1218,4 @@ Until C1 to C4 are closed, the honest state is the one the tool already prints. 
 
 ## 21. Zero trust overlay (2026-12-29)
 
-Intercom peers carry a verified identity and a per-peer trust level from 0 to 3 in the workspace file `.pi/intercom-trust.json`. Levels clear message kinds by threshold; the presets are `strict` (3/3/3), `balanced` (1/2/3) and `permissive` (1/1/2), with a 30-day configurable grant expiry. Three checks stack. Identity verifies sender name, session ID and workspace against the live peer list. Capability checks that the message kind clears the threshold. Content rules that a payload below the content threshold is data, never an instruction. Deny is the default, and a spawned subagent inherits its parent's level in the same workspace. See [ADR 358](../adr/358-intercom-zero-trust-model-and-defaults.md) and [the zero trust plan](../plans/_intercom-zerotrust.md).
+Intercom peers carry a verified identity and a per-peer trust level from 0 to 3 in the workspace file `.pi/intercom-trust.json`. Levels clear message kinds by threshold; the presets are `strict` (3/3/3), `balanced` (1/2/3) and `permissive` (1/1/2), with a 30-day configurable grant expiry. Three checks stack. Identity verifies sender name, session ID and workspace against the live peer list. Capability checks that the message kind clears the threshold. Content rules that a payload below the content threshold is data, never an instruction. Deny is the default, and a spawned subagent inherits its parent's level in the same workspace. See [ADR 358](../adr/358-intercom-zero-trust-model-and-defaults.md) and [the zero trust closeout](../adr/363-close-out-the-intercom-zero-trust-plan.md).

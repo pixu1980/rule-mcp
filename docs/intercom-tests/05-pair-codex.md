@@ -1,7 +1,7 @@
 # 05 - Pair: one Codex worker and one cross-host lead, both directions
 
-Status: `ready to run`. Plan: [`_intercom-adapters.md`](../plans/_intercom-adapters.md) WS9-T9,
-[`_intercom-team.md`](../plans/_intercom-team.md) WS10.
+Status: `ready to run`. Plan: [ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS9-T9,
+[ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS10.
 
 ## What this proves
 

@@ -1,6 +1,6 @@
 # Per-skill plan dependencies
 
-Live ordering authority: [_skills-plan.md](_skills-plan.md).
+Retired ordering authority: [ADR 361](../../adr/361-close-out-the-skills-catalog-plan-family.md). This file stays as history.
 
 The method family plan covers `rule-method` and its four leaves. One plan per skill area, and an order to run them in that does not leave two people editing the same contract at the same time. The index is `docs/plans/skills/README.md`; this file says what must be true before a plan starts.
 

@@ -6,10 +6,11 @@ The router `rule-mcp` is not a skill and has no plan.
 Status: `pending`, `planned`, `implemented`.
 Run order and the four real dependencies: [`DEPENDENCIES.md`](DEPENDENCIES.md).
 Live ordering authority, stages, gates and per-plan progress:
-[`_skills-plan.md`](_skills-plan.md).
+retired -> [ADR 361](../../adr/361-close-out-the-skills-catalog-plan-family.md).
 
 Total: 89 skills in the catalog, each with a plan. `skills/` holds 90 directories
-because of the root skill `rule`, which has no plan. All planned skills exist
+because of the root skill `rule`, which has no plan. All 80 skill plans are retired to ADR 361; this index stays as history.
+All planned skills exist
 today: `rule-platform-mobile` (85), `rule-toolchain-electron` (86),
 `rule-toolchain-tauri` (87), `rule-process-cargo-release` (88) and
 `rule-process-uv-release` (89). Numbers 40, 49 and 54 are
@@ -22,7 +23,7 @@ The `Guardrails` column reports `has` when `skills/<skill>/guardrails/` exists:
 plan carries a step that creates one: 37 skills. It reports `none` when neither
 is true: 24 skills.
 `none` means prose-only unless a plan adds a guardrail step. The progress table
-in [`_skills-plan.md`](_skills-plan.md) is the live status; the `Status:` line
+in [ADR 361](../../adr/361-close-out-the-skills-catalog-plan-family.md) is the family record; the `Status:` line
 inside a skill plan records the status at registration.
 
 | #   | Skill                           | Area       | Plan path                                                            | Status      | Guardrails |

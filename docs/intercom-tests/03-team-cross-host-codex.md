@@ -1,7 +1,7 @@
 # 03 - Team with Codex: the native queue and the pull ledger
 
-Status: `ready to run`. Plan: [`_intercom-adapters.md`](../plans/_intercom-adapters.md) WS9,
-[`_intercom-team.md`](../plans/_intercom-team.md) WS10.
+Status: `ready to run`. Plan: [ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS9,
+[ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS10.
 Run [02](02-team-claude-lead-pi-workers.md) first: this file adds one host, it does not replace the team.
 
 > Status 2026-12-09: every step is `ready` after a clean reinstall. `rule_tool_team action=acknowledge` exists and

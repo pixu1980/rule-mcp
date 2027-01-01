@@ -1,6 +1,6 @@
 # 02 - Team: a Claude lead, two pi workers, one reviewer
 
-Status: `ready to run`. Plan: [`_intercom-team.md`](../plans/_intercom-team.md) WS1-WS8.
+Status: `ready to run`. Plan: [ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS1-WS8.
 Run [01](01-pair-pi-claude.md) first: this file assumes a pair already works in both directions.
 
 > Status 2026-12-09: every step is `ready` **after a clean reinstall** (`setup --uninstall`, then `setup`, then

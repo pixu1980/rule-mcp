@@ -1,6 +1,6 @@
 # 01 - Pair: a pi sidecar and a Claude peer
 
-Status: `ready to run`. Plan: [`_intercom-adapters.md`](../plans/_intercom-adapters.md) WS5, WS6, WS12.
+Status: `ready to run`. Plan: [ADR 362](../adr/362-close-out-the-intercom-adapters-and-team-plan-family.md) WS5, WS6, WS12.
 This is the smallest real test and every later file assumes it passed.
 
 > Status 2026-12-09: every step is `ready`. The adapter paths this file uses - discovery by name,
