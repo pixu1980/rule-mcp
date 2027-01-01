@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { CHECKABLE, skillForPath } from "./_decide.js";
 import { extname } from "node:path";
 import { checkCode } from "../../core/guardrails/index.js";
+import { pruneBranches } from "../../core/tokensave/_prune.js";
 
 /** @param {{ cwd?: string }} [options] @returns {string[]} staged files worth checking */
 export function stagedFiles({ cwd } = {}) {
@@ -22,6 +23,8 @@ export function stagedFiles({ cwd } = {}) {
       .filter((line) => line && CHECKABLE.has(extname(line)));
   } catch {
     return [];
+  } finally {
+    pruneBranches(cwd ?? process.cwd());
   }
 }
 
@@ -35,6 +38,8 @@ export function stagedFailures({ cwd, check = checkCode } = {}) {
       code = execFileSync("git", ["show", `:${file}`], { cwd, encoding: "utf8", timeout: 5000, killSignal: "SIGKILL", maxBuffer: 4 * 1024 * 1024 });
     } catch {
       continue;
+    } finally {
+      pruneBranches(cwd ?? process.cwd());
     }
 
     const report = check(skillForPath(file), code, { fileName: file });

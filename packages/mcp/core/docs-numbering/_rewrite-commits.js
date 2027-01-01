@@ -1,4 +1,6 @@
 import { execFileSync } from "node:child_process";
+
+import { pruneBranches } from "../tokensave/_prune.js";
 import { gitOut } from "./_git.js";
 import { orphanedPathReferences } from "./_orphans.js";
 import { staleCommitReferences } from "./_stale-commits.js";
@@ -85,6 +87,8 @@ export function rewriteCommitReferences(plan, options = {}) {
     });
   } catch (error) {
     return { rewritten: 0, skipped: stale.length, refused: `git refused the rewrite: ${error.message.slice(0, 120)}` };
+  } finally {
+    pruneBranches(projectDir);
   }
 
   return { rewritten: certain.length, skipped };

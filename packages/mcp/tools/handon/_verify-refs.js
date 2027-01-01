@@ -1,8 +1,8 @@
 /** Verify one claimed reference: a branch against the trunks, an ADR against the files. */
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { ADR_DIR, TRUNKS } from "./_constants.js";
+import { gitOk } from "../../core/git/index.js";
 import { git } from "./_git.js";
 
 /**
@@ -45,18 +45,7 @@ export function verifyBranch(projectDir, branch, current) {
  * @returns {boolean}
  */
 export function isAncestor(projectDir, a, b) {
-  try {
-    execFileSync("git", ["merge-base", "--is-ancestor", a, b], {
-      cwd: projectDir,
-      stdio: "ignore",
-      timeout: 5000,
-      killSignal: "SIGKILL",
-    });
-
-    return true;
-  } catch {
-    return false;
-  }
+  return gitOk(projectDir, ["merge-base", "--is-ancestor", a, b]);
 }
 
 /**

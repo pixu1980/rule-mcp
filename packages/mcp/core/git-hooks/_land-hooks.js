@@ -5,11 +5,11 @@
  * and attributes are either the tracked `.gitattributes` or a private
  * `.git/info/attributes` for local-only installs.
  */
-import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { gitDir } from "../git/_repo.js";
+import { git } from "../git/index.js";
 
 const DRIVER_NAME = "rule-mcp-index";
 const DRIVER_CMD = "rule-mcp handoff merge-index %O %A %B %P";
@@ -158,25 +158,13 @@ function writePrivateAttributes(projectDir) {
 }
 
 function gitConfig(projectDir, key) {
-  try {
-    return execFileSync("git", ["config", "--get", key], {
-      cwd: projectDir,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch {
-    return "";
-  }
+  return git(projectDir, ["config", "--get", key]);
 }
 
 function gitConfigSet(projectDir, key, value) {
-  execFileSync("git", ["config", key, value], { cwd: projectDir, stdio: "ignore" });
+  git(projectDir, ["config", key, value]);
 }
 
 function gitConfigUnset(projectDir, key) {
-  try {
-    execFileSync("git", ["config", "--unset", key], { cwd: projectDir, stdio: "ignore" });
-  } catch {
-    /* already absent */
-  }
+  git(projectDir, ["config", "--unset", key]);
 }

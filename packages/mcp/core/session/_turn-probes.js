@@ -7,6 +7,8 @@
 
 import { execFileSync } from "node:child_process";
 
+import { pruneBranches } from "../tokensave/_prune.js";
+
 /**
  * The commit the tree is on, bounded the way the staged check bounds its own.
  *
@@ -24,6 +26,8 @@ export function headCommit(cwd) {
     }).trim();
   } catch {
     return null;
+  } finally {
+    pruneBranches(cwd);
   }
 }
 

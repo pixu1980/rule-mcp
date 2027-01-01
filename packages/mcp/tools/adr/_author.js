@@ -1,6 +1,8 @@
 /** The author stamped on new ADRs, from the git identity. */
 import { execFileSync } from "node:child_process";
 
+import { pruneBranches } from "../../core/tokensave/_prune.js";
+
 /**
  * The author stamped on new ADRs from git identity.
  *
@@ -32,5 +34,7 @@ export function gitConfig(key) {
     }).trim();
   } catch {
     return "";
+  } finally {
+    pruneBranches(process.cwd());
   }
 }

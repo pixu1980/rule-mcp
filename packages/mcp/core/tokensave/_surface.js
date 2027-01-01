@@ -32,6 +32,7 @@ export const TOKENSAVE_SURFACE = {
 export const TOKENSAVE_COMMANDS = {
   "cli/_init.js": ["init"],
   "core/tokensave/_sync.js": ["sync"],
+  "core/tokensave/_prune.js": ["branch"],
   "core/tokensave/_ledger.js": ["gain"],
   "core/tokensave/_client.js": ["tool"],
   "core/tokensave/_client-sync.js": ["tool"],

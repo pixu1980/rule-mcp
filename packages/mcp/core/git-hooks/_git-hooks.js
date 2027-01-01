@@ -15,10 +15,11 @@
  * @see module:cli/paths - the init flow that keeps recordings out of the project
  */
 
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+
+import { git } from "../git/index.js";
 
 /** The events earlier versions hooked. Read only to clean them up. */
 export const HOOKED_GIT_EVENTS = ["post-checkout", "post-merge"];
@@ -35,17 +36,10 @@ const CHAIN_MARKER = "chain";
  * @returns {string}
  */
 export function gitHooksDir() {
-  try {
-    const configured = execFileSync("git", ["config", "--global", "core.hooksPath"], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
+  const configured = git(process.cwd(), ["config", "--global", "core.hooksPath"]);
 
-    if (configured) {
-      return configured.startsWith("~") ? join(homedir(), configured.slice(1)) : configured;
-    }
-  } catch {
-    /* no global hooks path configured */
+  if (configured) {
+    return configured.startsWith("~") ? join(homedir(), configured.slice(1)) : configured;
   }
 
   return join(homedir(), ".config", "git", "hooks");

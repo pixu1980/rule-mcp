@@ -16,17 +16,22 @@ import { join } from "node:path";
 
 import { peerScreen } from "../../core/agents/_peer-message.js";
 import { teamScreen } from "../../core/team/index.js";
+import { pruneBranches } from "../../core/tokensave/_prune.js";
 import { nextStep } from "../next/index.js";
 import { planFiles } from "../next/_step-locate.js";
 import { openCount } from "../next/_step-scan.js";
 import { livePeersScreen } from "./_live-peers.js";
 
 /** Run a command, or "" when it cannot run here. */
-const quiet = (file, arguments_) => {
+const quiet = (file, arguments_, cwd) => {
   try {
-    return execFileSync(file, arguments_, { encoding: "utf8", timeout: 5000, stdio: ["ignore", "pipe", "ignore"] }).trim();
+    return execFileSync(file, arguments_, { encoding: "utf8", timeout: 5000, stdio: ["ignore", "pipe", "ignore"], ...(cwd && { cwd }) }).trim();
   } catch {
     return "";
+  } finally {
+    if (file === "git") {
+      pruneBranches(cwd ?? process.cwd());
+    }
   }
 };
 
@@ -104,7 +109,7 @@ export const lastCi = (run) => {
  * @param {{ run?: (file: string, arguments_: string[]) => string, peer?: string, peers?: boolean, team?: string, home?: string, host?: string }} [options]
  * @returns {string} Markdown
  */
-export async function projectState(projectDir, { run = quiet, peer, peers, team, home, host } = {}) {
+export async function projectState(projectDir, { run = (file, arguments_) => quiet(file, arguments_, projectDir), peer, peers, team, home, host } = {}) {
   if (peers) {
     return livePeersScreen(projectDir, { host });
   }

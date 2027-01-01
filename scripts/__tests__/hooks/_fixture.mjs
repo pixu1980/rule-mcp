@@ -11,10 +11,19 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** The `tokensave` that records the HEAD it was asked to index. */
+/** The `tokensave` that records its calls and the HEAD it was asked to sync. */
 export const STUB = `#!/bin/sh
-printf '%s\\n' "$(git rev-parse HEAD 2>/dev/null)" >> "$SYNC_LOG"
-exit "\${SYNC_EXIT:-0}"
+printf '%s\\n' "$*" >> "$TOKENSAVE_CALLS_LOG"
+case "$1" in
+  sync)
+    printf '%s\\n' "$(git rev-parse HEAD 2>/dev/null)" >> "$SYNC_LOG"
+    exit "\${SYNC_EXIT:-0}"
+    ;;
+  branch)
+    exit "\${PRUNE_EXIT:-0}"
+    ;;
+esac
+exit 0
 `;
 
 /** The tracked hooks, by name. */
@@ -51,8 +60,19 @@ export function repository(t, { graph = true, binary = true, hook = "post-commit
   git("commit", "-q", "-m", "chore(seed): start");
 
   if (graph) {
-    mkdirSync(join(dir, ".tokensave"), { recursive: true });
+    mkdirSync(join(dir, ".tokensave", "branches"), { recursive: true });
     writeFileSync(join(dir, ".tokensave", "tokensave.db"), "");
+    writeFileSync(join(dir, ".tokensave", "branches", "deleted.db"), "");
+    writeFileSync(
+      join(dir, ".tokensave", "branch-meta.json"),
+      `${JSON.stringify({
+        default_branch: "main",
+        branches: {
+          main: { db_file: "tokensave.db", created_at: "1", last_synced_at: "1" },
+          deleted: { db_file: "branches/deleted.db", parent: "main", created_at: "1", last_synced_at: "1" },
+        },
+      })}\n`,
+    );
   }
 
   if (binary) {
@@ -65,19 +85,25 @@ export function repository(t, { graph = true, binary = true, hook = "post-commit
   writeFileSync(join(dir, ".git", "hooks", hook), readFileSync(HOOKS.find((entry) => entry.name === hook).path));
   chmodSync(join(dir, ".git", "hooks", hook), 0o755);
 
+  const callsLog = join(dir, "calls.log");
   const env = {
     ...process.env,
     PATH: binary ? `${bin}:${process.env.PATH}` : "/usr/bin:/bin",
     SYNC_LOG: log,
+    TOKENSAVE_CALLS_LOG: callsLog,
   };
 
   return {
     dir,
     git,
     env,
+    bin,
+    callsLog,
     head: () => git("rev-parse", "HEAD"),
     /** Every HEAD the stub was asked to index. */
     synced: () => (existsSync(log) ? readFileSync(log, "utf8").trim().split("\n").filter(Boolean) : []),
+    /** Every TokenSave command the stub was asked to run. */
+    calls: () => (existsSync(callsLog) ? readFileSync(callsLog, "utf8").trim().split("\n").filter(Boolean) : []),
   };
 }
 

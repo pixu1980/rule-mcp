@@ -36,7 +36,12 @@ export const SYNC_EVENTS = ["post-commit", "post-merge", "post-rewrite"];
  * so a divergence between what this repository runs and what it installs is a
  * test failure rather than a discovery.
  */
-export const SYNC_HOOK_GUARDS = ['[ -d "$root/.tokensave" ] || return 0', "command -v tokensave >/dev/null 2>&1 || return 0", "tokensave sync >/dev/null 2>&1 || true"];
+export const SYNC_HOOK_GUARDS = [
+  '[ -d "$root/.tokensave" ] || return 0',
+  "command -v tokensave >/dev/null 2>&1 || return 0",
+  "tokensave sync >/dev/null 2>&1 || true",
+  "tokensave branch gc >/dev/null 2>&1 || true",
+];
 
 /**
  * The shell body of one sync hook.
@@ -64,7 +69,7 @@ export function syncHookBody(name) {
     '[ -n "$root" ] || exit 0',
     'cd "$root" || exit 0',
     "tokensave_sync() {",
-    ...SYNC_HOOK_GUARDS,
+    ...SYNC_HOOK_GUARDS.map((guard) => `  ${guard}`),
     "}",
     "tokensave_sync",
     'if [ -x "$backup" ]; then',

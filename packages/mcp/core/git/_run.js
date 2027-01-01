@@ -16,6 +16,8 @@
 
 import { execFileSync } from "node:child_process";
 
+import { pruneBranches } from "../tokensave/_prune.js";
+
 /** A git read never hangs a tool call, and never truncates a large diff. */
 const TIMEOUT_MS = 5000;
 const MAX_BUFFER = 8 * 1024 * 1024;
@@ -48,6 +50,8 @@ export function gitResult(projectDir, args, options = {}) {
     const stdout = typeof error?.stdout === "string" ? error.stdout : "";
 
     return { ok: false, stdout: trim ? stdout.trim() : stdout, code: typeof error?.status === "number" ? error.status : null };
+  } finally {
+    pruneBranches(projectDir);
   }
 }
 

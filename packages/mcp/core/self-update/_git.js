@@ -2,6 +2,8 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 
+import { pruneBranches } from "../tokensave/_prune.js";
+
 /** execFile promisified: resolves { stdout, stderr }. */
 export const execFileAsync = promisify(execFile);
 
@@ -22,5 +24,7 @@ export async function git(arguments_, root, timeout = 8000) {
     return stdout.trim();
   } catch {
     return null;
+  } finally {
+    pruneBranches(root);
   }
 }

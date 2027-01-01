@@ -15,6 +15,7 @@ able to tell "nothing is staged" from "this is not a repository".
 */
 
 import { execFileSync } from "node:child_process";
+import { pruneBranches } from "../tokensave/_prune.js";
 import { firstLine } from "./_util.js";
 
 /** How long the diff may take before it is killed. */
@@ -78,6 +79,10 @@ export function diffPatch(args, { exec = execFileSync, cwd } = {}) {
     return { patch: String(patch ?? ""), reason: "" };
   } catch (error) {
     return { patch: "", reason: gitFailureReason(error) };
+  } finally {
+    if (exec === execFileSync || cwd) {
+      pruneBranches(cwd ?? process.cwd());
+    }
   }
 }
 

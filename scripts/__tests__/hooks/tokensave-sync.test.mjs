@@ -24,6 +24,14 @@ test("a commit syncs the graph to the commit it just made", (t) => {
   assert.deepEqual(repo.synced(), [repo.head()], "the index is asked for the new HEAD, once");
 });
 
+test("a commit prunes tracked branch DBs after the sync", (t) => {
+  const repo = repository(t);
+
+  commit(repo, "docs(x): change");
+
+  assert.deepEqual(repo.calls(), ["sync", "branch gc"], "sync first, then remove databases for branches git no longer has");
+});
+
 test("a chore commit syncs too, because it ends the changelog chain", (t) => {
   const repo = repository(t);
 
@@ -47,6 +55,7 @@ test("a missing binary is silent and harmless", (t) => {
   commit(repo, "docs(x): change");
 
   assert.deepEqual(repo.synced(), [], "nothing to record without a binary");
+  assert.deepEqual(repo.calls(), [], "not even a prune is attempted without a binary");
   assert.match(repo.git("log", "-1", "--format=%s"), /docs\(x\): change/u, "the commit still lands");
 });
 
@@ -64,6 +73,16 @@ test("a refusing sync does not fail the commit", (t) => {
   commit(repo, "docs(x): change", { SYNC_EXIT: "1" });
 
   assert.match(repo.git("log", "-1", "--format=%s"), /docs\(x\): change/u, "a stale index is a degraded read, not a failed commit");
+  assert.deepEqual(repo.calls(), ["sync", "branch gc"], "the prune still runs after a refusing sync");
+});
+
+test("a failing branch gc does not fail the commit", (t) => {
+  const repo = repository(t);
+
+  commit(repo, "docs(x): change", { PRUNE_EXIT: "1" });
+
+  assert.match(repo.git("log", "-1", "--format=%s"), /docs\(x\): change/u, "a branch prune failure never costs a commit");
+  assert.deepEqual(repo.calls(), ["sync", "branch gc"], "the prune was attempted");
 });
 
 test("a merge and a rewrite sync as well", (t) => {
@@ -76,5 +95,6 @@ test("a merge and a rewrite sync as well", (t) => {
     runHook(repo, hook);
 
     assert.deepEqual(repo.synced(), [head], `${hook} syncs the graph at the tip it was handed`);
+    assert.deepEqual(repo.calls(), ["sync", "branch gc"], `${hook} prunes after the sync`);
   }
 });

@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import { tokensaveCommand } from "./_bin.js";
 import { reasonOf } from "./_client.js";
 import { probeFilesystem } from "./_probe.js";
+import { pruneBranches } from "./_prune.js";
 
 /**
  * Default wall clock for one incremental sync.
@@ -29,7 +30,13 @@ async function runSync(projectDir, exec, timeoutMs, commandOptions = {}) {
     const output = `${result?.stdout ?? ""}\n${result?.stderr ?? ""}`;
     const lock = lockMessage(output);
 
-    return lock ? { synced: false, inProgress: true, reason: lock } : { synced: true, syncedAt: Date.now() };
+    if (lock) {
+      return { synced: false, inProgress: true, reason: lock };
+    }
+
+    pruneBranches(projectDir, commandOptions);
+
+    return { synced: true, syncedAt: Date.now() };
   } catch (error) {
     const reason = reasonOf(error);
     const lock = lockMessage(reason);

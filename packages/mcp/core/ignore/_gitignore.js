@@ -10,6 +10,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
+import { pruneBranches } from "../tokensave/_prune.js";
+
 /** @type {Map<string, Map<string, boolean>>} */
 const cacheByRoot = new Map();
 
@@ -51,9 +53,15 @@ export function isGitIgnored(projectDir, relativePath) {
     return rootCache.get(normalized);
   }
 
-  const result = spawnSync("git", ["-C", projectDir, "check-ignore", "-q", "--", normalized], {
-    encoding: "utf8",
-  });
+  let result;
+
+  try {
+    result = spawnSync("git", ["-C", projectDir, "check-ignore", "-q", "--", normalized], {
+      encoding: "utf8",
+    });
+  } finally {
+    pruneBranches(projectDir);
+  }
 
   // 0 = ignored, 1 = not ignored, other = treat as not ignored
   const ignored = result.status === 0;

@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 import { statSync } from "node:fs";
 import { join } from "node:path";
 
+import { pruneBranches } from "../tokensave/_prune.js";
+
 /** Field separator for one git log read. */
 export const RECORD = "\u001F";
 
@@ -23,6 +25,8 @@ export function gitOut(cwd, args) {
     return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
   } catch {
     return "";
+  } finally {
+    pruneBranches(cwd ?? process.cwd());
   }
 }
 
@@ -51,6 +55,8 @@ export function createdAt(projectDir, relativePath) {
     }
   } catch {
     /* not a repository, or the file was never committed */
+  } finally {
+    pruneBranches(projectDir);
   }
 
   try {

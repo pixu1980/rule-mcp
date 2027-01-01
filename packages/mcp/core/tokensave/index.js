@@ -12,5 +12,6 @@ export * from "./_memory.js";
 export * from "./_ledger.js";
 export * from "./_fallback.js";
 export * from "./_sync.js";
+export * from "./_prune.js";
 export * from "./_hook.js";
 export * from "./_insights.js";

@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { pruneBranches } from "../../tokensave/_prune.js";
+
 import { ADR_DIR, listExistingAdrs, nextAdrNumber } from "../../../tools/adr/_files.js";
 import { updateAdrIndex } from "../../../tools/adr/_adr-index.js";
 import { listPendingAdrs, PENDING_DIR } from "./_list.js";
@@ -102,5 +104,7 @@ function commitLanding(projectDir, landed, options = {}) {
     return true;
   } catch {
     return false;
+  } finally {
+    pruneBranches(projectDir);
   }
 }

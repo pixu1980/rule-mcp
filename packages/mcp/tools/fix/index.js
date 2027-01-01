@@ -17,6 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod/v4";
 
 import { fixText } from "../../core/guardrails/fix/index.js";
+import { pruneBranches } from "../../core/tokensave/_prune.js";
 import { syncIndex } from "../../core/tokensave/_sync.js";
 import { registerTool } from "../router/index.js";
 
@@ -36,6 +37,8 @@ function git(args) {
     return execFileSync("git", args, { encoding: "utf8" }).split("\n").filter(Boolean);
   } catch {
     return [];
+  } finally {
+    pruneBranches(process.cwd());
   }
 }
 
