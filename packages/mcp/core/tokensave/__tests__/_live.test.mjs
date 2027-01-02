@@ -1,20 +1,26 @@
 /** Exercise the CLI contract against an installed TokenSave release. */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
 import { findTokensave, initTokensave } from "../../../cli/_init-tokensave.js";
-import { callTool } from "../_client.js";
+import { closeSyncWorker } from "../_client-sync.js";
+import { callTool, closeMcpSessions } from "../_client.js";
 import { applyEdit } from "../_edit.js";
 import { probeTokensave } from "../_probe.js";
 import { syncIndex } from "../_sync.js";
 
 test("TokenSave discovery, status, edit, sync and fallback", { skip: process.env.RULE_MCP_TEST_TOKENSAVE !== "1" }, async (t) => {
   const root = mkdtempSync(join(tmpdir(), "rule-mcp live tokensave "));
-  t.after(() => rmSync(root, { force: true, recursive: true }));
+  t.after(async () => {
+    closeSyncWorker();
+    await closeMcpSessions();
+    await rm(root, { force: true, recursive: true, maxRetries: 10, retryDelay: 100 });
+  });
 
   const file = join(root, "example.js");
   const old = "export const original = 1;\n";

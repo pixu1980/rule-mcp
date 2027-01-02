@@ -114,7 +114,7 @@ A project with Claude also gets three items at the project root. The rules block
 
 Each project also gets the git side of ADR numbering. `.githooks/post-merge` and `post-rewrite` run `rule-mcp handoff land --quiet --commit`. The `rule-mcp-index` merge driver builds `ADR.md` and `HANDOFF.md` again. A directory with no git repository skips this part.
 
-`rule-mcp init` also installs `post-commit`, `post-merge` and `post-rewrite` hooks that run `tokensave sync`, so the code graph answers from the commit that just landed. A repository without `.tokensave/` or without the binary is left alone, and a failing sync never fails the commit.
+`rule-mcp init` also installs `post-commit`, `post-merge` and `post-rewrite` hooks that run `rule-mcp tokensave-sync`, so the code graph answers from the commit that just landed. The command calls `tokensave_sync` over MCP. A repository without `.tokensave/` or without `rule-mcp` on `PATH` is left alone, and a failing sync never fails the commit. Hooks that an earlier `rule-mcp init` generated are upgraded in place.
 
 ## Docker
 

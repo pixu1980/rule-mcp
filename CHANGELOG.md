@@ -17,11 +17,14 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Added
 
+- **tokensave**: use MCP stdio for graph tools (`0625f31`)
 - **tokensave**: prune stale branch DBs after sync and git calls (`93f5458`)
 - **providers**: add optional intelligence provider extension point (`3edb707`)
 
 ### Fixed
 
+- **ci**: restore TokenSave compatibility checks (`2583ff1`)
+- **ci**: install dependencies before the TokenSave integration tests (`d724282`)
 - **providers**: enforce contract major and lazy lifecycle invariants (`3ec3f98`)
 - **process**: construct safe execFile options explicitly (`807be23`)
 - **security**: close remaining CodeQL filter and exec alerts (`161e160`)

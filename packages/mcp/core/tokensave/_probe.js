@@ -3,12 +3,10 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { callTool } from "./_client.js";
-
 /** Project-local TokenSave marker directory. */
 export const TOKENSAVE_DIR = ".tokensave";
 
-/** A project hint for callers that cannot afford an extra CLI request. */
+/** A project hint for callers that cannot afford an extra MCP request. */
 export function probeFilesystem(projectDir = process.cwd()) {
   const dir = join(projectDir, TOKENSAVE_DIR);
   const available = process.env.RULE_MCP_NO_TOKENSAVE !== "1" && (existsSync(dir) || Boolean(process.env.TOKENSAVE_STATE_DIR));
@@ -30,7 +28,7 @@ function secondsSince(timestamp) {
  * @param {{ status?: () => Promise<object>, client?: Function }} [options] - An injected status reader, or the client that calls the `status` tool
  * @returns {Promise<object>} the filesystem probe plus version, branch, freshness and, on failure, `diagnostic`
  */
-export async function probeTokensave(projectDir = process.cwd(), { status, client = callTool } = {}) {
+export async function probeTokensave(projectDir = process.cwd(), { status, client: injectedClient } = {}) {
   const base = probeFilesystem(projectDir);
   const unknown = { ...base, version: null, branch: null, parentBranch: null, staleSeconds: null };
 
@@ -44,6 +42,8 @@ export async function probeTokensave(projectDir = process.cwd(), { status, clien
     if (status) {
       live = await status();
     } else {
+      // Filesystem-only callers, including commit lint, do not need the MCP SDK.
+      const client = injectedClient ?? (await import("./_client.js")).callTool;
       const result = await client("status", {}, { projectDir });
 
       if (!result.ok) {

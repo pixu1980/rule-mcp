@@ -1,4 +1,5 @@
-/** TokenSave adapter foundation: probe, CLI clients, file provider, fallback. */
+/** TokenSave MCP adapter foundation: binary discovery, probe, MCP stdio clients, providers, fallback. */
+export * from "./_binary.js";
 export * from "./_probe.js";
 export * from "./_client.js";
 export * from "./_client-sync.js";
