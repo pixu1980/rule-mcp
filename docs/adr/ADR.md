@@ -8,6 +8,7 @@ this directory are the source of truth; this index is generated from them by
 
 | #                                                                                                                       | Title                                                                                                                | Date       | Status     | Tags                                                                                |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ----------------------------------------------------------------------------------- |
+| [365](365-run-tokensave-branch-gc-after-sync-and-every-git-call.md)                                                     | Run TokenSave branch gc after sync and every git call                                                                | 2027-01-01 | accepted   | tokensave, git, hooks, prune, decision                                              |
 | [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md)                                                           | Record the release family for v0.7.0 and v0.7.1                                                                      | 2027-01-01 | accepted   | docs, closeout, release, plans                                                      |
 | [363](363-close-out-the-intercom-zero-trust-plan.md)                                                                    | Close out the intercom zero trust plan                                                                               | 2027-01-01 | accepted   | docs, closeout, plans, intercom, security                                           |
 | [362](362-close-out-the-intercom-adapters-and-team-plan-family.md)                                                      | Close out the intercom adapters and team plan family                                                                 | 2027-01-01 | accepted   | docs, closeout, plans, intercom                                                     |
@@ -380,6 +381,7 @@ file. Where a line stops short the rest is in the ADR.
 
 | ADR                                                                                                                     | Decision                                                                                                                                                                                                                        | Consequence                                                                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [365](365-run-tokensave-branch-gc-after-sync-and-every-git-call.md)                                                     | Run `tokensave branch gc` after every TokenSave sync and after every rule-mcp git interaction.                                                                                                                                  | The branch store no longer keeps databases for deleted branches after a sync or git call.                                                                                                                                       |
 | [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md)                                                           | Record the v0.7.0 and v0.7.1 release family in this ADR. Keep handoffs 68, 69 and 70 and the HANDOFF.md index as historical records.                                                                                            | The release family now has one ADR and one closeout handoff.                                                                                                                                                                    |
 | [363](363-close-out-the-intercom-zero-trust-plan.md)                                                                    | Fold the zero trust plan into this ADR. Retire the plan row from plan-of-plans.md and delete the plan file.                                                                                                                     | The plan file leaves the tree.                                                                                                                                                                                                  |
 | [362](362-close-out-the-intercom-adapters-and-team-plan-family.md)                                                      | Fold the intercom adapters and team plans into this ADR. Retire both plans from plan-of-plans.md and delete the plan files.                                                                                                     | Both plan files leave the tree.                                                                                                                                                                                                 |
@@ -837,6 +839,7 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 
 ### decision
 
+- [365](365-run-tokensave-branch-gc-after-sync-and-every-git-call.md) Run TokenSave branch gc after sync and every git call
 - [358](358-intercom-zero-trust-model-and-defaults.md) Intercom zero trust model and defaults
 - [357](357-ui-router-adopts-the-six-shared-router-rules-and-the-generated-table.md) Ui router adopts the six shared router rules and the generated table
 - [356](356-toolchain-router-adopts-the-six-shared-router-rules.md) Toolchain router adopts the six shared router rules and supersedes its local proposals
@@ -1471,6 +1474,25 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [106](106-flight-is-process-area-guidance-injected-on-every-prompt-not-a-slash-command.md) Flight is process-area guidance injected on every prompt, not a slash command
 - [105](105-rename-the-command-surface-under-process-and-persona-namespaces.md) Rename the command surface under process and persona namespaces
 
+### git
+
+- [365](365-run-tokensave-branch-gc-after-sync-and-every-git-call.md) Run TokenSave branch gc after sync and every git call
+- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
+- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
+- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
+- [185](185-follow-only-real-renames-when-dating-a-numbered-document.md) Follow only real renames when dating a numbered document
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
+- [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
+- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
+- [120](120-consolidate-the-feature-adrs-and-handoffs-into-one-commit-at-the-close-squash.md) Consolidate the feature ADRs and handoffs into one commit at the close squash
+- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
+- [118](118-close-a-feature-with-reset-soft-onto-the-merge-base-and-one-validated-commit.md) Close a feature with reset --soft onto the merge base and one validated commit
+- [117](117-normalize-history-on-the-merge-base-and-hold-every-rewrite-to-a-tree-invariant.md) Normalize history on the merge base and hold every rewrite to a tree invariant
+- [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
+- [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
+- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
+
 ### plans
 
 - [364](364-record-the-release-family-for-v0-7-0-and-v0-7-1.md) Record the release family for v0.7.0 and v0.7.1
@@ -1489,24 +1511,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [146](146-every-plan-carries-a-status-line-a-dependency-graph-and-checkbox-steps.md) Every plan carries a status line, a dependency graph and checkbox steps
 - [052](052-plans-carry-nested-sub-steps-and-an-exhaustiveness-mandate.md) Plans carry nested sub-steps and an exhaustiveness mandate
 - [051](051-persona-plans-are-checklists-with-marks-that-survive-the-sync.md) Persona plans are checklists with marks that survive the sync
-
-### git
-
-- [301](301-free-commit-scope-and-message-guardrails-owned-by-the-git-skill.md) Free commit scope and message guardrails owned by the git skill
-- [236](236-use-offline-betterleaks-scans-for-git-credential-checks.md) Use offline Betterleaks scans for Git credential checks
-- [205](205-main-is-the-only-branch-after-one-final-history-rewrite.md) main is the only branch after one final history rewrite
-- [185](185-follow-only-real-renames-when-dating-a-numbered-document.md) Follow only real renames when dating a numbered document
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [135](135-rename-rule-mcp-toolchain-commits-to-rule-mcp-styleguide-git.md) Rename rule-toolchain-commits to rule-styleguide-git
-- [126](126-close-features-only-after-persisting-the-final-handoff-and-consolidate-the-featu.md) Close features only after persisting the final handoff and consolidate the feature by default
-- [122](122-this-server-releases-itself-with-pnpm-release-and-the-push-is-the-release.md) This server releases itself with pnpm release, and the push is the release
-- [120](120-consolidate-the-feature-adrs-and-handoffs-into-one-commit-at-the-close-squash.md) Consolidate the feature ADRs and handoffs into one commit at the close squash
-- [119](119-derive-the-next-version-and-the-changelog-from-the-commit-rule.md) Derive the next version and the changelog from the commit rule
-- [118](118-close-a-feature-with-reset-soft-onto-the-merge-base-and-one-validated-commit.md) Close a feature with reset --soft onto the merge base and one validated commit
-- [117](117-normalize-history-on-the-merge-base-and-hold-every-rewrite-to-a-tree-invariant.md) Normalize history on the merge base and hold every rewrite to a tree invariant
-- [116](116-make-the-tool-call-host-a-list-so-invocation-hosts-coexist.md) Make the tool-call host a list so invocation hosts coexist
-- [090](090-develop-merges-into-main-by-area-and-stays-as-an-integration-branch.md) develop merges into main by area, and stays as an integration branch
-- [019](019-add-rule-mcp-toolchain-commits-skill-for-atomic-conventional-commits-with-mandatory-s.md) Add rule-toolchain-commits skill for atomic conventional commits with mandatory scope
 
 ### backend
 
@@ -1646,6 +1650,20 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [311](311-auth-guardrails-are-tier-b-advisory-with-section-table-and-filelist-detection.md) Auth guardrails are Tier B advisory with section, table and fileList detection
 - [309](309-desktop-guardrails-are-tier-b-advisory-with-section-and-filelist-detection.md) Desktop guardrails are Tier B advisory with section and fileList detection
 
+### hooks
+
+- [365](365-run-tokensave-branch-gc-after-sync-and-every-git-call.md) Run TokenSave branch gc after sync and every git call
+- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
+- [227](227-close-host-integration-depth-with-deferred-per-host-token-measurement.md) Close host integration depth with deferred per-host token measurement
+- [180](180-hook-install-starts-the-guard-daemon-and-writers-use-send.md) Hook install starts the guard daemon and writers use --send
+- [179](179-guard-daemon-on-a-unix-socket-with-a-thin-send-client.md) Guard daemon on a Unix socket with a thin --send client
+- [178](178-guard-skips-core-tool-bootstrap-optional-persistent-loop.md) Guard skips core-tool bootstrap; optional persistent --loop
+- [176](176-lifecycle-wiring-ships-only-where-a-measurement-moves.md) Lifecycle wiring ships only where a measurement moves
+- [171](171-codex-pretooluse-silent-allow-and-ask-as-block.md) Codex PreToolUse silent allow and ask as block
+- [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
+- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
+- [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
+
 ### observability
 
 - [158](158-set-the-decision-cache-replay-floor-to-0-70.md) Set the decision-cache replay floor to 0.70
@@ -1700,19 +1718,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [132](132-add-a-shared-frontend-guardrail-family-for-xss-lists-and-workers.md) Add a shared frontend guardrail family for XSS, lists and workers
 - [008](008-forms-per-framework.md) Forms per Framework - Merger & Distribution
 
-### hooks
-
-- [263](263-the-pi-extension-is-the-hook-it-pipes-the-payload-acts-on-the-decision-and-takes.md) The pi extension is the hook: it pipes the payload, acts on the decision, and takes the session key from the runtime
-- [227](227-close-host-integration-depth-with-deferred-per-host-token-measurement.md) Close host integration depth with deferred per-host token measurement
-- [180](180-hook-install-starts-the-guard-daemon-and-writers-use-send.md) Hook install starts the guard daemon and writers use --send
-- [179](179-guard-daemon-on-a-unix-socket-with-a-thin-send-client.md) Guard daemon on a Unix socket with a thin --send client
-- [178](178-guard-skips-core-tool-bootstrap-optional-persistent-loop.md) Guard skips core-tool bootstrap; optional persistent --loop
-- [176](176-lifecycle-wiring-ships-only-where-a-measurement-moves.md) Lifecycle wiring ships only where a measurement moves
-- [171](171-codex-pretooluse-silent-allow-and-ask-as-block.md) Codex PreToolUse silent allow and ask as block
-- [170](170-codex-named-hooks-and-codex-copilot-command-file-targets.md) Codex named hooks and Codex/Copilot command file targets
-- [139](139-never-install-commit-hooks-into-a-machine-wide-core-hookspath.md) Never install commit hooks into a machine-wide core.hooksPath
-- [121](121-a-file-is-reported-on-a-task-is-confirmed.md) A file is reported on, a task is confirmed
-
 ### intercom
 
 - [363](363-close-out-the-intercom-zero-trust-plan.md) Close out the intercom zero trust plan
@@ -1726,6 +1731,19 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [260](260-one-adapter-contract-per-host-and-a-turn-ledger-that-proves-idle.md) One adapter contract per host, and a turn ledger that proves idle
 - [258](258-a-team-ledger-with-a-perimeter-pulled-by-the-host-and-reserved-before-launch.md) A team ledger with a perimeter, pulled by the host and reserved before launch
 
+### tokensave
+
+- [365](365-run-tokensave-branch-gc-after-sync-and-every-git-call.md) Run TokenSave branch gc after sync and every git call
+- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
+- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
+- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
+- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
+- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
+- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
+- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
+- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
+- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
+
 ### naming
 
 - [306](306-component-file-names-and-suffixes-stay-with-naming-guardrails-and-the-rest-with-unicorn.md) Component file names and suffixes stay with naming guardrails and the rest with unicorn
@@ -1737,18 +1755,6 @@ theme it carries, and the early ADRs that predate the tag field are listed last.
 - [124](124-rename-rule-mcp-tool-plan-docs-to-rule-mcp-tool-impersonation.md) Rename rule_tool_plan_docs to rule_tool_impersonation
 - [076](076-keep-the-name-with-a-written-posture-no-npm-placeholder-yet.md) Keep the name with a written posture, no npm placeholder yet
 - [001](001-thematic-skill-rename.md) Thematic Skill Taxonomy Rename
-
-### tokensave
-
-- [272](272-close-out-plan-github-backlog.md) Close out plan _github-backlog
-- [271](271-token-save-behavior-is-discovered-per-capability-and-request-time-graph-work-stays-async.md) TokenSave behavior is discovered per capability and request-time graph work stays async
-- [256](256-every-tree-move-syncs-the-tokensave-graph-and-a-hook-never-costs-a-commit.md) Every tree move syncs the tokensave graph, and a hook never costs a commit
-- [225](225-count-the-cycles-and-the-dead-symbols-the-graph-can-prove-and-break-the-cycles-t.md) Count the cycles and the dead symbols the graph can prove, and break the cycles that are real
-- [221](221-derive-the-tokensave-switch-from-the-project-and-accept-on-autotrack-as-its-name.md) Derive the tokensave switch from the project and accept on+autotrack as its name
-- [092](092-the-tokensave-integration-closes-out-and-the-adapter-is-the-code-graph-layer.md) The TokenSave integration closes out: the adapter and its graph-backed tools are the code-graph layer
-- [088](088-tokensave-is-the-primary-code-graph-javascript-is-the-fallback.md) TokenSave is the primary code graph, JavaScript is the fallback
-- [080](080-a-persona-topic-is-the-binding-scope-of-the-run.md) A persona topic is the binding scope of the run
-- [043](043-token-efficiency-pipeline.md) Token-efficiency pipeline (caveman aggressive + tokensave-aware decoration)
 
 ### handoff
 

@@ -8,6 +8,7 @@ them by `handoff doctor`, so editing it by hand is work the next run throws away
 
 | #                                                                  | Title                                                                          | Date       | Branch                       |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ---------- | ---------------------------- |
+| [72](72-close-feature-tokensave-branch-prune.md)                   | close feature of TokenSave branch pruning                                      | 2027-01-01 | main                         |
 | [71](71-closeout-skills-intercom-zero-trust-release.md)            | closeout of skills, intercom, zero trust and release plan families             | 2027-01-01 | main                         |
 | [70](70-oss-closed-out-release-at-the-gate.md)                     | the oss plan is closed out, v0.7.0 carries the whole scope                     | 2026-12-21 | main                         |
 | [69](69-privacy-closed-out-release-at-the-gate.md)                 | the privacy plan is closed out, v0.7.0 carries the whole scope                 | 2026-12-21 | main                         |
