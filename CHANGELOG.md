@@ -23,6 +23,7 @@ and the versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- **ci**: restore TokenSave compatibility checks (`2583ff1`)
 - **ci**: install dependencies before the TokenSave integration tests (`d724282`)
 - **providers**: enforce contract major and lazy lifecycle invariants (`3ec3f98`)
 - **process**: construct safe execFile options explicitly (`807be23`)
