@@ -71,7 +71,7 @@ export function syncHookBody(name) {
     '[ -n "$root" ] || exit 0',
     'cd "$root" || exit 0',
     "tokensave_sync() {",
-    ...SYNC_HOOK_GUARDS,
+    ...SYNC_HOOK_GUARDS.map((guard) => `  ${guard}`),
     "}",
     "tokensave_sync",
     'if [ -x "$backup" ]; then',

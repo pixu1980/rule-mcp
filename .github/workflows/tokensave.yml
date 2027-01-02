@@ -51,13 +51,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SUFFIX: ${{ matrix.suffix }}
-          TOKENSAVE_VERSION: v7.19.1
+          TOKENSAVE_VERSION: v8.0.0-rc.9
         run: |
           $repo = 'tokensave-dev/tokensave-cli'
           $release = gh api "repos/$repo/releases/tags/$env:TOKENSAVE_VERSION" | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { throw "Could not resolve TokenSave release $env:TOKENSAVE_VERSION" }
           $tag = $release.tag_name
-          $name = "tokensave-$tag-$env:SUFFIX"
+          $name = "tokensave-beta-$tag-$env:SUFFIX"
           $asset = $release.assets | Where-Object name -eq $name | Select-Object -First 1
           if (!$asset) {
             # A platform build can be missing from a release (for example while
